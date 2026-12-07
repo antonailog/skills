@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="372" viewBox="0 0 1080 372">
+<defs>
+<filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="2" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.06"/></filter>
+<marker id="ar" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0.5 L6 3 L0 5.5 Z" fill="#6B7280"/></marker>
+
+</defs>
+<rect x="0" y="0" width="1080" height="372" fill="#F5F7FA"/>
+<text x="32.0" y="52.0" font-family="Noto Sans SC" font-size="24" font-weight="700" fill="#111827" text-anchor="start">要点卡</text>
+<rect x="32.0" y="66.0" width="40.0" height="4.0" rx="2" fill="#16A34A" />
+<rect x="32.0" y="96.0" width="498.0" height="112.0" rx="12" fill="#FFFFFF" stroke="#E3E8EF" stroke-width="1" filter="url(#sh)"/>
+<rect x="32.0" y="96.0" width="5.0" height="112.0" rx="2" fill="#16A34A" />
+<text x="60.0" y="140.0" font-family="Noto Sans SC" font-size="24" font-weight="700" fill="#16A34A" text-anchor="start">1</text>
+<text x="92.0" y="139.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">MEMORY.md 是索引，不是日志</text>
+<text x="92.0" y="172.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">像书的目录，不是书的正文</text>
+<rect x="550.0" y="96.0" width="498.0" height="112.0" rx="12" fill="#FFFFFF" stroke="#E3E8EF" stroke-width="1" filter="url(#sh)"/>
+<rect x="550.0" y="96.0" width="5.0" height="112.0" rx="2" fill="#16A34A" />
+<text x="578.0" y="140.0" font-family="Noto Sans SC" font-size="24" font-weight="700" fill="#16A34A" text-anchor="start">2</text>
+<text x="610.0" y="139.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">按需检索优于全量注入</text>
+<text x="610.0" y="172.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">不触发搜索的轮次，额外开销为 0</text>
+<rect x="32.0" y="228.0" width="498.0" height="112.0" rx="12" fill="#FFFFFF" stroke="#E3E8EF" stroke-width="1" filter="url(#sh)"/>
+<rect x="32.0" y="228.0" width="5.0" height="112.0" rx="2" fill="#16A34A" />
+<text x="60.0" y="272.0" font-family="Noto Sans SC" font-size="24" font-weight="700" fill="#16A34A" text-anchor="start">3</text>
+<text x="92.0" y="271.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">写入先于压缩</text>
+<text x="92.0" y="304.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">Memory Flush 保证要紧信息在压缩前落盘</text>
+<rect x="550.0" y="228.0" width="498.0" height="112.0" rx="12" fill="#FFFFFF" stroke="#E3E8EF" stroke-width="1" filter="url(#sh)"/>
+<rect x="550.0" y="228.0" width="5.0" height="112.0" rx="2" fill="#16A34A" />
+<text x="578.0" y="272.0" font-family="Noto Sans SC" font-size="24" font-weight="700" fill="#16A34A" text-anchor="start">4</text>
+<text x="610.0" y="271.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">本地优先</text>
+<text x="610.0" y="304.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">QMD 全本地运行，没有 API 费用</text>
+</svg>

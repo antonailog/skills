@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="734" viewBox="0 0 1080 734">
+<defs>
+<filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="2" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.06"/></filter>
+<marker id="ar" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0.5 L6 3 L0 5.5 Z" fill="#6B7280"/></marker>
+<marker id="ar2563EB" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0.5 L6 3 L0 5.5 Z" fill="#2563EB"/></marker>
+</defs>
+<rect x="0" y="0" width="1080" height="734" fill="#F5F7FA"/>
+<text x="32.0" y="52.0" font-family="Noto Sans SC" font-size="24" font-weight="700" fill="#111827" text-anchor="start">关系图</text>
+<rect x="32.0" y="66.0" width="40.0" height="4.0" rx="2" fill="#2563EB" />
+<rect x="32.0" y="96.0" width="1016.0" height="606.0" rx="12" fill="#FFFFFF" stroke="#E3E8EF" stroke-width="1" filter="url(#sh)"/>
+<text x="56.0" y="135.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#6B7280" text-anchor="start">谁来找它</text>
+<rect x="56.0" y="148.0" width="309.3" height="77.0" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1" />
+<text x="72.0" y="182.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#1E3A8A" text-anchor="start">SKILL.md</text>
+<text x="72.0" y="206.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">S6 写进飞书</text>
+<rect x="385.3" y="148.0" width="309.3" height="77.0" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1" />
+<text x="401.3" y="182.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#1E3A8A" text-anchor="start">成批的主会话</text>
+<text x="401.3" y="206.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">agent 画完统一写</text>
+<rect x="714.7" y="148.0" width="309.3" height="77.0" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1" />
+<text x="730.7" y="182.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#1E3A8A" text-anchor="start">用户说「重画」</text>
+<text x="730.7" y="206.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">图已经在文档里</text>
+<rect x="56.0" y="301.0" width="968.0" height="166.0" rx="10" fill="#0F2942" />
+<text x="80.0" y="349.0" font-family="Noto Sans SC" font-size="24" font-weight="700" fill="#FFFFFF" text-anchor="start">写飞书.py</text>
+<text x="80.0" y="376.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#CBD5E1" text-anchor="start">把 SVG 写成飞书原生画板</text>
+<text x="80.0" y="400.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#CBD5E1" text-anchor="start">有一张没写成功就不删旧块，退出码 1</text>
+<rect x="80.0" y="415.0" width="54.0" height="28.0" rx="14.0" fill="#1E3A8A" />
+<text x="107.0" y="434.2" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#FFFFFF" text-anchor="middle">插入</text>
+<rect x="142.0" y="415.0" width="54.0" height="28.0" rx="14.0" fill="#1E3A8A" />
+<text x="169.0" y="434.2" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#FFFFFF" text-anchor="middle">重写</text>
+<rect x="204.0" y="415.0" width="84.1" height="28.0" rx="14.0" fill="#1E3A8A" />
+<text x="246.1" y="434.2" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#FFFFFF" text-anchor="middle">--dry-run</text>
+<rect x="296.1" y="415.0" width="67.4" height="28.0" rx="14.0" fill="#1E3A8A" />
+<text x="329.9" y="434.2" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#FFFFFF" text-anchor="middle">--after</text>
+<rect x="371.6" y="415.0" width="76.6" height="28.0" rx="14.0" fill="#1E3A8A" />
+<text x="409.9" y="434.2" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#FFFFFF" text-anchor="middle">--delete</text>
+<line x1="210.7" y1="227.0" x2="210.7" y2="297.0" stroke="#2563EB" stroke-width="1.5" marker-end="url(#ar2563EB)"/>
+<text x="220.7" y="268.0" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#1E3A8A" text-anchor="start">插入</text>
+<line x1="540.0" y1="227.0" x2="540.0" y2="297.0" stroke="#2563EB" stroke-width="1.5" marker-end="url(#ar2563EB)"/>
+<text x="550.0" y="268.0" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#1E3A8A" text-anchor="start">插入</text>
+<line x1="869.3" y1="227.0" x2="869.3" y2="297.0" stroke="#2563EB" stroke-width="1.5" marker-end="url(#ar2563EB)"/>
+<text x="879.3" y="268.0" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#1E3A8A" text-anchor="start">重写</text>
+<rect x="56.0" y="543.0" width="309.3" height="101.0" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1" />
+<text x="72.0" y="577.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#1E3A8A" text-anchor="start">whiteboard-cli</text>
+<text x="72.0" y="601.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">SVG 转成画板节点</text>
+<rect x="385.3" y="543.0" width="309.3" height="101.0" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1" />
+<text x="401.3" y="577.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#1E3A8A" text-anchor="start">lark-cli</text>
+<text x="401.3" y="601.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">docs +update</text>
+<text x="401.3" y="625.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">whiteboard +update</text>
+<rect x="714.7" y="543.0" width="309.3" height="101.0" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1" />
+<text x="730.7" y="577.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#1E3A8A" text-anchor="start">规格.json</text>
+<text x="730.7" y="601.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">图、设计思路</text>
+<text x="730.7" y="625.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">三段标签</text>
+<line x1="210.7" y1="469.0" x2="210.7" y2="539.0" stroke="#2563EB" stroke-width="1.5" marker-end="url(#ar2563EB)"/>
+<text x="220.7" y="510.0" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#1E3A8A" text-anchor="start">npx</text>
+<line x1="540.0" y1="469.0" x2="540.0" y2="539.0" stroke="#2563EB" stroke-width="1.5" marker-end="url(#ar2563EB)"/>
+<text x="550.0" y="510.0" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#1E3A8A" text-anchor="start">调用</text>
+<line x1="869.3" y1="469.0" x2="869.3" y2="539.0" stroke="#2563EB" stroke-width="1.5" marker-end="url(#ar2563EB)"/>
+<text x="879.3" y="510.0" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#1E3A8A" text-anchor="start">读</text>
+<text x="56.0" y="670.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#6B7280" text-anchor="start">它用到谁</text>
+</svg>

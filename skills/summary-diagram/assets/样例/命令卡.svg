@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="498" viewBox="0 0 1080 498">
+<defs>
+<filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="2" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.06"/></filter>
+<marker id="ar" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0.5 L6 3 L0 5.5 Z" fill="#6B7280"/></marker>
+
+</defs>
+<rect x="0" y="0" width="1080" height="498" fill="#F5F7FA"/>
+<text x="32.0" y="52.0" font-family="Noto Sans SC" font-size="24" font-weight="700" fill="#111827" text-anchor="start">命令卡</text>
+<rect x="32.0" y="66.0" width="40.0" height="4.0" rx="2" fill="#D97706" />
+<rect x="32.0" y="96.0" width="1016.0" height="370.0" rx="12" fill="#FFFFFF" stroke="#E3E8EF" stroke-width="1" filter="url(#sh)"/>
+<rect x="56.0" y="120.0" width="968.0" height="84.0" rx="10" fill="#F3F4F6" stroke="#E5E7EB" stroke-width="1" />
+<text x="80.0" y="156.0" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="15" font-weight="400" fill="#111827" text-anchor="start">python3 $A --request "&lt;用户原话&gt;" [--extra "&lt;Claude 附上的材料&gt;"]</text>
+<text x="80.0" y="180.0" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="15" font-weight="400" fill="#111827" text-anchor="start">  [--model gemini-4-neon-high] [--write] [--resume &lt;会话ID&gt;] [--cwd &lt;目录&gt;]</text>
+<text x="60.0" y="244.0" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="15" font-weight="700" fill="#92400E" text-anchor="start">--request</text>
+<text x="175.9" y="244.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">用户原话，只去掉点名的几个字</text>
+<line x1="56.0" y1="258.0" x2="1024.0" y2="258.0" stroke="#E5E7EB" stroke-width="1" />
+<text x="60.0" y="284.0" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="15" font-weight="700" fill="#92400E" text-anchor="start">--extra</text>
+<text x="175.9" y="284.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">Claude 补的材料，标成「不是用户原话」</text>
+<line x1="56.0" y1="298.0" x2="1024.0" y2="298.0" stroke="#E5E7EB" stroke-width="1" />
+<text x="60.0" y="324.0" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="15" font-weight="700" fill="#92400E" text-anchor="start">--write</text>
+<text x="175.9" y="324.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">可写模式：能改 --cwd 里的文件</text>
+<text x="175.9" y="348.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">不加就是只读</text>
+<line x1="56.0" y1="362.0" x2="1024.0" y2="362.0" stroke="#E5E7EB" stroke-width="1" />
+<text x="60.0" y="388.0" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="15" font-weight="700" fill="#92400E" text-anchor="start">--resume</text>
+<text x="175.9" y="388.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">接着上次的会话问</text>
+<line x1="56.0" y1="402.0" x2="1024.0" y2="402.0" stroke="#E5E7EB" stroke-width="1" />
+<text x="60.0" y="428.0" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="15" font-weight="700" fill="#92400E" text-anchor="start">--cwd</text>
+<text x="175.9" y="428.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">决定 Gemini 能看到哪些文件</text>
+</svg>

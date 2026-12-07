@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="666" viewBox="0 0 1080 666">
+<defs>
+<filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="2" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.06"/></filter>
+<marker id="ar" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0.5 L6 3 L0 5.5 Z" fill="#6B7280"/></marker>
+<linearGradient id="fd1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B3B3C"/><stop offset="1" stop-color="#115E59"/></linearGradient>
+<marker id="ar0D9488" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0.5 L6 3 L0 5.5 Z" fill="#0D9488"/></marker>
+<marker id="arCBD5E1" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0.5 L6 3 L0 5.5 Z" fill="#CBD5E1"/></marker>
+</defs>
+<rect x="0" y="0" width="1080" height="666" fill="#F5F7FA"/>
+<text x="32.0" y="52.0" font-family="Noto Sans SC" font-size="24" font-weight="700" fill="#111827" text-anchor="start">分段流程</text>
+<rect x="32.0" y="66.0" width="40.0" height="4.0" rx="2" fill="#0D9488" />
+<rect x="32.0" y="96.0" width="1016.0" height="322.0" rx="14" fill="url(#fd1)" />
+<text x="60.0" y="135.0" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#CBD5E1" text-anchor="start">方向=列 · 深色</text>
+<text x="60.0" y="170.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="start">想清楚</text>
+<rect x="60.0" y="186.0" width="290.7" height="34.0" rx="8" fill="#FFFFFF" fill-opacity="0.12"/>
+<text x="72.0" y="208.2" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="start">读需求</text>
+<line x1="82.0" y1="223.0" x2="82.0" y2="241.0" stroke="#CBD5E1" stroke-width="1.5" marker-end="url(#arCBD5E1)"/>
+<rect x="60.0" y="244.0" width="290.7" height="34.0" rx="8" fill="#FFFFFF" fill-opacity="0.12"/>
+<text x="72.0" y="266.2" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="start">重新定义问题</text>
+<line x1="82.0" y1="281.0" x2="82.0" y2="299.0" stroke="#CBD5E1" stroke-width="1.5" marker-end="url(#arCBD5E1)"/>
+<rect x="60.0" y="302.0" width="290.7" height="34.0" rx="8" fill="#FFFFFF" fill-opacity="0.12"/>
+<text x="72.0" y="324.2" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="start">排内容优先级</text>
+<line x1="356.7" y1="164.0" x2="388.7" y2="164.0" stroke="#CBD5E1" stroke-width="1.5" marker-end="url(#arCBD5E1)"/>
+<text x="394.7" y="170.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="start">做出来</text>
+<rect x="394.7" y="186.0" width="290.7" height="34.0" rx="8" fill="#FFFFFF" fill-opacity="0.12"/>
+<text x="406.7" y="208.2" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="start">探索几个方向</text>
+<line x1="416.7" y1="223.0" x2="416.7" y2="241.0" stroke="#CBD5E1" stroke-width="1.5" marker-end="url(#arCBD5E1)"/>
+<rect x="394.7" y="244.0" width="290.7" height="34.0" rx="8" fill="#FFFFFF" fill-opacity="0.12"/>
+<text x="406.7" y="266.2" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="start">灰度结构稿</text>
+<line x1="416.7" y1="281.0" x2="416.7" y2="299.0" stroke="#CBD5E1" stroke-width="1.5" marker-end="url(#arCBD5E1)"/>
+<rect x="394.7" y="302.0" width="290.7" height="34.0" rx="8" fill="#FFFFFF" fill-opacity="0.12"/>
+<text x="406.7" y="324.2" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="start">视觉系统</text>
+<line x1="691.3" y1="164.0" x2="723.3" y2="164.0" stroke="#CBD5E1" stroke-width="1.5" marker-end="url(#arCBD5E1)"/>
+<text x="729.3" y="170.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="start">验证收敛</text>
+<rect x="729.3" y="186.0" width="290.7" height="34.0" rx="8" fill="#FFFFFF" fill-opacity="0.12"/>
+<text x="741.3" y="208.2" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="start">评审</text>
+<line x1="751.3" y1="223.0" x2="751.3" y2="241.0" stroke="#CBD5E1" stroke-width="1.5" marker-end="url(#arCBD5E1)"/>
+<rect x="729.3" y="244.0" width="290.7" height="34.0" rx="8" fill="#FFFFFF" fill-opacity="0.12"/>
+<text x="741.3" y="266.2" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="start">测试</text>
+<line x1="751.3" y1="281.0" x2="751.3" y2="299.0" stroke="#CBD5E1" stroke-width="1.5" marker-end="url(#arCBD5E1)"/>
+<rect x="729.3" y="302.0" width="290.7" height="34.0" rx="8" fill="#FFFFFF" fill-opacity="0.12"/>
+<text x="741.3" y="324.2" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="start">收敛定稿</text>
+<line x1="751.3" y1="339.0" x2="751.3" y2="357.0" stroke="#CBD5E1" stroke-width="1.5" marker-end="url(#arCBD5E1)"/>
+<rect x="729.3" y="360.0" width="290.7" height="34.0" rx="8" fill="#FFFFFF" fill-opacity="0.12"/>
+<text x="741.3" y="382.2" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="start">实现核对</text>
+<rect x="32.0" y="438.0" width="1016.0" height="196.0" rx="12" fill="#FFFFFF" stroke="#E3E8EF" stroke-width="1" filter="url(#sh)"/>
+<text x="56.0" y="477.0" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#6B7280" text-anchor="start">方向=行 · 浅色</text>
+<rect x="56.0" y="495.0" width="55.2" height="28.0" rx="14.0" fill="#0D9488" />
+<text x="83.6" y="514.2" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">目标</text>
+<rect x="127.2" y="492.0" width="121.8" height="34.0" rx="8" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1" />
+<text x="139.2" y="514.2" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#115E59" text-anchor="start">内容和任务</text>
+<line x1="251.9" y1="509.0" x2="272.9" y2="509.0" stroke="#0D9488" stroke-width="1.5" marker-end="url(#ar0D9488)"/>
+<rect x="276.9" y="492.0" width="106.8" height="54.0" rx="8" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1" />
+<text x="288.9" y="514.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#115E59" text-anchor="start">分组</text>
+<text x="288.9" y="536.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#6B7280" text-anchor="start">谁和谁一起</text>
+<line x1="386.7" y1="509.0" x2="407.7" y2="509.0" stroke="#0D9488" stroke-width="1.5" marker-end="url(#ar0D9488)"/>
+<rect x="411.7" y="492.0" width="91.0" height="54.0" rx="8" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1" />
+<text x="423.7" y="514.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#115E59" text-anchor="start">层级</text>
+<text x="423.7" y="536.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#6B7280" text-anchor="start">谁更重要</text>
+<line x1="505.7" y1="509.0" x2="526.7" y2="509.0" stroke="#0D9488" stroke-width="1.5" marker-end="url(#ar0D9488)"/>
+<rect x="530.7" y="492.0" width="138.2" height="54.0" rx="8" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1" />
+<text x="542.7" y="514.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#115E59" text-anchor="start">视线路径</text>
+<text x="542.7" y="536.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#6B7280" text-anchor="start">先看哪、再看哪</text>
+<line x1="76.0" y1="550.0" x2="76.0" y2="570.0" stroke="#0D9488" stroke-width="1.5" marker-end="url(#ar0D9488)"/>
+<rect x="56.0" y="579.0" width="55.2" height="28.0" rx="14.0" fill="#0D9488" />
+<text x="83.6" y="598.2" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">手段</text>
+<rect x="127.2" y="576.0" width="159.2" height="34.0" rx="8" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1" />
+<text x="139.2" y="598.2" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#115E59" text-anchor="start">留白和信息密度</text>
+<line x1="289.4" y1="593.0" x2="310.4" y2="593.0" stroke="#0D9488" stroke-width="1.5" marker-end="url(#ar0D9488)"/>
+<rect x="314.4" y="576.0" width="121.8" height="34.0" rx="8" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1" />
+<text x="326.4" y="598.2" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#115E59" text-anchor="start">网格与对齐</text>
+<line x1="439.2" y1="593.0" x2="460.2" y2="593.0" stroke="#0D9488" stroke-width="1.5" marker-end="url(#ar0D9488)"/>
+<rect x="464.2" y="576.0" width="140.5" height="34.0" rx="8" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1" />
+<text x="476.2" y="598.2" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#115E59" text-anchor="start">节奏与一致性</text>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="722" viewBox="0 0 1080 722">
+<defs>
+<filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="2" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.06"/></filter>
+<marker id="ar" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0.5 L6 3 L0 5.5 Z" fill="#6B7280"/></marker>
+
+</defs>
+<rect x="0" y="0" width="1080" height="722" fill="#F5F7FA"/>
+<text x="32.0" y="52.0" font-family="Noto Sans SC" font-size="24" font-weight="700" fill="#111827" text-anchor="start">纵向流程配解释</text>
+<rect x="32.0" y="66.0" width="40.0" height="4.0" rx="2" fill="#0D9488" />
+<rect x="282.0" y="100.0" width="766.0" height="70.0" rx="12" fill="#FFFFFF" stroke="#E3E8EF" stroke-width="1" filter="url(#sh)"/>
+<text x="306.0" y="142.0" font-family="Noto Sans SC" font-size="18" font-weight="400" fill="#4B5563" text-anchor="start">先搞清楚为什么写：分享、宣传，还是别的目的</text>
+<circle cx="58.0" cy="134.0" r="20" fill="#115E59"/>
+<text x="58.0" y="140.3" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="90.0" y="142.0" font-family="Noto Sans SC" font-size="24" font-weight="700" fill="#111827" text-anchor="start">目的</text>
+<line x1="151.9" y1="134.0" x2="274.0" y2="134.0" stroke="#99F6E4" stroke-width="1.5" stroke-dasharray="3 4"/>
+<rect x="282.0" y="186.0" width="766.0" height="100.0" rx="12" fill="#FFFFFF" stroke="#E3E8EF" stroke-width="1" filter="url(#sh)"/>
+<text x="306.0" y="228.0" font-family="Noto Sans SC" font-size="18" font-weight="400" fill="#4B5563" text-anchor="start">手上有什么：宣传材料、用户感受、本地代码、已知信息</text>
+<text x="306.0" y="258.0" font-family="Noto Sans SC" font-size="18" font-weight="400" fill="#4B5563" text-anchor="start">不够就去查，查不到就追问，一次最多问三件事</text>
+<circle cx="58.0" cy="220.0" r="20" fill="#115E59"/>
+<text x="58.0" y="226.3" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="90.0" y="228.0" font-family="Noto Sans SC" font-size="24" font-weight="700" fill="#111827" text-anchor="start">材料</text>
+<line x1="151.9" y1="220.0" x2="274.0" y2="220.0" stroke="#99F6E4" stroke-width="1.5" stroke-dasharray="3 4"/>
+<rect x="282.0" y="302.0" width="766.0" height="100.0" rx="12" fill="#FFFFFF" stroke="#E3E8EF" stroke-width="1" filter="url(#sh)"/>
+<text x="306.0" y="344.0" font-family="Noto Sans SC" font-size="18" font-weight="400" fill="#4B5563" text-anchor="start">个人向：背后有一个鲜活的「我」</text>
+<text x="306.0" y="374.0" font-family="Noto Sans SC" font-size="18" font-weight="400" fill="#4B5563" text-anchor="start">非个人向：只有口语风格</text>
+<circle cx="58.0" cy="336.0" r="20" fill="#115E59"/>
+<text x="58.0" y="342.3" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="90.0" y="344.0" font-family="Noto Sans SC" font-size="24" font-weight="700" fill="#111827" text-anchor="start">定类型</text>
+<line x1="176.9" y1="336.0" x2="274.0" y2="336.0" stroke="#99F6E4" stroke-width="1.5" stroke-dasharray="3 4"/>
+<rect x="282.0" y="418.0" width="766.0" height="70.0" rx="12" fill="#FFFFFF" stroke="#E3E8EF" stroke-width="1" filter="url(#sh)"/>
+<text x="306.0" y="460.0" font-family="Noto Sans SC" font-size="18" font-weight="400" fill="#4B5563" text-anchor="start">动笔前回答五件事</text>
+<circle cx="58.0" cy="452.0" r="20" fill="#115E59"/>
+<text x="58.0" y="458.3" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+<text x="90.0" y="460.0" font-family="Noto Sans SC" font-size="24" font-weight="700" fill="#111827" text-anchor="start">找说话位置</text>
+<line x1="226.8" y1="452.0" x2="274.0" y2="452.0" stroke="#99F6E4" stroke-width="1.5" stroke-dasharray="3 4"/>
+<rect x="282.0" y="504.0" width="766.0" height="70.0" rx="12" fill="#FFFFFF" stroke="#E3E8EF" stroke-width="1" filter="url(#sh)"/>
+<text x="306.0" y="546.0" font-family="Noto Sans SC" font-size="18" font-weight="400" fill="#4B5563" text-anchor="start">第一稿直接带着人写，从一个具体事实或冲突开头</text>
+<circle cx="58.0" cy="538.0" r="20" fill="#115E59"/>
+<text x="58.0" y="544.3" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+<text x="90.0" y="546.0" font-family="Noto Sans SC" font-size="24" font-weight="700" fill="#111827" text-anchor="start">写</text>
+<line x1="127.0" y1="538.0" x2="274.0" y2="538.0" stroke="#99F6E4" stroke-width="1.5" stroke-dasharray="3 4"/>
+<rect x="282.0" y="590.0" width="766.0" height="100.0" rx="12" fill="#FFFFFF" stroke="#E3E8EF" stroke-width="1" filter="url(#sh)"/>
+<text x="306.0" y="632.0" font-family="Noto Sans SC" font-size="18" font-weight="400" fill="#4B5563" text-anchor="start">软性：结构是否完成写作目的、读起来的感受</text>
+<text x="306.0" y="662.0" font-family="Noto Sans SC" font-size="18" font-weight="400" fill="#4B5563" text-anchor="start">硬性：AI 写作风格检查、整体改造</text>
+<circle cx="58.0" cy="624.0" r="20" fill="#115E59"/>
+<text x="58.0" y="630.3" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+<text x="90.0" y="632.0" font-family="Noto Sans SC" font-size="24" font-weight="700" fill="#111827" text-anchor="start">检查</text>
+<line x1="151.9" y1="624.0" x2="274.0" y2="624.0" stroke="#99F6E4" stroke-width="1.5" stroke-dasharray="3 4"/>
+<line x1="58.0" y1="156.0" x2="58.0" y2="198.0" stroke="#0D9488" stroke-width="2.5" />
+<line x1="58.0" y1="242.0" x2="58.0" y2="314.0" stroke="#0D9488" stroke-width="2.5" />
+<line x1="58.0" y1="358.0" x2="58.0" y2="430.0" stroke="#0D9488" stroke-width="2.5" />
+<line x1="58.0" y1="474.0" x2="58.0" y2="516.0" stroke="#0D9488" stroke-width="2.5" />
+<line x1="58.0" y1="560.0" x2="58.0" y2="602.0" stroke="#0D9488" stroke-width="2.5" />
+</svg>

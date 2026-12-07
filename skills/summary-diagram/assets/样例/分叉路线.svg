@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="458" viewBox="0 0 1080 458">
+<defs>
+<filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="2" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.06"/></filter>
+<marker id="ar" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0.5 L6 3 L0 5.5 Z" fill="#6B7280"/></marker>
+<marker id="ar0D9488" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0.5 L6 3 L0 5.5 Z" fill="#0D9488"/></marker>
+<marker id="arD97706" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0.5 L6 3 L0 5.5 Z" fill="#D97706"/></marker>
+</defs>
+<rect x="0" y="0" width="1080" height="458" fill="#F5F7FA"/>
+<text x="32.0" y="52.0" font-family="Noto Sans SC" font-size="24" font-weight="700" fill="#111827" text-anchor="start">分叉路线</text>
+<rect x="32.0" y="66.0" width="40.0" height="4.0" rx="2" fill="#0D9488" />
+<rect x="32.0" y="96.0" width="1016.0" height="330.0" rx="12" fill="#FFFFFF" stroke="#E3E8EF" stroke-width="1" filter="url(#sh)"/>
+<rect x="56.0" y="219.0" width="170.0" height="104.0" rx="10" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.5" />
+<text x="72.0" y="253.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">原文里的</text>
+<text x="72.0" y="280.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">一张图</text>
+<text x="72.0" y="304.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">线上版自带 alt 描述</text>
+<line x1="226.0" y1="271.0" x2="254.0" y2="271.0" stroke="#9CA3AF" stroke-width="2" />
+<text x="268.0" y="180.5" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#92400E" text-anchor="start">只看 alt 描述</text>
+<text x="268.0" y="216.5" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">图上的字可能和原图对不上</text>
+<path d="M254.0 271.0 L254.0 190.5 L475.0 190.5" stroke="#D97706" stroke-width="2" fill="none" stroke-dasharray="7 5" marker-end="url(#arD97706)"/>
+<rect x="479.0" y="154.0" width="250.5" height="73.0" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5" />
+<text x="493.0" y="186.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#92400E" text-anchor="start">别人写的转述</text>
+<text x="493.0" y="210.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">常夹着评价、写错出处</text>
+<path d="M732.5 190.5 L770.5 190.5" stroke="#D97706" stroke-width="2" fill="none" stroke-dasharray="7 5" marker-end="url(#arD97706)"/>
+<rect x="773.5" y="154.0" width="250.5" height="73.0" rx="10" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.5" />
+<text x="787.5" y="198.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">画进总结图</text>
+<text x="268.0" y="331.5" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#0D9488" text-anchor="start">按素材清单下载原图</text>
+<text x="268.0" y="367.5" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">字和原文一致</text>
+<path d="M254.0 271.0 L254.0 341.5 L475.0 341.5" stroke="#0D9488" stroke-width="2" fill="none" marker-end="url(#ar0D9488)"/>
+<rect x="479.0" y="305.0" width="250.5" height="73.0" rx="10" fill="#0B3B3C" />
+<text x="493.0" y="337.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="start">看过原图</text>
+<text x="493.0" y="361.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#CBD5E1" text-anchor="start">图里的字以原图为准</text>
+<path d="M732.5 341.5 L770.5 341.5" stroke="#0D9488" stroke-width="2" fill="none" marker-end="url(#ar0D9488)"/>
+<rect x="773.5" y="305.0" width="250.5" height="73.0" rx="10" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.5" />
+<text x="787.5" y="349.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">画进总结图</text>
+</svg>

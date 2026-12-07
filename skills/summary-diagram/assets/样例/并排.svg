@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="440" viewBox="0 0 1080 440">
+<defs>
+<filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="2" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.06"/></filter>
+<marker id="ar" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0.5 L6 3 L0 5.5 Z" fill="#6B7280"/></marker>
+
+</defs>
+<rect x="0" y="0" width="1080" height="440" fill="#F5F7FA"/>
+<text x="32.0" y="52.0" font-family="Noto Sans SC" font-size="24" font-weight="700" fill="#111827" text-anchor="start">并排</text>
+<rect x="32.0" y="66.0" width="40.0" height="4.0" rx="2" fill="#D97706" />
+<rect x="32.0" y="96.0" width="597.6" height="312.0" rx="12" fill="#FFFFFF" stroke="#E3E8EF" stroke-width="1" filter="url(#sh)"/>
+<text x="56.0" y="135.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#92400E" text-anchor="start">先做这四样</text>
+<circle cx="68.0" cy="163.0" r="12" fill="#92400E"/>
+<text x="68.0" y="168.2" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="88.0" y="170.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">读全文</text>
+<text x="88.0" y="197.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">不只读开头</text>
+<circle cx="68.0" cy="223.0" r="12" fill="#92400E"/>
+<text x="68.0" y="228.2" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="88.0" y="230.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">写信息清单</text>
+<text x="88.0" y="257.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">数字和名词照原文抄</text>
+<circle cx="68.0" cy="283.0" r="12" fill="#92400E"/>
+<text x="68.0" y="288.2" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="88.0" y="290.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">定两张构图</text>
+<text x="88.0" y="317.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">两张要明显不同</text>
+<circle cx="68.0" cy="343.0" r="12" fill="#92400E"/>
+<text x="68.0" y="348.2" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+<text x="88.0" y="350.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">画、渲染、检查</text>
+<text x="88.0" y="377.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">转换检查错误要是 0</text>
+<rect x="649.6" y="96.0" width="398.4" height="312.0" rx="12" fill="#FFFFFF" stroke="#E3E8EF" stroke-width="1" filter="url(#sh)"/>
+<text x="673.6" y="135.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#92400E" text-anchor="start">两个数</text>
+<rect x="673.6" y="152.0" width="350.4" height="100.0" rx="10" fill="#FFFBEB" />
+<text x="691.6" y="200.0" font-family="Noto Sans SC" font-size="36" font-weight="700" fill="#D97706" text-anchor="start">2400</text>
+<text x="691.6" y="230.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#111827" text-anchor="start">图高超过就出分段预览</text>
+<rect x="673.6" y="264.0" width="350.4" height="100.0" rx="10" fill="#FFFBEB" />
+<text x="691.6" y="312.0" font-family="Noto Sans SC" font-size="36" font-weight="700" fill="#D97706" text-anchor="start">6000</text>
+<text x="691.6" y="342.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#111827" text-anchor="start">放飞书的每张约多高以内</text>
+</svg>

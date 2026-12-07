@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="320" viewBox="0 0 1080 320">
+<defs>
+<filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="2" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.06"/></filter>
+<marker id="ar" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0.5 L6 3 L0 5.5 Z" fill="#6B7280"/></marker>
+
+</defs>
+<rect x="0" y="0" width="1080" height="320" fill="#F5F7FA"/>
+<text x="32.0" y="52.0" font-family="Noto Sans SC" font-size="24" font-weight="700" fill="#111827" text-anchor="start">组成拆解</text>
+<rect x="32.0" y="66.0" width="40.0" height="4.0" rx="2" fill="#2563EB" />
+<rect x="32.0" y="96.0" width="1016.0" height="192.0" rx="12" fill="#FFFFFF" stroke="#E3E8EF" stroke-width="1" filter="url(#sh)"/>
+<text x="56.0" y="136.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#6B7280" text-anchor="start">每张图下面的标签由三段组成</text>
+<rect x="56.0" y="150.0" width="320.0" height="48.0" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1" />
+<text x="70.0" y="179.2" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#1E3A8A" text-anchor="start">构图</text>
+<rect x="380.0" y="150.0" width="320.0" height="48.0" rx="8" fill="#0F2942" />
+<text x="394.0" y="179.2" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="start">主要图式</text>
+<rect x="704.0" y="150.0" width="320.0" height="48.0" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1" />
+<text x="718.0" y="179.2" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#1E3A8A" text-anchor="start">密度</text>
+<line x1="57.0" y1="202.0" x2="57.0" y2="258.0" stroke="#E5E7EB" stroke-width="1" />
+<text x="68.0" y="227.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">从指南的构图名里取</text>
+<text x="68.0" y="253.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">比如「纵向流程配解释」</text>
+<line x1="381.0" y1="202.0" x2="381.0" y2="258.0" stroke="#E5E7EB" stroke-width="1" />
+<text x="392.0" y="227.0" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#111827" text-anchor="start">一到三个</text>
+<text x="392.0" y="253.0" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#111827" text-anchor="start">从组件名里取</text>
+<line x1="705.0" y1="202.0" x2="705.0" y2="232.0" stroke="#E5E7EB" stroke-width="1" />
+<text x="716.0" y="227.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">密 / 适中 / 疏</text>
+</svg>

@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="512" viewBox="0 0 1080 512">
+<defs>
+<filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="2" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.06"/></filter>
+<marker id="ar" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0.5 L6 3 L0 5.5 Z" fill="#6B7280"/></marker>
+
+</defs>
+<rect x="0" y="0" width="1080" height="512" fill="#F5F7FA"/>
+<text x="32.0" y="52.0" font-family="Noto Sans SC" font-size="24" font-weight="700" fill="#111827" text-anchor="start">分组行</text>
+<rect x="32.0" y="66.0" width="40.0" height="4.0" rx="2" fill="#16A34A" />
+<rect x="32.0" y="96.0" width="1016.0" height="384.0" rx="12" fill="#FFFFFF" stroke="#E3E8EF" stroke-width="1" filter="url(#sh)"/>
+<text x="56.0" y="152.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">结构</text>
+<rect x="188.5" y="132.0" width="69.0" height="28.0" rx="14.0" fill="#F0FDF4" />
+<text x="223.0" y="151.2" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#166534" text-anchor="middle">文件树</text>
+<rect x="265.5" y="132.0" width="84.0" height="28.0" rx="14.0" fill="#F0FDF4" />
+<text x="307.5" y="151.2" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#166534" text-anchor="middle">组成拆解</text>
+<rect x="357.5" y="132.0" width="69.0" height="28.0" rx="14.0" fill="#F0FDF4" />
+<text x="392.0" y="151.2" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#166534" text-anchor="middle">占比条</text>
+<rect x="434.5" y="132.0" width="84.0" height="28.0" rx="14.0" fill="#F0FDF4" />
+<text x="476.5" y="151.2" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#166534" text-anchor="middle">层级堆叠</text>
+<rect x="526.5" y="132.0" width="69.0" height="28.0" rx="14.0" fill="#F0FDF4" />
+<text x="561.0" y="151.2" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#166534" text-anchor="middle">四象限</text>
+<rect x="603.5" y="132.0" width="84.0" height="28.0" rx="14.0" fill="#F0FDF4" />
+<text x="645.5" y="151.2" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#166534" text-anchor="middle">三圆相交</text>
+<rect x="695.5" y="132.0" width="84.0" height="28.0" rx="14.0" fill="#F0FDF4" />
+<text x="737.5" y="151.2" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#166534" text-anchor="middle">中心辐射</text>
+<rect x="787.5" y="132.0" width="69.0" height="28.0" rx="14.0" fill="#F0FDF4" />
+<text x="822.0" y="151.2" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#166534" text-anchor="middle">关系图</text>
+<line x1="56.0" y1="172.0" x2="1024.0" y2="172.0" stroke="#E5E7EB" stroke-width="1" />
+<text x="56.0" y="205.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">流程</text>
+<rect x="188.5" y="185.0" width="129.0" height="28.0" rx="14.0" fill="#F0FDF4" />
+<text x="253.0" y="204.2" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#166534" text-anchor="middle">纵向流程配解释</text>
+<rect x="325.5" y="185.0" width="69.0" height="28.0" rx="14.0" fill="#F0FDF4" />
+<text x="360.0" y="204.2" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#166534" text-anchor="middle">流程线</text>
+<rect x="402.5" y="185.0" width="69.0" height="28.0" rx="14.0" fill="#F0FDF4" />
+<text x="437.0" y="204.2" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#166534" text-anchor="middle">胶囊链</text>
+<rect x="479.5" y="185.0" width="114.0" height="28.0" rx="14.0" fill="#F0FDF4" />
+<text x="536.5" y="204.2" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#166534" text-anchor="middle">带回环的流程</text>
+<rect x="601.5" y="185.0" width="84.0" height="28.0" rx="14.0" fill="#F0FDF4" />
+<text x="643.5" y="204.2" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#166534" text-anchor="middle">环形循环</text>
+<rect x="693.5" y="185.0" width="69.0" height="28.0" rx="14.0" fill="#F0FDF4" />
+<text x="728.0" y="204.2" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#166534" text-anchor="middle">条件链</text>
+<rect x="770.5" y="185.0" width="84.0" height="28.0" rx="14.0" fill="#F0FDF4" />
+<text x="812.5" y="204.2" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#166534" text-anchor="middle">判定阶梯</text>
+<rect x="862.5" y="185.0" width="84.0" height="28.0" rx="14.0" fill="#F0FDF4" />
+<text x="904.5" y="204.2" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#166534" text-anchor="middle">分叉路线</text>
+<rect x="188.5" y="221.0" width="84.0" height="28.0" rx="14.0" fill="#F0FDF4" />
+<text x="230.5" y="240.2" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#166534" text-anchor="middle">分段流程</text>
+<rect x="280.5" y="221.0" width="54.0" height="28.0" rx="14.0" fill="#F0FDF4" />
+<text x="307.5" y="240.2" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#166534" text-anchor="middle">泳道</text>
+<rect x="342.5" y="221.0" width="69.0" height="28.0" rx="14.0" fill="#F0FDF4" />
+<text x="377.0" y="240.2" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#166534" text-anchor="middle">时间线</text>
+<rect x="419.5" y="221.0" width="69.0" height="28.0" rx="14.0" fill="#F0FDF4" />
+<text x="454.0" y="240.2" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#166534" text-anchor="middle">刻度尺</text>
+<line x1="56.0" y1="261.0" x2="1024.0" y2="261.0" stroke="#E5E7EB" stroke-width="1" />
+<text x="56.0" y="294.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">对比</text>
+<rect x="188.5" y="274.0" width="84.0" height="28.0" rx="14.0" fill="#F0FDF4" />
+<text x="230.5" y="293.2" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#166534" text-anchor="middle">左右对照</text>
+<rect x="280.5" y="274.0" width="99.0" height="28.0" rx="14.0" fill="#F0FDF4" />
+<text x="330.0" y="293.2" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#166534" text-anchor="middle">前后对比条</text>
+<rect x="387.5" y="274.0" width="84.0" height="28.0" rx="14.0" fill="#F0FDF4" />
+<text x="429.5" y="293.2" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#166534" text-anchor="middle">分组条形</text>
+<rect x="479.5" y="274.0" width="69.0" height="28.0" rx="14.0" fill="#F0FDF4" />
+<text x="514.0" y="293.2" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#166534" text-anchor="middle">对照表</text>
+<rect x="556.5" y="274.0" width="84.0" height="28.0" rx="14.0" fill="#F0FDF4" />
+<text x="598.5" y="293.2" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#166534" text-anchor="middle">能力矩阵</text>
+<rect x="648.5" y="274.0" width="69.0" height="28.0" rx="14.0" fill="#F0FDF4" />
+<text x="683.0" y="293.2" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#166534" text-anchor="middle">取舍卡</text>
+<rect x="725.5" y="274.0" width="84.0" height="28.0" rx="14.0" fill="#F0FDF4" />
+<text x="767.5" y="293.2" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#166534" text-anchor="middle">坑和改法</text>
+<rect x="817.5" y="274.0" width="84.0" height="28.0" rx="14.0" fill="#F0FDF4" />
+<text x="859.5" y="293.2" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#166534" text-anchor="middle">勾叉清单</text>
+<rect x="909.5" y="274.0" width="84.0" height="28.0" rx="14.0" fill="#F0FDF4" />
+<text x="951.5" y="293.2" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#166534" text-anchor="middle">两列清单</text>
+<rect x="188.5" y="310.0" width="84.0" height="28.0" rx="14.0" fill="#F0FDF4" />
+<text x="230.5" y="329.2" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#166534" text-anchor="middle">卡片网格</text>
+<line x1="56.0" y1="350.0" x2="1024.0" y2="350.0" stroke="#E5E7EB" stroke-width="1" />
+<text x="56.0" y="383.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">数字和清单</text>
+<rect x="188.5" y="363.0" width="69.0" height="28.0" rx="14.0" fill="#F0FDF4" />
+<text x="223.0" y="382.2" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#166534" text-anchor="middle">数字卡</text>
+<rect x="265.5" y="363.0" width="84.0" height="28.0" rx="14.0" fill="#F0FDF4" />
+<text x="307.5" y="382.2" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#166534" text-anchor="middle">编号清单</text>
+<rect x="357.5" y="363.0" width="69.0" height="28.0" rx="14.0" fill="#F0FDF4" />
+<text x="392.0" y="382.2" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#166534" text-anchor="middle">键值行</text>
+<rect x="434.5" y="363.0" width="84.0" height="28.0" rx="14.0" fill="#F0FDF4" />
+<text x="476.5" y="382.2" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#166534" text-anchor="middle">索引清单</text>
+<rect x="526.5" y="363.0" width="69.0" height="28.0" rx="14.0" fill="#F0FDF4" />
+<text x="561.0" y="382.2" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#166534" text-anchor="middle">分组行</text>
+<rect x="603.5" y="363.0" width="69.0" height="28.0" rx="14.0" fill="#F0FDF4" />
+<text x="638.0" y="382.2" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#166534" text-anchor="middle">问答卡</text>
+<rect x="680.5" y="363.0" width="114.0" height="28.0" rx="14.0" fill="#F0FDF4" />
+<text x="737.5" y="382.2" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#166534" text-anchor="middle">现状和下一步</text>
+<rect x="802.5" y="363.0" width="69.0" height="28.0" rx="14.0" fill="#F0FDF4" />
+<text x="837.0" y="382.2" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#166534" text-anchor="middle">两端轴</text>
+<rect x="879.5" y="363.0" width="54.0" height="28.0" rx="14.0" fill="#F0FDF4" />
+<text x="906.5" y="382.2" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#166534" text-anchor="middle">漏斗</text>
+<rect x="941.5" y="363.0" width="69.0" height="28.0" rx="14.0" fill="#F0FDF4" />
+<text x="976.0" y="382.2" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#166534" text-anchor="middle">要点卡</text>
+<line x1="56.0" y1="403.0" x2="1024.0" y2="403.0" stroke="#E5E7EB" stroke-width="1" />
+<text x="56.0" y="436.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">强调和排版</text>
+<rect x="188.5" y="416.0" width="69.0" height="28.0" rx="14.0" fill="#F0FDF4" />
+<text x="223.0" y="435.2" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#166534" text-anchor="middle">结论块</text>
+<rect x="265.5" y="416.0" width="69.0" height="28.0" rx="14.0" fill="#F0FDF4" />
+<text x="300.0" y="435.2" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#166534" text-anchor="middle">代码块</text>
+<rect x="342.5" y="416.0" width="69.0" height="28.0" rx="14.0" fill="#F0FDF4" />
+<text x="377.0" y="435.2" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#166534" text-anchor="middle">命令卡</text>
+<rect x="419.5" y="416.0" width="54.0" height="28.0" rx="14.0" fill="#F0FDF4" />
+<text x="446.5" y="435.2" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#166534" text-anchor="middle">并排</text>
+<rect x="481.5" y="416.0" width="54.0" height="28.0" rx="14.0" fill="#F0FDF4" />
+<text x="508.5" y="435.2" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#166534" text-anchor="middle">瀑布</text>
+</svg>

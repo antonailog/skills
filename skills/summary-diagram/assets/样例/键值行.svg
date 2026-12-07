@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="338" viewBox="0 0 1080 338">
+<defs>
+<filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="2" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.06"/></filter>
+<marker id="ar" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0.5 L6 3 L0 5.5 Z" fill="#6B7280"/></marker>
+
+</defs>
+<rect x="0" y="0" width="1080" height="338" fill="#F5F7FA"/>
+<text x="32.0" y="52.0" font-family="Noto Sans SC" font-size="24" font-weight="700" fill="#111827" text-anchor="start">键值行</text>
+<rect x="32.0" y="66.0" width="40.0" height="4.0" rx="2" fill="#16A34A" />
+<rect x="32.0" y="96.0" width="1016.0" height="210.0" rx="12" fill="#FFFFFF" stroke="#E3E8EF" stroke-width="1" filter="url(#sh)"/>
+<text x="56.0" y="137.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#166534" text-anchor="start">隐含前提</text>
+<text x="184.5" y="137.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">评测对象、考点、数据格式都是未知数，</text>
+<text x="184.5" y="161.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">需要边做边定义</text>
+<text x="56.0" y="197.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#166534" text-anchor="start">优化的东西</text>
+<text x="184.5" y="197.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">认知效率：试错快、看 diff 快、改链路快</text>
+<rect x="48.0" y="214.0" width="984.0" height="34.0" rx="6" fill="#F0FDF4" />
+<text x="56.0" y="233.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#166534" text-anchor="start">核心瓶颈</text>
+<text x="184.5" y="233.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">「我对这个场景的理解到底对不对」</text>
+<text x="56.0" y="269.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#166534" text-anchor="start">最小迭代单元</text>
+<text x="184.5" y="269.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">改 schema / prompt → 小批回归 → 看归因报告 → 再改（半小时一轮）</text>
+</svg>

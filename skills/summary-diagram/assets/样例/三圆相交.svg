@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="514" viewBox="0 0 1080 514">
+<defs>
+<filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="2" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.06"/></filter>
+<marker id="ar" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0.5 L6 3 L0 5.5 Z" fill="#6B7280"/></marker>
+
+</defs>
+<rect x="0" y="0" width="1080" height="514" fill="#F5F7FA"/>
+<text x="32.0" y="52.0" font-family="Noto Sans SC" font-size="24" font-weight="700" fill="#111827" text-anchor="start">三圆相交</text>
+<rect x="32.0" y="66.0" width="40.0" height="4.0" rx="2" fill="#2563EB" />
+<rect x="32.0" y="96.0" width="1016.0" height="386.0" rx="12" fill="#FFFFFF" stroke="#E3E8EF" stroke-width="1" filter="url(#sh)"/>
+<circle cx="500.0" cy="212.0" r="62" fill="#2563EB" fill-opacity="0.14" stroke="#2563EB" stroke-width="1.5"/>
+<circle cx="580.0" cy="212.0" r="62" fill="#D97706" fill-opacity="0.14" stroke="#D97706" stroke-width="1.5"/>
+<circle cx="540.0" cy="280.0" r="62" fill="#6B7280" fill-opacity="0.14" stroke="#6B7280" stroke-width="1.5"/>
+<text x="420.0" y="196.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="end">正向要求</text>
+<text x="420.0" y="220.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="end">说清应该怎么写</text>
+<text x="660.0" y="196.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">禁用清单</text>
+<text x="660.0" y="220.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">列出 AI 味表现</text>
+<text x="540.0" y="372.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="middle">检测</text>
+<text x="540.0" y="396.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="middle">写完检查</text>
+<text x="540.0" y="244.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#0F2942" text-anchor="middle">一起</text>
+<rect x="56.0" y="422.0" width="968.0" height="36.0" rx="8" fill="#FFFBEB" />
+<text x="70.0" y="445.2" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#92400E" text-anchor="start">光靠一张禁用清单不行</text>
+</svg>

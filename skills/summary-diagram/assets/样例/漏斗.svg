@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="422" viewBox="0 0 1080 422">
+<defs>
+<filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="2" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.06"/></filter>
+<marker id="ar" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0.5 L6 3 L0 5.5 Z" fill="#6B7280"/></marker>
+
+</defs>
+<rect x="0" y="0" width="1080" height="422" fill="#F5F7FA"/>
+<text x="32.0" y="52.0" font-family="Noto Sans SC" font-size="24" font-weight="700" fill="#111827" text-anchor="start">漏斗</text>
+<rect x="32.0" y="66.0" width="40.0" height="4.0" rx="2" fill="#16A34A" />
+<rect x="32.0" y="96.0" width="1016.0" height="294.0" rx="12" fill="#FFFFFF" stroke="#E3E8EF" stroke-width="1" filter="url(#sh)"/>
+<path d="M56.0 120.0 L540.0 120.0 L509.8 176.0 L86.2 176.0 Z" stroke="#BBF7D0" stroke-width="1" fill="#F0FDF4" />
+<text x="298.0" y="154.3" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#166534" text-anchor="middle">组件  45 个</text>
+<line x1="548.0" y1="148.0" x2="560.0" y2="148.0" stroke="#D1D5DB" stroke-width="1" stroke-dasharray="2 3"/>
+<text x="568.0" y="153.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">组件库里的全部组件</text>
+<path d="M86.2 182.0 L509.8 182.0 L479.5 238.0 L116.5 238.0 Z" stroke="#BBF7D0" stroke-width="1" fill="#BBF7D0" />
+<text x="298.0" y="216.3" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#166534" text-anchor="middle">构图  10 种</text>
+<line x1="517.8" y1="210.0" x2="560.0" y2="210.0" stroke="#D1D5DB" stroke-width="1" stroke-dasharray="2 3"/>
+<text x="568.0" y="215.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">指南里列的常见构图</text>
+<path d="M116.5 244.0 L479.5 244.0 L449.2 300.0 L146.8 300.0 Z" stroke="#BBF7D0" stroke-width="1" fill="#F0FDF4" />
+<text x="298.0" y="278.3" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#166534" text-anchor="middle">每次出图  2 张</text>
+<line x1="487.5" y1="272.0" x2="560.0" y2="272.0" stroke="#D1D5DB" stroke-width="1" stroke-dasharray="2 3"/>
+<text x="568.0" y="277.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">构图明显不同</text>
+<path d="M146.8 306.0 L449.2 306.0 L419.0 366.0 L177.0 366.0 Z" stroke="#14301F" stroke-width="1" fill="#14301F" />
+<text x="298.0" y="342.3" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">最重的地方  1 个</text>
+<line x1="457.2" y1="336.0" x2="560.0" y2="336.0" stroke="#D1D5DB" stroke-width="1" stroke-dasharray="2 3"/>
+<text x="568.0" y="330.0" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#111827" text-anchor="start">每张图只有一个</text>
+<text x="568.0" y="352.0" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#111827" text-anchor="start">其余都比它轻</text>
+</svg>

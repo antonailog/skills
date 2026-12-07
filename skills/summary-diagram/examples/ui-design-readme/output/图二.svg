@@ -1,0 +1,255 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="3322" viewBox="0 0 1080 3322">
+<defs>
+<filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="2" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.06"/></filter>
+<marker id="ar" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0.5 L6 3 L0 5.5 Z" fill="#6B7280"/></marker>
+<linearGradient id="bn0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B3B3C"/><stop offset="1" stop-color="#115E59"/></linearGradient>
+<marker id="ar0D9488" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0.5 L6 3 L0 5.5 Z" fill="#0D9488"/></marker>
+</defs>
+<rect x="0" y="0" width="1080" height="3322" fill="#F5F7FA"/>
+<rect x="32.0" y="32.0" width="1016.0" height="234.0" rx="16" fill="url(#bn0)" />
+<rect x="72.0" y="64.0" width="117.7" height="28.0" rx="14" fill="#FFFFFF" fill-opacity="0.12"/>
+<text x="86.0" y="83.2" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#E5E7EB" text-anchor="start">Skill · 工具页</text>
+<text x="72.0" y="142.0" font-family="Noto Sans SC" font-size="36" font-weight="700" fill="#FFFFFF" text-anchor="start">ui-design</text>
+<text x="72.0" y="196.0" font-family="Noto Sans SC" font-size="18" font-weight="400" fill="#CBD5E1" text-anchor="start">和你一起设计界面，每步看着真东西挑：你点选、写备注，</text>
+<text x="72.0" y="226.0" font-family="Noto Sans SC" font-size="18" font-weight="400" fill="#CBD5E1" text-anchor="start">定下的记进 brief，照着做出能直接打开的 HTML 成品</text>
+<text x="32.0" y="332.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#0D9488" text-anchor="start">01</text>
+<text x="68.0" y="332.0" font-family="Noto Sans SC" font-size="24" font-weight="700" fill="#111827" text-anchor="start">要解决的问题</text>
+<line x1="237.8" y1="324.0" x2="1048.0" y2="324.0" stroke="#E5E7EB" stroke-width="1" />
+<text x="68.0" y="362.0" font-family="Noto Sans SC" font-size="18" font-weight="500" fill="#4B5563" text-anchor="start">AI 做的界面一看就是 AI 做的，用文字问你又问不出来</text>
+<rect x="32.0" y="396.0" width="1016.0" height="188.0" rx="12" fill="#FFFFFF" stroke="#E3E8EF" stroke-width="1" filter="url(#sh)"/>
+<text x="56.0" y="436.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#6B7280" text-anchor="start">让 AI 做界面</text>
+<circle cx="65.0" cy="464.0" r="9" fill="#E5E7EB"/>
+<line x1="62.0" y1="461.0" x2="68.0" y2="467.0" stroke="#6B7280" stroke-width="1.8" />
+<line x1="68.0" y1="461.0" x2="62.0" y2="467.0" stroke="#6B7280" stroke-width="1.8" />
+<text x="84.0" y="470.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">出来多半是「大多数人能接受」的平均样子</text>
+<circle cx="65.0" cy="492.0" r="9" fill="#E5E7EB"/>
+<line x1="62.0" y1="489.0" x2="68.0" y2="495.0" stroke="#6B7280" stroke-width="1.8" />
+<line x1="68.0" y1="489.0" x2="62.0" y2="495.0" stroke="#6B7280" stroke-width="1.8" />
+<text x="84.0" y="498.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">干净、没毛病，一看就是 AI 做的</text>
+<circle cx="65.0" cy="520.0" r="9" fill="#E5E7EB"/>
+<line x1="62.0" y1="517.0" x2="68.0" y2="523.0" stroke="#6B7280" stroke-width="1.8" />
+<line x1="68.0" y1="517.0" x2="62.0" y2="523.0" stroke="#6B7280" stroke-width="1.8" />
+<text x="84.0" y="526.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">不知道这个产品的真实情况、想让人看完带走什么</text>
+<circle cx="65.0" cy="548.0" r="9" fill="#E5E7EB"/>
+<line x1="62.0" y1="545.0" x2="68.0" y2="551.0" stroke="#6B7280" stroke-width="1.8" />
+<line x1="68.0" y1="545.0" x2="62.0" y2="551.0" stroke="#6B7280" stroke-width="1.8" />
+<text x="84.0" y="554.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">也不知道你的口味</text>
+<text x="552.0" y="436.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#6B7280" text-anchor="start">用文字问你要什么</text>
+<circle cx="561.0" cy="464.0" r="9" fill="#E5E7EB"/>
+<line x1="558.0" y1="461.0" x2="564.0" y2="467.0" stroke="#6B7280" stroke-width="1.8" />
+<line x1="564.0" y1="461.0" x2="558.0" y2="467.0" stroke="#6B7280" stroke-width="1.8" />
+<text x="580.0" y="470.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">你常常说不出来</text>
+<circle cx="561.0" cy="492.0" r="9" fill="#E5E7EB"/>
+<line x1="558.0" y1="489.0" x2="564.0" y2="495.0" stroke="#6B7280" stroke-width="1.8" />
+<line x1="564.0" y1="489.0" x2="558.0" y2="495.0" stroke="#6B7280" stroke-width="1.8" />
+<text x="580.0" y="498.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">看到成品才发现「信息太冗余」「这块挡住了主体」</text>
+<circle cx="561.0" cy="520.0" r="9" fill="#E5E7EB"/>
+<line x1="558.0" y1="517.0" x2="564.0" y2="523.0" stroke="#6B7280" stroke-width="1.8" />
+<line x1="564.0" y1="517.0" x2="558.0" y2="523.0" stroke="#6B7280" stroke-width="1.8" />
+<text x="580.0" y="526.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">只好一轮轮返工</text>
+<circle cx="561.0" cy="548.0" r="9" fill="#E5E7EB"/>
+<line x1="558.0" y1="545.0" x2="564.0" y2="551.0" stroke="#6B7280" stroke-width="1.8" />
+<line x1="564.0" y1="545.0" x2="558.0" y2="551.0" stroke="#6B7280" stroke-width="1.8" />
+<text x="580.0" y="554.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">换一个页面又得从头说一遍</text>
+<text x="32.0" y="658.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#0D9488" text-anchor="start">02</text>
+<text x="68.0" y="658.0" font-family="Noto Sans SC" font-size="24" font-weight="700" fill="#111827" text-anchor="start">一次运行</text>
+<line x1="187.8" y1="650.0" x2="1048.0" y2="650.0" stroke="#E5E7EB" stroke-width="1" />
+<text x="68.0" y="688.0" font-family="Noto Sans SC" font-size="18" font-weight="500" fill="#4B5563" text-anchor="start">每一步都交一页看得见的东西，你点选、写备注、复制贴回对话</text>
+<rect x="32.0" y="722.0" width="1016.0" height="366.0" rx="12" fill="#FFFFFF" stroke="#E3E8EF" stroke-width="1" filter="url(#sh)"/>
+<text x="56.0" y="761.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#115E59" text-anchor="start">前半程：从说一句到出候选</text>
+<rect x="56.0" y="776.0" width="968.0" height="132.0" rx="0" fill="#F9FAFB" />
+<text x="70.0" y="847.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#6B7280" text-anchor="start">你</text>
+<rect x="56.0" y="908.0" width="968.0" height="156.0" rx="0" fill="#FFFFFF" />
+<text x="70.0" y="991.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#6B7280" text-anchor="start">ui-design</text>
+<line x1="56.0" y1="908.0" x2="1024.0" y2="908.0" stroke="#E5E7EB" stroke-width="1" />
+<rect x="180.8" y="788.0" width="150.7" height="108.0" rx="8" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1" />
+<text x="192.8" y="813.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#115E59" text-anchor="start">说一句</text>
+<text x="192.8" y="835.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">「设计一个页面」</text>
+<text x="192.8" y="859.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">或丢来一个</text>
+<text x="192.8" y="883.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">不满意的页面</text>
+<rect x="351.4" y="920.0" width="150.7" height="132.0" rx="8" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1" />
+<text x="363.4" y="945.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#115E59" text-anchor="start">先分流</text>
+<text x="363.4" y="967.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">新页面走八步</text>
+<text x="363.4" y="991.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">已有页面先审查</text>
+<text x="363.4" y="1015.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">点名改法的直接改</text>
+<rect x="522.0" y="920.0" width="150.7" height="132.0" rx="8" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1" />
+<text x="534.0" y="945.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#115E59" text-anchor="start">第 1–3 步</text>
+<text x="534.0" y="967.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">梳理信息</text>
+<text x="534.0" y="991.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">设计目的</text>
+<text x="534.0" y="1015.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">要表达什么</text>
+<rect x="692.7" y="788.0" width="150.7" height="108.0" rx="8" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1" />
+<text x="704.7" y="813.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#115E59" text-anchor="start">确认</text>
+<text x="704.7" y="835.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">目的、讲哪几件事</text>
+<text x="704.7" y="859.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">谁主谁次</text>
+<text x="704.7" y="883.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">只出一份确认页</text>
+<rect x="863.4" y="920.0" width="150.7" height="132.0" rx="8" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1" />
+<text x="875.4" y="945.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#115E59" text-anchor="start">第 4–6 步</text>
+<text x="875.4" y="967.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">结构和布局</text>
+<text x="875.4" y="991.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">视觉风格</text>
+<text x="875.4" y="1015.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">组件</text>
+<text x="875.4" y="1039.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">各出两三个候选</text>
+<path d="M333.4 842.0 L341.4 842.0 L341.4 986.0 L348.4 986.0" stroke="#0D9488" stroke-width="1.5" fill="none" marker-end="url(#ar0D9488)"/>
+<line x1="504.0" y1="986.0" x2="519.0" y2="986.0" stroke="#0D9488" stroke-width="1.5" marker-end="url(#ar0D9488)"/>
+<path d="M674.7 986.0 L682.7 986.0 L682.7 842.0 L689.7 842.0" stroke="#0D9488" stroke-width="1.5" fill="none" marker-end="url(#ar0D9488)"/>
+<path d="M845.4 842.0 L853.4 842.0 L853.4 986.0 L860.4 986.0" stroke="#0D9488" stroke-width="1.5" fill="none" marker-end="url(#ar0D9488)"/>
+<rect x="32.0" y="1108.0" width="1016.0" height="390.0" rx="12" fill="#FFFFFF" stroke="#E3E8EF" stroke-width="1" filter="url(#sh)"/>
+<text x="56.0" y="1147.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#115E59" text-anchor="start">后半程：从挑选到下次开工</text>
+<rect x="56.0" y="1162.0" width="968.0" height="180.0" rx="0" fill="#F9FAFB" />
+<text x="70.0" y="1257.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#6B7280" text-anchor="start">你</text>
+<rect x="56.0" y="1342.0" width="968.0" height="132.0" rx="0" fill="#FFFFFF" />
+<text x="70.0" y="1413.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#6B7280" text-anchor="start">ui-design</text>
+<line x1="56.0" y1="1342.0" x2="1024.0" y2="1342.0" stroke="#E5E7EB" stroke-width="1" />
+<rect x="180.8" y="1174.0" width="150.7" height="156.0" rx="8" fill="#0B3B3C" />
+<text x="192.8" y="1199.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="start">看着挑</text>
+<text x="192.8" y="1221.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#CBD5E1" text-anchor="start">选项一点</text>
+<text x="192.8" y="1245.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#CBD5E1" text-anchor="start">旁边的页面</text>
+<text x="192.8" y="1269.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#CBD5E1" text-anchor="start">就换成那个样子</text>
+<text x="192.8" y="1293.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#CBD5E1" text-anchor="start">点选、写备注</text>
+<text x="192.8" y="1317.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#CBD5E1" text-anchor="start">复制贴回对话</text>
+<rect x="351.4" y="1354.0" width="150.7" height="108.0" rx="8" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1" />
+<text x="363.4" y="1379.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#115E59" text-anchor="start">记进 brief</text>
+<text x="363.4" y="1401.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">定下的每件事</text>
+<text x="363.4" y="1425.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">和你当时的原话</text>
+<rect x="522.0" y="1354.0" width="150.7" height="108.0" rx="8" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1" />
+<text x="534.0" y="1379.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#115E59" text-anchor="start">第 7–8 步</text>
+<text x="534.0" y="1401.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">做出来、打磨</text>
+<text x="534.0" y="1425.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">都照 brief 做</text>
+<rect x="692.7" y="1174.0" width="150.7" height="156.0" rx="8" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1" />
+<text x="704.7" y="1199.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#115E59" text-anchor="start">拿到成品</text>
+<text x="704.7" y="1221.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">能直接打开的</text>
+<text x="704.7" y="1245.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">HTML 成品</text>
+<text x="704.7" y="1269.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">说「以后都这样」</text>
+<text x="704.7" y="1293.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">「全站统一」</text>
+<rect x="863.4" y="1354.0" width="150.7" height="108.0" rx="8" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1" />
+<text x="875.4" y="1379.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#115E59" text-anchor="start">记成偏好</text>
+<text x="875.4" y="1401.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">收尾整理成清单</text>
+<text x="875.4" y="1425.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">你点头才写进项目</text>
+<text x="875.4" y="1449.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">下次开工先套上</text>
+<path d="M333.4 1252.0 L341.4 1252.0 L341.4 1408.0 L348.4 1408.0" stroke="#0D9488" stroke-width="1.5" fill="none" marker-end="url(#ar0D9488)"/>
+<line x1="504.0" y1="1408.0" x2="519.0" y2="1408.0" stroke="#0D9488" stroke-width="1.5" marker-end="url(#ar0D9488)"/>
+<path d="M674.7 1408.0 L682.7 1408.0 L682.7 1252.0 L689.7 1252.0" stroke="#0D9488" stroke-width="1.5" fill="none" marker-end="url(#ar0D9488)"/>
+<path d="M845.4 1252.0 L853.4 1252.0 L853.4 1408.0 L860.4 1408.0" stroke="#0D9488" stroke-width="1.5" fill="none" marker-end="url(#ar0D9488)"/>
+<text x="32.0" y="1572.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#0D9488" text-anchor="start">03</text>
+<text x="68.0" y="1572.0" font-family="Noto Sans SC" font-size="24" font-weight="700" fill="#111827" text-anchor="start">关键设计</text>
+<line x1="187.8" y1="1564.0" x2="1048.0" y2="1564.0" stroke="#E5E7EB" stroke-width="1" />
+<text x="68.0" y="1602.0" font-family="Noto Sans SC" font-size="18" font-weight="500" fill="#4B5563" text-anchor="start">要同时做到三件事，靠下面六条做法</text>
+<rect x="32.0" y="1636.0" width="1016.0" height="350.0" rx="12" fill="#FFFFFF" stroke="#E3E8EF" stroke-width="1" filter="url(#sh)"/>
+<circle cx="500.0" cy="1752.0" r="62" fill="#0D9488" fill-opacity="0.14" stroke="#0D9488" stroke-width="1.5"/>
+<circle cx="580.0" cy="1752.0" r="62" fill="#D97706" fill-opacity="0.14" stroke="#D97706" stroke-width="1.5"/>
+<circle cx="540.0" cy="1820.0" r="62" fill="#6B7280" fill-opacity="0.14" stroke="#6B7280" stroke-width="1.5"/>
+<text x="420.0" y="1736.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="end">候选</text>
+<text x="420.0" y="1760.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="end">不出自模型自己的口味</text>
+<text x="660.0" y="1736.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">每个决定</text>
+<text x="660.0" y="1760.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">都让你看着真东西做</text>
+<text x="540.0" y="1912.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="middle">好不好</text>
+<text x="540.0" y="1936.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="middle">交给能执行的检验，而不是形容词</text>
+<text x="540.0" y="1784.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#0B3B3C" text-anchor="middle">同时</text>
+<rect x="32.0" y="2006.0" width="1016.0" height="436.0" rx="12" fill="#FFFFFF" stroke="#E3E8EF" stroke-width="1" filter="url(#sh)"/>
+<rect x="56.0" y="2030.0" width="312.0" height="186.0" rx="10" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1" />
+<text x="74.0" y="2066.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">一步只定一步的事</text>
+<text x="74.0" y="2093.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">前三步只出一份确认页；</text>
+<text x="74.0" y="2117.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">第 4 到 6 步才各出两三个候选</text>
+<text x="74.0" y="2141.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">中途的意见先判断属于哪一步，</text>
+<text x="74.0" y="2165.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">回到那一步改，再往下重推</text>
+<rect x="384.0" y="2030.0" width="312.0" height="186.0" rx="10" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1" />
+<text x="402.0" y="2066.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">候选从真东西里来</text>
+<text x="402.0" y="2093.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#6B7280" text-anchor="start">组件库</text>
+<text x="461.2" y="2093.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#111827" text-anchor="start">一千多个</text>
+<text x="402.0" y="2117.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#6B7280" text-anchor="start">源码</text>
+<text x="461.2" y="2117.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#111827" text-anchor="start">React + Tailwind</text>
+<text x="402.0" y="2145.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">排法和风格先找做得好的真实页面</text>
+<text x="402.0" y="2169.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">当参考，借做工，不只借颜色</text>
+<text x="402.0" y="2193.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">组件拿来只换内容和变量，做工不动</text>
+<rect x="712.0" y="2030.0" width="312.0" height="186.0" rx="10" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1" />
+<text x="730.0" y="2066.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">看着真东西挑</text>
+<text x="730.0" y="2093.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">assets/选择页/：一次问一题</text>
+<text x="730.0" y="2117.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">左边放线框、风格稿或整页成品，</text>
+<text x="730.0" y="2141.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">点哪个选项就换成哪个</text>
+<text x="730.0" y="2165.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">线框总长几屏、图缩到百分之几，</text>
+<text x="730.0" y="2189.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">由页面自己量出来显示</text>
+<rect x="56.0" y="2232.0" width="312.0" height="186.0" rx="10" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1" />
+<text x="74.0" y="2268.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">做的人不审</text>
+<text x="74.0" y="2295.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">check.mjs 量事实：溢出、截断、</text>
+<text x="74.0" y="2319.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">标题孤字、对比度、变量以外的</text>
+<text x="74.0" y="2343.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">颜色、图被放大</text>
+<text x="74.0" y="2367.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">读不读得懂，交给没参与制作、</text>
+<text x="74.0" y="2391.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">只看成品的审查者盲测</text>
+<rect x="384.0" y="2232.0" width="312.0" height="186.0" rx="10" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1" />
+<text x="402.0" y="2268.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">你不在时分两类</text>
+<text x="402.0" y="2295.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#6B7280" text-anchor="start">必须等你</text>
+<text x="477.0" y="2295.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#111827" text-anchor="start">设计目的、视觉风格</text>
+<text x="402.0" y="2319.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#6B7280" text-anchor="start">可以代选</text>
+<text x="477.0" y="2319.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#111827" text-anchor="start">排法、组件</text>
+<text x="402.0" y="2347.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">错了会一路带到成品的必须等你；</text>
+<text x="402.0" y="2371.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">代选的记进「代你做的决定」，</text>
+<text x="402.0" y="2395.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">没选中的候选都留着</text>
+<rect x="712.0" y="2232.0" width="312.0" height="186.0" rx="10" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1" />
+<text x="730.0" y="2268.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">越用越省事</text>
+<text x="730.0" y="2295.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">一路当场记下你的原话</text>
+<text x="730.0" y="2319.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">只有你说了「以后都」</text>
+<text x="730.0" y="2343.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">「全站统一」的，收尾整理成</text>
+<text x="730.0" y="2367.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">偏好清单，你点头才写进项目</text>
+<text x="32.0" y="2516.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#0D9488" text-anchor="start">04</text>
+<text x="68.0" y="2516.0" font-family="Noto Sans SC" font-size="24" font-weight="700" fill="#111827" text-anchor="start">文件</text>
+<line x1="137.9" y1="2508.0" x2="1048.0" y2="2508.0" stroke="#E5E7EB" stroke-width="1" />
+<rect x="32.0" y="2542.0" width="1016.0" height="490.0" rx="12" fill="#FFFFFF" stroke="#E3E8EF" stroke-width="1" filter="url(#sh)"/>
+<text x="56.0" y="2589.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">ui-design/</text>
+<line x1="64.0" y1="2595.0" x2="64.0" y2="2617.0" stroke="#9CA3AF" stroke-width="1.5" />
+<line x1="64.0" y1="2617.0" x2="80.0" y2="2617.0" stroke="#9CA3AF" stroke-width="1.5" />
+<text x="86.0" y="2623.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">SKILL.md</text>
+<text x="184.2" y="2623.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#6B7280" text-anchor="start">分流、八步、改已有、动作、红线</text>
+<line x1="64.0" y1="2617.0" x2="64.0" y2="2651.0" stroke="#9CA3AF" stroke-width="1.5" />
+<line x1="64.0" y1="2651.0" x2="80.0" y2="2651.0" stroke="#9CA3AF" stroke-width="1.5" />
+<text x="86.0" y="2657.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">references/</text>
+<line x1="94.0" y1="2663.0" x2="94.0" y2="2685.0" stroke="#9CA3AF" stroke-width="1.5" />
+<line x1="94.0" y1="2685.0" x2="110.0" y2="2685.0" stroke="#9CA3AF" stroke-width="1.5" />
+<text x="116.0" y="2691.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">intake.md … polish.md</text>
+<text x="315.4" y="2691.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#6B7280" text-anchor="start">第 1 到 8 步各一份</text>
+<line x1="94.0" y1="2685.0" x2="94.0" y2="2719.0" stroke="#9CA3AF" stroke-width="1.5" />
+<line x1="94.0" y1="2719.0" x2="110.0" y2="2719.0" stroke="#9CA3AF" stroke-width="1.5" />
+<text x="116.0" y="2725.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">learn.md</text>
+<text x="200.8" y="2725.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#6B7280" text-anchor="start">收尾：把偏好记下来</text>
+<line x1="94.0" y1="2719.0" x2="94.0" y2="2753.0" stroke="#9CA3AF" stroke-width="1.5" />
+<line x1="94.0" y1="2753.0" x2="110.0" y2="2753.0" stroke="#9CA3AF" stroke-width="1.5" />
+<text x="116.0" y="2759.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">brief.md</text>
+<text x="197.4" y="2759.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#6B7280" text-anchor="start">brief 怎么写</text>
+<line x1="94.0" y1="2753.0" x2="94.0" y2="2787.0" stroke="#9CA3AF" stroke-width="1.5" />
+<line x1="94.0" y1="2787.0" x2="110.0" y2="2787.0" stroke="#9CA3AF" stroke-width="1.5" />
+<text x="116.0" y="2793.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">decide.md</text>
+<text x="214.0" y="2793.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#6B7280" text-anchor="start">确认页、挑选页、交付页</text>
+<line x1="94.0" y1="2787.0" x2="94.0" y2="2821.0" stroke="#9CA3AF" stroke-width="1.5" />
+<line x1="94.0" y1="2821.0" x2="110.0" y2="2821.0" stroke="#9CA3AF" stroke-width="1.5" />
+<text x="116.0" y="2827.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">review.md、reviewer.md</text>
+<text x="334.3" y="2827.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#6B7280" text-anchor="start">审查怎么派、给审查者的指令</text>
+<line x1="94.0" y1="2821.0" x2="94.0" y2="2855.0" stroke="#9CA3AF" stroke-width="1.5" />
+<line x1="94.0" y1="2855.0" x2="110.0" y2="2855.0" stroke="#9CA3AF" stroke-width="1.5" />
+<text x="116.0" y="2861.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">action-*.md</text>
+<text x="227.2" y="2861.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#6B7280" text-anchor="start">改已有的六个动作</text>
+<line x1="94.0" y1="2855.0" x2="94.0" y2="2889.0" stroke="#9CA3AF" stroke-width="1.5" />
+<line x1="94.0" y1="2889.0" x2="110.0" y2="2889.0" stroke="#9CA3AF" stroke-width="1.5" />
+<text x="116.0" y="2895.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">组件/</text>
+<text x="174.9" y="2895.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#6B7280" text-anchor="start">组件库：源码、索引、许可证</text>
+<line x1="64.0" y1="2651.0" x2="64.0" y2="2923.0" stroke="#9CA3AF" stroke-width="1.5" />
+<line x1="64.0" y1="2923.0" x2="80.0" y2="2923.0" stroke="#9CA3AF" stroke-width="1.5" />
+<text x="86.0" y="2929.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">scripts/</text>
+<text x="164.2" y="2929.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#6B7280" text-anchor="start">shot.mjs 截图拼总览、check.mjs 查溢出等、export.mjs 导出一块成图</text>
+<line x1="64.0" y1="2923.0" x2="64.0" y2="2957.0" stroke="#9CA3AF" stroke-width="1.5" />
+<line x1="64.0" y1="2957.0" x2="80.0" y2="2957.0" stroke="#9CA3AF" stroke-width="1.5" />
+<text x="86.0" y="2963.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">assets/</text>
+<text x="162.9" y="2963.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#6B7280" text-anchor="start">选择页/ 模板和量线框脚本、decide.html 确认页模板</text>
+<line x1="64.0" y1="2957.0" x2="64.0" y2="2991.0" stroke="#9CA3AF" stroke-width="1.5" />
+<line x1="64.0" y1="2991.0" x2="80.0" y2="2991.0" stroke="#9CA3AF" stroke-width="1.5" />
+<text x="86.0" y="2997.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">examples/</text>
+<text x="187.2" y="2997.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#6B7280" text-anchor="start">update-poster/：一张功能更新长图海报</text>
+<rect x="32.0" y="3052.0" width="1016.0" height="222.0" rx="12" fill="#FFFFFF" stroke="#E3E8EF" stroke-width="1" filter="url(#sh)"/>
+<text x="56.0" y="3093.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#115E59" text-anchor="start">不处理</text>
+<text x="128.2" y="3093.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">已经指明改哪里、怎么改的小修改，直接改</text>
+<text x="56.0" y="3129.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#115E59" text-anchor="start">前提</text>
+<text x="128.2" y="3129.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">截图、检查、导出要 Node.js 和 playwright；组件是 React + Tailwind 源码，做单个 HTML 页面时照源码改写</text>
+<text x="56.0" y="3165.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#115E59" text-anchor="start">可选</text>
+<text x="128.2" y="3165.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">配本机的设计参考库、组件演示服务、另一份私有组件索引，没配就用在线来源</text>
+<text x="56.0" y="3201.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#115E59" text-anchor="start">许可</text>
+<text x="128.2" y="3201.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">照开源项目移植的组件各按原作的许可，来源和许可证原文在 组件/许可证/</text>
+<text x="56.0" y="3237.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#115E59" text-anchor="start">注意</text>
+<text x="128.2" y="3237.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">成品是稿子，放在任务目录，不写进项目源码，也不替你构建发布</text>
+</svg>

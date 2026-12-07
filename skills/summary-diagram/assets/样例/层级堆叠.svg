@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="424" viewBox="0 0 1080 424">
+<defs>
+<filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="2" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.06"/></filter>
+<marker id="ar" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0.5 L6 3 L0 5.5 Z" fill="#6B7280"/></marker>
+
+</defs>
+<rect x="0" y="0" width="1080" height="424" fill="#F5F7FA"/>
+<text x="32.0" y="52.0" font-family="Noto Sans SC" font-size="24" font-weight="700" fill="#111827" text-anchor="start">层级堆叠</text>
+<rect x="32.0" y="66.0" width="40.0" height="4.0" rx="2" fill="#2563EB" />
+<rect x="32.0" y="96.0" width="1016.0" height="296.0" rx="12" fill="#FFFFFF" stroke="#E3E8EF" stroke-width="1" filter="url(#sh)"/>
+<rect x="56.0" y="120.0" width="968.0" height="56.0" rx="10" fill="#0F2942" />
+<text x="78.0" y="155.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="start">L1</text>
+<text x="120.0" y="155.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="start">信息框架</text>
+<text x="212.9" y="155.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#E5E7EB" text-anchor="start">先理清结论、模块、能画的结构</text>
+<rect x="80.0" y="184.0" width="920.0" height="56.0" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1" />
+<text x="102.0" y="219.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#2563EB" text-anchor="start">L2</text>
+<text x="144.0" y="219.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">组件库</text>
+<text x="218.2" y="219.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">按结构挑组件</text>
+<rect x="104.0" y="248.0" width="872.0" height="56.0" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1" />
+<text x="126.0" y="283.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#2563EB" text-anchor="start">L3</text>
+<text x="168.0" y="283.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">SVG 画图</text>
+<text x="264.4" y="283.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">用组件拼出整张图</text>
+<rect x="128.0" y="312.0" width="824.0" height="56.0" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1" />
+<text x="150.0" y="347.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#2563EB" text-anchor="start">L4</text>
+<text x="192.0" y="347.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">输出适配</text>
+<text x="284.9" y="347.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">要放飞书，再按飞书的说明转</text>
+</svg>

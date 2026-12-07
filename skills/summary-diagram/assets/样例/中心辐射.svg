@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="483" viewBox="0 0 1080 483">
+<defs>
+<filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="2" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.06"/></filter>
+<marker id="ar" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0.5 L6 3 L0 5.5 Z" fill="#6B7280"/></marker>
+
+</defs>
+<rect x="0" y="0" width="1080" height="483" fill="#F5F7FA"/>
+<text x="32.0" y="52.0" font-family="Noto Sans SC" font-size="24" font-weight="700" fill="#111827" text-anchor="start">中心辐射</text>
+<rect x="32.0" y="66.0" width="40.0" height="4.0" rx="2" fill="#2563EB" />
+<rect x="32.0" y="96.0" width="1016.0" height="355.0" rx="12" fill="#FFFFFF" stroke="#E3E8EF" stroke-width="1" filter="url(#sh)"/>
+<rect x="420.0" y="212.5" width="240.0" height="122.0" rx="12" fill="#0F2942" />
+<text x="442.0" y="258.5" font-family="Noto Sans SC" font-size="24" font-weight="700" fill="#FFFFFF" text-anchor="start">知识总结图</text>
+<text x="442.0" y="285.5" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#CBD5E1" text-anchor="start">给一篇文档、一段知识、</text>
+<text x="442.0" y="309.5" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#CBD5E1" text-anchor="start">一个模块出总结图</text>
+<path d="M420.0 273.5 C384.0 273.5 384.0 170.5 348.0 170.5" stroke="#9CA3AF" stroke-width="1.5" fill="none" />
+<rect x="56.0" y="132.0" width="292.0" height="77.0" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1" />
+<text x="72.0" y="166.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">总结图指南</text>
+<text x="72.0" y="190.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">怎么理信息、怎么画</text>
+<path d="M420.0 273.5 C384.0 273.5 384.0 261.5 348.0 261.5" stroke="#2563EB" stroke-width="2" fill="none" />
+<rect x="56.0" y="223.0" width="292.0" height="77.0" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2" />
+<text x="72.0" y="257.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#1E3A8A" text-anchor="start">组件库</text>
+<text x="72.0" y="281.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">每种结构画成什么样</text>
+<path d="M420.0 273.5 C384.0 273.5 384.0 364.5 348.0 364.5" stroke="#9CA3AF" stroke-width="1.5" fill="none" />
+<rect x="56.0" y="314.0" width="292.0" height="101.0" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1" />
+<text x="72.0" y="348.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">画图工具</text>
+<text x="72.0" y="372.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">画布、排版、组件</text>
+<text x="72.0" y="396.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">渲染、检查</text>
+<path d="M660.0 273.5 C696.0 273.5 696.0 158.5 732.0 158.5" stroke="#9CA3AF" stroke-width="1.5" fill="none" />
+<rect x="732.0" y="120.0" width="292.0" height="77.0" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1" />
+<text x="748.0" y="154.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">飞书适配</text>
+<text x="748.0" y="178.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">转成飞书原生画板</text>
+<path d="M660.0 273.5 C696.0 273.5 696.0 261.5 732.0 261.5" stroke="#9CA3AF" stroke-width="1.5" fill="none" />
+<rect x="732.0" y="211.0" width="292.0" height="101.0" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1" />
+<text x="748.0" y="245.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">字体方案</text>
+<text x="748.0" y="269.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">八个方案</text>
+<text x="748.0" y="293.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">放飞书只用思源黑体</text>
+<path d="M660.0 273.5 C696.0 273.5 696.0 376.5 732.0 376.5" stroke="#9CA3AF" stroke-width="1.5" fill="none" />
+<rect x="732.0" y="326.0" width="292.0" height="101.0" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1" />
+<text x="748.0" y="360.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">台账</text>
+<text x="748.0" y="384.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">每张图一行</text>
+<text x="748.0" y="408.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">记用户选了哪张</text>
+</svg>

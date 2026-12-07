@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="500" viewBox="0 0 1080 500">
+<defs>
+<filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="2" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.06"/></filter>
+<marker id="ar" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0.5 L6 3 L0 5.5 Z" fill="#6B7280"/></marker>
+<marker id="ar0D9488" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0.5 L6 3 L0 5.5 Z" fill="#0D9488"/></marker>
+</defs>
+<rect x="0" y="0" width="1080" height="500" fill="#F5F7FA"/>
+<text x="32.0" y="52.0" font-family="Noto Sans SC" font-size="24" font-weight="700" fill="#111827" text-anchor="start">泳道</text>
+<rect x="32.0" y="66.0" width="40.0" height="4.0" rx="2" fill="#0D9488" />
+<rect x="32.0" y="96.0" width="1016.0" height="372.0" rx="12" fill="#FFFFFF" stroke="#E3E8EF" stroke-width="1" filter="url(#sh)"/>
+<rect x="56.0" y="120.0" width="968.0" height="108.0" rx="0" fill="#F9FAFB" />
+<text x="70.0" y="179.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#6B7280" text-anchor="start">用户</text>
+<rect x="56.0" y="228.0" width="968.0" height="108.0" rx="0" fill="#FFFFFF" />
+<text x="70.0" y="287.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#6B7280" text-anchor="start">Claude</text>
+<line x1="56.0" y1="228.0" x2="1024.0" y2="228.0" stroke="#E5E7EB" stroke-width="1" />
+<rect x="56.0" y="336.0" width="968.0" height="108.0" rx="0" fill="#F9FAFB" />
+<text x="70.0" y="395.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#6B7280" text-anchor="start">Gemini</text>
+<line x1="56.0" y1="336.0" x2="1024.0" y2="336.0" stroke="#E5E7EB" stroke-width="1" />
+<rect x="176.0" y="132.0" width="123.0" height="84.0" rx="8" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1" />
+<text x="188.0" y="157.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#115E59" text-anchor="start">点名</text>
+<text x="188.0" y="179.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#115E59" text-anchor="start">Gemini</text>
+<text x="188.0" y="201.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">说一句原话</text>
+<rect x="319.0" y="240.0" width="123.0" height="84.0" rx="8" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1" />
+<text x="331.0" y="265.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#115E59" text-anchor="start">定模式</text>
+<text x="331.0" y="287.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">只读或可写</text>
+<text x="331.0" y="311.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">挑模型</text>
+<rect x="462.0" y="240.0" width="123.0" height="84.0" rx="8" fill="#0B3B3C" />
+<text x="474.0" y="265.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="start">原话直传</text>
+<text x="474.0" y="287.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#CBD5E1" text-anchor="start">不改写</text>
+<text x="474.0" y="311.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#CBD5E1" text-anchor="start">不加结论</text>
+<rect x="605.0" y="348.0" width="123.0" height="84.0" rx="8" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1" />
+<text x="617.0" y="373.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#115E59" text-anchor="start">作答</text>
+<text x="617.0" y="395.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">读文件</text>
+<text x="617.0" y="419.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">写回答</text>
+<rect x="748.0" y="240.0" width="123.0" height="84.0" rx="8" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1" />
+<text x="760.0" y="265.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#115E59" text-anchor="start">带回</text>
+<text x="760.0" y="287.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">原文照录</text>
+<text x="760.0" y="311.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">另附意见</text>
+<rect x="891.0" y="132.0" width="123.0" height="84.0" rx="8" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1" />
+<text x="903.0" y="157.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#115E59" text-anchor="start">拍板</text>
+<text x="903.0" y="179.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">保留、返工</text>
+<text x="903.0" y="203.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">或撤销</text>
+<path d="M301.0 174.0 L309.0 174.0 L309.0 282.0 L316.0 282.0" stroke="#0D9488" stroke-width="1.5" fill="none" marker-end="url(#ar0D9488)"/>
+<line x1="444.0" y1="282.0" x2="459.0" y2="282.0" stroke="#0D9488" stroke-width="1.5" marker-end="url(#ar0D9488)"/>
+<path d="M587.0 282.0 L595.0 282.0 L595.0 390.0 L602.0 390.0" stroke="#0D9488" stroke-width="1.5" fill="none" marker-end="url(#ar0D9488)"/>
+<path d="M730.0 390.0 L738.0 390.0 L738.0 282.0 L745.0 282.0" stroke="#0D9488" stroke-width="1.5" fill="none" marker-end="url(#ar0D9488)"/>
+<path d="M873.0 282.0 L881.0 282.0 L881.0 174.0 L888.0 174.0" stroke="#0D9488" stroke-width="1.5" fill="none" marker-end="url(#ar0D9488)"/>
+</svg>

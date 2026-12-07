@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="514" viewBox="0 0 1080 514">
+<defs>
+<filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="2" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.06"/></filter>
+<marker id="ar" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0.5 L6 3 L0 5.5 Z" fill="#6B7280"/></marker>
+
+</defs>
+<rect x="0" y="0" width="1080" height="514" fill="#F5F7FA"/>
+<text x="32.0" y="52.0" font-family="Noto Sans SC" font-size="24" font-weight="700" fill="#111827" text-anchor="start">勾叉清单</text>
+<rect x="32.0" y="66.0" width="40.0" height="4.0" rx="2" fill="#6366F1" />
+<rect x="32.0" y="96.0" width="1016.0" height="386.0" rx="12" fill="#FFFFFF" stroke="#E3E8EF" stroke-width="1" filter="url(#sh)"/>
+<circle cx="67.0" cy="144.0" r="11" fill="#6366F1"/>
+<path d="M62.0 144.0 L66.0 148.0 L72.0 140.0" stroke="#FFFFFF" stroke-width="2" fill="none" />
+<text x="90.0" y="150.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">rect、circle、line、path、text</text>
+<text x="451.6" y="149.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">组件都只用这些</text>
+<line x1="56.0" y1="168.0" x2="1024.0" y2="168.0" stroke="#E5E7EB" stroke-width="1" />
+<circle cx="67.0" cy="192.0" r="11" fill="#6366F1"/>
+<path d="M62.0 192.0 L66.0 196.0 L72.0 188.0" stroke="#FFFFFF" stroke-width="2" fill="none" />
+<text x="90.0" y="198.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">渐变、透明度</text>
+<text x="241.0" y="197.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">转成原生渐变</text>
+<line x1="56.0" y1="216.0" x2="1024.0" y2="216.0" stroke="#E5E7EB" stroke-width="1" />
+<circle cx="67.0" cy="240.0" r="11" fill="#6366F1"/>
+<path d="M62.0 240.0 L66.0 244.0 L72.0 236.0" stroke="#FFFFFF" stroke-width="2" fill="none" />
+<text x="90.0" y="246.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">投影</text>
+<text x="151.0" y="245.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">只有一档</text>
+<line x1="56.0" y1="264.0" x2="1024.0" y2="264.0" stroke="#E5E7EB" stroke-width="1" />
+<circle cx="67.0" cy="288.0" r="11" fill="#E5E7EB"/>
+<line x1="63.0" y1="284.0" x2="71.0" y2="292.0" stroke="#6B7280" stroke-width="2" />
+<line x1="71.0" y1="284.0" x2="63.0" y2="292.0" stroke="#6B7280" stroke-width="2" />
+<text x="90.0" y="294.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#6B7280" text-anchor="start">pattern、clipPath、mask</text>
+<text x="392.2" y="293.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#6B7280" text-anchor="start">转不过去</text>
+<line x1="56.0" y1="312.0" x2="1024.0" y2="312.0" stroke="#E5E7EB" stroke-width="1" />
+<circle cx="67.0" cy="336.0" r="11" fill="#E5E7EB"/>
+<line x1="63.0" y1="332.0" x2="71.0" y2="340.0" stroke="#6B7280" stroke-width="2" />
+<line x1="71.0" y1="332.0" x2="63.0" y2="340.0" stroke="#6B7280" stroke-width="2" />
+<text x="90.0" y="342.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#6B7280" text-anchor="start">image</text>
+<text x="174.8" y="341.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#6B7280" text-anchor="start">飞书画板里改不了</text>
+<line x1="56.0" y1="360.0" x2="1024.0" y2="360.0" stroke="#E5E7EB" stroke-width="1" />
+<circle cx="67.0" cy="384.0" r="11" fill="#E5E7EB"/>
+<line x1="63.0" y1="380.0" x2="71.0" y2="388.0" stroke="#6B7280" stroke-width="2" />
+<line x1="71.0" y1="380.0" x2="63.0" y2="388.0" stroke="#6B7280" stroke-width="2" />
+<text x="90.0" y="390.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#6B7280" text-anchor="start">很多形状叠成的图标</text>
+<text x="90.0" y="414.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#6B7280" text-anchor="start">会被转成一张不可编辑的内嵌图</text>
+<text x="90.0" y="438.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#6B7280" text-anchor="start">图标只用一两个基本形状</text>
+</svg>

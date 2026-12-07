@@ -6,7 +6,7 @@
 
 Practical, production-tested skills for content workflows, product analysis, and knowledge management — built and maintained by [@antonailog](https://github.com/antonailog).
 
-![Skills](https://img.shields.io/badge/skills-23-blue)
+![Skills](https://img.shields.io/badge/skills-24-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Platform](https://img.shields.io/badge/Claude%20Code-compatible-8A2BE2)
 
@@ -48,6 +48,7 @@ This repository is where I keep my own reusable skills under version control, so
 | **[agent-context-trace](./skills/agent-context-trace/)** | See what a Claude Code run actually loaded and in what order: pick the stretch of agent chain behind an output (main agent and sub-agents), rebuild each agent's context (system prompt, tool definitions, injected CLAUDE.md, memory and skill list, task prompt), the files and images it read, the commands it ran and the files it wrote from local session logs, and pack it into one offline page grouped as "N operations → write X". Each read is marked full or partial and whether it matches the file on disk now. Facts only, no verdicts; pages stay on your machine. | `看看它加载了啥`, `看下这次运行的 trace`, `references 哪些没读` |
 | **[disk-cleanup](./skills/disk-cleanup/)** | Clean up a Mac disk one round at a time: a read-only scan (about 3 minutes, using [Mole](https://github.com/tw93/Mole) dry-runs only) produces a report page — a sunburst of what fills the disk, what grew since the last round, what can be freed — and a choice page where routine caches are one question and everything else is explained item by item with a preselected default. After the user pastes back their choices, each path is re-checked (open files, git-tracked, registered worktrees) before deletion; single-copy files go to a backup disk and are verified by SHA-256 before the local copy is removed. Every round is recorded for the next comparison. | `空间不够了`, `清一轮`, `磁盘满了` |
 | **[ui-design](./skills/ui-design/)** | Design interfaces with the user — landing pages, product and tool screens, dashboards, app prototypes, dialogs, long posters — and deliver an HTML page that opens directly. Triage first: a named small fix is just made. New work goes through eight steps (context → purpose → what to say → structure and layout → visual style → components → build → polish); steps 1–3 are written up for one confirmation, steps 4–6 each offer two or three candidates on a choice page where clicking an option swaps the live preview. Candidates come from real reference pages and a bundled library of over a thousand React + Tailwind components, ported from open-source kits or rebuilt from their effects, with source and license texts. Scripts measure the facts (overflow, contrast, off-token colors); a reviewer who never saw the brief blind-tests the result. Only preferences the user says apply from now on are saved for next time. | `设计一个页面`, `这页太平了`, `再高级一点` |
+| **[summary-diagram](./skills/summary-diagram/)** | Turn a doc, note, or code module into two differently structured summary diagrams you can read without the source: read the full material (fetching original images for Feishu docs) → write an info sheet with a one-line conclusion and every drawable structure (numbers and names verbatim, secrets masked) → pick two distinct layouts from 10 patterns (at least one horizontal) and assemble two SVGs from 45 components (6 palettes, 8 font presets) → render PNGs with sliced previews and run the Feishu conversion check to 0 errors → write design notes and tags; optionally publish to Feishu as editable native whiteboards (dry-run preview first, overwrite in place by token on redraw). | `画张总结图`, `一图看懂`, `给文档顶上放个画板` |
 
 ### How each skill works
 
@@ -64,6 +65,7 @@ These diagrams cover selected skills: stages, gates, loops and outputs. Click a 
 <tr><td width="50%" valign="top"><a href="skills/image-prompt/"><img src="docs/diagrams/image-prompt.jpg" alt="image-prompt 结构图"></a><br><a href="skills/image-prompt/"><b>image-prompt</b></a></td><td width="50%" valign="top"><a href="skills/research-with-gpt/"><img src="docs/diagrams/research-with-gpt.jpg" alt="research-with-gpt 结构图"></a><br><a href="skills/research-with-gpt/"><b>research-with-gpt</b></a></td></tr>
 <tr><td width="50%" valign="top"><a href="skills/study-guide/"><img src="docs/diagrams/study-guide.jpg" alt="study-guide 结构图"></a><br><a href="skills/study-guide/"><b>study-guide</b></a></td><td width="50%" valign="top"><a href="skills/agent-context-trace/"><img src="docs/diagrams/agent-context-trace.jpg" alt="agent-context-trace 结构图"></a><br><a href="skills/agent-context-trace/"><b>agent-context-trace</b></a></td></tr>
 <tr><td width="50%" valign="top"><a href="skills/disk-cleanup/"><img src="docs/diagrams/disk-cleanup.jpg" alt="disk-cleanup 结构图"></a><br><a href="skills/disk-cleanup/"><b>disk-cleanup</b></a></td><td width="50%" valign="top"><a href="skills/ui-design/"><img src="docs/diagrams/ui-design.jpg" alt="ui-design 结构图"></a><br><a href="skills/ui-design/"><b>ui-design</b></a></td></tr>
+<tr><td width="50%" valign="top"><a href="skills/summary-diagram/"><img src="docs/diagrams/summary-diagram.jpg" alt="summary-diagram 结构图"></a><br><a href="skills/summary-diagram/"><b>summary-diagram</b></a></td><td width="50%"></td></tr>
 </table>
 
 ## Archived
@@ -147,6 +149,7 @@ skills/
 │   ├── research-with-gpt/
 │   ├── skill-build/
 │   ├── study-guide/
+│   ├── summary-diagram/
 │   ├── ui-design/
 │   ├── wechat-publisher/
 │   └── xhs-note/
