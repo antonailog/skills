@@ -47,7 +47,7 @@ def who_uses(p, files):
 def git_problem(p):
     """有 git 的问题就返回原因：自己是仓库、里面套着仓库、在仓库里且有跟踪的文件、git 查不了。"""
     if os.path.isdir(p):
-        r = subprocess.run(["find", p, "-maxdepth", "6", "-name", ".git", "-print", "-quit"], capture_output=True, text=True)
+        r = subprocess.run(["find", p, "-maxdepth", "8", "-name", ".git", "-print", "-quit"], capture_output=True, text=True)
         if r.stdout.strip():
             return "是 git 仓库或里面套着仓库"
     d = Path(p).parent
@@ -74,7 +74,9 @@ def active_worktree(p):
 def parse(text, run_title, cand):
     """「3. Arc 缓存：选 A（退出 Arc 后删）」→ [(候选, 选项值, 备注)]。按题号对，再核对短名。"""
     first = next((l.strip() for l in text.splitlines() if l.strip()), "")
-    if first and first.startswith("【") and first.strip("【】") != run_title:
+    if not first.startswith("【"):
+        raise SystemExit("贴回的文字第一行要是【标题】，确认是这一轮的选择页复制出来的，不执行")
+    if first.strip("【】") != run_title:
         raise SystemExit(f"贴回的是「{first.strip('【】')}」，这一轮是「{run_title}」，对不上，不执行")
     by_n = {c["n"]: c for c in cand}
     by_short = {}
@@ -127,6 +129,8 @@ def remove(p):
 def main():
     run, go = Path(sys.argv[1]).resolve(), "--go" in sys.argv
     data = json.loads((run / "候选.json").read_text())
+    if not isinstance(data, dict):
+        raise SystemExit("这一轮的 候选.json 是旧格式，先用 choice_page.py 重新生成选择页")
     picks, unknown = parse(Path(sys.argv[2]).read_text(), data["title"], data["items"])
     keep, files, logs = keep_paths(), open_files(), claude_logs()
     conf = config.load()
@@ -170,6 +174,10 @@ def main():
                     continue
                 if act.get("nas"):   # 先传备份盘，逐个核对一致才删
                     dest = f"{act['nas']}/{os.path.basename(p.rstrip('/'))}" if os.path.isdir(p) else act["nas"]
+                    target = Path(conf["backup_mount"], dest) if os.path.isdir(p) else Path(conf["backup_mount"], dest, os.path.basename(p))
+                    if target.exists():   # 同名的已经在备份盘上：可能是别的东西的备份，不覆盖
+                        rec["skipped"].append([p, f"备份盘上已经有同名的 {target}，不覆盖"])
+                        continue
                     if not go:
                         rec["backup"].append([p, dest, "计划：先传再删"])
                         rec["deleted"].append(p); rec["freed"] += du(p)

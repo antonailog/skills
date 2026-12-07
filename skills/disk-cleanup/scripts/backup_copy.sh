@@ -22,6 +22,11 @@ fi
 SRC=${1%/}; DST="$N/$2"
 [ -d "$N" ] || { echo "备份盘没挂载：$N 不存在"; exit 1; }
 [ -e "$SRC" ] || { echo "本机路径不存在：$SRC"; exit 1; }
+# 目标已经有同名的就不传：可能是别的东西的备份，覆盖了而本机原件已删，两边都没了。中断后续传设 BACKUP_RESUME=1
+if [ "${BACKUP_RESUME:-}" != 1 ]; then
+  if [ -d "$SRC" ]; then [ -n "$(ls -A "$DST" 2>/dev/null)" ] && { echo "备份盘上 $DST 已经有东西，不覆盖"; exit 1; }
+  else [ -e "$DST/$(basename "$SRC")" ] && { echo "备份盘上 $DST/$(basename "$SRC") 已经存在，不覆盖"; exit 1; }; fi
+fi
 mkdir -p "$DST"
 # 往 SMB 网络盘拷，cp 常报 fcopyfile Operation not permitted；不加 --inplace 时 rsync 的 ._ 临时文件可能被拒收
 if [ -d "$SRC" ]; then

@@ -114,16 +114,23 @@ ARTIFACT = {
     "Pods": ("iOS 第三方依赖", "要重新 pod install", False),
 }
 # 这些地方的构建产物一律不碰：云盘里删了会同步到别的设备，agent 的 worktree 可能正在用
-NO_TOUCH = [norm(p) for p in ("~/Library/CloudStorage", "~/.claude/worktrees", "~/.codex/worktrees")]
+NO_TOUCH = [norm(p) for p in ("~/Library/CloudStorage", "~/.claude/worktrees", "~/.codex/worktrees", "~/.t3/worktrees")]
 INSTALLER_OK = (".dmg", ".pkg")   # 只有这两种才可能是「装好了就没用」的安装包；zip、iso 可能是导出或备份
 
 
-def app_key(s):
-    s = re.sub(r"\.(dmg|pkg|zip|iso|xip)$", "", s.lower())
-    s = re.split(r"[-_ .]", s)[0]
-    for w in ("macos", "osx", "mac", "arm64", "universal", "intel", "x64"):
-        if s.endswith(w) and len(s) > len(w):
-            s = s[: -len(w)]
+PLATFORM = ("macos", "osx", "mac", "arm64", "aarch64", "universal", "intel", "x64", "x8664", "darwin")
+
+
+def app_key(s, installer=False):
+    """整个名字去掉空格和符号比，不只比第一个词（Google-Photos-backup 不会配上 Google Chrome）。
+    安装包文件名去掉版本号和平台词：WeChatMac-4.1.13.8.dmg → wechat，tracememo-2.7.1-arm64.dmg → tracememo。"""
+    s = s.lower()
+    if installer:
+        s = re.sub(r"\.(dmg|pkg|zip|iso|xip)$", "", s)
+        s = "".join(w for w in re.split(r"[-_ .]", s) if w and not re.search(r"\d", w) and w not in PLATFORM)
+        for w in PLATFORM:
+            if s.endswith(w) and len(s) > len(w):
+                s = s[: -len(w)]
     return re.sub(r"[^a-z0-9]", "", s)
 
 
@@ -240,6 +247,8 @@ def main():
         current = {e["relativeLocation"] for e in json.loads((ext / "extensions.json").read_text()) if e.get("relativeLocation")}
     except (OSError, ValueError, KeyError, TypeError):
         current = None
+    if not current:   # 清单是空的或者是老格式：退回「每个插件留编号最大的那版」
+        current = None
     vers = {}
     for d in ext.iterdir() if ext.exists() else []:
         m = re.match(r"(.+?)-(\d+(?:\.\d+)+)(-.*)?$", d.name)
@@ -270,11 +279,12 @@ def main():
             {"del": dict(how="只删 24 小时没动过的会话，执行时再核对一次", paths=c["targets"])}))
 
     apps = {app_key(x.stem): x for x in Path("/Applications").glob("*.app")}
-    for name, s, where in mole_installer(run / "mole/installer-dry.txt"):
+    for k_, (name, s, where) in enumerate(mole_installer(run / "mole/installer-dry.txt")):
         hits = find_file(name, [Path(H, where)] if Path(H, where).is_dir() else [Path(H, "Downloads")])
-        k = app_key(name)
+        k = app_key(name, installer=True)
         app = apps.get(k) if k else None
-        ok = name.lower().endswith(INSTALLER_OK) and app is not None and len(hits) == 1
+        # 文件名里要有版本号，才像下载来的安装包；自己做的 .dmg 备份通常没有
+        ok = name.lower().endswith(INSTALLER_OK) and app is not None and len(hits) == 1 and bool(re.search(r"\d", name))
         ver = ""
         if app:
             try:
@@ -283,7 +293,7 @@ def main():
                 pass
         what = (f"{app.stem} 的安装包，已经装好了（{app.stem} {ver}）" if ok else
                 f"安装包或压缩包，{'本机找到同名的应用 ' + app.stem + '，但它不是 .dmg/.pkg，可能是导出或备份' if app else '本机没找到对应的应用'}")
-        items.append((s, dict(id=hid("dmg-", hits[0] if hits else name), group=1, short=f"安装包 {name}",
+        items.append((s, dict(id=hid("dmg-", f"{name}|{where}|{k_}"), group=1, short=f"安装包 {name}",
             title=f"下载里的 {name}，{fmt(s)}，删不删？",
             md=card(what, fmt(s), "已经装好的应用不受影响" if ok else "要是里面是导出或备份，就没了", "官网重新下载" if ok else "找不回",
                     hits or [name]),
