@@ -1,0 +1,48 @@
+/* Scoped theme tokens & shake animation for hextaui-pagination */
+.hextaui-pagination-scope {
+  --hextaui-pagination-hairline: 1px;
+  --hextaui-pagination-focus-ring: color-mix(in oklab, var(--foreground) 40%, transparent);
+}
+
+@media (min-resolution: 1.5dppx) {
+  .hextaui-pagination-scope {
+    --hextaui-pagination-hairline: calc(1px / 1.5);
+  }
+}
+
+@media (min-resolution: 2dppx) {
+  .hextaui-pagination-scope {
+    --hextaui-pagination-hairline: 0.5px;
+  }
+}
+
+@media (min-resolution: 3dppx) {
+  .hextaui-pagination-scope {
+    --hextaui-pagination-hairline: calc(1px / 3);
+  }
+}
+
+@keyframes hextaui-pagination-button-shake {
+  0%,
+  100% {
+    translate: 0;
+  }
+  20% {
+    translate: -3px;
+  }
+  40% {
+    translate: 3px;
+  }
+  60% {
+    translate: -2px;
+  }
+  80% {
+    translate: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hextaui-pagination-scope [data-shake] {
+    animation: hextaui-pagination-button-shake 320ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+  }
+}

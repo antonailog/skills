@@ -1,0 +1,317 @@
+@layer components {
+  .root {
+    container-type: inline-size;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    color: var(--ui-foreground);
+    font-family: var(--ui-font-sans);
+  }
+
+  .frame {
+    grid-row: -2 / -1;
+    display: grid;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .root[data-orientation="horizontal"] > .frame {
+    grid-template-columns: var(--split-template);
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .root[data-orientation="vertical"] > .frame {
+    grid-template-rows: var(--split-template);
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .root[data-motion="snap"] > .frame {
+    transition:
+      grid-template-columns var(--ui-dur-snap) var(--ui-ease-snap),
+      grid-template-rows var(--ui-dur-snap) var(--ui-ease-snap);
+  }
+
+  .root[data-motion="glide"] > .frame {
+    transition:
+      grid-template-columns var(--ui-dur-glide) var(--ui-ease-glide),
+      grid-template-rows var(--ui-dur-glide) var(--ui-ease-glide);
+  }
+
+  .pane {
+    display: flex;
+    min-width: 0;
+    min-height: 0;
+    overflow: clip;
+  }
+
+  .root[data-orientation="vertical"] > .frame > .pane {
+    flex-direction: column;
+  }
+
+  .pane[data-anchor="end"] {
+    justify-content: flex-end;
+  }
+
+  .content {
+    display: grid;
+    flex: 1 0 0;
+    grid-template-rows: minmax(0, 1fr);
+    min-width: 0;
+    min-height: 0;
+    opacity: 1;
+    transition: opacity var(--ui-dur-fast) var(--ui-ease-enter) calc(var(--ui-dur-instant) / 2);
+  }
+
+  .root[data-orientation="horizontal"] > .frame > .pane[data-held] > .content {
+    min-width: var(--split-held);
+  }
+
+  .root[data-orientation="vertical"] > .frame > .pane[data-held] > .content {
+    min-height: var(--split-held);
+  }
+
+  .pane[data-collapsed] > .content {
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity var(--ui-dur-instant) var(--ui-ease-exit),
+      visibility 0s linear var(--ui-dur-instant);
+  }
+
+  .root[data-dragging] > .frame > .pane {
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .divider {
+    position: relative;
+    z-index: 1;
+    outline: none;
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .divider::before {
+    content: "";
+    position: absolute;
+    cursor: col-resize;
+  }
+
+  .root[data-orientation="horizontal"] > .frame > .divider::before {
+    inset-block: 0;
+    inset-inline-start: calc(var(--ui-space-1) * -1);
+    width: calc(var(--ui-space-2) + var(--ui-hairline));
+  }
+
+  .root[data-orientation="vertical"] > .frame > .divider::before {
+    inset-inline: 0;
+    top: calc(var(--ui-space-1) * -1);
+    height: calc(var(--ui-space-2) + var(--ui-hairline));
+    cursor: row-resize;
+  }
+
+  .line {
+    position: absolute;
+    background: var(--ui-border);
+    pointer-events: none;
+    transition: background-color var(--ui-dur-instant) var(--ui-ease-color);
+  }
+
+  .root[data-orientation="horizontal"] > .frame > .divider > .line {
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: var(--ui-hairline);
+  }
+
+  .root[data-orientation="vertical"] > .frame > .divider > .line {
+    inset-inline: 0;
+    top: 0;
+    height: var(--ui-hairline);
+  }
+
+  .handle {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    cursor: col-resize;
+  }
+
+  .root[data-orientation="horizontal"] > .frame > .divider > .handle {
+    top: calc(50% - var(--ui-control-md) / 2);
+    inset-inline-start: calc(var(--ui-space-5) / -2 + var(--ui-hairline) / 2);
+    width: var(--ui-space-5);
+    height: var(--ui-control-md);
+  }
+
+  .root[data-orientation="vertical"] > .frame > .divider > .handle {
+    inset-inline-start: calc(50% - var(--ui-control-md) / 2);
+    top: calc(var(--ui-space-5) / -2 + var(--ui-hairline) / 2);
+    width: var(--ui-control-md);
+    height: var(--ui-space-5);
+    cursor: row-resize;
+  }
+
+  @media (hover: hover) {
+    .divider:hover .line {
+      background: var(--ui-field-focus);
+      transition-delay: var(--ui-dur-instant);
+    }
+  }
+
+  .divider[data-dragging] .line,
+  .divider:focus-visible .line {
+    background: var(--ui-field-focus);
+    transition-delay: 0s;
+  }
+
+  .divider:focus-visible::before {
+    border-radius: var(--ui-radius-pill);
+    outline: var(--ui-ring-focus);
+    outline-offset: var(--ui-ring-offset);
+  }
+
+  .root[data-orientation="horizontal"] > .frame > .divider[data-edge="end"]::before {
+    inset-inline-start: calc((var(--ui-space-2) + var(--ui-hairline)) * -1);
+  }
+
+  .root[data-orientation="horizontal"] > .frame > .divider[data-edge="start"]::before {
+    inset-inline-start: 0;
+  }
+
+  .root[data-orientation="horizontal"] > .frame > .divider[data-edge="end"] .handle {
+    inset-inline-start: calc(var(--ui-space-5) * -1);
+  }
+
+  .root[data-orientation="horizontal"] > .frame > .divider[data-edge="start"] .handle {
+    inset-inline-start: 0;
+  }
+
+  .root[data-orientation="vertical"] > .frame > .divider[data-edge="end"]::before {
+    top: calc((var(--ui-space-2) + var(--ui-hairline)) * -1);
+  }
+
+  .root[data-orientation="vertical"] > .frame > .divider[data-edge="start"]::before {
+    top: 0;
+  }
+
+  .root[data-orientation="vertical"] > .frame > .divider[data-edge="end"] .handle {
+    top: calc(var(--ui-space-5) * -1);
+  }
+
+  .root[data-orientation="vertical"] > .frame > .divider[data-edge="start"] .handle {
+    top: 0;
+  }
+
+  @media (pointer: coarse) {
+    .root[data-orientation="horizontal"] > .frame > .divider::before {
+      inset-inline-start: calc(var(--ui-space-3) * -1);
+      width: calc(var(--ui-space-5) + var(--ui-hairline));
+    }
+    .root[data-orientation="vertical"] > .frame > .divider::before {
+      top: calc(var(--ui-space-3) * -1);
+      height: calc(var(--ui-space-5) + var(--ui-hairline));
+    }
+    .root[data-orientation="horizontal"] > .frame > .divider > .handle {
+      inset-inline-start: calc(var(--ui-control-md) / -2 + var(--ui-hairline) / 2);
+      width: var(--ui-control-md);
+    }
+    .root[data-orientation="vertical"] > .frame > .divider > .handle {
+      top: calc(var(--ui-control-md) / -2 + var(--ui-hairline) / 2);
+      height: var(--ui-control-md);
+    }
+    .root[data-orientation="horizontal"] > .frame > .divider[data-edge="end"]::before {
+      inset-inline-start: calc((var(--ui-space-5) + var(--ui-hairline)) * -1);
+    }
+    .root[data-orientation="horizontal"] > .frame > .divider[data-edge="start"]::before,
+    .root[data-orientation="horizontal"] > .frame > .divider[data-edge="start"] .handle {
+      inset-inline-start: 0;
+    }
+    .root[data-orientation="horizontal"] > .frame > .divider[data-edge="end"] .handle {
+      inset-inline-start: calc(var(--ui-control-md) * -1);
+    }
+    .root[data-orientation="vertical"] > .frame > .divider[data-edge="end"]::before {
+      top: calc((var(--ui-space-5) + var(--ui-hairline)) * -1);
+    }
+    .root[data-orientation="vertical"] > .frame > .divider[data-edge="start"]::before,
+    .root[data-orientation="vertical"] > .frame > .divider[data-edge="start"] .handle {
+      top: 0;
+    }
+    .root[data-orientation="vertical"] > .frame > .divider[data-edge="end"] .handle {
+      top: calc(var(--ui-control-md) * -1);
+    }
+  }
+
+  .switch {
+    display: none;
+  }
+
+  .root {
+    --split-shift: var(--ui-space-4);
+  }
+
+  :is([dir="rtl"]) .root {
+    --split-shift: calc(var(--ui-space-4) * -1);
+  }
+
+  @container (width < 560px) {
+    .root[data-narrow="switch"] > .switch {
+      display: grid;
+      padding: var(--ui-space-3) var(--ui-space-3) 0;
+      margin-bottom: var(--ui-space-3);
+    }
+
+    .root:is([data-narrow="switch"], [data-narrow="stack"]) > .frame {
+      grid-template-columns: minmax(0, 1fr);
+      overflow: clip;
+      transition: none;
+    }
+
+    .root:is([data-narrow="switch"], [data-narrow="stack"]) > .frame > .divider {
+      display: none;
+    }
+
+    .root:is([data-narrow="switch"], [data-narrow="stack"]) > .frame > .pane {
+      grid-area: 1 / 1;
+      opacity: 0;
+      visibility: hidden;
+      translate: var(--split-shift) 0;
+      transition:
+        opacity var(--ui-dur-instant) var(--ui-ease-color),
+        translate var(--ui-dur-glide) var(--ui-ease-glide),
+        visibility 0s linear var(--ui-dur-instant);
+    }
+
+    .root:is([data-narrow="switch"], [data-narrow="stack"]) > .frame > .pane[data-side="before"] {
+      translate: calc(var(--split-shift) * -1) 0;
+    }
+
+    .root:is([data-narrow="switch"], [data-narrow="stack"]) > .frame > .pane[data-active] {
+      opacity: 1;
+      visibility: visible;
+      translate: 0 0;
+      transition:
+        opacity var(--ui-dur-fast) var(--ui-ease-enter) calc(var(--ui-dur-instant) / 2),
+        translate var(--ui-dur-glide) var(--ui-ease-glide),
+        visibility 0s;
+    }
+
+    .root:is([data-narrow="switch"], [data-narrow="stack"]) > .frame > .pane > .content {
+      min-width: 0;
+      opacity: 1;
+      visibility: inherit;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .root[data-motion] > .frame {
+      transition: none;
+    }
+    .root:is([data-narrow="switch"], [data-narrow="stack"]) > .frame > .pane,
+    .root:is([data-narrow="switch"], [data-narrow="stack"]) > .frame > .pane[data-active] {
+      transition-property: opacity, visibility;
+    }
+  }
+}

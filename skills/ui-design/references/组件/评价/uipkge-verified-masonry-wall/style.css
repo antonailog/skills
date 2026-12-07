@@ -1,0 +1,15 @@
+.uipkge-verified-masonry-wall-scope {
+  --uipkge-vmw-warning: #f59e0b;
+  --uipkge-vmw-info: #0ea5e9;
+  --uipkge-vmw-success: #059669;
+  --uipkge-vmw-success-bg: rgb(16 185 129 / 0.1);
+  --uipkge-vmw-success-border: rgb(16 185 129 / 0.25);
+}
+
+.dark .uipkge-verified-masonry-wall-scope {
+  --uipkge-vmw-warning: #fbbf24;
+  --uipkge-vmw-info: #38bdf8;
+  --uipkge-vmw-success: #34d399;
+  --uipkge-vmw-success-bg: rgb(52 211 153 / 0.12);
+  --uipkge-vmw-success-border: rgb(52 211 153 / 0.25);
+}

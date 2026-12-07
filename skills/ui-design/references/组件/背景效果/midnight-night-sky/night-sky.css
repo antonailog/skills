@@ -1,0 +1,105 @@
+/* Scoped tokens and animations extracted from midnight-theme.json (prefixed to avoid collisions) */
+.midnight-night-sky-root {
+  --midnight-night-sky-paper: #0b1020;
+  --midnight-night-sky-surface: #111731;
+  --midnight-night-sky-ink: #ece9e1;
+  --midnight-night-sky-ink-2: #a9afc4;
+  --midnight-night-sky-brand: #d9b77e;
+  --midnight-night-sky-brand-ink: #e3c592;
+  --midnight-night-sky-brand-on-ink: var(--midnight-night-sky-brand);
+  --midnight-night-sky-brand-glint: color-mix(in oklab, var(--midnight-night-sky-brand) 35%, white);
+  --midnight-night-sky-night-ink: #ece9e1;
+  background-color: var(--midnight-night-sky-paper);
+  color: var(--midnight-night-sky-ink);
+}
+
+.midnight-night-sky-glow {
+  pointer-events: none;
+  background: radial-gradient(
+    circle closest-side at 50% 50%,
+    color-mix(in oklab, var(--midnight-night-sky-brand) 6.5%, transparent) 0%,
+    color-mix(in oklab, var(--midnight-night-sky-brand) 5%, transparent) 22%,
+    color-mix(in oklab, var(--midnight-night-sky-brand) 3.2%, transparent) 42%,
+    color-mix(in oklab, var(--midnight-night-sky-brand) 1.6%, transparent) 62%,
+    color-mix(in oklab, var(--midnight-night-sky-brand) 0.5%, transparent) 82%,
+    transparent 100%
+  );
+}
+
+.midnight-night-sky-meteor {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 9999px;
+  background: var(--midnight-night-sky-brand-glint);
+  box-shadow: 0 0 6px 1px color-mix(in oklab, var(--midnight-night-sky-brand) 60%, transparent);
+  rotate: 215deg;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.midnight-night-sky-meteor::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 1px;
+  width: 150px;
+  height: 1px;
+  translate: 0 -50%;
+  background: linear-gradient(90deg, var(--midnight-night-sky-brand-glint), transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .midnight-night-sky-ornament-in {
+    animation: midnight-night-sky-ornament-in 0.9s ease-out both;
+  }
+
+  .midnight-night-sky-twinkle {
+    animation: midnight-night-sky-twinkle 4.5s ease-in-out infinite;
+  }
+
+  .midnight-night-sky-meteor {
+    animation: midnight-night-sky-meteor 13s linear infinite;
+  }
+}
+
+@media (width < 48rem) {
+  .midnight-night-sky-twinkle,
+  .midnight-night-sky-meteor {
+    animation: none !important;
+  }
+}
+
+@keyframes midnight-night-sky-ornament-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes midnight-night-sky-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.2;
+  }
+}
+
+@keyframes midnight-night-sky-meteor {
+  0% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+  1% {
+    opacity: 1;
+  }
+  11% {
+    opacity: 0;
+    transform: translateX(-680px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-680px);
+  }
+}

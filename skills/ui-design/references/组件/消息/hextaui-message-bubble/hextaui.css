@@ -1,0 +1,56 @@
+/* HextaUI theme.json 里本组件用到的变量和 keyframes（只放变量和 keyframes，不单独编译 Tailwind：工具类由主样式表 src/index.css 的 @source "./" 扫描生成）。
+   变量挂在 Demo 根 .hextaui-message-bubble 上，不挂 :root；keyframes 加 id 前缀。 */
+.hextaui-message-bubble {
+  --hmb-ease-out-cubic: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --hmb-ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
+  --hmb-ease-spring: linear(0, 0.015 2%, 0.0532 4%, 0.1065 6%, 0.1686 8%, 0.2351 10%, 0.3363 13%, 0.4332 16%, 0.5495 20%, 0.648 24%, 0.7287 28%, 0.807 33%, 0.8646 38%, 0.9128 44%, 0.9447 50%, 0.968 57%, 0.9834 65%, 0.9924 74%, 0.9975 85%, 1);
+  --hmb-animate-message-in: hextaui-message-bubble-message-in 420ms var(--hmb-ease-spring) both;
+  --hmb-animate-avatar-badge-pulse: hextaui-message-bubble-avatar-badge-pulse 700ms cubic-bezier(0.215, 0.61, 0.355, 1) both;
+  --hmb-focus-ring: color-mix(in oklab, var(--foreground) 40%, transparent);
+  --hmb-hairline: 1px;
+
+  /* 原作按 shadcn 的 --color-* / --radius-* 主题变量取色；工程用 @theme inline，这些变量只在被别处用到时才输出，这里在作用域内补齐 */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-destructive: var(--destructive);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* HextaUI 的字号刻度比 Tailwind 默认小一档 */
+  --text-xs: 0.6875rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-lg: 1.0625rem;
+}
+@media (min-resolution: 1.5dppx) { .hextaui-message-bubble { --hmb-hairline: calc(1px / 1.5); } }
+@media (min-resolution: 2dppx) { .hextaui-message-bubble { --hmb-hairline: 0.5px; } }
+@media (min-resolution: 3dppx) { .hextaui-message-bubble { --hmb-hairline: calc(1px / 3); } }
+@media (min-resolution: 4dppx) { .hextaui-message-bubble { --hmb-hairline: 0.25px; } }
+
+@keyframes hextaui-message-bubble-message-in {
+  from {
+    opacity: 0;
+    translate: 0 0.5rem;
+    scale: 0.96;
+  }
+}
+
+@keyframes hextaui-message-bubble-avatar-badge-pulse {
+  from {
+    scale: 1;
+    opacity: 0.5;
+  }
+  to {
+    scale: 2.6;
+    opacity: 0;
+  }
+}

@@ -1,0 +1,13 @@
+.nsui-ascii-wip-kanban-root {
+  --nsui-ascii-wip-kanban-muted: #4d4d4d;
+  --nsui-ascii-wip-kanban-frame: color-mix(in srgb, #4d4d4d 55%, transparent);
+  --nsui-ascii-wip-kanban-accent: #006bff;
+  --nsui-ascii-wip-kanban-surface: #fafafa;
+}
+
+.dark .nsui-ascii-wip-kanban-root {
+  --nsui-ascii-wip-kanban-muted: #8f8f8f;
+  --nsui-ascii-wip-kanban-frame: color-mix(in srgb, #8f8f8f 55%, transparent);
+  --nsui-ascii-wip-kanban-accent: #006bff;
+  --nsui-ascii-wip-kanban-surface: #171717;
+}

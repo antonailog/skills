@@ -1,0 +1,76 @@
+/* Wensity Carousel scoped tokens & surface chrome (prefixed --wpc- to avoid global collisions) */
+.wensity-progress-carousel-root {
+  --wpc-bg: #fafafa;
+  --wpc-fg: #0a0a0a;
+  --wpc-border: rgba(10, 10, 10, 0.08);
+  --wpc-border-strong: rgba(10, 10, 10, 0.16);
+  --wpc-surface-elevated: #ffffff;
+  --wpc-surface-hover: color-mix(in srgb, var(--wpc-fg) 4%, transparent);
+  --wpc-surface-selected: color-mix(in srgb, var(--wpc-fg) 14%, transparent);
+  --wpc-ring: color-mix(in srgb, var(--wpc-fg) 45%, transparent);
+  --wpc-control-solid: #24292d;
+  --wpc-radius: 0.75rem;
+  --wpc-radius-control: var(--wpc-radius);
+  --wpc-radius-control-sm: min(calc(var(--wpc-radius) * 0.8), 12px);
+  --wpc-radius-surface: calc(var(--wpc-radius) * 1.4);
+  --wpc-edge: rgba(10, 10, 10, 0.12);
+  --wpc-catchlight: rgba(10, 10, 10, 0.06);
+  --wpc-shadow-drop:
+    0 1px 1px -0.5px rgba(10, 10, 10, 0.1),
+    0 2px 4px -1px rgba(10, 10, 10, 0.06);
+  --wpc-shadow-recess: inset 0 2px 3px -1px rgba(10, 10, 10, 0.1);
+  --wpc-tint-hover: rgba(10, 10, 10, 0.045);
+  --wpc-tint-press: rgba(10, 10, 10, 0.06);
+  --wpc-motion-fast: 80ms;
+}
+
+.dark .wensity-progress-carousel-root {
+  --wpc-bg: #0a0a0b;
+  --wpc-fg: #f5f5f6;
+  --wpc-border: rgba(255, 255, 255, 0.08);
+  --wpc-border-strong: rgba(255, 255, 255, 0.16);
+  --wpc-surface-elevated: #0f0f10;
+  --wpc-surface-hover: color-mix(in srgb, var(--wpc-fg) 5%, transparent);
+  --wpc-surface-selected: color-mix(in srgb, var(--wpc-fg) 18%, transparent);
+  --wpc-ring: color-mix(in srgb, var(--wpc-fg) 45%, transparent);
+  --wpc-control-solid: #f5f3ee;
+  --wpc-edge: rgba(255, 255, 255, 0.1);
+  --wpc-catchlight: rgba(255, 255, 255, 0.16);
+  --wpc-shadow-drop:
+    0 1px 1px -0.5px rgba(0, 0, 0, 0.6),
+    0 2px 4px -1px rgba(0, 0, 0, 0.4);
+  --wpc-shadow-recess: inset 0 2px 3px -1px rgba(0, 0, 0, 0.5);
+  --wpc-tint-hover: rgba(255, 255, 255, 0.06);
+  --wpc-tint-press: rgba(0, 0, 0, 0.2);
+}
+
+.wensity-progress-carousel-root [data-wpc-surface="control"] {
+  --wpc-surface-tint: transparent;
+  border-width: 1px;
+  border-style: solid;
+  border-color: var(--wpc-edge);
+  border-top-color: var(--wpc-catchlight);
+  background-color: var(--wpc-surface-elevated);
+  background-image: linear-gradient(var(--wpc-surface-tint), var(--wpc-surface-tint));
+  box-shadow: var(--wpc-shadow-drop);
+}
+
+@media (hover: hover) {
+  .wensity-progress-carousel-root
+    [data-wpc-surface="control"]:not(:disabled):hover {
+    --wpc-surface-tint: var(--wpc-tint-hover);
+  }
+}
+
+.wensity-progress-carousel-root
+  [data-wpc-surface="control"]:not(:disabled):active {
+  --wpc-surface-tint: var(--wpc-tint-press);
+  border-top-color: var(--wpc-edge);
+  box-shadow: var(--wpc-shadow-recess);
+}
+
+.wensity-progress-carousel-root [data-wpc-surface="control"]:disabled {
+  --wpc-surface-tint: transparent;
+  border-top-color: var(--wpc-edge);
+  box-shadow: none;
+}

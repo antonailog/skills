@@ -1,0 +1,14 @@
+/* Scoped animations for beamline-image-generation */
+@keyframes beamline-image-generation-indeterminate {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(340%);
+  }
+}
+
+.beamline-image-generation-indeterminate-bar {
+  width: 32%;
+  animation: beamline-image-generation-indeterminate 1.65s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}

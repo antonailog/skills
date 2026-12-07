@@ -1,0 +1,58 @@
+/* LibreChat 主题变量（packages/client/src/theme/defaults.css 默认浅色 / 深色取值，照搬自顶栏模块 librechat-header），
+   收在 .librechat-model-selector-scope 里，组件里用 bg-(--lc-*) 引用；菜单浮层也带这个类 */
+.librechat-model-selector-scope {
+  --lc-presentation: rgb(255 255 255);
+  --lc-text-primary: rgb(33 33 33);
+  --lc-text-secondary: rgb(66 66 66);
+  --lc-text-tertiary: rgb(89 89 89);
+  --lc-text-destructive: rgb(185 28 28);
+  --lc-surface-active: rgb(236 236 236);
+  --lc-surface-active-alt: rgb(227 227 227);
+  --lc-surface-hover: rgb(227 227 227);
+  --lc-surface-primary: rgb(255 255 255);
+  --lc-surface-primary-alt: rgb(247 247 248);
+  --lc-surface-secondary: rgb(247 247 248);
+  --lc-surface-tertiary: rgb(236 236 236);
+  --lc-surface-chat: rgb(255 255 255);
+  --lc-surface-canvas: rgb(247 247 248);
+  --lc-surface-menu: rgb(255 255 255);
+  --lc-surface-popover: rgb(255 255 255);
+  --lc-surface-submit: rgb(4 120 87);
+  --lc-border-light: rgb(227 227 227);
+  --lc-border-medium: rgb(205 205 205);
+  --lc-border-menu: rgb(227 227 227);
+  --lc-status-info: rgb(37 99 235);
+  --lc-status-neutral: rgb(66 66 66);
+  --lc-status-neutral-subtle: rgb(236 236 236);
+  --lc-status-neutral-border: rgb(205 205 205);
+  --lc-menu-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+.dark .librechat-model-selector-scope,
+.dark.librechat-model-selector-scope {
+  --lc-presentation: rgb(33 33 33);
+  --lc-text-primary: rgb(236 236 236);
+  --lc-text-secondary: rgb(205 205 205);
+  --lc-text-tertiary: rgb(153 150 150);
+  --lc-text-destructive: rgb(248 113 113);
+  --lc-surface-active: rgb(89 89 89);
+  --lc-surface-active-alt: rgb(47 47 47);
+  --lc-surface-hover: rgb(57 57 57);
+  --lc-surface-primary: rgb(13 13 13);
+  --lc-surface-primary-alt: rgb(23 23 23);
+  --lc-surface-secondary: rgb(33 33 33);
+  --lc-surface-tertiary: rgb(47 47 47);
+  --lc-surface-chat: rgb(47 47 47);
+  --lc-surface-canvas: rgb(23 23 23);
+  --lc-surface-menu: rgb(33 33 33);
+  --lc-surface-popover: rgb(33 33 33);
+  --lc-border-light: rgb(33 33 33);
+  --lc-border-medium: rgb(57 57 57);
+  --lc-border-menu: rgb(57 57 57);
+  --lc-status-info: rgb(147 197 253);
+  --lc-status-neutral: rgb(205 205 205);
+  --lc-status-neutral-subtle: rgb(47 47 47);
+  --lc-status-neutral-border: rgb(66 66 66);
+  --lc-menu-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.25), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+

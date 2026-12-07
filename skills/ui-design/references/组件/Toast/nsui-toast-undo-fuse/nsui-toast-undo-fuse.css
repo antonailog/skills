@@ -1,0 +1,17 @@
+/* ns-ui toast-undo-fuse 主题变量（亮 / 暗），只作用在 Demo 框内，自定义变量名加 id 前缀 */
+.nsui-toast-undo-fuse-scope {
+  --background: #ffffff;
+  --foreground: #171717;
+  --border: #ebebeb;
+  --nsui-toast-undo-fuse-muted: #4d4d4d;
+  --nsui-toast-undo-fuse-accent: #006bff;
+  font-family: ui-rounded, ui-sans-serif, system-ui, sans-serif;
+}
+
+.dark .nsui-toast-undo-fuse-scope {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  --border: #2e2e2e;
+  --nsui-toast-undo-fuse-muted: #8f8f8f;
+  --nsui-toast-undo-fuse-accent: #3b8eff;
+}

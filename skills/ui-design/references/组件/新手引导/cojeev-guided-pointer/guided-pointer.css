@@ -1,0 +1,62 @@
+/* Cojeev Guided Pointer styles — 所有类名与 CSS 变量均加 cojeev-guided-pointer 前缀防冲突 */
+.cojeev-guided-pointer {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.cojeev-guided-pointer__position {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: var(--cojeev-guided-pointer-size, 28px);
+  height: var(--cojeev-guided-pointer-size, 28px);
+}
+
+.cojeev-guided-pointer__glyph {
+  display: block;
+  transform-origin: 24% 20%;
+  color: var(--foreground);
+  filter: drop-shadow(0 1px 2px var(--background));
+}
+
+.cojeev-guided-pointer__icon {
+  width: var(--cojeev-guided-pointer-size, 28px);
+  height: var(--cojeev-guided-pointer-size, 28px);
+  fill: var(--background);
+  stroke-width: 1.7;
+}
+
+.cojeev-guided-pointer__ring {
+  position: absolute;
+  left: calc(var(--cojeev-guided-pointer-size, 28px) * 0.24);
+  top: calc(var(--cojeev-guided-pointer-size, 28px) * 0.2);
+  width: calc(var(--cojeev-guided-pointer-size, 28px) * 1.5);
+  height: calc(var(--cojeev-guided-pointer-size, 28px) * 1.5);
+  border: 1.5px solid var(--foreground);
+  border-radius: 46% 54% 49% 51%;
+  opacity: 0;
+}
+
+.cojeev-guided-pointer[data-quiet="true"] .cojeev-guided-pointer__ring {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cojeev-guided-pointer__ring {
+    visibility: hidden;
+  }
+}
+
+@media (forced-colors: active) {
+  .cojeev-guided-pointer__glyph {
+    color: CanvasText;
+    filter: none;
+  }
+  .cojeev-guided-pointer__icon {
+    fill: Canvas;
+  }
+  .cojeev-guided-pointer__ring {
+    border-color: Highlight;
+  }
+}

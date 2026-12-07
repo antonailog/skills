@@ -1,0 +1,156 @@
+@import "react-medium-image-zoom/dist/styles.css";
+
+/* 移植自 Aslam97/shadcn-minimal-tiptap styles/index.css，作用域限定在 .mt-editor-shell */
+.mt-editor-shell {
+  --mt-accent-bold-blue: #0055cc;
+  --mt-accent-bold-teal: #206a83;
+  --mt-accent-bold-green: #216e4e;
+  --mt-accent-bold-orange: #a54800;
+  --mt-accent-bold-red: #ae2e24;
+  --mt-accent-bold-purple: #5e4db2;
+
+  --mt-accent-gray: #758195;
+  --mt-accent-blue: #1d7afc;
+  --mt-accent-teal: #2898bd;
+  --mt-accent-green: #22a06b;
+  --mt-accent-orange: #fea362;
+  --mt-accent-red: #c9372c;
+  --mt-accent-purple: #8270db;
+
+  --mt-accent-blue-subtler: #cce0ff;
+  --mt-accent-teal-subtler: #c6edfb;
+  --mt-accent-green-subtler: #baf3db;
+  --mt-accent-yellow-subtler: #f8e6a0;
+  --mt-accent-red-subtler: #ffd5d2;
+  --mt-accent-purple-subtler: #dfd8fd;
+}
+
+.dark .mt-editor-shell {
+  --mt-accent-bold-blue: #85b8ff;
+  --mt-accent-bold-teal: #9dd9ee;
+  --mt-accent-bold-green: #7ee2b8;
+  --mt-accent-bold-orange: #fec195;
+  --mt-accent-bold-red: #fd9891;
+  --mt-accent-bold-purple: #b8acf6;
+
+  --mt-accent-gray: #738496;
+  --mt-accent-blue: #388bff;
+  --mt-accent-teal: #42b2d7;
+  --mt-accent-green: #2abb7f;
+  --mt-accent-orange: #e07a38;
+  --mt-accent-red: #e2483d;
+  --mt-accent-purple: #8f7ee7;
+
+  --mt-accent-blue-subtler: #09326c;
+  --mt-accent-teal-subtler: #164555;
+  --mt-accent-green-subtler: #164b35;
+  --mt-accent-yellow-subtler: #533f04;
+  --mt-accent-red-subtler: #5d1f1a;
+  --mt-accent-purple-subtler: #352c63;
+}
+
+.mt-editor-shell .ProseMirror {
+  outline: none;
+  min-height: 290px;
+  padding: 1rem 1.25rem 2rem;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--foreground);
+}
+
+.mt-editor-shell .ProseMirror > * + * {
+  margin-top: 0.65rem;
+}
+
+.mt-editor-shell .ProseMirror h1 {
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.mt-editor-shell .ProseMirror h2 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.mt-editor-shell .ProseMirror h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.mt-editor-shell .ProseMirror h4 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.mt-editor-shell .ProseMirror ul {
+  list-style: disc;
+  padding-left: 1.5rem;
+}
+
+.mt-editor-shell .ProseMirror ol {
+  list-style: decimal;
+  padding-left: 1.5rem;
+}
+
+.mt-editor-shell .ProseMirror blockquote {
+  position: relative;
+  padding-left: 0.95rem;
+  color: var(--muted-foreground);
+}
+
+.mt-editor-shell .ProseMirror blockquote::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 3px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--foreground) 20%, transparent);
+}
+
+.mt-editor-shell .ProseMirror pre {
+  border-radius: 0.5rem;
+  border: 1px solid var(--border);
+  background: var(--muted);
+  padding: 0.75rem 1rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.8rem;
+  overflow-x: auto;
+}
+
+.mt-editor-shell .ProseMirror code {
+  border-radius: 0.25rem;
+  background: var(--muted);
+  padding: 0.1rem 0.3rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.85em;
+}
+
+.mt-editor-shell .ProseMirror pre code {
+  background: transparent;
+  padding: 0;
+}
+
+.mt-editor-shell .ProseMirror hr {
+  margin: 0.9rem 0;
+  border: none;
+  border-top: 1px solid var(--border);
+}
+
+.mt-editor-shell .ProseMirror a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.mt-editor-shell .ProseMirror .is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: var(--muted-foreground);
+  pointer-events: none;
+  height: 0;
+}

@@ -1,0 +1,39 @@
+/* Scoped Bencho tokens & Particles styles (prefixed with bencho-particles- to avoid collisions) */
+.bencho-particles-root {
+  --bencho-particles-bg: #ffffff;
+  --bencho-particles-card: #f7f7f6;
+  --bencho-particles-ink: #17181a;
+  --bencho-particles-ink-3: #5c5b56;
+  --bencho-particles-fill-on: #17181a;
+  --bencho-particles-edge: rgba(23, 24, 26, 0.1);
+  background-color: var(--bencho-particles-bg);
+  color: var(--bencho-particles-ink);
+  border-color: var(--bencho-particles-edge);
+}
+
+.dark .bencho-particles-root,
+[data-theme="dark"] .bencho-particles-root {
+  --bencho-particles-bg: #0a0a0a;
+  --bencho-particles-card: #121212;
+  --bencho-particles-ink: #ffffff;
+  --bencho-particles-ink-3: #9a9a9a;
+  --bencho-particles-fill-on: #ffffff;
+  --bencho-particles-edge: rgba(255, 255, 255, 0.12);
+}
+
+.bencho-particles-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+}
+
+.bencho-particles-canvas {
+  display: block;
+  width: min(100%, 480px);
+  height: auto;
+  aspect-ratio: 480 / 400;
+  color: var(--bencho-particles-fill-on, var(--bencho-particles-ink));
+  cursor: pointer;
+  touch-action: none;
+}

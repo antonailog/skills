@@ -1,0 +1,30 @@
+.mapcn-core-markers-root .maplibregl-popup-content {
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+}
+
+.mapcn-core-markers-root .maplibregl-popup-tip {
+  display: none !important;
+}
+
+.mapcn-core-markers-root .maplibregl-ctrl-attrib {
+  background: var(--background) !important;
+  color: var(--muted-foreground) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05) !important;
+}
+
+.mapcn-core-markers-root .maplibregl-ctrl-attrib a {
+  color: var(--muted-foreground) !important;
+}
+
+.mapcn-core-markers-root .maplibregl-ctrl-attrib a:hover {
+  color: var(--foreground) !important;
+}
+
+.dark .mapcn-core-markers-root .maplibregl-ctrl-attrib-button {
+  filter: invert(1);
+}

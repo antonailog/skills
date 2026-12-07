@@ -1,0 +1,655 @@
+/* brio-unread-changelog scoped styles (ported from Brio UI Changelog, MIT) */
+.brio-unread-changelog-root {
+  --_ink: var(--brio-unread-changelog-ink, #17140f);
+  --_radius-sm: var(--brio-unread-changelog-radius-sm, 8px);
+  --_pill: var(--brio-unread-changelog-radius-pill, 999px);
+  --_accent: var(--brio-unread-changelog-accent, #d4452b);
+  --_mono: var(--brio-unread-changelog-mono, ui-monospace, Menlo, monospace);
+  --_line: color-mix(in oklab, var(--_ink) 13%, transparent);
+  --_muted: color-mix(in oklab, var(--_ink) 62%, transparent);
+  --_ok: var(--brio-unread-changelog-ok, #2f7d4f);
+  --_info: var(--brio-unread-changelog-info, #3f7fbf);
+  --_surface: var(--brio-unread-changelog-surface, #fbf8f1);
+  --_rail: 112px;
+  --_gap: 26px;
+  color: var(--_ink);
+  -webkit-tap-highlight-color: transparent;
+  container-type: inline-size;
+  min-width: 0;
+}
+
+.dark .brio-unread-changelog-root {
+  --_ink: var(--brio-unread-changelog-ink, #f4efe6);
+  --_accent: var(--brio-unread-changelog-accent, #eb5e44);
+  --_ok: var(--brio-unread-changelog-ok, #4db378);
+  --_info: var(--brio-unread-changelog-info, #6ca6e0);
+  --_surface: var(--brio-unread-changelog-surface, #161513);
+}
+
+.brio-unread-changelog-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.brio-unread-changelog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 32px;
+}
+
+.brio-unread-changelog-status {
+  position: relative;
+  display: flex;
+  min-height: 22px;
+  overflow: hidden;
+  flex: 1 1 0;
+  min-width: min(40%, 160px);
+}
+
+.brio-unread-changelog-status-line {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: 100%;
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 22px;
+}
+
+.brio-unread-changelog-status-line .brio-unread-changelog-ok {
+  flex: none;
+  margin-top: 3px;
+  color: var(--_ok);
+}
+
+.brio-unread-changelog-status-text {
+  display: inline-flex;
+  align-items: flex-start;
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.brio-unread-changelog-status-text .brio-unread-changelog-roll {
+  flex: none;
+  margin-top: calc((22px - 1.2em) / 2);
+}
+
+.brio-unread-changelog-pulse {
+  flex: none;
+  margin-top: 7px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--_accent);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--_accent) 20%, transparent);
+}
+
+.brio-unread-changelog-root .brio-unread-changelog-markall {
+  flex: 0 1 auto;
+  min-width: 30px;
+  max-width: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px;
+  margin: 0;
+  border: 0;
+  border-radius: var(--_radius-sm);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12.5px;
+  color: var(--_muted);
+  background: none;
+  transition: color 150ms ease, background-color 150ms ease;
+}
+
+.brio-unread-changelog-markall .brio-unread-changelog-icon {
+  flex: none;
+}
+
+.brio-unread-changelog-markall-label {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.brio-unread-changelog-root .brio-unread-changelog-markall:hover {
+  color: var(--_ink);
+  background: color-mix(in oklab, var(--_ink) 6%, transparent);
+}
+
+.brio-unread-changelog-markall:focus-visible,
+.brio-unread-changelog-chip:focus-visible,
+.brio-unread-changelog-version:focus-visible {
+  outline: 2px solid var(--_accent);
+  outline-offset: 2px;
+}
+
+.brio-unread-changelog-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 14px 0 22px;
+}
+
+.brio-unread-changelog-root .brio-unread-changelog-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  margin: 0;
+  min-width: 0;
+  max-width: 100%;
+  border: 0;
+  border-radius: var(--_pill);
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12.5px;
+  color: var(--_muted);
+  text-transform: capitalize;
+  transition: color 150ms ease;
+}
+
+.brio-unread-changelog-root .brio-unread-changelog-chip[aria-pressed="true"],
+.brio-unread-changelog-root .brio-unread-changelog-chip:hover {
+  color: var(--_ink);
+}
+
+.brio-unread-changelog-chip-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: color-mix(in oklab, var(--_ink) 7%, transparent);
+}
+
+.brio-unread-changelog-chip-label,
+.brio-unread-changelog-chip-n,
+.brio-unread-changelog-chip-icon {
+  position: relative;
+}
+
+.brio-unread-changelog-chip-label {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.brio-unread-changelog-chip-icon {
+  flex: none;
+  opacity: 0.85;
+}
+
+.brio-unread-changelog-chip-n {
+  flex: none;
+  font-family: var(--_mono);
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+.brio-unread-changelog-root .brio-unread-changelog-chip-more {
+  text-transform: none;
+}
+
+.brio-unread-changelog-chip-more .brio-unread-changelog-chip-icon {
+  transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.brio-unread-changelog-chip-more[aria-expanded="true"] .brio-unread-changelog-chip-icon {
+  transform: rotate(180deg);
+}
+
+.brio-unread-changelog-root .brio-unread-changelog-list {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.brio-unread-changelog-list::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  bottom: 0;
+  inset-inline-start: calc(var(--_rail) - 1px);
+  width: 1px;
+  background: color-mix(in oklab, var(--_ink) 16%, transparent);
+}
+
+.brio-unread-changelog-mark::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: -3px;
+  top: 24px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  box-sizing: border-box;
+  background: var(--_surface);
+  border: 1.5px solid color-mix(in oklab, var(--_ink) 40%, transparent);
+  transition:
+    transform 200ms cubic-bezier(0.23, 1, 0.32, 1),
+    background-color 200ms ease,
+    border-color 200ms ease;
+}
+
+.brio-unread-changelog-rel:hover .brio-unread-changelog-mark::after {
+  transform: scale(1.3);
+}
+
+.brio-unread-changelog-root[data-rail="line"] .brio-unread-changelog-dot {
+  inset-inline-start: calc(-1 * var(--_gap) - 4.5px);
+  top: calc(0.675em - 4px);
+  margin-top: 0;
+}
+
+.brio-unread-changelog-root[data-rail="tape"] .brio-unread-changelog-list::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  bottom: 0;
+  inset-inline-start: calc(var(--_rail) - 1px);
+  width: 7px;
+  background: repeating-linear-gradient(to bottom, var(--_line) 0 1px, transparent 1px 9px);
+  border-inline-start: 1px solid color-mix(in oklab, var(--_ink) 24%, transparent);
+}
+
+.brio-unread-changelog-root .brio-unread-changelog-rel {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--_rail) minmax(0, 1fr);
+  overflow: hidden;
+  margin: 0;
+}
+
+.brio-unread-changelog-mark {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  min-width: 0;
+  padding: 18px 0 0;
+  padding-inline-end: 18px;
+}
+
+.brio-unread-changelog-root[data-rail="tape"] .brio-unread-changelog-mark::after {
+  inset-inline-end: -14px;
+  top: 27px;
+  width: 14px;
+  height: 1.5px;
+  border: 0;
+  border-radius: 0;
+  transform: none;
+  background: color-mix(in oklab, var(--_ink) 55%, transparent);
+  transition: width 200ms ease, background-color 200ms ease;
+}
+
+.brio-unread-changelog-root[data-rail="tape"]
+  .brio-unread-changelog-rel[data-unread]
+  .brio-unread-changelog-mark::after {
+  background: var(--_accent);
+}
+
+.brio-unread-changelog-root[data-rail="tape"]
+  .brio-unread-changelog-rel:hover
+  .brio-unread-changelog-mark::after {
+  width: 20px;
+}
+
+.brio-unread-changelog-root .brio-unread-changelog-version {
+  box-sizing: border-box;
+  max-width: calc(100% + 10px);
+  margin-inline-end: -10px;
+  padding-inline-end: 10px;
+  padding-block: 4px;
+  margin-block: -4px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font: 600 13px/1.3 var(--_mono);
+  color: var(--_ink);
+  text-decoration: none;
+}
+
+.brio-unread-changelog-fresh {
+  max-width: 100%;
+  margin-top: 4px;
+  padding: 1px 6px;
+  border: 1px solid color-mix(in oklab, var(--_accent) 45%, transparent);
+  border-radius: var(--_pill);
+  font: 500 9.5px/1.4 var(--_mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--_accent);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.brio-unread-changelog-mark time {
+  max-width: 100%;
+  font: 400 11px/1.3 var(--_mono);
+  color: var(--_muted);
+  white-space: nowrap;
+}
+
+.brio-unread-changelog-entry {
+  padding: 16px 0 26px;
+  padding-inline-start: var(--_gap);
+  min-width: 0;
+}
+
+.brio-unread-changelog-root .brio-unread-changelog-title {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  max-width: 70ch;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.brio-unread-changelog-title-text {
+  min-width: 0;
+}
+
+.brio-unread-changelog-dot {
+  position: absolute;
+  inset-inline-start: -17px;
+  top: 50%;
+  margin-top: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--_accent);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--_accent) 18%, transparent);
+}
+
+.brio-unread-changelog-root .brio-unread-changelog-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 8px 0 0;
+}
+
+.brio-unread-changelog-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 2px 7px;
+  border-radius: calc(var(--_radius-sm) * 0.625);
+  font: 500 10.5px/1.5 var(--_mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: color-mix(in oklab, var(--_ink) 6%, transparent);
+  color: color-mix(in oklab, var(--_ink) 70%, transparent);
+}
+
+.brio-unread-changelog-tag .brio-unread-changelog-icon {
+  flex: none;
+}
+
+.brio-unread-changelog-tag-text {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.brio-unread-changelog-tag[data-tone="new"] {
+  background: color-mix(in oklab, var(--_accent) 14%, transparent);
+  color: var(--_accent);
+}
+
+.brio-unread-changelog-tag[data-tone="improved"] {
+  background: color-mix(in oklab, var(--_info) 14%, transparent);
+  color: color-mix(in oklab, var(--_info) 85%, var(--_ink));
+}
+
+.brio-unread-changelog-tag[data-tone="fixed"] {
+  background: color-mix(in oklab, var(--_ok) 15%, transparent);
+  color: color-mix(in oklab, var(--_ok) 85%, var(--_ink));
+}
+
+.brio-unread-changelog-body {
+  margin-top: 10px;
+  min-width: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: color-mix(in oklab, var(--_ink) 78%, transparent);
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+.brio-unread-changelog-body pre {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-wrap: normal;
+}
+
+.brio-unread-changelog-body img,
+.brio-unread-changelog-body video,
+.brio-unread-changelog-body table {
+  max-width: 100%;
+}
+
+.brio-unread-changelog-body > :first-child {
+  margin-top: 0;
+}
+
+.brio-unread-changelog-body > :last-child {
+  margin-bottom: 0;
+}
+
+.brio-unread-changelog-body ul {
+  padding-inline-start: 18px;
+}
+
+.brio-unread-changelog-root .brio-unread-changelog-divider {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+}
+
+.brio-unread-changelog-divider > span {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0 10px;
+  padding-inline-start: calc(var(--_rail) + var(--_gap));
+  font: 500 10.5px/1 var(--_mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--_accent);
+}
+
+.brio-unread-changelog-root .brio-unread-changelog-divider-text {
+  display: block;
+  min-width: 0;
+  padding: 0;
+  line-height: 1.35;
+  margin-block: -0.175em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.brio-unread-changelog-divider > span::after {
+  content: "";
+  flex: 1 0 24px;
+  height: 1px;
+  background: color-mix(in oklab, var(--_accent) 45%, transparent);
+}
+
+.brio-unread-changelog-roll {
+  display: inline-flex;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.brio-unread-changelog-roll-col {
+  display: inline-block;
+  height: 1.2em;
+  overflow: hidden;
+}
+
+.brio-unread-changelog-roll-strip {
+  display: flex;
+  flex-direction: column;
+}
+
+.brio-unread-changelog-roll-strip > span {
+  height: 1.2em;
+}
+
+.brio-unread-changelog-empty {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 0;
+  font-size: 14px;
+  color: var(--_muted);
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+.brio-unread-changelog-empty .brio-unread-changelog-icon {
+  flex: none;
+}
+
+@media (max-width: 560px) {
+  .brio-unread-changelog-list {
+    --_rail: 78px;
+    --_gap: 20px;
+  }
+  .brio-unread-changelog-mark time {
+    white-space: normal;
+    text-align: end;
+  }
+  .brio-unread-changelog-root .brio-unread-changelog-markall {
+    width: 30px;
+    padding: 0;
+    justify-content: center;
+  }
+  .brio-unread-changelog-markall-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+@container (max-width: 440px) {
+  .brio-unread-changelog-list {
+    --_rail: 78px;
+    --_gap: 20px;
+  }
+  .brio-unread-changelog-mark time {
+    white-space: normal;
+    text-align: end;
+  }
+  .brio-unread-changelog-root .brio-unread-changelog-markall {
+    width: 30px;
+    padding: 0;
+    justify-content: center;
+  }
+  .brio-unread-changelog-markall-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+@container (max-width: 400px) {
+  .brio-unread-changelog-list {
+    --_rail: 5px;
+    --_gap: 14px;
+  }
+  .brio-unread-changelog-root .brio-unread-changelog-rel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .brio-unread-changelog-mark {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: flex-start;
+    gap: 10px;
+    padding: 16px 0 0;
+    padding-inline-start: var(--_gap);
+  }
+  .brio-unread-changelog-root .brio-unread-changelog-version {
+    max-width: 60%;
+    margin-inline-end: 0;
+    padding-inline-end: 0;
+  }
+  .brio-unread-changelog-mark time {
+    white-space: nowrap;
+    text-align: left;
+  }
+  .brio-unread-changelog-mark::after {
+    inset-inline-end: auto;
+    inset-inline-start: 1px;
+    top: 21px;
+  }
+  .brio-unread-changelog-root[data-rail="tape"] .brio-unread-changelog-mark::after {
+    inset-inline-end: auto;
+    inset-inline-start: 4px;
+    top: 24px;
+  }
+  .brio-unread-changelog-entry {
+    padding-top: 6px;
+  }
+  .brio-unread-changelog-root[data-rail="line"] .brio-unread-changelog-dot {
+    display: none;
+  }
+  .brio-unread-changelog-filters {
+    max-height: 116px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+}
+
+@media (pointer: coarse) {
+  .brio-unread-changelog-root :is(.brio-unread-changelog-chip, .brio-unread-changelog-markall) {
+    min-height: 44px;
+  }
+  .brio-unread-changelog-root .brio-unread-changelog-markall {
+    min-width: 44px;
+  }
+  .brio-unread-changelog-root .brio-unread-changelog-version {
+    padding-block: 13px;
+    margin-block: -13px;
+    min-inline-size: 44px;
+  }
+}

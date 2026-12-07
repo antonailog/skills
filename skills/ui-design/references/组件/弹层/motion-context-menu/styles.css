@@ -1,0 +1,31 @@
+/* 自建仿制：motion-context-menu 专属画布点阵与暗色菜单样式（带唯一 id 前缀避免冲突） */
+
+.motion-context-menu-canvas {
+  background-color: #0b0f10;
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.motion-context-menu-dots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.16) 1px, transparent 1px);
+  background-size: 18px 18px;
+  background-position: center center;
+  mask-image: radial-gradient(ellipse 68% 68% at 50% 50%, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.38) 55%, transparent 92%);
+  -webkit-mask-image: radial-gradient(ellipse 68% 68% at 50% 50%, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.38) 55%, transparent 92%);
+}
+
+.motion-context-menu-panel {
+  background: linear-gradient(180deg, rgba(22, 24, 33, 0.97) 0%, rgba(16, 18, 25, 0.98) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow:
+    0 22px 48px -10px rgba(0, 0, 0, 0.78),
+    0 8px 20px -4px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}

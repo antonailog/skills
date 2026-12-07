@@ -1,0 +1,77 @@
+@layer properties, theme, base, components, utilities;
+/* The small square action that sits inside another element: a field's clear and open buttons, a chip's remove, a
+   toast's close, a carousel's previous and next. One recipe so every one of them answers alike: quiet ink at rest,
+   the hover plate at once, the press at once, both let go over --pui-motion-out. Its corner is the chip radius: under
+   the nested-corner rule (.nest-corner) a part whose own corner is the chip never changes inside a rounded frame. */
+@layer components {
+  .root {
+    position: relative;
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    inline-size: var(--_size);
+    block-size: var(--_size);
+    border-radius: var(--pui-radius-chip);
+    color: var(--pui-ink-3);
+    /* opacity and translate stay in the list so a .reveal action keeps its own arrival whichever rule wins */
+    transition:
+      background-color var(--pui-motion-out) var(--pui-ease-default),
+      color var(--pui-motion-out) var(--pui-ease-default),
+      transform var(--pui-motion-out) var(--pui-ease-default),
+      opacity var(--pui-motion-out) var(--pui-ease-default),
+      translate var(--pui-motion-out) var(--pui-ease-default);
+  }
+  .root:hover:not(:disabled),
+  .root[data-pressed] {
+    background-color: var(--pui-hover);
+    color: var(--pui-ink);
+  }
+  .root:hover {
+    transition-duration: 0ms;
+  }
+  .root:active:not(:disabled) {
+    transform: scale(var(--pui-press-scale));
+    transition-duration: 0ms;
+  }
+  .root:disabled {
+    cursor: default;
+    opacity: 0.4;
+  }
+  .root[data-tone="ink-2"] {
+    color: var(--pui-ink-2);
+  }
+  .root[data-tone="inherit"] {
+    color: inherit;
+  }
+  .root[data-tone="inherit"]:hover:not(:disabled) {
+    color: inherit;
+  }
+  /* on an inverted (ink) surface: inverse ink, a faint inverse plate */
+  .root[data-tone="inverse"] {
+    color: color-mix(in oklab, var(--pui-ink-inverse) 72%, transparent);
+  }
+  .root[data-tone="inverse"]:hover:not(:disabled),
+  .root[data-tone="inverse"][data-pressed] {
+    background-color: color-mix(in oklab, var(--pui-ink-inverse) 12%, transparent);
+    color: var(--pui-ink-inverse);
+  }
+
+  .xs {
+    --_size: 1.25rem;
+  }
+  /* a 20px action still takes a 24px hit (WCAG 2.5.8): the bleed is outside the drawn square */
+  .xs::after {
+    position: absolute;
+    inset: calc((var(--pui-hit-min) - 1.25rem) / -2);
+    content: "";
+  }
+  .sm {
+    --_size: 1.5rem;
+  }
+  .md {
+    --_size: 1.75rem;
+  }
+  .lg {
+    --_size: 2rem;
+  }
+}

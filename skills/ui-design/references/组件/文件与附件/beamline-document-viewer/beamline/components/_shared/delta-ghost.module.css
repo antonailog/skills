@@ -1,0 +1,72 @@
+@layer properties, theme, base, components, utilities;
+@layer components {
+  /* The ghost spans the two real values. A loss sits under the fill in a pale wash of its colour, holds for a flash and
+     drains toward the new end; a gain sits over the fill, lit, and cools. Reduced motion: shown still, then gone. */
+  .ghost {
+    --g-color: var(--pui-ink-3);
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(var(--g-lo) * 100%);
+    width: calc((var(--g-hi) - var(--g-lo)) * 100%);
+    pointer-events: none;
+  }
+  .ghost[data-kind="loss"] {
+    z-index: 0;
+    background: color-mix(in oklab, var(--g-color) 42%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--g-color) 55%, transparent);
+    animation: beamline-dv-drain calc(var(--pui-duration-flash) * 2.4) var(--pui-ease-standard) both;
+  }
+  .ghost[data-kind="gain"] {
+    z-index: 2;
+    /* a lift of the fill's own light, not a white flash */
+    /* organism-allow-start: literal-colour -- a lift of the fill's own light (white at low alpha over any tone), not a theme colour */
+    background: light-dark(rgb(255 255 255 / 0.4), rgb(255 255 255 / 0.26));
+    box-shadow: inset 0 0 0 1px light-dark(rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.3));
+    /* organism-allow-end */
+    animation: beamline-dv-cool calc(var(--pui-duration-flash) * 2.2) var(--pui-ease-exit) both;
+  }
+  /* reduced motion: the same moment, without movement */
+  .ghost[data-reduced] {
+    /* organism-allow: literal-motion -- reduced motion collapses duration tokens to 1ms; this still-frame must stay readable for its moment */
+    animation: beamline-dv-hold 1.1s steps(1, end) both;
+  }
+  /* the loss drains toward where the bar now ends (the start side of the ghost) */
+  @keyframes beamline-dv-drain {
+    0%,
+    46% {
+      clip-path: inset(0 0 0 0);
+    }
+    100% {
+      clip-path: inset(0 100% 0 0);
+    }
+  }
+  .ghost[data-kind="loss"]:dir(rtl) {
+    animation-name: beamline-dv-beamline-dv-drain-rtl;
+  }
+  @keyframes beamline-dv-drain-rtl {
+    0%,
+    46% {
+      clip-path: inset(0 0 0 0);
+    }
+    100% {
+      clip-path: inset(0 0 0 100%);
+    }
+  }
+  @keyframes beamline-dv-cool {
+    0%,
+    25% {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes beamline-dv-hold {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+}

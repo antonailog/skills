@@ -1,0 +1,556 @@
+/* Scoped styles for caliper-calendar-app */
+.caliper-calendar-app-root {
+  --caliper-brand: #2563eb;
+  --caliper-brand-fg: #ffffff;
+  --caliper-surface: color-mix(in oklab, var(--muted) 45%, var(--background));
+  --caliper-sunken: var(--muted);
+  --caliper-border-strong: color-mix(in oklab, var(--foreground) 24%, transparent);
+  --caliper-chart-1: #2563eb;
+  --caliper-chart-2: #7c3aed;
+  --caliper-chart-3: #059669;
+  --caliper-chart-4: #d97706;
+  --caliper-chart-5: #e11d48;
+  --caliper-chart-6: #0891b2;
+  --caliper-radius-surface: 10px;
+  --caliper-radius-control: 8px;
+  --caliper-radius-touch: 9px;
+  --caliper-control-height: 32px;
+  --caliper-duration-fast: 140ms;
+  --caliper-duration-travel: 240ms;
+  --caliper-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --caliper-ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+  --caliper-ease-showcase: cubic-bezier(0.22, 1, 0.36, 1);
+  --caliper-shadow-plate: 0 1px 2px rgb(0 0 0 / 0.12), 0 0 0 1px rgb(0 0 0 / 0.04);
+  --caliper-shadow-overlay: 0 10px 28px rgb(0 0 0 / 0.18);
+}
+
+.dark .caliper-calendar-app-root {
+  --caliper-brand: #60a5fa;
+  --caliper-brand-fg: #0b1120;
+  --caliper-chart-1: #60a5fa;
+  --caliper-chart-2: #a78bfa;
+  --caliper-chart-3: #34d399;
+  --caliper-chart-4: #fbbf24;
+  --caliper-chart-5: #fb7185;
+  --caliper-chart-6: #22d3ee;
+  --caliper-shadow-plate: 0 1px 3px rgb(0 0 0 / 0.45);
+}
+
+@keyframes caliper-calendar-app-digit-in {
+  from { transform: translateY(-70%); opacity: 0.4; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes caliper-calendar-app-digit-down {
+  from { transform: translateY(70%); opacity: 0.4; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes caliper-calendar-app-cal-next {
+  from { opacity: 0.35; transform: translateX(10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes caliper-calendar-app-cal-prev {
+  from { opacity: 0.35; transform: translateX(-10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes caliper-calendar-app-plate-stretch {
+  0% { transform: scaleX(1); }
+  45% { transform: scaleX(1.06); }
+  100% { transform: scaleX(1); }
+}
+
+.caliper-calendar-app-root [data-slot="number-digit"][data-direction="up"] {
+  animation: caliper-calendar-app-digit-in var(--caliper-duration-travel) var(--caliper-ease-showcase);
+}
+.caliper-calendar-app-root [data-slot="number-digit"][data-direction="down"] {
+  animation: caliper-calendar-app-digit-down var(--caliper-duration-travel) var(--caliper-ease-showcase);
+}
+
+.caliper-calendar-app-root [data-slot="segmented"] {
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+  overflow-x: auto;
+  border-radius: var(--caliper-radius-touch);
+  background: var(--caliper-sunken);
+  padding: 3px;
+  scrollbar-width: none;
+}
+.caliper-calendar-app-root [data-slot="segmented-indicator"] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+  transition: transform 280ms var(--caliper-ease-settle), width 280ms var(--caliper-ease-settle);
+}
+.caliper-calendar-app-root [data-slot="segmented-plate"] {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: calc(var(--caliper-radius-touch) - 3px);
+  background: var(--background);
+  box-shadow: var(--caliper-shadow-plate);
+}
+.caliper-calendar-app-root [data-slot="segmented-plate"][data-moved="true"] {
+  animation: caliper-calendar-app-plate-stretch 280ms var(--caliper-ease-out);
+}
+
+/* Mini calendar */
+.caliper-calendar-app-root [data-slot="calendar-grid"][data-motion="next"] {
+  animation: caliper-calendar-app-cal-next var(--caliper-duration-travel) var(--caliper-ease-showcase);
+}
+.caliper-calendar-app-root [data-slot="calendar-grid"][data-motion="prev"] {
+  animation: caliper-calendar-app-cal-prev var(--caliper-duration-travel) var(--caliper-ease-showcase);
+}
+.caliper-calendar-app-root [data-slot="calendar-selection"] {
+  position: absolute;
+  z-index: 1;
+  border-radius: var(--caliper-radius-control);
+  background: var(--primary);
+  pointer-events: none;
+  transition: transform var(--caliper-duration-travel) var(--caliper-ease-showcase),
+    width var(--caliper-duration-travel) var(--caliper-ease-showcase),
+    height var(--caliper-duration-travel) var(--caliper-ease-showcase);
+}
+.caliper-calendar-app-root [data-slot="calendar-day"] {
+  font-size: 0.75rem;
+  color: var(--foreground);
+  transition: color var(--caliper-duration-fast) var(--caliper-ease-out);
+}
+.caliper-calendar-app-root [data-slot="calendar-day"][data-outside="true"] {
+  color: var(--muted-foreground);
+  opacity: 0.6;
+}
+.caliper-calendar-app-root [data-slot="calendar-day"][aria-current="date"] {
+  font-weight: 600;
+}
+.caliper-calendar-app-root [data-slot="calendar-day"][aria-current="date"]::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: var(--caliper-brand);
+}
+.caliper-calendar-app-root [data-slot="calendar-day"][data-mark]::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  width: 10px;
+  height: 2px;
+  margin-left: -5px;
+  border-radius: 1px;
+  background: var(--caliper-border-strong);
+}
+.caliper-calendar-app-root [data-slot="calendar-day"][data-selected="true"] {
+  color: var(--primary-foreground);
+  opacity: 1;
+}
+.caliper-calendar-app-root [data-slot="calendar-day"][data-selected="true"]::before,
+.caliper-calendar-app-root [data-slot="calendar-day"][data-selected="true"]::after {
+  background: var(--primary-foreground);
+}
+
+/* Main calendar app layout */
+.caliper-calendar-app-root [data-slot="cal-toolbar"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.caliper-calendar-app-root [data-slot="cal-body"] {
+  display: grid;
+  gap: 16px;
+  min-height: 0;
+  flex: 1;
+}
+.caliper-calendar-app-root [data-slot="cal-side"] {
+  display: none;
+}
+@container (min-width: 880px) {
+  .caliper-calendar-app-root [data-slot="cal-body"] {
+    grid-template-columns: 248px minmax(0, 1fr);
+  }
+  .caliper-calendar-app-root [data-slot="cal-side"] {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+  .caliper-calendar-app-root [data-slot="cal-filter-button"] {
+    display: none;
+  }
+}
+
+.caliper-calendar-app-root [data-slot="cal-sources"] {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.caliper-calendar-app-root [data-slot="cal-sources"] legend {
+  margin-bottom: 4px;
+  padding: 0;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted-foreground);
+}
+.caliper-calendar-app-root [data-slot="cal-sources"] label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.caliper-calendar-app-root [data-slot="cal-swatch"] {
+  display: inline-block;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--tone, var(--caliper-chart-1));
+}
+
+.caliper-calendar-app-root [data-slot="cal-frame"] {
+  --cal-gutter: 52px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  border-radius: var(--caliper-radius-surface);
+  box-shadow: inset 0 0 0 1px var(--border);
+  overflow: hidden;
+}
+.caliper-calendar-app-root [data-slot="cal-head"],
+.caliper-calendar-app-root [data-slot="cal-allday"] {
+  display: grid;
+  flex: none;
+  grid-template-columns: var(--cal-gutter) repeat(var(--cal-days), minmax(0, 1fr));
+  border-bottom: 1px solid var(--border);
+}
+.caliper-calendar-app-root [data-slot="cal-head"] button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 4px;
+  font-size: 11px;
+  color: var(--muted-foreground);
+  border-radius: 0;
+}
+.caliper-calendar-app-root [data-slot="cal-head"] button:hover {
+  background: var(--muted);
+}
+.caliper-calendar-app-root [data-slot="cal-head"] b {
+  display: grid;
+  place-items: center;
+  min-width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--foreground);
+  font-variant-numeric: tabular-nums;
+}
+.caliper-calendar-app-root [data-slot="cal-head"] button[data-today] b {
+  background: var(--caliper-brand);
+  color: var(--caliper-brand-fg);
+}
+.caliper-calendar-app-root [data-slot="cal-allday"] > span {
+  align-self: center;
+  padding-right: 6px;
+  font-size: 11px;
+  text-align: right;
+  color: var(--muted-foreground);
+}
+.caliper-calendar-app-root [data-slot="cal-allday"] > div {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  min-height: 28px;
+  padding: 3px 2px;
+  border-left: 1px solid var(--border);
+}
+.caliper-calendar-app-root [data-slot="cal-chip"] {
+  display: block;
+  overflow: hidden;
+  padding: 2px 6px;
+  border-radius: 6px;
+  text-align: left;
+  font-size: 11px;
+  line-height: 15px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--tone) 18%, var(--background));
+  box-shadow: inset 2px 0 0 var(--tone);
+}
+.caliper-calendar-app-root [data-slot="cal-chip"][data-timed] {
+  background: transparent;
+  box-shadow: none;
+}
+.caliper-calendar-app-root [data-slot="cal-chip"][data-timed]::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 5px;
+  border-radius: 999px;
+  background: var(--tone);
+  vertical-align: 1px;
+}
+.caliper-calendar-app-root [data-slot="cal-chip"]:hover {
+  filter: brightness(0.96);
+}
+
+.caliper-calendar-app-root [data-slot="cal-grid"] {
+  position: relative;
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  grid-template-columns: var(--cal-gutter) repeat(var(--cal-days), minmax(0, 1fr));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.caliper-calendar-app-root [data-slot="cal-hours"] {
+  display: grid;
+  grid-template-rows: repeat(24, 48px);
+}
+.caliper-calendar-app-root [data-slot="cal-hours"] span {
+  position: relative;
+  top: -7px;
+  padding-right: 8px;
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  text-align: right;
+  color: var(--muted-foreground);
+}
+.caliper-calendar-app-root [data-slot="cal-grid"] [data-day] {
+  position: relative;
+  height: calc(24 * 48px);
+  border-left: 1px solid var(--border);
+  cursor: cell;
+  touch-action: pan-y;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0 47px,
+    var(--border) 47px 48px
+  );
+}
+.caliper-calendar-app-root [data-slot="cal-event"] {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  align-content: start;
+  gap: 1px;
+  overflow: hidden;
+  padding: 3px 6px 6px;
+  border-radius: 7px;
+  font-size: 11px;
+  line-height: 15px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  background: color-mix(in srgb, var(--tone) 20%, var(--background));
+  box-shadow: inset 3px 0 0 var(--tone), 0 0 0 1px var(--background);
+  transition: box-shadow var(--caliper-duration-fast) var(--caliper-ease-out);
+}
+.caliper-calendar-app-root [data-slot="cal-event"] b {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.caliper-calendar-app-root [data-slot="cal-event"] span {
+  overflow: hidden;
+  font-size: 11px;
+  color: color-mix(in srgb, var(--foreground) 72%, transparent);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.caliper-calendar-app-root [data-slot="cal-event"][data-short] {
+  grid-auto-flow: column;
+  justify-content: start;
+  gap: 6px;
+}
+.caliper-calendar-app-root [data-slot="cal-event"]:hover {
+  box-shadow: inset 3px 0 0 var(--tone), 0 0 0 1px var(--background),
+    0 2px 8px color-mix(in srgb, var(--foreground) 14%, transparent);
+}
+.caliper-calendar-app-root [data-slot="cal-event"][data-dragging] {
+  z-index: 4;
+  cursor: grabbing;
+  box-shadow: inset 3px 0 0 var(--tone), var(--caliper-shadow-overlay);
+  opacity: 0.94;
+}
+.caliper-calendar-app-root [data-slot="cal-event"][data-ghost] {
+  z-index: 2;
+  background: color-mix(in srgb, var(--caliper-brand) 14%, transparent);
+  box-shadow: inset 0 0 0 1.5px var(--caliper-brand);
+  cursor: ns-resize;
+}
+.caliper-calendar-app-root [data-slot="cal-grip"] {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 7px;
+  cursor: ns-resize;
+}
+.caliper-calendar-app-root [data-slot="cal-now"] {
+  position: absolute;
+  inset-inline: 0;
+  z-index: 2;
+  height: 2px;
+  background: var(--caliper-brand);
+  pointer-events: none;
+}
+.caliper-calendar-app-root [data-slot="cal-now"]::before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: -4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--caliper-brand);
+}
+
+/* Month view */
+.caliper-calendar-app-root [data-slot="cal-month"] {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--caliper-radius-surface);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+.caliper-calendar-app-root [data-slot="cal-month-head"],
+.caliper-calendar-app-root [data-slot="cal-month-row"] {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.caliper-calendar-app-root [data-slot="cal-month-head"] span {
+  padding: 6px 8px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted-foreground);
+  border-bottom: 1px solid var(--border);
+}
+.caliper-calendar-app-root [data-slot="cal-month-row"] {
+  flex: 1;
+  min-height: 0;
+}
+.caliper-calendar-app-root [data-slot="cal-month-row"] > div {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1px;
+  min-width: 0;
+  padding: 2px 4px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+}
+.caliper-calendar-app-root [data-slot="cal-month-row"] > div:first-child {
+  border-left: 0;
+}
+.caliper-calendar-app-root [data-slot="cal-month-row"]:last-child > div {
+  border-bottom: 0;
+}
+.caliper-calendar-app-root [data-slot="cal-month-row"] > div[data-outside] {
+  background: var(--caliper-surface);
+}
+.caliper-calendar-app-root [data-slot="cal-month-row"] > div[data-outside] [data-slot="cal-month-day"] {
+  color: var(--muted-foreground);
+}
+.caliper-calendar-app-root [data-slot="cal-month-day"] {
+  align-self: flex-start;
+  display: grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.caliper-calendar-app-root [data-slot="cal-month-row"] [data-slot="cal-chip"] {
+  padding: 1px 5px;
+  font-size: 10.5px;
+  line-height: 14px;
+}
+.caliper-calendar-app-root [data-slot="cal-month-day"]:hover {
+  background: var(--muted);
+}
+.caliper-calendar-app-root [data-slot="cal-month-row"] > div[data-today] [data-slot="cal-month-day"] {
+  background: var(--caliper-brand);
+  color: var(--caliper-brand-fg);
+}
+.caliper-calendar-app-root [data-slot="cal-more"] {
+  align-self: flex-start;
+  padding: 0 4px;
+  font-size: 10.5px;
+  line-height: 14px;
+  color: var(--muted-foreground);
+  border-radius: 4px;
+}
+.caliper-calendar-app-root [data-slot="cal-more"]:hover {
+  color: var(--foreground);
+  text-decoration: underline;
+}
+
+/* Agenda view */
+.caliper-calendar-app-root [data-slot="cal-agenda"] {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  height: 100%;
+  overflow-y: auto;
+  margin: 0;
+  padding: 2px 4px 12px 0;
+  list-style: none;
+}
+.caliper-calendar-app-root [data-slot="cal-agenda"] h3 {
+  margin-bottom: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted-foreground);
+}
+.caliper-calendar-app-root [data-slot="cal-agenda"] ul {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--border);
+}
+.caliper-calendar-app-root [data-slot="cal-agenda"] ul li {
+  border-bottom: 1px solid var(--border);
+}
+.caliper-calendar-app-root [data-slot="cal-agenda"] button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 8px;
+  text-align: left;
+  border-radius: 0;
+}
+.caliper-calendar-app-root [data-slot="cal-agenda"] button > span:first-child {
+  width: 86px;
+  flex: none;
+}
+.caliper-calendar-app-root [data-slot="cal-agenda"] button:hover {
+  background: var(--muted);
+}

@@ -1,0 +1,133 @@
+@layer properties, theme, base, components, utilities;
+@layer components {
+  /* Light that says "working". Aurora: colour pools under and behind the element and drifts. Ring: a band of colour
+   travels around the edge. Both are blurred layers that only translate or rotate (compositor work), fade in and out
+   with `active`, stop entirely when inactive, and hold still off screen. Colours come from --pui-glow-1/2/3; every
+   period is a multiple of --pui-duration-considered, so the scope's animation speed reaches the light too. */
+  .root {
+    --pui-r: var(--pui-radius-card);
+    --pui-i: 1;
+    position: relative;
+    isolation: isolate;
+    border-radius: var(--pui-r);
+  }
+  .root > .field {
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity calc(var(--pui-duration-considered) * 2) var(--pui-ease-standard);
+  }
+  .root[data-active] > .field {
+    opacity: calc(0.9 * var(--pui-i));
+  }
+
+  /* aurora: three soft blobs along the lower edge, each drifting on its own period */
+  .aurora {
+    inset: 30% -6% -34%;
+    filter: blur(22px);
+  }
+  .blob {
+    position: absolute;
+    bottom: 0;
+    width: 46%;
+    height: 70%;
+    border-radius: 50%;
+    will-change: transform;
+  }
+  .blob:nth-child(1) {
+    left: 2%;
+    background: var(--pui-glow-1);
+    animation: beamline-dv-glow-drift-a calc(var(--pui-duration-considered) * 19.5) var(--pui-ease-in-out) infinite alternate;
+  }
+  .blob:nth-child(2) {
+    left: 30%;
+    background: var(--pui-glow-2);
+    animation: beamline-dv-glow-drift-b calc(var(--pui-duration-considered) * 25) var(--pui-ease-in-out) infinite alternate;
+  }
+  .blob:nth-child(3) {
+    right: 2%;
+    background: var(--pui-glow-3);
+    animation: beamline-dv-glow-drift-c calc(var(--pui-duration-considered) * 22) var(--pui-ease-in-out) infinite alternate;
+  }
+
+  /* ring: a conic band (a square as wide as the element's diagonal, set from its size) rotating inside a mask that leaves only a thin frame plus its soft bloom */
+  .ring {
+    inset: -1px;
+    border-radius: calc(var(--pui-r) + 1px);
+    padding: 1.5px;
+    overflow: hidden;
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+  }
+  .bloom {
+    inset: -10px;
+    border-radius: calc(var(--pui-r) + 10px);
+    overflow: hidden;
+    filter: blur(12px);
+  }
+  .band {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: var(--pui-d, 150%);
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    will-change: transform;
+    background: conic-gradient(
+      from 0deg,
+      transparent 0 58%,
+      var(--pui-glow-1) 70%,
+      var(--pui-glow-2) 80%,
+      var(--pui-glow-3) 88%,
+      transparent 96%
+    );
+    animation: beamline-dv-glow-beamline-dv-turn calc(var(--pui-duration-considered) * 10) linear infinite;
+  }
+  .bloom .band {
+    opacity: 0.55;
+  }
+
+  .root:not([data-active]) .blob,
+  .root:not([data-active]) .band {
+    animation-play-state: paused;
+  }
+  .root[data-paused] .blob,
+  .root[data-paused] .band {
+    animation-play-state: paused;
+  }
+  .root[data-reduced] .blob,
+  .root[data-reduced] .band {
+    animation: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .blob,
+    .band {
+      animation: none !important;
+    }
+  }
+}
+@keyframes beamline-dv-glow-drift-a {
+  to {
+    transform: translate(18%, -12%) scale(1.15);
+  }
+}
+@keyframes beamline-dv-glow-drift-b {
+  to {
+    transform: translate(-14%, 8%) scale(0.9);
+  }
+}
+@keyframes beamline-dv-glow-drift-c {
+  to {
+    transform: translate(-20%, -10%) scale(1.1);
+  }
+}
+@keyframes beamline-dv-glow-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}

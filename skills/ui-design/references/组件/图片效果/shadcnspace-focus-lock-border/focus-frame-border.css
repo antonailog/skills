@@ -1,0 +1,17 @@
+/* 来源：https://shadcnspace.com/components/shine-border（https://shadcnspace.com/r/shine-border-06.json），许可证：MIT（shadcnspace/shadcnspace）
+   移植说明：按任务书规范为 keyframes、类名和变量添加 shadcnspace-focus-lock-border- 前缀。 */
+
+@keyframes shadcnspace-focus-lock-border-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.shadcnspace-focus-lock-border-pulse {
+  animation: shadcnspace-focus-lock-border-pulse
+    var(--shadcnspace-focus-lock-border-duration, 2.4s) ease-in-out infinite;
+}

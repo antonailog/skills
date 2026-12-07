@@ -1,0 +1,29 @@
+@keyframes nsui-filter-facet-mesh-fall {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(56px) scale(0.5);
+    opacity: 0;
+  }
+}
+
+.nsui-filter-facet-mesh-line {
+  transition:
+    d 220ms ease-out,
+    opacity 220ms ease-out,
+    stroke-width 220ms ease-out;
+}
+
+.nsui-filter-facet-mesh-mesh {
+  transition:
+    opacity 300ms ease-out,
+    transform 300ms ease-out;
+}
+
+.nsui-filter-facet-mesh-dot {
+  transition:
+    opacity 260ms ease-out,
+    transform 260ms ease-out;
+}

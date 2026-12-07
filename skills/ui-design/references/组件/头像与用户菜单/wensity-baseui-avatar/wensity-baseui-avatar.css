@@ -1,0 +1,73 @@
+/* Wensity Avatar scoped primitive tokens & keyframes (prefixed for isolation) */
+.wensity-baseui-avatar-scope {
+  --primitive-surface-elevated: #ffffff;
+  --primitive-surface-overlay: #ffffff;
+  --primitive-overlay-face: var(--primitive-surface-overlay);
+  --primitive-edge: rgba(10, 10, 10, 0.1);
+  --primitive-radius: 0.75rem;
+  --primitive-radius-popup: var(--primitive-radius);
+  --primitive-shadow-overlay:
+    0 2px 4px -1px rgba(10, 10, 10, 0.06),
+    0 8px 16px -4px rgba(10, 10, 10, 0.08),
+    0 16px 32px -8px rgba(10, 10, 10, 0.14);
+  --primitive-chart-1: #2a78d6;
+  --primitive-chart-2: #1baf7a;
+  --primitive-chart-3: #eda100;
+  --primitive-chart-4: #008300;
+  --primitive-chart-5: #4a3aa7;
+  --primitive-chart-6: #e34948;
+  --primitive-success: #047857;
+  --primitive-warning: #b45309;
+  --primitive-destructive: #dc2626;
+  --primitive-motion-moderate: 160ms;
+  --primitive-ease: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.dark .wensity-baseui-avatar-scope {
+  --primitive-surface-elevated: #0f0f10;
+  --primitive-surface-overlay: #141415;
+  --primitive-overlay-face: color-mix(in srgb, var(--primitive-surface-overlay) 94%, white);
+  --primitive-edge: rgba(255, 255, 255, 0.09);
+  --primitive-shadow-overlay:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.06),
+    0 2px 4px -1px rgba(0, 0, 0, 0.4),
+    0 8px 16px -4px rgba(0, 0, 0, 0.45),
+    0 16px 32px -8px rgba(0, 0, 0, 0.65);
+  --primitive-chart-1: #3987e5;
+  --primitive-chart-2: #199e70;
+  --primitive-chart-3: #c98500;
+  --primitive-chart-4: #008300;
+  --primitive-chart-5: #9085e9;
+  --primitive-chart-6: #e66767;
+  --primitive-success: #34d399;
+  --primitive-warning: #fbbf24;
+  --primitive-destructive: #e11d2e;
+}
+
+.wensity-baseui-avatar-scope [data-surface="overlay"] {
+  border: 1px solid var(--primitive-edge);
+  background-color: var(--primitive-overlay-face);
+  box-shadow: var(--primitive-shadow-overlay);
+}
+
+@keyframes wensity-baseui-avatar-online-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+}
+
+.wensity-baseui-avatar-online-pulse {
+  animation: wensity-baseui-avatar-online-pulse 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wensity-baseui-avatar-online-pulse {
+    animation: none !important;
+  }
+}

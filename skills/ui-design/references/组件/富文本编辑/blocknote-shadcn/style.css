@@ -1,0 +1,88 @@
+@import "@blocknote/react/style.css";
+
+/* 移植自 TypeCellOS/BlockNote packages/shadcn/src/style.css，作用域限定在 .bn-shadcn-demo */
+:where(.bn-shadcn-demo .bn-root.bn-shadcn) {
+  --bn-colors-editor-text: var(--foreground);
+  --bn-colors-editor-background: transparent;
+  --bn-colors-menu-text: var(--popover-foreground);
+  --bn-colors-menu-background: var(--popover);
+  --bn-colors-tooltip-text: var(--popover-foreground);
+  --bn-colors-tooltip-background: var(--popover);
+  --bn-colors-hovered-text: var(--accent-foreground);
+  --bn-colors-hovered-background: var(--accent);
+  --bn-colors-selected-text: var(--primary-foreground);
+  --bn-colors-selected-background: var(--primary);
+  --bn-colors-disabled-text: var(--muted-foreground);
+  --bn-colors-disabled-background: var(--muted);
+  --bn-colors-shadow: rgb(0 0 0 / 0.12);
+  --bn-colors-border: var(--border);
+  --bn-colors-side-menu: var(--muted-foreground);
+  --bn-border-radius: 6px;
+}
+
+.bn-shadcn-demo .bn-shadcn svg:not([class*="size-"]) {
+  width: revert;
+  height: revert;
+}
+
+.bn-shadcn-demo .bn-shadcn svg {
+  pointer-events: all;
+}
+
+.bn-shadcn-demo .bn-shadcn .bn-editor {
+  background: transparent;
+  padding-inline: 44px;
+  padding-bottom: 48px;
+}
+
+.bn-shadcn-demo .bn-shadcn .bn-editor a {
+  color: revert;
+  text-decoration: revert;
+}
+
+.bn-shadcn-demo .bn-shadcn .bn-editor:focus-visible {
+  outline: none;
+}
+
+.bn-shadcn-demo .bn-shadcn .bn-side-menu {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+}
+
+.bn-shadcn-demo .bn-shadcn .bn-side-menu .bn-button {
+  padding: 0;
+  height: 24px;
+  width: 24px;
+}
+
+.bn-shadcn-demo .bn-shadcn .bn-select,
+.bn-shadcn-demo .bn-shadcn .bn-menu-dropdown {
+  max-height: var(--available-height, 280px);
+}
+
+.bn-shadcn-demo .bn-shadcn .bn-color-picker-dropdown {
+  overflow: auto;
+}
+
+.bn-shadcn-demo .bn-shadcn .bn-extend-button-add-remove-columns {
+  cursor: col-resize;
+}
+
+.bn-shadcn-demo .bn-shadcn .bn-extend-button-add-remove-rows {
+  cursor: row-resize;
+}
+
+.bn-shadcn-demo .bn-shadcn .bn-toolbar {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.bn-shadcn-demo .bn-shadcn .bn-table-cell-handle {
+  padding: 0 4px;
+  height: 12px;
+}
+
+.bn-shadcn-demo .bn-shadcn .bn-suggestion-menu {
+  max-height: 280px;
+}

@@ -1,0 +1,25 @@
+/* shadcn-suggestion: 边缘渐隐横向滚动 + 隐藏滚动条（均带 id 前缀避免冲突） */
+.shadcn-suggestion-scroll-fade {
+  --shadcn-suggestion-fade-left: 0px;
+  --shadcn-suggestion-fade-right: 0px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--shadcn-suggestion-fade-left),
+    #000 calc(100% - var(--shadcn-suggestion-fade-right)),
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--shadcn-suggestion-fade-left),
+    #000 calc(100% - var(--shadcn-suggestion-fade-right)),
+    transparent
+  );
+}
+
+.shadcn-suggestion-scroll-fade::-webkit-scrollbar {
+  display: none;
+}

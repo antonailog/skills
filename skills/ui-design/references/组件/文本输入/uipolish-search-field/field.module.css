@@ -1,0 +1,155 @@
+.field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ui-space-2);
+  min-width: 0;
+  font-family: var(--ui-font-sans);
+}
+
+.label {
+  justify-self: start;
+  color: var(--ui-foreground);
+  font-size: var(--ui-text-md);
+  font-weight: var(--ui-weight-medium);
+  line-height: var(--ui-leading-md);
+  --ui-icon-stroke: var(--ui-icon-stroke-medium);
+}
+
+.shell {
+  --edge: var(--ui-border-strong);
+  --edge-width: var(--ui-hairline);
+  --shell-inset: calc((var(--ui-control-md) - var(--ui-control-sm)) / 2);
+  position: relative;
+  height: var(--ui-control-md);
+  border-radius: var(--ui-radius-md);
+  background: var(--ui-surface);
+  box-shadow: inset 0 0 0 var(--edge-width) var(--edge);
+  transition:
+    box-shadow var(--ui-dur-instant) var(--ui-ease-color),
+    background-color var(--ui-dur-instant) var(--ui-ease-color);
+}
+
+.shell:focus-within,
+.shell[data-open] {
+  background: var(--ui-field-focus-fill);
+  transition-duration: 0s;
+}
+
+.shell[data-open] {
+  transition-duration: var(--ui-dur-instant);
+}
+
+.shell[data-invalid] {
+  --edge: var(--ui-danger);
+}
+
+.shell[data-disabled] {
+  opacity: 0.5;
+}
+
+.bare {
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ui-foreground);
+  font: var(--ui-weight-regular) var(--ui-text-md) / var(--ui-leading-md) var(--ui-font-sans);
+  outline: none;
+  --ui-icon-stroke: var(--ui-icon-stroke-regular);
+}
+
+.bare::placeholder {
+  color: var(--ui-subtle);
+}
+
+.bare:disabled {
+  cursor: default;
+}
+
+@media (pointer: coarse) {
+  .bare {
+    font-size: var(--ui-text-touch);
+  }
+}
+
+.inset {
+  --ui-icon-stroke: var(--ui-icon-stroke-regular);
+  position: relative;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: var(--ui-control-sm);
+  height: var(--ui-control-sm);
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--ui-radius-md) - var(--shell-inset, 4px));
+  background: none;
+  color: var(--ui-muted);
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color var(--ui-dur-instant) var(--ui-ease-color),
+    opacity var(--ui-dur-instant) var(--ui-ease-color);
+}
+
+.inset::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  transition:
+    background-color var(--ui-dur-instant) var(--ui-ease-color),
+    scale var(--ui-dur-snap) var(--ui-ease-snap);
+}
+
+.inset > * {
+  position: relative;
+}
+
+@media (hover: hover) {
+  .inset:hover:not(:disabled, [aria-disabled]) {
+    color: var(--ui-foreground);
+  }
+  .inset:hover:not(:disabled, [aria-disabled])::before {
+    background: var(--ui-fill);
+  }
+}
+
+.inset:active:not(:disabled, [aria-disabled]) {
+  color: var(--ui-foreground);
+}
+
+.inset:active:not(:disabled, [aria-disabled])::before {
+  background: var(--ui-fill-strong);
+  scale: var(--ui-scale-press);
+  transition-duration: var(--ui-dur-press);
+}
+
+.inset:focus-visible {
+  outline: var(--ui-ring-focus);
+  outline-offset: var(--ui-ring-offset);
+  color: var(--ui-foreground);
+}
+
+.inset:disabled,
+.inset[aria-disabled] {
+  cursor: default;
+}
+
+@media (pointer: coarse) {
+  .inset::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inset:active:not(:disabled, [aria-disabled])::before {
+    scale: none;
+  }
+}

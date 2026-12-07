@@ -1,0 +1,25 @@
+@keyframes magicui-marquee-logos-x {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100% - var(--gap)));
+  }
+}
+
+@keyframes magicui-marquee-logos-y {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(calc(-100% - var(--gap)));
+  }
+}
+
+.magicui-marquee-logos-animate-x {
+  animation: magicui-marquee-logos-x var(--duration) infinite linear;
+}
+
+.magicui-marquee-logos-animate-y {
+  animation: magicui-marquee-logos-y var(--duration) linear infinite;
+}

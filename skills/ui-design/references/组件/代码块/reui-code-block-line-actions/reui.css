@@ -1,0 +1,16 @@
+/* ReUI registry 的 cssVars（code-block.json / badge.json），只挂在本演示外层，不污染全局。值是 Tailwind 调色板对应色的 oklch 字面量 */
+.reui-code-block-line-actions-vars {
+  --destructive-foreground: oklch(44.4% 0.177 26.899); /* red-800 */
+  --success: oklch(69.6% 0.17 162.48); /* emerald-500 */
+  --success-foreground: oklch(37.8% 0.077 168.94); /* emerald-900 */
+  --info: oklch(60.6% 0.25 292.717); /* violet-500 */
+  --info-foreground: oklch(38% 0.189 293.745); /* violet-900 */
+  --warning: oklch(79.5% 0.184 86.047); /* yellow-500 */
+  --warning-foreground: oklch(42.1% 0.095 57.708); /* yellow-900 */
+}
+.dark .reui-code-block-line-actions-vars {
+  --destructive-foreground: oklch(57.7% 0.245 27.325); /* red-600 */
+  --success-foreground: oklch(59.6% 0.145 163.225); /* emerald-600 */
+  --info-foreground: oklch(54.1% 0.281 293.009); /* violet-600 */
+  --warning-foreground: oklch(68.1% 0.162 75.834); /* yellow-600 */
+}

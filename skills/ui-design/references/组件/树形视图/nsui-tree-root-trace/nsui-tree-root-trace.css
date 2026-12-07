@@ -1,0 +1,31 @@
+/* ns-ui Tree Root Trace tokens & scoped rules */
+.nsui-trt-scope {
+  --nsui-trt-muted: #4d4d4d;
+  --nsui-trt-accent: #006bff;
+  --nsui-trt-surface: #f4f4f5;
+  --nsui-trt-stroke: #d4d4d8;
+}
+
+.dark .nsui-trt-scope {
+  --nsui-trt-muted: #8f8f8f;
+  --nsui-trt-accent: #3b82f6;
+  --nsui-trt-surface: #1f1f23;
+  --nsui-trt-stroke: #3f3f46;
+}
+
+.nsui-trt-item {
+  outline: none;
+}
+
+.nsui-trt-item:focus-visible > .nsui-trt-row {
+  outline: 2px solid var(--nsui-trt-accent);
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nsui-trt-row,
+  .nsui-trt-chevron,
+  .nsui-trt-path {
+    transition: none !important;
+  }
+}

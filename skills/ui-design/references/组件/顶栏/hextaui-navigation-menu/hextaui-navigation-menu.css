@@ -1,0 +1,36 @@
+/* HextaUI theme.json 里用到的主题变量和 keyframes（只放变量和 keyframes，工具类由主样式表 src/index.css 扫描生成）。
+   变量收在 .hextaui-navigation-menu-scope 里（Demo 外层和浮层容器都带这个类），keyframes 加 hextaui-navigation-menu 前缀；
+   组件里的 ease-out-quint、ring-focus-ring、ring-(length:--hairline)、animate-menu-blink 已改写成 --hx-* 变量写法 */
+.hextaui-navigation-menu-scope {
+  --hx-focus-ring: color-mix(in oklab, var(--foreground) 40%, transparent);
+  --hx-success: oklch(0.527 0.154 150);
+  --hx-ease-out-cubic: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --hx-ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
+  --hx-animate-menu-blink: hextaui-navigation-menu-menu-blink 120ms steps(1, end) both;
+  --hx-hairline: 1px;
+  /* HextaUI 的字号刻度比 Tailwind 默认小一档 */
+  --text-xs: 0.6875rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-lg: 1.0625rem;
+  --text-xl: 1.1875rem;
+  --text-2xl: 1.4375rem;
+  --text-3xl: 1.8125rem;
+}
+.dark .hextaui-navigation-menu-scope,
+.dark.hextaui-navigation-menu-scope {
+  --hx-success: oklch(0.792 0.209 151.7);
+}
+@media (min-resolution: 1.5dppx) { .hextaui-navigation-menu-scope { --hx-hairline: calc(1px / 1.5); } }
+@media (min-resolution: 2dppx) { .hextaui-navigation-menu-scope { --hx-hairline: 0.5px; } }
+@media (min-resolution: 3dppx) { .hextaui-navigation-menu-scope { --hx-hairline: calc(1px / 3); } }
+
+@keyframes hextaui-navigation-menu-menu-blink {
+  0% {
+    background-color: transparent;
+  }
+  50%,
+  100% {
+    background-color: var(--menu-blink, var(--accent));
+  }
+}

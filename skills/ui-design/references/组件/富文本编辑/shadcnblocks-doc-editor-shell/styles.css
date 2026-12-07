@@ -1,0 +1,123 @@
+/* Scoped styles for shadcnblocks-doc-editor-shell */
+
+.shadcnblocks-doc-editor-shell-ruler {
+  background-image: repeating-linear-gradient(
+    to right,
+    currentColor 0,
+    currentColor 1px,
+    transparent 1px,
+    transparent 12px
+  );
+  background-size: 100% 5px;
+  background-position: bottom;
+  background-repeat: no-repeat;
+}
+
+.shadcnblocks-doc-editor-shell-prose .ProseMirror {
+  outline: none;
+  min-height: 420px;
+  color: var(--foreground);
+  line-height: 1.65;
+}
+
+.shadcnblocks-doc-editor-shell-prose .ProseMirror h1 {
+  font-size: 1.75em;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin-top: 0.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.shadcnblocks-doc-editor-shell-prose .ProseMirror h2 {
+  font-size: 1.32em;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+  margin-top: 1.35rem;
+  margin-bottom: 0.45rem;
+}
+
+.shadcnblocks-doc-editor-shell-prose .ProseMirror h3 {
+  font-size: 1.12em;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-top: 1rem;
+  margin-bottom: 0.35rem;
+}
+
+.shadcnblocks-doc-editor-shell-prose .ProseMirror p {
+  margin-bottom: 0.7rem;
+}
+
+.shadcnblocks-doc-editor-shell-prose .ProseMirror ul {
+  list-style-type: disc;
+  padding-left: 1.35rem;
+  margin-bottom: 0.75rem;
+}
+
+.shadcnblocks-doc-editor-shell-prose .ProseMirror ol {
+  list-style-type: decimal;
+  padding-left: 1.35rem;
+  margin-bottom: 0.75rem;
+}
+
+.shadcnblocks-doc-editor-shell-prose .ProseMirror li {
+  margin-bottom: 0.25rem;
+}
+
+.shadcnblocks-doc-editor-shell-prose .ProseMirror mark {
+  background-color: #fef08a;
+  color: #18181b;
+  border-radius: 2px;
+  padding: 0 2px;
+}
+
+.dark .shadcnblocks-doc-editor-shell-prose .ProseMirror mark {
+  background-color: #854d0e;
+  color: #fefce8;
+}
+
+.shadcnblocks-doc-editor-shell-prose .ProseMirror a {
+  color: #2563eb;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.dark .shadcnblocks-doc-editor-shell-prose .ProseMirror a {
+  color: #60a5fa;
+}
+
+.shadcnblocks-doc-editor-shell-prose .ProseMirror table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 1.1rem 0;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  overflow: hidden;
+  font-size: 0.92em;
+}
+
+.shadcnblocks-doc-editor-shell-prose .ProseMirror th,
+.shadcnblocks-doc-editor-shell-prose .ProseMirror td {
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 0.55rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.shadcnblocks-doc-editor-shell-prose .ProseMirror th:last-child,
+.shadcnblocks-doc-editor-shell-prose .ProseMirror td:last-child {
+  border-right: none;
+}
+
+.shadcnblocks-doc-editor-shell-prose .ProseMirror tr:last-child td {
+  border-bottom: none;
+}
+
+.shadcnblocks-doc-editor-shell-prose .ProseMirror th {
+  background-color: color-mix(in oklch, var(--muted) 65%, transparent);
+  font-weight: 600;
+}

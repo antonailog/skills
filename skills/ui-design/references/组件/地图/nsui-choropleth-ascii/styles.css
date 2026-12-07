@@ -1,0 +1,14 @@
+.nsui-choropleth-ascii-scope {
+  --nsui-choropleth-ascii-muted: #4d4d4d;
+  --nsui-choropleth-ascii-accent: #006bff;
+}
+
+.dark .nsui-choropleth-ascii-scope {
+  --nsui-choropleth-ascii-muted: #a3a3a3;
+  --nsui-choropleth-ascii-accent: #3b82f6;
+}
+
+.nsui-choropleth-ascii-hit:focus-visible {
+  outline: 2px solid var(--nsui-choropleth-ascii-accent);
+  outline-offset: 2px;
+}

@@ -1,0 +1,87 @@
+.icon {
+  flex-shrink: 0;
+  width: var(--ui-icon-md);
+  height: var(--ui-icon-md);
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: calc(var(--ui-icon-stroke, 1.25) * var(--ui-icon-stem));
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon :is(path, circle, line, polyline, rect) {
+  vector-effect: non-scaling-stroke;
+}
+
+.icon[data-icon^="chevron"] {
+  width: var(--ui-icon-chevron);
+  height: var(--ui-icon-chevron);
+}
+
+.icon.icon[data-turn] {
+  transition:
+    rotate var(--ui-dur-base) var(--ui-ease-glide),
+    color var(--ui-dur-instant) var(--ui-ease-color),
+    opacity var(--ui-dur-instant) var(--ui-ease-color);
+}
+
+.icon[data-turn="open"] {
+  rotate: 90deg;
+}
+
+.strand {
+  fill: currentColor;
+  fill-opacity: var(--icon-fill, 0);
+  transition:
+    fill-opacity var(--ui-dur-instant) var(--ui-ease-color),
+    stroke-width var(--ui-dur-glide) var(--ui-ease-glide),
+    translate var(--ui-dur-snap) var(--ui-ease-snap);
+}
+
+.block {
+  stroke-width: calc(var(--ui-icon-stroke, 1.25) * var(--ui-icon-stem) * 3.2);
+}
+
+.pip {
+  stroke-width: calc(var(--ui-icon-stroke, 1.25) * var(--ui-icon-stem) * 2);
+}
+
+.solid {
+  fill-opacity: 1;
+  stroke-width: calc(var(--ui-icon-stroke-medium) * var(--ui-icon-stem));
+  transition:
+    fill-opacity calc(var(--ui-dur-glide) * 0.4) var(--ui-ease-color) calc(var(--ui-dur-glide) * 0.35),
+    stroke-width var(--ui-dur-glide) var(--ui-ease-glide),
+    translate var(--ui-dur-snap) var(--ui-ease-snap);
+}
+
+.stroke {
+  stroke-dasharray: 1 3;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset var(--ui-dur-base) var(--ui-ease-draw);
+}
+
+.stroke[data-off] {
+  stroke-dashoffset: 1.3;
+  transition: stroke-dashoffset var(--ui-dur-fast) var(--ui-ease-exit);
+}
+
+@starting-style {
+  .icon[data-ready] .stroke[data-enter] {
+    stroke-dashoffset: 1.3;
+  }
+}
+
+.cut {
+  stroke: black;
+  stroke-width: calc(var(--ui-icon-stroke, 1.25) * var(--ui-icon-stem) * 3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .strand,
+  .stroke,
+  .stroke[data-off] {
+    transition: none;
+  }
+}

@@ -1,0 +1,8 @@
+.cult-wizard-expandable-scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.cult-wizard-expandable-scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}

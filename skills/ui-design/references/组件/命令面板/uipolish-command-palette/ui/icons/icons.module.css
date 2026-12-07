@@ -1,0 +1,20 @@
+/* 移植：只取 icons.module.css 里静态图标用到的 .icon 规则（原作的笔画形变动画在命令面板里用不到） */
+@layer theme, base, components, utilities;
+
+@layer components {
+  .icon {
+    flex-shrink: 0;
+    width: var(--ui-icon-md);
+    height: var(--ui-icon-md);
+    overflow: visible;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: calc(var(--ui-icon-stroke, 1.25) * var(--ui-icon-stem));
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .icon :is(path, circle, line, polyline, rect) {
+    vector-effect: non-scaling-stroke;
+  }
+}

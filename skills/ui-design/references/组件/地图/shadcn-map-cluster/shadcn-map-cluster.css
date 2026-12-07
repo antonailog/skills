@@ -1,0 +1,62 @@
+.shadcn-map-cluster-root {
+  isolation: isolate;
+}
+
+.shadcn-map-cluster-root .leaflet-container {
+  background-color: var(--card);
+  font-family: inherit;
+  z-index: 0;
+}
+
+.shadcn-map-cluster-root .leaflet-div-icon {
+  background: transparent;
+  border: none;
+}
+
+.shadcn-map-cluster-root .leaflet-popup-content-wrapper {
+  background-color: var(--popover);
+  color: var(--popover-foreground);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.12);
+  padding: 0;
+}
+
+.shadcn-map-cluster-root .leaflet-popup-content {
+  margin: 0;
+}
+
+.shadcn-map-cluster-root .leaflet-popup-tip-container {
+  display: none;
+}
+
+.shadcn-map-cluster-root .leaflet-popup-close-button {
+  color: var(--muted-foreground) !important;
+  top: 6px !important;
+  right: 6px !important;
+}
+
+.shadcn-map-cluster-root .leaflet-tooltip {
+  background-color: var(--foreground);
+  color: var(--background);
+  border: none;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 12px;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+}
+
+.shadcn-map-cluster-root .leaflet-tooltip::before {
+  display: none;
+}
+
+.shadcn-map-cluster-root .leaflet-control-attribution {
+  background: var(--background) !important;
+  color: var(--muted-foreground) !important;
+  border-top-left-radius: 6px;
+  font-size: 11px;
+}
+
+.shadcn-map-cluster-root .leaflet-control-attribution a {
+  color: var(--muted-foreground) !important;
+}

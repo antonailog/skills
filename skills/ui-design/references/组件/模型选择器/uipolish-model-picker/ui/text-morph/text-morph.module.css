@@ -1,0 +1,90 @@
+@layer theme, base, components, utilities;
+
+/* The real label, for screen readers and find-in-page. */
+.label {
+  composes: srOnly from "../text/text.module.css";
+}
+
+/* Block padding keeps descenders inside the mask. */
+@property --uip-mp-morph-fade {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@layer components {
+  .root {
+    position: relative;
+    display: inline-flex;
+    white-space: pre;
+  }
+
+  /* Digits are tabular, and only digits: a count that goes from 12 to 13
+     keeps every digit the same width, so the words after it ("guests") hold
+     still instead of sliding a pixel or two each time. Letters keep the
+     font's own spacing. */
+  .digits,
+  .glyph[data-digit] {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .row {
+    --morph-to: right;
+    position: relative;
+    display: inline-flex;
+    padding-block: 0.3em;
+    margin-block: -0.3em;
+  }
+
+  :is([dir="rtl"]) .row {
+    --morph-to: left;
+  }
+
+  .row {
+    /* The width animates as a content width, whatever the page's box sizing. */
+    box-sizing: content-box;
+  }
+
+  /* The soft edge sits just past the label's width, in padding the margin
+     gives back: letters inside the width are never dimmed by it (a word that
+     stays at the end would blink on the first frame), and what's still
+     beyond it comes in through the fade. */
+  .row[data-morphing] {
+    padding-inline-end: var(--uip-mp-morph-fade);
+    margin-inline-end: calc(-1 * var(--uip-mp-morph-fade));
+    mask-image: linear-gradient(to var(--morph-to), #000 calc(100% - var(--uip-mp-morph-fade)), transparent);
+  }
+
+  /* While digits roll, the block padding fades out too: a digit is whole on
+     the line and gone past it, like a wheel seen through a window. */
+  .row[data-morphing][data-rolling] {
+    mask-image:
+      linear-gradient(to var(--morph-to), #000 calc(100% - var(--uip-mp-morph-fade)), transparent),
+      linear-gradient(transparent, #000 0.3em, #000 calc(100% - 0.3em), transparent);
+    mask-composite: intersect;
+  }
+
+  /* A filter (the blur on arriving and leaving letters) paints only inside
+     the element's box, and a glyph's descender hangs below a tight line box.
+     The block padding grows each letter's box to hold its descenders; the
+     negative margin gives the room back, so nothing moves. */
+  .glyph {
+    display: inline-block;
+    padding-block: 0.3em;
+    margin-block: -0.3em;
+  }
+
+  .ghosts {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  /* Sits where the letter sat: the row's block padding, held as the ghost's
+     own padding so its blur has room for descenders too. */
+  .ghost {
+    position: absolute;
+    top: 0;
+    padding-block: 0.3em;
+  }
+}

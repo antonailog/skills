@@ -1,0 +1,95 @@
+/* xyflow-ai-workflow-template scoped styles */
+.xyflow-ai-wf-root .react-flow__attribution {
+  display: none;
+}
+
+.xyflow-ai-wf-root .react-flow__edge-path {
+  stroke: #b1b1b7;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+
+.dark .xyflow-ai-wf-root .react-flow__edge-path {
+  stroke: #52525b;
+}
+
+.xyflow-ai-wf-root .react-flow__edge.xyflow-ai-wf-edge-active .react-flow__edge-path {
+  stroke: #3b82f6;
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+  animation: xyflow-ai-wf-dash 0.6s linear infinite;
+}
+
+@keyframes xyflow-ai-wf-dash {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+.xyflow-ai-wf-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.xyflow-ai-wf-slider::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 9999px;
+}
+
+.xyflow-ai-wf-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 2px solid #18181b;
+  margin-top: -5px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+.dark .xyflow-ai-wf-slider::-webkit-slider-thumb {
+  background: #18181b;
+  border-color: #f4f4f5;
+}
+
+.xyflow-ai-wf-zoom-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.xyflow-ai-wf-zoom-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: #e4e4e7;
+}
+
+.dark .xyflow-ai-wf-zoom-slider::-webkit-slider-runnable-track {
+  background: #3f3f46;
+}
+
+.xyflow-ai-wf-zoom-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 2px solid #18181b;
+  margin-top: -6px;
+}
+
+.dark .xyflow-ai-wf-zoom-slider::-webkit-slider-thumb {
+  background: #18181b;
+  border-color: #f4f4f5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xyflow-ai-wf-root .react-flow__edge.xyflow-ai-wf-edge-active .react-flow__edge-path {
+    animation: none;
+  }
+}

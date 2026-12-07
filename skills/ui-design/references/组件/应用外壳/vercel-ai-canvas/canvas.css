@@ -1,0 +1,37 @@
+/* Vercel AI Elements Canvas scoped adjustments (prefix: vercel-ai-canvas) */
+.vercel-ai-canvas-frame .react-flow__attribution {
+  display: none;
+}
+
+.vercel-ai-canvas-frame .react-flow__handle {
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--card);
+  background: var(--muted-foreground);
+}
+
+.vercel-ai-canvas-frame .react-flow__handle:hover {
+  background: var(--primary);
+}
+
+@keyframes vercel-ai-canvas-node-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--primary) 35%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 10px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+.vercel-ai-canvas-node-running {
+  animation: vercel-ai-canvas-node-pulse 1.1s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vercel-ai-canvas-node-running {
+    animation: none !important;
+  }
+}

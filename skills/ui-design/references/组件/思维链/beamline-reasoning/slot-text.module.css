@@ -1,0 +1,56 @@
+@layer properties, theme, base, components, utilities;
+@layer components {
+  /* A reel stands on the run of digits it is rolling to; once it lands it is quietly reset to the same digit on its
+     middle run (no motion), so the next roll can turn either way without running out of reel. A roll is an animation
+     from the numeral it showed to the one it lands on, in whole numerals (the staircase timing in slot-text.tsx), so it
+     always starts from a whole digit, even when a new value arrives mid-roll; the two names take turns so each change
+     starts afresh. */
+  .reel {
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    animation-fill-mode: both;
+  }
+  .rollA {
+    animation-name: slot-text-roll-a;
+  }
+  .rollB {
+    animation-name: slot-text-roll-b;
+  }
+  /* the inline transform names the target; a landed reel is reset over it */
+  .reel[data-settled] {
+    transform: translateY(calc(var(--_rest) * -1lh)) !important;
+    animation: none !important;
+  }
+
+  /* a new place or a changed sign waits, unseen, for its turn in the ripple (its delay is the animation's length), then
+     is there whole: never half faded over its neighbour */
+  .arrive {
+    animation-name: slot-text-wait;
+    animation-timing-function: step-end;
+  }
+  @keyframes slot-text-roll-a {
+    from {
+      transform: translateY(calc(var(--_from) * -1lh));
+    }
+    to {
+      transform: translateY(calc(var(--_to) * -1lh));
+    }
+  }
+  @keyframes slot-text-roll-b {
+    from {
+      transform: translateY(calc(var(--_from) * -1lh));
+    }
+    to {
+      transform: translateY(calc(var(--_to) * -1lh));
+    }
+  }
+  @keyframes slot-text-wait {
+    from,
+    to {
+      visibility: hidden;
+    }
+  }
+}

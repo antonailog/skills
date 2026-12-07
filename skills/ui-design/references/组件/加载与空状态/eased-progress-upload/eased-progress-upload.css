@@ -1,0 +1,164 @@
+/* Eased tokens & scoped styles for eased-progress-upload */
+
+.epu-scope {
+  --eased-neutral-hue: 80;
+  --eased-neutral-0: oklch(100% 0 0);
+  --eased-neutral-1: oklch(99.2% 0.002 var(--eased-neutral-hue));
+  --eased-neutral-2: oklch(98% 0.003 var(--eased-neutral-hue));
+  --eased-neutral-3: oklch(95.6% 0.004 var(--eased-neutral-hue));
+  --eased-neutral-4: oklch(93% 0.005 var(--eased-neutral-hue));
+  --eased-neutral-5: oklch(90.5% 0.005 var(--eased-neutral-hue));
+  --eased-neutral-6: oklch(88% 0.006 var(--eased-neutral-hue));
+  --eased-neutral-7: oklch(84.5% 0.006 var(--eased-neutral-hue));
+  --eased-neutral-8: oklch(78% 0.006 var(--eased-neutral-hue));
+  --eased-neutral-9: oklch(62.5% 0.008 var(--eased-neutral-hue));
+  --eased-neutral-10: oklch(55% 0.009 var(--eased-neutral-hue));
+  --eased-neutral-11: oklch(46% 0.01 var(--eased-neutral-hue));
+  --eased-neutral-12: oklch(22% 0.012 var(--eased-neutral-hue));
+  --eased-neutral-a1: oklch(0% 0 0 / 0.02);
+  --eased-neutral-a2: oklch(0% 0 0 / 0.04);
+  --eased-neutral-a3: oklch(0% 0 0 / 0.06);
+  --eased-neutral-a4: oklch(0% 0 0 / 0.08);
+  --eased-brand-9: oklch(25% 0.012 70);
+  --eased-brand-10: oklch(33% 0.014 70);
+  --eased-brand-11: oklch(42% 0.035 70);
+  --eased-bg: var(--eased-neutral-0);
+  --eased-surface: var(--eased-neutral-0);
+  --eased-surface-sunken: var(--eased-neutral-2);
+  --eased-surface-raised: var(--eased-neutral-0);
+  --eased-surface-hover: var(--eased-neutral-3);
+  --eased-surface-active: var(--eased-neutral-4);
+  --eased-line-subtle: var(--eased-neutral-4);
+  --eased-line: var(--eased-neutral-6);
+  --eased-line-strong: var(--eased-neutral-8);
+  --eased-text: var(--eased-neutral-12);
+  --eased-text-secondary: var(--eased-neutral-11);
+  --eased-text-muted: var(--eased-neutral-10);
+  --eased-text-disabled: var(--eased-neutral-8);
+  --eased-text-on-brand: oklch(97% 0.02 85);
+  --eased-brand: var(--eased-brand-9);
+  --eased-brand-hover: var(--eased-brand-10);
+  --eased-brand-active: oklch(from var(--eased-brand-10) calc(l - 0.03) c h);
+  --eased-success: oklch(56% 0.17 150);
+  --eased-success-text: oklch(42% 0.13 150);
+  --eased-ring: oklch(from var(--eased-brand-9) l c h / 0.45);
+  --eased-inset-well: inset 0 0 0 1px var(--eased-neutral-a3), inset 0 1.5px 2px var(--eased-neutral-a2);
+  --eased-inset-highlight: inset 0 1px 0 oklch(100% 0 0 / 0.08);
+  --eased-radius-pill: 9999px;
+  --eased-radius-panel: 16px;
+  --eased-radius-control: 10px;
+  --eased-radius-control-sm: 8px;
+  --eased-duration-instant: 100ms;
+  --eased-duration-fast: 150ms;
+  --eased-duration-standard: 200ms;
+  --eased-duration-focus: 180ms;
+  --eased-ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --eased-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --eased-ease-exit: cubic-bezier(0.7, 0, 0.84, 0);
+  --eased-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --eased-spring-snappy: linear(
+    0, 0.0347, 0.1182, 0.2269, 0.3441, 0.4591, 0.5654, 0.6594, 0.7398, 0.8064,
+    0.8603, 0.9028, 0.9355, 0.96, 0.9778, 0.9902, 0.9986, 1.0039, 1.007, 1.0084,
+    1.0088, 1.0084, 1.0077, 1.0067, 1.0057, 1.0047, 1.0038, 1.0029, 1
+  );
+  --eased-duration-spring-snappy: 350ms;
+  --eased-press-scale: 0.97;
+  --eased-press-scale-wide: 0.985;
+}
+
+.dark .epu-scope {
+  --eased-neutral-0: oklch(14.5% 0.006 var(--eased-neutral-hue));
+  --eased-neutral-1: oklch(17.8% 0.006 var(--eased-neutral-hue));
+  --eased-neutral-2: oklch(21.5% 0.006 var(--eased-neutral-hue));
+  --eased-neutral-3: oklch(25.5% 0.006 var(--eased-neutral-hue));
+  --eased-neutral-4: oklch(29.3% 0.006 var(--eased-neutral-hue));
+  --eased-neutral-5: oklch(32.5% 0.006 var(--eased-neutral-hue));
+  --eased-neutral-6: oklch(36.5% 0.006 var(--eased-neutral-hue));
+  --eased-neutral-8: oklch(52.5% 0.006 var(--eased-neutral-hue));
+  --eased-neutral-10: oklch(62.5% 0.006 var(--eased-neutral-hue));
+  --eased-neutral-11: oklch(78% 0.005 var(--eased-neutral-hue));
+  --eased-neutral-12: oklch(95% 0.003 var(--eased-neutral-hue));
+  --eased-neutral-a1: oklch(100% 0 0 / 0.03);
+  --eased-neutral-a2: oklch(100% 0 0 / 0.05);
+  --eased-neutral-a3: oklch(100% 0 0 / 0.07);
+  --eased-neutral-a4: oklch(100% 0 0 / 0.1);
+  --eased-brand-9: oklch(93% 0.03 85);
+  --eased-brand-10: oklch(97% 0.02 85);
+  --eased-brand-11: oklch(86% 0.05 75);
+  --eased-bg: var(--eased-neutral-1);
+  --eased-surface: var(--eased-neutral-2);
+  --eased-surface-sunken: var(--eased-neutral-1);
+  --eased-surface-raised: var(--eased-neutral-3);
+  --eased-surface-hover: var(--eased-neutral-4);
+  --eased-surface-active: var(--eased-neutral-5);
+  --eased-line-subtle: var(--eased-neutral-4);
+  --eased-line: var(--eased-neutral-6);
+  --eased-line-strong: var(--eased-neutral-8);
+  --eased-text: var(--eased-neutral-12);
+  --eased-text-secondary: var(--eased-neutral-11);
+  --eased-text-muted: var(--eased-neutral-10);
+  --eased-text-disabled: var(--eased-neutral-8);
+  --eased-text-on-brand: oklch(20% 0.02 70);
+  --eased-brand: var(--eased-brand-9);
+  --eased-brand-hover: var(--eased-brand-10);
+  --eased-brand-active: oklch(from var(--eased-brand-10) calc(l - 0.03) c h);
+  --eased-success: oklch(74% 0.16 150);
+  --eased-success-text: oklch(80% 0.14 150);
+  --eased-ring: oklch(from var(--eased-brand-11) l c h / 0.55);
+  --eased-inset-well: inset 0 0 0 1px var(--eased-neutral-a3), inset 0 2px 4px oklch(0% 0 0 / 0.35);
+  --eased-inset-highlight: inset 0 1px 0 oklch(100% 0 0 / 0.06);
+}
+
+.epu-text-ui {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  letter-spacing: -0.006em;
+}
+
+.epu-text-ui-sm {
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  letter-spacing: -0.003em;
+}
+
+.epu-text-ui-xs {
+  font-size: 0.75rem;
+  line-height: 1.35;
+  letter-spacing: 0em;
+}
+
+.epu-sweep-bar {
+  animation: epu-progress-sweep 1600ms var(--eased-ease-in-out) infinite;
+}
+
+@keyframes epu-progress-sweep {
+  from {
+    translate: -100% 0;
+  }
+  to {
+    translate: 250% 0;
+  }
+}
+
+.epu-spinner-arc {
+  animation: epu-spin 900ms linear infinite;
+}
+
+@keyframes epu-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .epu-scope {
+    --eased-duration-focus: 0ms;
+  }
+  .epu-sweep-bar {
+    width: 100%;
+    animation: none;
+  }
+  .epu-spinner-arc {
+    animation: none;
+  }
+}

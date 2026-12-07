@@ -1,0 +1,29 @@
+.bencho-jelly-tabs-card {
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.03),
+    0 8px 24px rgb(0 0 0 / 0.04);
+}
+
+.dark .bencho-jelly-tabs-card {
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.25),
+    0 8px 24px rgb(0 0 0 / 0.35);
+}
+
+.bencho-jelly-tabs-blob {
+  transform-origin: center center;
+  will-change: transform;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.1);
+}
+
+.dark .bencho-jelly-tabs-blob {
+  box-shadow:
+    0 2px 8px rgb(0 0 0 / 0.45),
+    0 0 0 1px rgb(255 255 255 / 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bencho-jelly-tabs-blob {
+    transition: none !important;
+  }
+}

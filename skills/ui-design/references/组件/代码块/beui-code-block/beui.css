@@ -1,0 +1,8 @@
+/* beUI globals.css 的 scrollbar-hide 工具类，加 beui-code-block 前缀 */
+.beui-code-block-scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.beui-code-block-scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}

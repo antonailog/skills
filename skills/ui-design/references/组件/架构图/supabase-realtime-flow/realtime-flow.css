@@ -1,0 +1,20 @@
+/* supabase-realtime-flow scoped styles */
+.supabase-realtime-flow-frame .react-flow__attribution {
+  display: none;
+}
+
+.supabase-realtime-flow-frame .react-flow__node-default {
+  border-radius: 0.5rem;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--card-foreground);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 8px 12px;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
+}
+
+.supabase-realtime-flow-frame .react-flow__node-default.selected {
+  border-color: oklch(0.62 0.17 155);
+  box-shadow: 0 0 0 2px oklch(0.62 0.17 155 / 0.25);
+}

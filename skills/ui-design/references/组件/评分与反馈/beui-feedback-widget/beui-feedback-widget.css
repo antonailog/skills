@@ -1,0 +1,9 @@
+.beui-feedback-widget-root {
+  --beui-fw-success: #16a34a;
+  --beui-fw-sprinkle: #3b82f6;
+}
+
+.dark .beui-feedback-widget-root {
+  --beui-fw-success: #22c55e;
+  --beui-fw-sprinkle: #60a5fa;
+}

@@ -1,0 +1,53 @@
+.lordicon-animated-checkerboard {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(45deg, #eef0f4 25%, transparent 25%),
+    linear-gradient(-45deg, #eef0f4 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #eef0f4 75%),
+    linear-gradient(-45deg, transparent 75%, #eef0f4 75%);
+  background-size: 12px 12px;
+  background-position: 0 0, 0 6px, 6px -6px, -6px 0;
+}
+
+.dark .lordicon-animated-checkerboard {
+  background-color: #16181f;
+  background-image:
+    linear-gradient(45deg, #222631 25%, transparent 25%),
+    linear-gradient(-45deg, #222631 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #222631 75%),
+    linear-gradient(-45deg, transparent 75%, #222631 75%);
+}
+
+.lordicon-animated-scrubber {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.lordicon-animated-scrubber::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 2.5px;
+  height: 11px;
+  border-radius: 2px;
+  background: #121331;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.85);
+}
+
+.dark .lordicon-animated-scrubber::-webkit-slider-thumb {
+  background: #f8fafc;
+  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.85);
+}
+
+.lordicon-animated-scrubber::-moz-range-thumb {
+  width: 2.5px;
+  height: 11px;
+  border: none;
+  border-radius: 2px;
+  background: #121331;
+}
+
+.dark .lordicon-animated-scrubber::-moz-range-thumb {
+  background: #f8fafc;
+}

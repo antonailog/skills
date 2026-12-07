@@ -1,0 +1,58 @@
+@keyframes kokonut-momentum-carousel-tilt {
+  0% {
+    transform: perspective(900px) translateZ(-180px) rotateY(-14deg);
+  }
+  50% {
+    transform: perspective(900px) translateZ(0) rotateY(0deg);
+  }
+  100% {
+    transform: perspective(900px) translateZ(-180px) rotateY(14deg);
+  }
+}
+
+@keyframes kokonut-momentum-carousel-parallax {
+  from {
+    transform: translate3d(calc(var(--kokonut-momentum-carousel-depth) * -1), 0, 0);
+  }
+  to {
+    transform: translate3d(var(--kokonut-momentum-carousel-depth), 0, 0);
+  }
+}
+
+@keyframes kokonut-momentum-carousel-details {
+  0%,
+  32% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  45%,
+  55% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  68%,
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .kokonut-momentum-carousel-card {
+    view-timeline: --kokonut-momentum-carousel-rail inline;
+  }
+  .kokonut-momentum-carousel-details {
+    animation: kokonut-momentum-carousel-details linear both;
+    animation-timeline: --kokonut-momentum-carousel-rail;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .kokonut-momentum-carousel-tilt {
+      animation: kokonut-momentum-carousel-tilt linear both;
+      animation-timeline: --kokonut-momentum-carousel-rail;
+    }
+    .kokonut-momentum-carousel-layer {
+      animation: kokonut-momentum-carousel-parallax linear both;
+      animation-timeline: --kokonut-momentum-carousel-rail;
+    }
+  }
+}

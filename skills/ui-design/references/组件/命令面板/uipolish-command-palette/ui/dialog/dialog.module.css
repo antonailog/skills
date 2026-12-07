@@ -1,0 +1,95 @@
+/* 移植：只保留 dialog.module.css 的 Modal 部分；fixed 改 absolute（关在 Demo 框里），视口高度换成框高；去掉按窗口宽度的手机底部停靠 */
+@layer theme, base, components, utilities;
+
+@layer components {
+  /* ---------- Modal ---------- */
+
+  /* 50, like the popovers: one opened inside the dialog portals later, so it stacks above. */
+  .backdrop {
+    position: absolute;
+    z-index: 50;
+    inset: 0;
+    background: var(--ui-scrim);
+    opacity: 1;
+    transition: opacity var(--ui-dur-fast) var(--ui-ease-enter);
+  }
+
+  .backdrop[data-starting-style] {
+    opacity: 0;
+  }
+
+  .backdrop[data-ending-style] {
+    opacity: 0;
+    transition-duration: var(--ui-dur-instant);
+    transition-timing-function: var(--ui-ease-exit);
+  }
+
+  /* Fixed at 0,0 and centering, like the top layer did for the native dialog. */
+  .viewport {
+    position: absolute;
+    z-index: 50;
+    inset: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    place-items: center;
+    padding: var(--ui-space-5) var(--ui-space-4);
+  }
+
+  /* placement="top": the panel keeps a top edge 12% down the window (set by
+     the component), so a change in its content grows or shrinks it below. */
+  .viewport[data-pinned] {
+    place-items: start center;
+  }
+
+  .viewport[data-pinned] > .modal {
+    margin-top: var(--dialog-top, 0px);
+  }
+
+  .modal {
+    position: relative;
+    box-sizing: border-box;
+    width: var(--modal-width, 480px);
+    max-width: 100%;
+    max-height: calc(var(--uip-cmdp-h) - 2 * var(--ui-space-5));
+    padding: 0;
+    border: 0;
+    border-radius: var(--ui-radius-lg);
+    background: var(--ui-surface);
+    box-shadow: var(--ui-shadow-floating);
+    color: var(--ui-foreground);
+    font-family: var(--ui-font-sans);
+    overflow: clip;
+    outline: none;
+    /* Arrives the same way every time, from its own center: fades and scales
+       up from 0.97. Nothing travels or blurs. */
+    transition:
+      opacity var(--ui-dur-fast) var(--ui-ease-enter),
+      scale var(--ui-dur-base) var(--ui-ease-enter);
+  }
+
+  .modal[data-starting-style],
+  .modal[data-ending-style] {
+    opacity: 0;
+    scale: 0.97;
+  }
+
+  .modal[data-ending-style] {
+    transition:
+      opacity var(--ui-dur-instant) var(--ui-ease-exit),
+      scale var(--ui-dur-instant) var(--ui-ease-exit);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .backdrop {
+      transition-duration: var(--ui-dur-instant);
+    }
+    .modal,
+    .modal[data-ending-style] {
+      transition: opacity var(--ui-dur-instant) var(--ui-ease-color);
+    }
+    .modal[data-starting-style],
+    .modal[data-ending-style] {
+      scale: none;
+    }
+  }
+}

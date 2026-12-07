@@ -1,0 +1,850 @@
+@layer properties, theme, base, components, utilities;
+@layer components {
+  /* A document answers to its room: the rail and the annotations panel sit beside the pages when there is space and
+     open as sheets on a phone; the toolbar folds. Pages are paper in every theme (the PDF paints itself), set on the
+     inset well so they read as sheets lying in it. */
+  .root {
+    display: flex;
+    min-width: min(16rem, 100%);
+    block-size: var(--_height);
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: var(--pui-radius-panel);
+    container-type: inline-size;
+  }
+  .fill {
+    block-size: 100%;
+    min-block-size: 0;
+  }
+
+  /* ── toolbar ── */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    min-height: calc(var(--pui-size-8) + var(--pui-space-2) * 2);
+    flex: none;
+    align-items: center;
+    gap: var(--pui-space-1-5);
+    padding: var(--pui-space-2) var(--pui-space-2-5);
+    border-block-end: 1px solid var(--pui-line-soft);
+  }
+  .pager,
+  .zoom {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--pui-space-0-5);
+  }
+  .pageField {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--pui-space-1-5);
+    color: var(--pui-ink-3);
+    font-size: var(--pui-text-xs);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .pageInput {
+    min-inline-size: 2.75em;
+    block-size: var(--pui-size-7);
+    padding-inline: var(--pui-space-1-5);
+    border-radius: var(--pui-radius-chip);
+    color: var(--pui-ink);
+    font: inherit;
+    font-size: var(--pui-text-sm);
+    text-align: center;
+    transition: var(--m-transition);
+  }
+  .pageTotal {
+    min-inline-size: 3.5ch;
+  }
+  .pageButton {
+    gap: var(--pui-space-1-5);
+    font-variant-numeric: tabular-nums;
+  }
+  .pageCount {
+    display: inline-flex;
+    gap: var(--pui-space-1);
+  }
+  .pageOf {
+    color: var(--pui-ink-3);
+  }
+  .root[data-compact] .toolbar {
+    gap: var(--pui-space-1);
+    padding-inline: var(--pui-space-1-5);
+  }
+  .root[data-compact] .zoomTrigger {
+    min-inline-size: 0;
+  }
+  .zoomTrigger {
+    min-inline-size: 5.5rem;
+    justify-content: space-between;
+    font-variant-numeric: tabular-nums;
+  }
+  .search {
+    display: flex;
+    min-width: 0;
+    flex: 1 1 11rem;
+    align-items: center;
+    gap: var(--pui-space-1-5);
+    margin-inline-start: var(--pui-space-1);
+  }
+  .search > :first-child {
+    min-width: 7.5rem;
+    max-inline-size: 18rem;
+    flex: 1;
+  }
+  .hits {
+    flex: none;
+    color: var(--pui-ink-3);
+    font-size: var(--pui-text-xs);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .stepper {
+    display: flex;
+    flex: none;
+  }
+  .end {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--pui-space-0-5);
+    margin-inline-start: auto;
+  }
+  /* a toolbar toggle that is on sits pressed in (DESIGN-LANGUAGE "Looks"): the inset well's paint, its icon in accent */
+  .toggle[aria-pressed="true"] {
+    background: var(--pui-current-tint, var(--pui-accent-tint));
+    box-shadow: var(--m-inset-edge, inset 0 0 0 1px var(--pui-line));
+    color: var(--pui-current-edge, var(--pui-accent-ink));
+  }
+  .count {
+    font-size: var(--pui-text-xs);
+    font-variant-numeric: tabular-nums;
+  }
+  /* a phone: search opens across the whole toolbar */
+  .root[data-compact] .search {
+    flex: 1;
+    margin: 0;
+  }
+  .root[data-compact] .search > :first-child {
+    max-inline-size: none;
+  }
+
+  /* ── body: rail · pages · panel ── */
+  .body {
+    display: flex;
+    min-height: 0;
+    flex: 1 1 0;
+  }
+  .rail,
+  .panel {
+    display: flex;
+    min-height: 0;
+    flex: none;
+    flex-direction: column;
+    animation: beamline-dv-pui-dv-side-in var(--pui-motion-in) var(--pui-ease-enter) both;
+  }
+  .rail {
+    inline-size: calc(96px + var(--pui-space-4) * 2);
+    border-inline-end: 1px solid var(--pui-line-soft);
+  }
+  .panel {
+    inline-size: clamp(16rem, 30%, 21rem);
+    border-inline-start: 1px solid var(--pui-line-soft);
+  }
+  @keyframes beamline-dv-pui-dv-side-in {
+    from {
+      opacity: 0;
+    }
+  }
+  .railScroll {
+    min-height: 0;
+    flex: 1;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .thumbs {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--pui-space-2);
+    padding: var(--pui-space-3) var(--pui-space-2);
+  }
+  /* the plate that travels to the current page, in the look's current paint (pop: its ink; elsewhere the accent) */
+  .plate {
+    position: absolute;
+    border-radius: var(--pui-radius-control);
+    background: var(--pui-current-tint, var(--pui-accent-tint));
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--pui-current-edge, var(--pui-accent)) 45%, transparent);
+    pointer-events: none;
+  }
+  .thumb {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--pui-space-1);
+    padding: var(--pui-space-1-5) var(--pui-space-2) var(--pui-space-1);
+    border: 0;
+    border-radius: var(--pui-radius-control);
+    background: none;
+    cursor: pointer;
+  }
+  .thumb:focus-visible {
+    outline: var(--pui-focus-width) var(--pui-focus-style) var(--pui-focus-ring);
+    outline-offset: 0;
+    transition: none;
+  }
+  .thumbPaper {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: 2px;
+    box-shadow: var(--m-surface-edge, 0 0 0 1px var(--pui-line));
+    transition: box-shadow var(--pui-motion-out) var(--pui-ease-default);
+  }
+  .thumb:hover .thumbPaper {
+    box-shadow:
+      var(--m-surface-edge, 0 0 0 1px var(--pui-line)),
+      0 0 0 1px var(--pui-line-strong);
+    transition-duration: 0ms;
+  }
+  .thumb[aria-current="page"] .thumbPaper {
+    box-shadow: 0 0 0 2px var(--pui-current-edge, var(--pui-accent));
+  }
+  .thumbNumber {
+    color: var(--pui-ink-3);
+    font-size: var(--pui-text-2xs);
+    font-variant-numeric: tabular-nums;
+  }
+  .thumb[aria-current="page"] .thumbNumber {
+    color: var(--pui-current-edge, var(--pui-accent-ink));
+    font-weight: var(--pui-weight-medium);
+  }
+  .thumbMarks {
+    position: absolute;
+    inset-block-start: var(--pui-space-1);
+    inset-inline-end: var(--pui-space-1);
+    display: flex;
+    gap: 2px;
+  }
+  .thumbHits,
+  .thumbNotes {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    min-inline-size: 16px;
+    block-size: 16px;
+    padding-inline: 3px;
+    border-radius: var(--pui-radius-pill);
+    font-size: var(--pui-text-2xs);
+    font-weight: var(--pui-weight-semibold);
+    font-variant-numeric: tabular-nums;
+    justify-content: center;
+    line-height: 1;
+  }
+  .thumbHits {
+    background: var(--pui-orange);
+    color: var(--pui-surface);
+  }
+  /* a page's comment count says how many, never that something is wrong: the look's current paint, not the first data
+     colour (pop's tomato) */
+  .thumbNotes {
+    background: var(--pui-current-edge, var(--pui-series-1));
+    color: var(--pui-surface);
+  }
+
+  /* ── pages ── */
+  .frame {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    min-height: 0;
+    flex: 1 1 0;
+    flex-direction: column;
+  }
+  .pages {
+    position: relative;
+    min-height: 0;
+    flex: 1 1 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    /* a scrollbar that takes room must not change the width it is measured by (fit width, the states' layout) */
+    scrollbar-gutter: stable both-edges;
+    outline: none;
+    background: var(--pui-inset);
+    /* the viewer's own pinch zooms the pages; the browser keeps panning */
+    touch-action: pan-x pan-y;
+  }
+  .pages:focus-visible {
+    outline: var(--pui-focus-width) var(--pui-focus-style) var(--pui-focus-ring);
+    outline-offset: calc(-1 * var(--pui-focus-width));
+  }
+  /* the pins sit in the margin beside each page, so the stack keeps room for them on both sides (the page stays
+     centred); a page wider than the view scrolls sideways */
+  .stack {
+    display: flex;
+    min-inline-size: min-content;
+    min-block-size: 100%;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--pui-space-4);
+    padding: var(--pui-space-4) var(--pui-space-8) var(--pui-space-8);
+  }
+  /* a phone keeps only the pins' margin at the end, so the page gets the rest of the width */
+  .root[data-compact] .stack {
+    gap: var(--pui-space-3);
+    padding: var(--pui-space-3) var(--pui-space-7) var(--pui-space-6) var(--pui-space-2);
+  }
+
+  .page {
+    position: relative;
+    flex: none;
+    border-radius: 1px;
+    box-shadow: var(--m-surface-edge, var(--pui-shadow-hairline)), var(--pui-shadow-md);
+    --scale-round-x: 1px;
+    --scale-round-y: 1px;
+  }
+  .page.areaMode {
+    cursor: crosshair;
+    touch-action: none;
+  }
+  .areaMode .textLayer {
+    pointer-events: none;
+  }
+  .placeholder {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--pui-ink-3);
+    font-family: var(--pui-font-numeric, var(--pui-font-code));
+    font-size: var(--pui-text-xl);
+  }
+  /* a drawn page crossfades over its hatching; later redraws (a zoom) swap in place */
+  .canvas {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity var(--pui-fade-in, var(--pui-motion-in)) var(--pui-ease-default);
+  }
+  .canvas > canvas {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+  img.canvas {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: fill;
+  }
+  [data-drawn] > .canvas,
+  img.canvas[data-loaded] {
+    opacity: 1;
+  }
+  [data-drawn] > .placeholder {
+    opacity: 0;
+    transition: opacity var(--pui-fade-out, var(--pui-motion-out)) var(--pui-ease-default);
+  }
+
+  /* marks on paper: a highlighter's tint, thin enough for the ink to show through, worked out from each tone at one
+     lightness so a mark reads the same on paper in a dark or a light app (no blend mode: inside a look's backdrop
+     filter Chromium can draw a multiplied layer inverted) */
+  .marks {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .hit,
+  .mark,
+  .draft {
+    position: absolute;
+  }
+  .hit {
+    border-radius: 2px;
+    background: oklch(from var(--pui-orange) 0.84 0.16 80 / 0.45);
+  }
+  /* the current hit is outlined as well as deeper: the ring is the signal, not the colour */
+  .hit[data-current] {
+    background: oklch(from var(--pui-orange) 0.78 0.17 65 / 0.55);
+    box-shadow: 0 0 0 2px oklch(from var(--pui-orange) 0.5 0.16 55);
+    animation: beamline-dv-pui-dv-settle var(--pui-duration-standard) var(--pui-ease-out-strong) both;
+  }
+  @keyframes beamline-dv-pui-dv-settle {
+    from {
+      box-shadow: 0 0 0 8px oklch(from var(--pui-orange) 0.5 0.16 55 / 0);
+    }
+  }
+  /* an annotation's default colour is the first data colour: it follows the brand, and stays a colour where a look's
+     accent is white light or ink (prism, mono), which would not show on paper */
+  .mark {
+    --_tone: var(--pui-series-1);
+    border-radius: 2px;
+  }
+  .mark[data-tone="info"],
+  .pin[data-tone="info"],
+  .item[data-tone="info"] {
+    --_tone: var(--pui-blue);
+  }
+  .mark[data-tone="success"],
+  .pin[data-tone="success"],
+  .item[data-tone="success"] {
+    --_tone: var(--pui-green);
+  }
+  .mark[data-tone="warning"],
+  .pin[data-tone="warning"],
+  .item[data-tone="warning"] {
+    --_tone: var(--pui-orange);
+  }
+  .mark[data-tone="danger"],
+  .pin[data-tone="danger"],
+  .item[data-tone="danger"] {
+    --_tone: var(--pui-red);
+  }
+  .mark[data-tone="neutral"],
+  .pin[data-tone="neutral"],
+  .item[data-tone="neutral"] {
+    --_tone: var(--pui-ink-3);
+  }
+  .mark[data-kind="text"] {
+    background: oklch(from var(--_tone) 0.8 min(c, 0.15) h / 0.38);
+  }
+  /* an area is framed, not filled: a shape the eye tells from a highlight without its colour */
+  .mark[data-kind="area"] {
+    border-radius: 3px;
+    background: oklch(from var(--_tone) 0.9 min(c, 0.08) h / 0.25);
+    box-shadow: inset 0 0 0 2px oklch(from var(--_tone) 0.55 max(c, 0.12) h);
+  }
+  .mark[data-resolved] {
+    opacity: 0.45;
+  }
+  .mark[data-selected] {
+    outline: 2px solid oklch(from var(--_tone) 0.5 max(c, 0.12) h);
+    outline-offset: 1px;
+    opacity: 1;
+  }
+  /* a jump lights the place once */
+  .mark[data-flash] {
+    animation: beamline-dv-pui-dv-flash var(--pui-duration-flash) var(--pui-ease-out-strong) both;
+  }
+  @keyframes beamline-dv-pui-dv-flash {
+    from {
+      box-shadow: 0 0 0 10px oklch(from var(--_tone) 0.75 max(c, 0.12) h / 0.55);
+    }
+    40% {
+      box-shadow: 0 0 0 3px oklch(from var(--_tone) 0.6 max(c, 0.12) h / 0.4);
+    }
+  }
+  .mark[data-kind="area"][data-flash] {
+    animation-name: beamline-dv-beamline-dv-pui-dv-flash-area;
+  }
+  @keyframes beamline-dv-pui-dv-flash-area {
+    from {
+      box-shadow:
+        inset 0 0 0 2px oklch(from var(--_tone) 0.55 max(c, 0.12) h),
+        0 0 0 10px oklch(from var(--_tone) 0.75 max(c, 0.12) h / 0.5);
+    }
+  }
+  /* a new highlight draws in along its lines, one after the other; a new area's frame from its corner */
+  .mark[data-fresh][data-kind="text"] {
+    animation: beamline-dv-pui-dv-wipe var(--pui-duration-standard) var(--pui-ease-out-strong) both;
+    animation-delay: calc(var(--i, 0) * var(--pui-stagger-line));
+  }
+  @keyframes beamline-dv-pui-dv-wipe {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  .mark[data-fresh][data-kind="area"] {
+    animation: beamline-dv-pui-dv-frame var(--pui-duration-standard) var(--pui-ease-out-strong) both;
+  }
+  @keyframes beamline-dv-pui-dv-frame {
+    from {
+      clip-path: inset(0 100% 100% 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  .draft {
+    border-radius: 3px;
+    background: oklch(from var(--pui-series-1) 0.9 0.06 h / 0.25);
+    box-shadow: inset 0 0 0 1.5px oklch(from var(--pui-series-1) 0.55 max(c, 0.12) h);
+  }
+
+  /* pins: the annotation's number in the margin beside its place; a number and a shape as well as the tone */
+  .pin {
+    --_tone: var(--pui-series-1);
+    position: absolute;
+    inset-inline-start: calc(100% + var(--pui-space-1-5));
+    display: grid;
+    place-items: center;
+    min-inline-size: 20px;
+    block-size: 20px;
+    padding-inline: 4px;
+    border: 0;
+    border-radius: 10px 10px 10px 2px;
+    background: color-mix(in oklab, var(--_tone) 22%, var(--pui-surface));
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--_tone) 60%, transparent);
+    color: var(--pui-ink);
+    cursor: pointer;
+    font-size: var(--pui-text-2xs);
+    font-weight: var(--pui-weight-semibold);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    transition:
+      background-color var(--pui-motion-out) var(--pui-ease-default),
+      color var(--pui-motion-out) var(--pui-ease-default);
+  }
+  .pin:dir(rtl) {
+    border-radius: 10px 10px 2px 10px;
+  }
+  .pin[data-selected] {
+    background: var(--_tone);
+    color: var(--pui-surface);
+    transition-duration: 0ms;
+  }
+  .pin[data-resolved]:not([data-selected]) {
+    background: var(--pui-surface);
+    color: var(--pui-ink-3);
+  }
+  .pin:focus-visible {
+    outline: var(--pui-focus-width) var(--pui-focus-style) var(--pui-focus-ring);
+    outline-offset: 2px;
+    transition: none;
+  }
+
+  /* pdf.js lays the page's text out as transparent spans over the drawing, so it can be selected and searched; these
+     rules follow the layout contract its TextLayer writes to (sizes from --total-scale-factor and each span's
+     --font-height, --scale-x and --rotate) */
+  .textLayer {
+    position: absolute;
+    inset: 0;
+    overflow: clip;
+    opacity: 1;
+    line-height: 1;
+    letter-spacing: normal;
+    word-spacing: normal;
+    text-align: initial;
+    text-size-adjust: none;
+    forced-color-adjust: none;
+    transform-origin: 0 0;
+    caret-color: transparent;
+    z-index: 0;
+    --min-font-size: 1;
+    --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size));
+    --min-font-size-inv: calc(1 / var(--min-font-size));
+  }
+  .textLayer :is(span, br) {
+    position: absolute;
+    color: transparent;
+    white-space: pre;
+    cursor: text;
+    transform-origin: 0% 0%;
+    user-select: text;
+  }
+  .textLayer > span {
+    z-index: 1;
+    --font-height: 0;
+    font-size: calc(var(--text-scale-factor) * var(--font-height));
+    --scale-x: 1;
+    --rotate: 0deg;
+    transform: rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv));
+  }
+  .textEnd {
+    position: absolute;
+    inset: 100% 0 0;
+    z-index: 0;
+    display: block;
+    cursor: default;
+    user-select: none;
+  }
+  .textLayer[data-selecting] .textEnd {
+    top: 0;
+  }
+  .textLayer ::selection {
+    background: oklch(from var(--pui-series-1) 0.62 max(c, 0.14) h / 0.35);
+    color: transparent;
+  }
+
+  /* over selected text: the offer to keep it */
+  .selectionBar {
+    position: absolute;
+    z-index: 2;
+    display: flex;
+    gap: var(--pui-space-0-5);
+    padding: var(--pui-space-1);
+    border-radius: var(--pui-radius-control);
+    transform: translate(-50%, calc(-100% - var(--pui-space-2)));
+    animation: beamline-dv-pui-dv-bar-in var(--pui-motion-in) var(--pui-ease-enter) both;
+  }
+  @keyframes beamline-dv-pui-dv-bar-in {
+    from {
+      opacity: 0;
+      translate: 0 calc(var(--pui-space-1) * var(--pui-motion-travel, 1));
+    }
+  }
+  .areaHint {
+    position: absolute;
+    inset-block-end: var(--pui-space-4);
+    inset-inline-start: 50%;
+    margin: 0;
+    padding: var(--pui-space-1-5) var(--pui-space-3);
+    border-radius: var(--pui-radius-pill);
+    color: var(--pui-ink-2);
+    font-size: var(--pui-text-xs);
+    pointer-events: none;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    animation: beamline-dv-pui-dv-bar-in var(--pui-motion-in) var(--pui-ease-enter) both;
+  }
+
+  /* ── annotations panel ── */
+  .panelHead {
+    display: flex;
+    flex: none;
+    align-items: baseline;
+    gap: var(--pui-space-2);
+    padding: var(--pui-space-3) var(--pui-space-4) var(--pui-space-2);
+  }
+  .panelTitle {
+    color: var(--pui-ink);
+    font-family: var(--pui-font-heading, inherit);
+    font-size: var(--pui-text-sm);
+    font-weight: var(--pui-weight-medium);
+  }
+  .panelCount {
+    color: var(--pui-ink-3);
+    font-size: var(--pui-text-xs);
+    font-variant-numeric: tabular-nums;
+  }
+  .panelBody {
+    min-height: 0;
+    flex: 1;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--pui-space-1);
+    margin: 0;
+    padding: 0 var(--pui-space-2) var(--pui-space-3);
+    list-style: none;
+  }
+  .item {
+    --_tone: var(--pui-series-1);
+    position: relative;
+    border-radius: var(--pui-radius-control);
+    transition: background-color var(--pui-motion-out) var(--pui-ease-default);
+  }
+  .item:hover {
+    background: var(--pui-hover);
+    transition-duration: 0ms;
+  }
+  .item[data-selected] {
+    background: var(--pui-current-tint, var(--pui-accent-tint));
+    box-shadow: inset 2px 0 0 var(--pui-current-edge, var(--pui-accent));
+  }
+  .item[data-selected]:dir(rtl) {
+    box-shadow: inset -2px 0 0 var(--pui-current-edge, var(--pui-accent));
+  }
+  .itemGo {
+    display: flex;
+    inline-size: 100%;
+    flex-direction: column;
+    gap: var(--pui-space-1-5);
+    padding: var(--pui-space-2-5) var(--pui-space-3);
+    border: 0;
+    border-radius: inherit;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    text-align: start;
+  }
+  .itemGo:focus-visible {
+    outline: var(--pui-focus-width) var(--pui-focus-style) var(--pui-focus-ring);
+    outline-offset: -2px;
+    transition: none;
+  }
+  .itemHead {
+    display: flex;
+    align-items: center;
+    gap: var(--pui-space-1-5);
+    color: var(--pui-ink-3);
+    font-size: var(--pui-text-xs);
+  }
+  .itemPin {
+    display: grid;
+    place-items: center;
+    min-inline-size: 18px;
+    block-size: 18px;
+    padding-inline: 3px;
+    border-radius: 9px 9px 9px 2px;
+    background: color-mix(in oklab, var(--_tone) 22%, var(--pui-surface));
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--_tone) 60%, transparent);
+    color: var(--pui-ink);
+    font-size: var(--pui-text-2xs);
+    font-weight: var(--pui-weight-semibold);
+    font-variant-numeric: tabular-nums;
+  }
+  .itemKind {
+    min-width: 0;
+    flex: 1;
+  }
+  .itemResolved {
+    color: var(--pui-green);
+    font-weight: var(--pui-weight-medium);
+  }
+  .quote {
+    display: -webkit-box;
+    overflow: hidden;
+    padding-inline-start: var(--pui-space-2);
+    border-inline-start: 2px solid oklch(from var(--_tone) 0.75 min(c, 0.13) h);
+    color: var(--pui-ink-2);
+    font-size: var(--pui-text-xs);
+    font-style: italic;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    quotes: "“" "”";
+  }
+  .comment {
+    color: var(--pui-ink);
+    font-size: var(--pui-text-sm);
+    text-wrap: pretty;
+  }
+  .itemFoot {
+    display: flex;
+    align-items: center;
+    gap: var(--pui-space-1-5);
+    color: var(--pui-ink-2);
+    font-size: var(--pui-text-xs);
+  }
+  .itemTime {
+    color: var(--pui-ink-3);
+  }
+  .itemTime::before {
+    content: "·";
+    margin-inline-end: var(--pui-space-1-5);
+  }
+  .item[data-resolved] .comment,
+  .item[data-resolved] .quote {
+    color: var(--pui-ink-3);
+  }
+  .itemTools {
+    position: absolute;
+    inset-block-start: var(--pui-space-1-5);
+    inset-inline-end: var(--pui-space-1-5);
+    display: flex;
+    gap: var(--pui-space-0-5);
+  }
+  .editor {
+    display: flex;
+    flex-direction: column;
+    gap: var(--pui-space-2);
+    padding: 0 var(--pui-space-3) var(--pui-space-3);
+    animation: beamline-dv-pui-dv-bar-in var(--pui-motion-in) var(--pui-ease-enter) both;
+  }
+  .editorActions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--pui-space-1-5);
+  }
+
+  /* ── states over the pages ── */
+  .skeleton {
+    display: flex;
+    inline-size: 100%;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--pui-space-4);
+  }
+  .progress {
+    inline-size: min(100%, 22rem);
+  }
+  .skeletonPage {
+    inline-size: min(100%, 36rem);
+    aspect-ratio: 210 / 297;
+    flex: none;
+    border-radius: 2px;
+  }
+  .state {
+    /* the full width of the pages area: an empty state picks its layout by its own width, so it must not shrink to
+       its content (narrow stacks the action full width, which widens it, which un-narrows it, every frame) */
+    align-self: stretch;
+    margin-block: auto;
+  }
+  .locked {
+    display: flex;
+    inline-size: min(100%, 22rem);
+    flex-direction: column;
+    gap: var(--pui-space-3);
+    margin-block: auto;
+    padding: var(--pui-pad-card);
+    border-radius: var(--pui-radius-card);
+    animation: beamline-dv-pui-dv-bar-in var(--pui-motion-in) var(--pui-ease-enter) both;
+  }
+  .lockIcon {
+    display: grid;
+    place-items: center;
+    inline-size: var(--pui-size-10);
+    block-size: var(--pui-size-10);
+    border-radius: var(--pui-radius-control);
+    background: var(--pui-hover);
+    color: var(--pui-ink-2);
+  }
+  .lockTitle {
+    margin: 0;
+    color: var(--pui-ink);
+    font-size: var(--pui-text-lg);
+    font-weight: var(--pui-weight-medium);
+    text-wrap: balance;
+  }
+  .lockText {
+    margin: calc(var(--pui-space-2) * -1) 0 0;
+    color: var(--pui-ink-2);
+    font-size: var(--pui-text-sm);
+  }
+
+  /* saving the markup as a copy: the phase in words while it runs, why when it fails, the file once attached */
+  .commit {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: var(--pui-space-2);
+  }
+  .commitWords {
+    display: inline-flex;
+    min-width: 0;
+    align-items: center;
+    gap: var(--pui-space-1-5);
+    color: var(--pui-ink-2);
+    font-size: var(--pui-text-xs);
+  }
+  .commitText {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .commitFailed {
+    color: var(--pui-red);
+  }
+  .commitDone {
+    flex: none;
+    inline-size: var(--pui-icon-sm);
+    block-size: var(--pui-icon-sm);
+    color: var(--pui-green);
+  }
+  .commitStrip {
+    justify-content: space-between;
+    padding: var(--pui-space-1-5) var(--pui-space-3);
+    border-bottom: 1px solid var(--pui-line-soft);
+  }
+}

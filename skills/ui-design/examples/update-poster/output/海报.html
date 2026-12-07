@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>近期能力更新｜国内AI活动追踪</title>
+<style>
+  /* 变量和数值来自 brief 第五段（线上实测） */
+  @font-face{font-family:"Title Font";src:url("素材/fonts/title.woff2") format("woff2");font-display:block}
+  @font-face{font-family:"Geist";font-weight:100 900;src:url("素材/fonts/geist-latin-wght-normal.woff2") format("woff2")}
+  :root{--ink:#37352F;--ink2:#5F5E5B;--ink3:#787774;--ink4:#A5A4A0;--line:#E9E9E7;--line2:#DCDBD8;--bg2:#F7F7F5;
+    --rainbow:linear-gradient(90deg,#F9AFCB 0%,#FFC59A 18%,#FFE88A 36%,#B3EBC4 54%,#A6DDF2 70%,#B5C7FA 85%,#D8BBF6 100%)}
+  *{box-sizing:border-box}
+  html{background:#fff}
+  body{margin:0}
+  .poster{width:390px;margin:0 auto;background:#fff;color:var(--ink);font:15px/1.55 "Geist","PingFang SC","Hiragino Sans GB",sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden;padding-bottom:32px}
+  :where(.poster) :where(p,h1,h2,ol){margin:0;padding:0}
+  .head{position:relative;padding:18px 16px 22px}
+  .head::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.38) 0%,rgba(255,255,255,.76) 55%,#fff 100%),var(--rainbow)}
+  .head>*{position:relative}
+  .site{font:400 22px/1.15 "Title Font","PingFang SC",sans-serif;letter-spacing:.02em}
+  h1{font-size:34px;font-weight:700;line-height:1.2;margin:26px 0 6px}
+  .sub{color:var(--ink2)}
+  .body{padding:0 16px}
+  .toc{list-style:none;margin-top:4px;border-top:1px solid var(--line)}
+  .toc li{display:flex;gap:10px;align-items:baseline;font-size:18px;font-weight:600;padding:10px 0;border-bottom:1px solid var(--line)}
+  .toc li span{color:var(--ink3);font-weight:400}
+  .toc2{display:grid;grid-template-columns:max-content max-content;gap:4px 24px;margin-top:8px;font-size:13px;color:var(--ink2)}
+  .sec{margin-top:44px}
+  h2{font-size:22px;font-weight:700;line-height:1.3;margin-bottom:8px}
+  .p{color:var(--ink2);margin-bottom:10px}
+  .path{font-size:13px;background:var(--bg2);border-radius:8px;padding:6px 10px;margin-bottom:14px}
+  .path b{font-weight:400;color:var(--ink2);margin-right:8px}
+  .z{position:relative;width:358px}
+  .shot{width:358px;border-radius:8px;box-shadow:0 0 0 1px var(--line2);background:#fff var(--img) 0 0/358px auto no-repeat}
+  /* 圆形放大镜：借 Magic UI Lens 的固定坐标画法。--x --y 是镜片圆心在截图上的位置，--d 直径，--w 放大后整张图的宽，--bx --by 是放大图的偏移 */
+  .lens{position:absolute;left:calc(var(--x) - var(--d)/2);top:calc(var(--y) - var(--d)/2);width:var(--d);height:var(--d);border-radius:50%;background:#fff var(--img) var(--bx) var(--by)/var(--w) auto no-repeat;box-shadow:0 0 0 3px #fff,0 0 0 4px var(--line2),0 10px 28px rgba(55,53,47,.28)}
+  .mark{position:absolute;border:1.5px solid var(--ink);border-radius:4px;box-shadow:0 0 0 1.5px #fff}
+  .lead{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+
+  /* 入口配图：「在哪里」变成一张小卡，左边是入口那一块界面，点哪里圈出来，右边是文字 */
+  .where{display:flex;gap:12px;align-items:center}
+  .wimg{position:relative;width:220px;height:138px;flex:none;border-radius:8px;box-shadow:0 0 0 1px var(--line2);background:var(--bg2) var(--img) center/cover no-repeat;overflow:hidden}
+  .wimg i{position:absolute;border:2px solid #C23B36;border-radius:4px;box-shadow:0 0 0 1.5px #fff}
+  .where p{font-size:13px;line-height:1.5}
+  .where b{display:block;font-weight:400;color:var(--ink2);margin-bottom:2px}
+
+  /* 入口和效果连起来：入口图上圈出点哪里，一条箭头从圈一直连到下面的效果图，两头各一个带序号的小标签 */
+  .where{position:relative;z-index:3;margin:4px 0 30px}
+  .flow{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+  .chip{position:absolute;white-space:nowrap;font-size:11px;line-height:18px;font-weight:600;color:#fff;background:#C23B36;border-radius:9px;padding:0 7px 0 3px;box-shadow:0 0 0 1.5px #fff}
+  .chip em{font-style:normal;display:inline-block;width:14px;height:14px;line-height:14px;border-radius:50%;background:#fff;color:#C23B36;text-align:center;margin-right:4px;font-size:10px}
+  .grp{font-size:13px;color:var(--ink3);font-weight:600;margin-bottom:4px}
+  .row{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+  .th{width:112px;height:70px;flex:none;border-radius:5px;box-shadow:0 0 0 1px var(--line2);background:var(--bg2) var(--img) top left/cover no-repeat}
+  .row b{display:block;font-weight:600}
+  .row span{display:block;margin-top:2px;font-size:13px;color:var(--ink2)}
+  .end{margin-top:24px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .end b{display:block;font-size:18px}
+  .end span{font-size:12px;color:var(--ink3);word-break:break-all}
+  .qr{width:96px;height:96px;flex:none;display:block}
+  html{background:#fff}
+  .z{isolation:isolate}
+  .z::before{content:"";position:absolute;z-index:-1}
+  .shot{box-shadow:0 10px 26px rgba(55,53,47,.16),0 0 0 1px rgba(55,53,47,.08)!important}
+
+  .head{padding:22px 16px 30px}
+  .head::before{background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,0) 55%,#fff 100%),radial-gradient(70% 90% at 0% 0%,#F9AFCB 0,transparent 62%),radial-gradient(70% 90% at 100% 0%,#B5C7FA 0,transparent 62%),radial-gradient(80% 90% at 100% 100%,#A6DDF2 0,transparent 62%),radial-gradient(80% 90% at 0% 100%,#FFE88A 0,transparent 62%),#fff}
+  .site{font-size:18px;letter-spacing:.06em}
+  h1{font-size:50px;font-weight:800;letter-spacing:-.02em;line-height:1.08;margin:64px 0 10px}
+  .sub{color:var(--ink);font-weight:500}
+  h2{font-size:26px;font-weight:800;letter-spacing:-.01em}
+  .toc li{font-weight:700}
+  .sec{margin-top:52px}
+  .z{margin-top:28px}
+  .z::before{inset:-14px -8px 0 -8px;border-radius:22px}
+  .sec:nth-of-type(1) .z::before{background:radial-gradient(70% 90% at 0% 0%,#F9AFCB 0,transparent 62%),radial-gradient(70% 90% at 100% 0%,#FFC59A 0,transparent 62%),radial-gradient(80% 90% at 100% 100%,#FFE88A 0,transparent 62%),radial-gradient(80% 90% at 0% 100%,#D8BBF6 0,transparent 62%),#fff}
+  .sec:nth-of-type(2) .z::before{background:radial-gradient(70% 90% at 0% 0%,#B3EBC4 0,transparent 62%),radial-gradient(70% 90% at 100% 0%,#A6DDF2 0,transparent 62%),radial-gradient(80% 90% at 100% 100%,#B5C7FA 0,transparent 62%),radial-gradient(80% 90% at 0% 100%,#FFE88A 0,transparent 62%),#fff}
+  .sec:nth-of-type(3) .z::before{background:radial-gradient(70% 90% at 0% 0%,#B5C7FA 0,transparent 62%),radial-gradient(70% 90% at 100% 0%,#D8BBF6 0,transparent 62%),radial-gradient(80% 90% at 100% 100%,#F9AFCB 0,transparent 62%),radial-gradient(80% 90% at 0% 100%,#A6DDF2 0,transparent 62%),#fff;bottom:-14px}
+  .shot{border-radius:10px!important}
+  .path{background:#fff;box-shadow:0 0 0 1px var(--line2)}
+  .end{border-top:0;margin-top:36px;padding:18px 16px;border-radius:22px;background:radial-gradient(70% 90% at 0% 0%,#FFE88A 0,transparent 62%),radial-gradient(70% 90% at 100% 0%,#F9AFCB 0,transparent 62%),radial-gradient(80% 90% at 100% 100%,#B5C7FA 0,transparent 62%),radial-gradient(80% 90% at 0% 100%,#B3EBC4 0,transparent 62%),#fff}
+  .end b{font-size:22px;font-weight:800}
+  .end span{color:var(--ink2)}
+  .qr{border-radius:8px}
+
+  /* 第二轮：彩色不再一块一块，连成一片铺满整张 */
+  .poster{background:radial-gradient(90% 9% at 0% 0%,#F9AFCB 0,transparent 70%),radial-gradient(90% 9% at 100% 1%,#B5C7FA 0,transparent 70%),radial-gradient(110% 12% at 100% 22%,rgba(255,232,138,0.190) 0,transparent 70%),radial-gradient(110% 12% at 0% 38%,rgba(179,235,196,0.190) 0,transparent 70%),radial-gradient(110% 12% at 100% 54%,rgba(166,221,242,0.210) 0,transparent 70%),radial-gradient(110% 12% at 0% 70%,rgba(216,187,246,0.190) 0,transparent 70%),radial-gradient(110% 12% at 100% 86%,rgba(249,175,203,0.180) 0,transparent 70%),radial-gradient(110% 10% at 0% 100%,rgba(255,232,138,0.250) 0,transparent 70%),#fff}
+  .head::before{display:none}
+  .z::before{display:none}
+  .z{margin-top:0}
+  .toc,.toc li,.row,.end{border-color:rgba(55,53,47,.12)}
+  .end{background:rgba(255,255,255,.6);box-shadow:0 0 0 1px rgba(55,53,47,.08)}
+</style>
+</head>
+<body>
+<div class="poster">
+  <header class="head"><p class="site">国内AI活动追踪</p><h1>近期能力更新</h1><p class="sub">订阅到日历、活动独立页面、更新日志等七项新能力</p></header>
+  <div class="body">
+    <ol class="toc"><li><span>1</span>订阅到日历</li><li><span>2</span>每场活动有独立页面</li><li><span>3</span>更新日志</li></ol>
+    <div class="toc2"><span>4　独立页面新增「活动图片」</span><span>5　城市页、类型页</span><span>6　用 RSS 订阅新活动</span><span>7　收录范围扩到全国</span></div>
+
+    <section class="sec"><h2>订阅到日历</h2>
+      <p class="p">新活动自动出现在你的日历里，不用回来刷网站。支持苹果日历、谷歌日历，可以只订自己的城市。</p>
+      <div class="where"><div class="wimg" style="--img:url('素材/img/入口-首页整屏.jpg')"><i style="left:4px;top:66px;width:43px;height:14px"></i></div><p><b>在哪里</b>首页左侧订阅框里的<br>「订阅到日历」，<br>点开选范围</p><svg class="flow" width="358" height="190" aria-hidden="true"><path d="M25 82 V172" stroke="#fff" stroke-width="5.5" fill="none"/><path d="M25 82 V172" stroke="#C23B36" stroke-width="2.5" fill="none"/><path d="M18 170 L25 181 L32 170 Z" fill="#C23B36" stroke="#fff" stroke-width="1.5"/></svg><span class="chip" style="left:53px;top:64px"><em>1</em>点这里</span><span class="chip" style="left:37px;top:144px"><em>2</em>订阅以后，日历里是这样</span></div>
+      <div class="z" style="padding-bottom:86px;--img:url('素材/img/apple-calendar.jpg')">
+        <div class="shot" style="height:228px;border-radius:12px;background-size:362px auto;background-position:-2px -1px"></div>
+        <i class="mark" style="left:205px;top:82px;width:51px;height:29px"></i>
+        <svg class="lead" width="358" height="320" aria-hidden="true"><path d="M230 113 L263 183" stroke="#fff" stroke-width="4.5"/><path d="M230 113 L263 183" stroke="#37352F" stroke-width="1.5"/></svg>
+        <div class="lens" style="--x:293px;--y:245px;--d:130px;--w:680px;--bx:-373px;--by:-119px"></div></div></section>
+
+    <section class="sec"><h2>每场活动有独立页面</h2>
+      <p class="p">时间、地点、议程、报名方式集中在一页，一个链接可以直接转给朋友。</p>
+      <div class="where"><div class="wimg" style="--img:url('素材/img/入口-活动弹窗整屏.jpg')"><i style="left:84px;top:118px;width:49px;height:14px"></i></div><p><b>在哪里</b>首页点开一场活动，<br>弹窗底部的<br>「完整活动页」</p><svg class="flow" width="358" height="190" aria-hidden="true"><path d="M108 134 V172" stroke="#fff" stroke-width="5.5" fill="none"/><path d="M108 134 V172" stroke="#C23B36" stroke-width="2.5" fill="none"/><path d="M101 170 L108 181 L115 170 Z" fill="#C23B36" stroke="#fff" stroke-width="1.5"/></svg><span class="chip" style="left:139px;top:116px"><em>1</em>点这里</span><span class="chip" style="left:120px;top:144px"><em>2</em>打开是这个页面</span></div>
+      <div class="z" style="padding-bottom:126px;--img:url('素材/img/1-effect.jpg')">
+        <div class="shot" style="height:224px"></div>
+        <i class="mark" style="left:230px;top:94px;width:94px;height:61px"></i>
+        <svg class="lead" width="358" height="350" aria-hidden="true"><path d="M277 157 L277 184" stroke="#fff" stroke-width="4.5"/><path d="M277 157 L277 184" stroke="#37352F" stroke-width="1.5"/></svg>
+        <div class="lens" style="--x:278px;--y:267px;--d:160px;--w:576px;--bx:-366px;--by:-125px"></div></div></section>
+
+    <section class="sec"><h2>更新日志</h2>
+      <p class="p">网站每次更新都记在这一页。</p>
+      <div class="where"><div class="wimg" style="--img:url('素材/img/入口-首页整屏.jpg')"><i style="left:4px;top:119px;width:43px;height:14px"></i></div><p><b>在哪里</b>首页左侧订阅框<br>最后一行<br>「最近更新」</p><svg class="flow" width="358" height="190" aria-hidden="true"><path d="M25 135 V172" stroke="#fff" stroke-width="5.5" fill="none"/><path d="M25 135 V172" stroke="#C23B36" stroke-width="2.5" fill="none"/><path d="M18 170 L25 181 L32 170 Z" fill="#C23B36" stroke="#fff" stroke-width="1.5"/></svg><span class="chip" style="left:53px;top:117px"><em>1</em>点这里</span><span class="chip" style="left:37px;top:144px"><em>2</em>打开是这个页面</span></div>
+      <div class="z" style="--img:url('素材/img/更新日志页-两条记录.jpg')">
+        <div class="shot" style="height:336px"></div></div></section>
+
+    <section class="sec"><p class="grp">另外还新增了</p>
+      <div class="row"><div class="th" style="--img:url('素材/img/5-entry.jpg')"></div><div><b>独立页面新增「活动图片」</b><span>报名前先看看现场和海报。</span></div></div>
+      <div class="row"><div class="th" style="--img:url('素材/img/2-effect.jpg')"></div><div><b>城市页、类型页</b><span>只看自己所在城市，或只看黑客松、大会这类活动。</span></div></div>
+      <div class="row"><div class="th" style="--img:url('素材/img/6-effect.jpg')"></div><div><b>用 RSS 订阅新活动</b><span>新收录的活动像文章一样推给你。</span></div></div>
+      <div class="row"><div><b>收录范围扩到全国</b><span>更多城市的活动能被收录进来。</span></div></div></section>
+
+    <footer class="end"><div><b>去网站试试</b><span>antonailog.com/more/ai-events/</span></div><img class="qr" src="素材/img/qr-首页.svg" alt="网站首页的二维码"></footer>
+  </div>
+</div>
+</body>
+</html>

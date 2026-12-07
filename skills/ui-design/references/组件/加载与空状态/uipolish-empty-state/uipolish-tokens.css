@@ -1,0 +1,165 @@
+/* Scoped UI Polish foundation tokens for uipolish-empty-state.
+   light-dark() resolves where declared, so color tokens are redeclared under .dark. */
+
+.uipolish-empty-state-scope {
+  color-scheme: light;
+
+  /* Space */
+  --ui-space-1: 4px;
+  --ui-space-2: 8px;
+  --ui-space-3: 12px;
+  --ui-space-4: 16px;
+  --ui-space-5: 24px;
+  --ui-space-6: 32px;
+  --ui-space-7: 48px;
+  --ui-space-8: 64px;
+
+  /* Radius */
+  --ui-radius: 4px;
+  --ui-radius-xs: var(--ui-radius);
+  --ui-radius-sm: calc(var(--ui-radius) * 2);
+  --ui-radius-md: calc(var(--ui-radius) * 3);
+  --ui-radius-lg: calc(var(--ui-radius) * 4);
+  --ui-radius-full: 9999px;
+  --ui-radius-control: var(--ui-radius-md);
+  --ui-radius-control-sm: var(--ui-radius-sm);
+  --ui-radius-pill: var(--ui-radius-full);
+  --ui-radius-button: var(--ui-radius-pill);
+
+  /* Control heights */
+  --ui-control-sm: 32px;
+  --ui-control-md: 40px;
+  --ui-control-lg: 48px;
+
+  /* Type */
+  --ui-font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --ui-font-display: var(--ui-font-sans);
+  --ui-font-mono: ui-monospace, "SF Mono", SFMono-Regular, "Cascadia Code", "Segoe UI Mono", "Roboto Mono", Menlo, Consolas, monospace;
+
+  --ui-text-sm: 12px;
+  --ui-text-md: 14px;
+  --ui-text-2xl: 20px;
+  --ui-text-display: var(--ui-text-2xl);
+  --ui-leading-sm: 16px;
+  --ui-leading-md: 20px;
+  --ui-leading-2xl: 28px;
+  --ui-leading-display: var(--ui-leading-2xl);
+
+  --ui-weight-regular: 400;
+  --ui-weight-title: 500;
+  --ui-weight-medium: var(--ui-weight-regular);
+  --ui-weight-semibold: var(--ui-weight-regular);
+
+  --ui-tracking-heading: -0.01em;
+  --ui-tracking-title: -0.01em;
+  --ui-tracking-control: -0.01em;
+
+  /* Icon stroke & sizes */
+  --ui-icon-stroke-regular: 1.25;
+  --ui-icon-stroke-title: 1.5;
+  --ui-icon-stroke-medium: var(--ui-icon-stroke-regular);
+  --ui-icon-stroke: var(--ui-icon-stroke-regular);
+  --ui-icon-stem: 0.0704em;
+  --ui-icon-xs: 12px;
+  --ui-icon-sm: 14px;
+  --ui-icon-md: 16px;
+  --ui-icon-lg: 20px;
+  --ui-icon-chevron: var(--ui-icon-sm);
+
+  /* Motion */
+  --ui-dur-press: 80ms;
+  --ui-dur-instant: 120ms;
+  --ui-dur-fast: 160ms;
+  --ui-dur-base: 200ms;
+  --ui-dur-panel: 280ms;
+  --ui-dur-move: 380ms;
+  --ui-dur-glide: 320ms;
+  --ui-dur-snap: 240ms;
+  --ui-dur-bounce: 380ms;
+
+  --ui-ease-enter: cubic-bezier(0.2, 1, 0.3, 1);
+  --ui-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ui-ease-color: cubic-bezier(0.2, 0, 0, 1);
+  --ui-ease-draw: cubic-bezier(0.35, 0, 0.15, 1);
+  --ui-ease-glide: linear(0, 0.0269, 0.0928, 0.1802, 0.277, 0.3749, 0.4687, 0.555, 0.6324, 0.7001, 0.7583, 0.8075, 0.8485, 0.8823, 0.9097, 0.9317, 0.9491, 0.9628, 0.9734, 0.9815, 0.9875, 0.992, 0.9953, 0.9976, 0.9992, 1.0003, 1.0009, 1.0013, 1.0015, 1.0015, 1.0015, 1.0014, 1.0012, 1.0011, 1.0009, 1.0008, 1.0007, 1.0005, 1.0004, 1.0004, 1);
+  --ui-ease-snap: linear(0, 0.0284, 0.0988, 0.1935, 0.2993, 0.4069, 0.5099, 0.6045, 0.6883, 0.7607, 0.8215, 0.8714, 0.9114, 0.9427, 0.9666, 0.9842, 0.9968, 1.0053, 1.0107, 1.0137, 1.015, 1.0151, 1.0143, 1.013, 1.0115, 1.0099, 1.0083, 1.0067, 1.0054, 1.0042, 1.0032, 1.0023, 1);
+  --ui-ease-bounce: linear(0, 0.0142, 0.0531, 0.1113, 0.1838, 0.2661, 0.3543, 0.4449, 0.535, 0.6221, 0.7045, 0.7807, 0.8496, 0.9107, 0.9635, 1.0082, 1.0448, 1.0738, 1.0958, 1.1112, 1.1209, 1.1256, 1.126, 1.1229, 1.1169, 1.1088, 1.099, 1.0883, 1.077, 1.0655, 1.0543, 1.0435, 1.0334, 1.0241, 1.0158, 1.0085, 1.0022, 0.997, 0.9928, 0.9895, 0.987, 0.9854, 0.9844, 0.9841, 0.9842, 0.9847, 0.9856, 0.9867, 1);
+
+  /* Color roles (light) */
+  --ui-canvas: light-dark(oklch(0.99 0 0), oklch(0.145 0 0));
+  --ui-surface: light-dark(oklch(1 0 0), oklch(0.19 0 0));
+  --ui-foreground: light-dark(oklch(0.21 0 0), oklch(0.93 0 0));
+  --ui-muted: light-dark(oklch(0.5 0 0), oklch(0.71 0 0));
+  --ui-subtle: light-dark(oklch(0.55 0 0), oklch(0.62 0 0));
+  --ui-border-strong: light-dark(oklch(0.93 0 0), oklch(0.28 0 0));
+  --ui-border: light-dark(oklch(0.955 0 0), oklch(0.245 0 0));
+  --ui-fill: color-mix(in oklch, var(--ui-foreground) 4.5%, transparent);
+  --ui-fill-strong: color-mix(in oklch, var(--ui-foreground) 8%, transparent);
+  --ui-ink: var(--ui-foreground);
+  --ui-on-ink: light-dark(oklch(0.99 0 0), oklch(0.17 0 0));
+  --ui-hairline: 1px;
+  --ui-edge: 0 0 0 var(--ui-hairline) var(--ui-border);
+  --ui-shadow-control: 0 3px 6px -4px light-dark(oklch(0.21 0 0 / 0.08), transparent);
+}
+
+.dark .uipolish-empty-state-scope {
+  color-scheme: dark;
+  --ui-canvas: light-dark(oklch(0.99 0 0), oklch(0.145 0 0));
+  --ui-surface: light-dark(oklch(1 0 0), oklch(0.19 0 0));
+  --ui-foreground: light-dark(oklch(0.21 0 0), oklch(0.93 0 0));
+  --ui-muted: light-dark(oklch(0.5 0 0), oklch(0.71 0 0));
+  --ui-subtle: light-dark(oklch(0.55 0 0), oklch(0.62 0 0));
+  --ui-border-strong: light-dark(oklch(0.93 0 0), oklch(0.28 0 0));
+  --ui-border: light-dark(oklch(0.955 0 0), oklch(0.245 0 0));
+  --ui-fill: color-mix(in oklch, var(--ui-foreground) 4.5%, transparent);
+  --ui-fill-strong: color-mix(in oklch, var(--ui-foreground) 8%, transparent);
+  --ui-ink: var(--ui-foreground);
+  --ui-on-ink: light-dark(oklch(0.99 0 0), oklch(0.17 0 0));
+  --ui-edge: 0 0 0 var(--ui-hairline) var(--ui-border);
+  --ui-shadow-control: 0 3px 6px -4px light-dark(oklch(0.21 0 0 / 0.08), transparent);
+}
+
+.uipolish-empty-state-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: var(--ui-control-sm);
+  padding: 0 14px;
+  border-radius: var(--ui-radius-button);
+  font-family: var(--ui-font-sans);
+  font-size: var(--ui-text-md);
+  font-weight: var(--ui-weight-title);
+  letter-spacing: var(--ui-tracking-control);
+  line-height: 1;
+  cursor: pointer;
+  border: none;
+  transition:
+    background-color var(--ui-dur-instant) var(--ui-ease-color),
+    opacity var(--ui-dur-instant) var(--ui-ease-color),
+    transform var(--ui-dur-press) var(--ui-ease-color);
+}
+
+.uipolish-empty-state-btn:active {
+  transform: scale(0.985);
+}
+
+.uipolish-empty-state-btn-primary {
+  background: var(--ui-ink);
+  color: var(--ui-on-ink);
+  box-shadow: var(--ui-shadow-control);
+}
+
+.uipolish-empty-state-btn-primary:hover {
+  opacity: 0.9;
+}
+
+.uipolish-empty-state-btn-secondary {
+  background: var(--ui-surface);
+  color: var(--ui-foreground);
+  box-shadow: 0 0 0 1px var(--ui-border-strong), var(--ui-shadow-control);
+}
+
+.uipolish-empty-state-btn-secondary:hover {
+  background: var(--ui-fill);
+}

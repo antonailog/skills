@@ -1,0 +1,26 @@
+.reui-pro-sla-helpdesk-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(0 0 0 / 0.16) transparent;
+}
+
+.dark .reui-pro-sla-helpdesk-scroll {
+  scrollbar-color: rgb(255 255 255 / 0.18) transparent;
+}
+
+.reui-pro-sla-helpdesk-scroll::-webkit-scrollbar {
+  height: 7px;
+  width: 6px;
+}
+
+.reui-pro-sla-helpdesk-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.reui-pro-sla-helpdesk-scroll::-webkit-scrollbar-thumb {
+  background-color: rgb(0 0 0 / 0.15);
+  border-radius: 9999px;
+}
+
+.dark .reui-pro-sla-helpdesk-scroll::-webkit-scrollbar-thumb {
+  background-color: rgb(255 255 255 / 0.18);
+}

@@ -1,0 +1,8 @@
+.manifest-map-carousel-root {
+  isolation: isolate;
+}
+
+.manifest-map-carousel-root .leaflet-container {
+  font-family: inherit;
+  z-index: 0;
+}

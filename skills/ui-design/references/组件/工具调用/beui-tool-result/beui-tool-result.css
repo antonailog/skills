@@ -1,0 +1,7 @@
+/* 原作 globals.css 里的 scrollbar-hide 工具类，加 id 前缀 */
+.beui-tool-result-scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.beui-tool-result-scrollbar-hide {
+  scrollbar-width: none;
+}

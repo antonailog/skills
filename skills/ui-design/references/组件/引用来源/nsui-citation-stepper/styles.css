@@ -1,0 +1,32 @@
+:root {
+  --nsui-citation-stepper-surface: #fafafa;
+  --nsui-citation-stepper-muted: var(--muted-foreground);
+  --nsui-citation-stepper-accent: #2563eb;
+}
+
+.dark {
+  --nsui-citation-stepper-surface: var(--card);
+  --nsui-citation-stepper-muted: var(--muted-foreground);
+  --nsui-citation-stepper-accent: #60a5fa;
+}
+
+.nsui-citation-stepper-panel {
+  animation: nsui-citation-stepper-in 160ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes nsui-citation-stepper-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nsui-citation-stepper-panel {
+    animation: none;
+  }
+}

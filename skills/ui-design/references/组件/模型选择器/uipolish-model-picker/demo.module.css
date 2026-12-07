@@ -1,0 +1,38 @@
+/* 原作 src/previews/model-picker.module.css（.toolbar / .label 原文）；
+   preview.module.css 没抓到，.stage / .note 按 tokens 手写；.stage 留出列表展开的高度 */
+.stage {
+  display: grid;
+  gap: var(--ui-space-2);
+  width: 100%;
+  min-height: 320px;
+  color: var(--ui-foreground);
+  font-family: var(--ui-font-sans);
+}
+
+/* In the composer：列表朝上开，输入框贴底 */
+.stage[data-scene="composer"] {
+  align-content: end;
+}
+
+.stage[data-scene="standalone"] {
+  align-content: start;
+}
+
+.note {
+  margin: 0;
+  color: var(--ui-muted);
+  font-size: var(--ui-text-sm);
+  line-height: var(--ui-leading-sm);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ui-space-1);
+}
+
+.label {
+  color: var(--ui-muted);
+  font-size: var(--ui-text-sm);
+}

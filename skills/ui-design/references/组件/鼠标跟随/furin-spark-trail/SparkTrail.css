@@ -1,0 +1,37 @@
+.furin-spark-trail {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 200px;
+  overflow: hidden;
+  touch-action: pan-y;
+  font-family: Geist, system-ui, -apple-system, sans-serif;
+  color: rgba(255, 255, 255, 0.5);
+}
+.furin-spark-trail__contenido {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+.furin-spark-trail__pista {
+  font: 500 12px / 1 "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.34);
+  user-select: none;
+}
+.furin-spark-trail__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 2;
+}
+.furin-spark-trail__canvas--global {
+  position: absolute;
+  z-index: 2;
+}

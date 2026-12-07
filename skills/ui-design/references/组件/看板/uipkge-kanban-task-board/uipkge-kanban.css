@@ -1,0 +1,30 @@
+.uipkge-kanban-task-board-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+.uipkge-kanban-task-board-scroll::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+.uipkge-kanban-task-board-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--border);
+  border-radius: 3px;
+}
+.uipkge-kanban-task-board-scroll::-webkit-scrollbar-corner {
+  background: transparent;
+}
+.uipkge-kanban-task-board-card {
+  animation: uipkge-kanban-task-board-card-in 0.22s ease-out both;
+}
+@keyframes uipkge-kanban-task-board-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.uipkge-kanban-task-board-card:hover .uipkge-kanban-task-board-accent {
+  box-shadow: 0 0 3px currentColor;
+}
+.uipkge-kanban-task-board-lane {
+  min-height: 60px;
+}

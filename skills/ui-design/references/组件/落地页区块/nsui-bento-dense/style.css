@@ -1,0 +1,11 @@
+.nsui-bento-dense-root {
+  --nsui-bento-dense-muted: #4d4d4d;
+  --nsui-bento-dense-accent: #006bff;
+  --nsui-bento-dense-surface: #fafafa;
+}
+
+.dark .nsui-bento-dense-root {
+  --nsui-bento-dense-muted: #8f8f8f;
+  --nsui-bento-dense-accent: #006bff;
+  --nsui-bento-dense-surface: #171717;
+}

@@ -1,0 +1,445 @@
+@layer theme, base, components, utilities;
+
+.fileName {
+  composes: wrap from "../text/text.module.css";
+}
+
+.fileMeta {
+  composes: wrap from "../text/text.module.css";
+}
+
+.srOnly {
+  composes: srOnly from "../text/text.module.css";
+}
+
+@layer components {
+  .root {
+    position: relative;
+    display: grid;
+    gap: var(--ui-space-2);
+    /* Keeps clear of the phone's home indicator. */
+    padding-block-end: env(safe-area-inset-bottom, 0px);
+    color: var(--ui-foreground);
+    font-family: var(--ui-font-sans);
+  }
+
+  /* Suggestions */
+
+  .suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ui-space-2);
+    margin: 0 0 var(--ui-space-1);
+    padding: 0;
+    list-style: none;
+  }
+
+  .suggestions[data-arrived] li {
+    animation: uip-mp-suggestion-in var(--ui-dur-fast) var(--ui-ease-enter) backwards;
+  }
+
+  @keyframes uip-mp-suggestion-in {
+    from {
+      opacity: 0;
+      translate: 0 4px;
+    }
+  }
+
+  /* Small secondary Buttons, in the muted text color until hovered.
+     Doubled so it outranks the button's own rules in any stylesheet order. */
+  .suggestion.suggestion {
+    --button-fg: var(--ui-muted);
+    font-size: var(--ui-text-sm);
+  }
+
+  @media (hover: hover) {
+    .suggestion.suggestion:hover:not(:disabled) {
+      --button-fg: var(--ui-foreground);
+    }
+  }
+
+  /* Composer */
+
+  .composer {
+    position: relative;
+    display: grid;
+    --composer-pad: var(--ui-space-2);
+    --composer-radius: calc(min(var(--ui-radius-button), var(--ui-control-sm) / 2) + var(--composer-pad));
+    padding: var(--composer-pad);
+    border-radius: var(--composer-radius);
+    background: var(--ui-surface);
+    box-shadow: inset 0 0 0 var(--ui-hairline) var(--ui-border-strong);
+    cursor: default;
+    transition: background-color var(--ui-dur-instant) var(--ui-ease-color);
+  }
+
+  /* Typing fills the composer at once; the edge stays as it rests. Only the
+     text box counts: focus left on Attach, the model picker or Send after a
+     click isn't typing, so the composer stays as it rests. */
+  .composer:has(textarea:focus) {
+    background: var(--ui-field-focus-fill);
+    transition-duration: 0s;
+  }
+
+  .composer[data-disabled] {
+    opacity: 0.5;
+    transition: none;
+  }
+
+  /* Attachments */
+
+  .attachments {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ui-space-2);
+    margin: 0;
+    --attachments-pad: calc(var(--ui-space-3) - var(--composer-pad));
+    --attachment-radius: calc(var(--composer-radius) - var(--composer-pad) - var(--attachments-pad));
+    padding: var(--attachments-pad) var(--attachments-pad) var(--ui-space-1);
+    list-style: none;
+    cursor: default;
+  }
+
+  .attachment {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--ui-space-3);
+    height: 56px;
+    border-radius: var(--attachment-radius);
+    background: var(--ui-surface);
+    box-shadow: inset 0 0 0 var(--ui-hairline) var(--ui-border-strong);
+  }
+
+  .attachment[data-added] {
+    animation: uip-mp-attachment-in var(--ui-dur-fast) var(--ui-ease-enter);
+  }
+
+  @keyframes uip-mp-attachment-in {
+    from {
+      opacity: 0;
+      scale: 0.97;
+    }
+  }
+
+  .attachment[data-kind="image"] {
+    width: 56px;
+    background: var(--ui-fill);
+  }
+
+  .attachment[data-kind="file"] {
+    max-width: 232px;
+    --attachment-pad: 8px;
+    padding: var(--attachment-pad) var(--ui-space-3) var(--attachment-pad) var(--attachment-pad);
+  }
+
+  .thumbnail {
+    display: block;
+    width: 56px;
+    height: 56px;
+    border-radius: inherit;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity var(--ui-dur-fast) var(--ui-ease-enter);
+  }
+
+  .thumbnail[data-loaded] {
+    opacity: 1;
+  }
+
+  .attachment[data-kind="image"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 var(--ui-hairline) var(--ui-border);
+    pointer-events: none;
+  }
+
+  .fileIcon {
+    --ui-icon-stroke: var(--ui-icon-stroke-medium);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: calc(var(--attachment-radius) - var(--attachment-pad));
+    background: var(--ui-fill);
+    color: var(--ui-muted);
+  }
+
+  .fileText {
+    display: grid;
+    min-width: 0;
+    gap: 2px;
+  }
+
+  .fileName,
+  .fileMeta {
+    font-size: var(--ui-text-sm);
+    line-height: var(--ui-leading-sm);
+  }
+
+  .fileName {
+    color: var(--ui-foreground);
+    font-weight: var(--ui-weight-medium);
+    --ui-icon-stroke: var(--ui-icon-stroke-medium);
+  }
+
+  .fileMeta {
+    color: var(--ui-subtle);
+  }
+
+  .remove {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: inherit;
+    /* A veil of ink over the picture, in tokens: dark with a light mark in
+       light mode, the reverse in dark. Either reads on any image. */
+    background: color-mix(in oklch, var(--ui-ink) 45%, transparent);
+    color: var(--ui-on-ink);
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      opacity var(--ui-dur-instant) var(--ui-ease-color),
+      background-color var(--ui-dur-instant) var(--ui-ease-color);
+  }
+
+  .attachment[data-kind="file"] .remove {
+    inset: var(--attachment-pad) auto auto var(--attachment-pad);
+    width: 40px;
+    height: 40px;
+    border-radius: calc(var(--attachment-radius) - var(--attachment-pad));
+    background: var(--ui-fill-strong-solid);
+    color: var(--ui-foreground);
+  }
+
+  .remove svg {
+    width: var(--ui-icon-md);
+    height: var(--ui-icon-md);
+    transition: scale var(--ui-dur-snap) var(--ui-ease-snap);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .remove {
+      opacity: 0;
+    }
+    .attachment:hover .remove,
+    .remove:focus-visible {
+      opacity: 1;
+    }
+    .remove:hover {
+      background: color-mix(in oklch, var(--ui-ink) 55%, transparent);
+    }
+    .attachment[data-kind="file"] .remove:hover {
+      background: color-mix(in oklch, var(--ui-surface), var(--ui-foreground) 12%);
+    }
+  }
+
+  /* Without hover the X is always there, so on a picture it's a small disc
+     of the veil, not the whole veil: the picture stays in view. */
+  @media not all and (hover: hover) and (pointer: fine) {
+    .attachment[data-kind="image"] .remove {
+      background: transparent;
+    }
+    .attachment[data-kind="image"] .remove svg {
+      box-sizing: content-box;
+      padding: var(--ui-space-1);
+      border-radius: var(--ui-radius-control);
+      background: color-mix(in oklch, var(--ui-ink) 55%, transparent);
+    }
+  }
+
+  .remove:active svg {
+    scale: var(--ui-scale-press);
+    transition-duration: var(--ui-dur-press);
+  }
+
+  .remove:focus-visible {
+    outline: none;
+    box-shadow: inset 0 0 0 var(--ui-hairline) var(--ui-field-focus);
+  }
+
+  /* Textarea */
+
+  .textarea {
+    display: block;
+    width: 100%;
+    /* Text 16px in from the composer's edge. */
+    --textarea-pad: calc(var(--ui-space-4) - var(--composer-pad));
+    min-height: calc(2 * var(--ui-leading-md) + var(--textarea-pad) + var(--composer-pad));
+    max-height: calc(var(--prompt-input-rows, 8) * var(--ui-leading-md) + var(--textarea-pad) + var(--composer-pad));
+    margin: 0;
+    padding: var(--textarea-pad) var(--textarea-pad) var(--composer-pad);
+    border: 0;
+    background: transparent;
+    color: var(--ui-foreground);
+    font: var(--ui-weight-regular) var(--ui-text-md) / var(--ui-leading-md) var(--ui-font-sans);
+    resize: none;
+    outline: none;
+    overflow-y: auto;
+    field-sizing: content;
+    scrollbar-width: thin;
+    scrollbar-color: var(--ui-border-strong) transparent;
+    --ui-icon-stroke: var(--ui-icon-stroke-regular);
+  }
+
+  .textarea:focus-visible {
+    outline: none;
+  }
+
+  /* Wrapping would size the empty field to two rows, then snap to one on typing. */
+  .textarea::placeholder {
+    overflow: hidden;
+    color: var(--ui-subtle);
+    overflow-wrap: anywhere;
+  }
+
+  .textarea:disabled {
+    cursor: default;
+  }
+
+  /* Toolbar */
+
+  .toolbar {
+    display: flex;
+    align-items: center;
+    gap: var(--ui-space-1);
+    min-height: var(--ui-control-sm);
+  }
+
+  .footer {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: var(--ui-space-1);
+    min-width: 0;
+  }
+
+  /* Attach: a small ghost Button (a square icon button), muted until hovered. */
+  .iconButton.iconButton {
+    --button-fg: var(--ui-muted);
+  }
+
+  @media (hover: hover) {
+    .iconButton.iconButton:hover:not(:disabled) {
+      --button-fg: var(--ui-foreground);
+    }
+  }
+
+  /* Send / Stop: a small primary Button. It carries "Stop" as a word while a
+     reply streams, so it isn't an icon-only button: at rest it's as wide as
+     one, and the word widens it. */
+  .send.send {
+    min-width: calc(var(--ui-control-sm) * var(--ui-icon-button));
+    /* No gap: the label's leading space is the gap, so the arrow alone sits
+       dead center. */
+    gap: 0;
+    padding-inline: var(--ui-space-2);
+    overflow: clip;
+    font-size: var(--ui-text-sm);
+  }
+
+  /* Nothing to send: a quiet gray button that doesn't answer hover or press. */
+  .send.send[data-state="empty"] {
+    --button-bg: var(--ui-fill-strong);
+    --button-bg-hover: var(--ui-fill-strong);
+    --button-bg-press: var(--ui-fill-strong);
+    --button-fg: var(--ui-subtle);
+    --button-depth: 0 0 transparent;
+    cursor: default;
+  }
+
+  .send.send[data-state="empty"]:active::before {
+    scale: none;
+  }
+
+  .sendLabel {
+    display: inline-flex;
+  }
+
+  /* The leading space in " Stop" is the only gap: Button's own icon-to-label
+     gap would stay even when the label is empty and push the arrow 4px off
+     center. */
+  .send > span {
+    gap: 0;
+  }
+
+  /* Drop target */
+
+  .dropzone {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ui-space-2);
+    border-radius: inherit;
+    background: color-mix(in oklch, var(--ui-surface) 92%, transparent);
+    outline: var(--ui-hairline) dashed var(--ui-field-focus);
+    outline-offset: -1px;
+    color: var(--ui-foreground);
+    font-size: var(--ui-text-md);
+    font-weight: var(--ui-weight-medium);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--ui-dur-instant) var(--ui-ease-color);
+    --ui-icon-stroke: var(--ui-icon-stroke-medium);
+  }
+
+  .composer[data-dragging] .dropzone {
+    opacity: 1;
+  }
+
+  /* Hint */
+
+  .hint {
+    min-height: var(--ui-leading-md);
+    margin: 0;
+    color: var(--ui-subtle);
+    font-size: var(--ui-text-sm);
+    line-height: var(--ui-leading-md);
+    text-align: center;
+    text-wrap: balance;
+    transition: color var(--ui-dur-fast) var(--ui-ease-color);
+  }
+
+  .hint[data-notice] {
+    color: var(--ui-danger-text);
+  }
+
+  .hintText[data-swap] {
+    animation: uip-mp-hint-swap var(--ui-dur-fast) var(--ui-ease-enter);
+  }
+
+  @keyframes uip-mp-hint-swap {
+    from {
+      opacity: 0;
+    }
+  }
+
+  /* iOS zooms into any field under 16px. */
+  @media (pointer: coarse) {
+    .textarea {
+      font-size: var(--ui-text-touch);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .suggestions[data-arrived] li,
+    .attachment[data-added],
+    .hintText {
+      animation: none;
+    }
+    .remove:active svg {
+      scale: none;
+    }
+  }
+}

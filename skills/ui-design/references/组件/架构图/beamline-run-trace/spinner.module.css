@@ -1,0 +1,57 @@
+.root[data-delay] {
+  animation: beamline-rt-appear var(--pui-fade-in) var(--pui-ease-default) var(--_delay) both;
+}
+
+@keyframes beamline-rt-appear {
+  from {
+    opacity: 0;
+  }
+}
+
+.svg[data-state="loading"] {
+  animation: beamline-rt-turn 0.8s linear infinite;
+}
+
+.track {
+  stroke-opacity: 0.18;
+}
+
+.arc {
+  stroke-dasharray: 0.3 1;
+  transition: stroke-dasharray var(--pui-duration-standard) var(--pui-ease-enter);
+}
+
+.svg:not([data-state="loading"]) .arc {
+  stroke-dasharray: 1 1;
+}
+
+.mark {
+  stroke-dasharray: 1 1;
+  animation: beamline-rt-draw var(--pui-duration-standard) var(--pui-ease-enter) var(--pui-duration-fast) both;
+}
+
+@keyframes beamline-rt-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes beamline-rt-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.svg[data-paused] {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svg[data-state="loading"],
+  .mark {
+    animation: none;
+  }
+}

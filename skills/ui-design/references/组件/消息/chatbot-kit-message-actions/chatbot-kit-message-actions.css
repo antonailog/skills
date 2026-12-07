@@ -1,0 +1,17 @@
+/* typing-indicator.json 的 tailwind.config 扩展：keyframes typing-dot-bounce / animation typing-dot-bounce（加了 id 前缀） */
+@keyframes chatbot-kit-message-actions-typing-dot-bounce {
+  0%,
+  40% {
+    transform: translateY(0);
+  }
+  20% {
+    transform: translateY(-0.25rem);
+  }
+}
+.chatbot-kit-message-actions-typing-dot {
+  /* 用分写属性，不用 animation 简写：简写会把 [animation-delay:90ms] 工具类盖掉（这里不在 layer 里，优先级更高） */
+  animation-name: chatbot-kit-message-actions-typing-dot-bounce;
+  animation-duration: 1.25s;
+  animation-timing-function: ease-out;
+  animation-iteration-count: infinite;
+}

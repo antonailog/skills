@@ -1,0 +1,49 @@
+/* Scoped tokens & keyframes for wensity-progress-segmented */
+
+.wps-scope {
+  --primitive-control-solid: #24292d;
+  --primitive-destructive: #dc2626;
+  --primitive-success: #047857;
+  --primitive-warning: #b45309;
+  --primitive-well: rgba(10, 10, 10, 0.06);
+  --primitive-shadow-well: inset 0 1px 2px 0 rgba(10, 10, 10, 0.06);
+  --primitive-motion-fast: 80ms;
+  --primitive-motion-slow: 240ms;
+  --primitive-ease: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.dark .wps-scope {
+  --primitive-control-solid: #f5f3ee;
+  --primitive-destructive: #e11d2e;
+  --primitive-success: #34d399;
+  --primitive-warning: #fbbf24;
+  --primitive-well: rgba(255, 255, 255, 0.1);
+  --primitive-shadow-well: inset 0 1px 2px 0 rgba(0, 0, 0, 0.45);
+}
+
+.wps-scope [data-surface="well"] {
+  background-color: var(--primitive-well);
+  box-shadow: var(--primitive-shadow-well);
+}
+
+@keyframes wps-indeterminate-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(200%);
+  }
+}
+
+@keyframes wps-circular-spin {
+  100% {
+    transform: rotate(270deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wps-scope [data-slot="progress"] .wps-indeterminate-bar,
+  .wps-scope [data-slot="circular-progress"] .wps-circular-spin {
+    animation: none !important;
+  }
+}

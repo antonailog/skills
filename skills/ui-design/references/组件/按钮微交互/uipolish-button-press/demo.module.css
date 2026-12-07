@@ -1,0 +1,47 @@
+/* Demo 舞台：照 UI Polish 文档预览的样子（站点 .stage：浅灰底、section 内边距；body 排版） */
+.root {
+  color: var(--ui-foreground);
+  font: var(--ui-weight-regular) var(--ui-text-md) / var(--ui-leading-md) var(--ui-font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.stage {
+  display: grid;
+  gap: var(--ui-space-5);
+  padding: var(--ui-pad-section);
+  border-radius: var(--ui-radius-lg);
+  background: var(--ui-fill);
+  container-type: inline-size;
+}
+
+.group {
+  display: grid;
+  gap: var(--ui-space-2);
+}
+
+.label {
+  color: var(--ui-muted);
+  font-size: var(--ui-text-sm);
+  line-height: var(--ui-leading-sm);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ui-gap-inline);
+}
+
+.narrow {
+  width: 100%;
+  max-width: 320px;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

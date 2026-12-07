@@ -1,0 +1,25 @@
+.motiq-citation-rail-scope {
+  --mcr-surface: #ffffff;
+  --mcr-bg-secondary: #f5f5f7;
+  --mcr-fg: #111827;
+  --mcr-muted: #6b7280;
+  --mcr-border: #e5e7eb;
+  --mcr-accent: #2563eb;
+  --mcr-accent-fg: #ffffff;
+  --mcr-focus: #2563eb;
+  --mcr-success: #16a34a;
+  --mcr-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+}
+
+.dark .motiq-citation-rail-scope {
+  --mcr-surface: #18181b;
+  --mcr-bg-secondary: #222226;
+  --mcr-fg: #f4f4f5;
+  --mcr-muted: #a1a1aa;
+  --mcr-border: rgb(255 255 255 / 0.11);
+  --mcr-accent: #60a5fa;
+  --mcr-accent-fg: #0b1220;
+  --mcr-focus: #60a5fa;
+  --mcr-success: #4ade80;
+  --mcr-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.35);
+}

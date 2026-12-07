@@ -1,0 +1,91 @@
+/* Scoped theme CSS for shadcn-editor-lexical (prefixed to avoid global class collisions) */
+.shadcn-editor-lexical-root .sel-indent {
+  --lexical-indent-base-value: 32px;
+}
+
+.shadcn-editor-lexical-root .sel-code {
+  direction: ltr;
+  unicode-bidi: isolate;
+  background-color: var(--card);
+}
+
+.shadcn-editor-lexical-root .sel-code::before {
+  content: attr(data-gutter);
+  position: sticky;
+  inset-inline-start: 0;
+  top: 0;
+  float: left;
+  z-index: 1;
+  min-width: 1.75rem;
+  margin-inline-end: 1rem;
+  padding-inline: 0.5rem;
+  color: var(--muted-foreground);
+  text-align: right;
+  white-space: pre-wrap;
+  user-select: none;
+  background-color: var(--card);
+}
+
+.shadcn-editor-lexical-root .sel-table-scrollable-wrapper {
+  scrollbar-width: thin;
+}
+
+.shadcn-editor-lexical-root .sel-table-selection *::selection {
+  background-color: transparent;
+}
+
+.shadcn-editor-lexical-root [contenteditable]:focus-within .sel-table-selected {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+
+.shadcn-editor-lexical-root .sel-table-cell-selected {
+  caret-color: transparent;
+}
+
+.shadcn-editor-lexical-root [contenteditable]:focus-within .sel-table-cell-selected::after {
+  position: absolute;
+  inset: 0;
+  background-color: var(--primary);
+  opacity: 0.16;
+  content: "";
+  pointer-events: none;
+}
+
+.shadcn-editor-lexical-root .sel-mention {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 0.375rem;
+  background-color: color-mix(in oklch, var(--primary) 12%, transparent);
+  color: var(--primary);
+  padding: 0 0.375rem;
+  font-weight: 500;
+  font-size: 0.875em;
+  line-height: 1.5;
+  vertical-align: baseline;
+}
+
+.shadcn-editor-lexical-root .sel-draggable-menu {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  opacity: 0;
+  will-change: transform;
+  z-index: 20;
+}
+
+.shadcn-editor-lexical-root .sel-draggable-target-line {
+  pointer-events: none;
+  background: var(--primary);
+  height: 3px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  will-change: transform;
+  border-radius: 9999px;
+  z-index: 20;
+}

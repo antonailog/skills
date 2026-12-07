@@ -1,0 +1,78 @@
+/* Scoped Eased design tokens for eased-rating only — avoids polluting global :root */
+.eased-rating-scope {
+  --eased-neutral-hue: 80;
+  --eased-neutral-0: oklch(100% 0 0);
+  --eased-neutral-1: oklch(99.2% 0.002 var(--eased-neutral-hue));
+  --eased-neutral-2: oklch(98% 0.003 var(--eased-neutral-hue));
+  --eased-neutral-3: oklch(95.6% 0.004 var(--eased-neutral-hue));
+  --eased-neutral-4: oklch(93% 0.005 var(--eased-neutral-hue));
+  --eased-neutral-6: oklch(88% 0.006 var(--eased-neutral-hue));
+  --eased-neutral-8: oklch(78% 0.006 var(--eased-neutral-hue));
+  --eased-neutral-10: oklch(55% 0.009 var(--eased-neutral-hue));
+  --eased-neutral-11: oklch(46% 0.01 var(--eased-neutral-hue));
+  --eased-neutral-12: oklch(22% 0.012 var(--eased-neutral-hue));
+
+  --eased-brand-9: oklch(25% 0.012 70);
+  --eased-brand-11: oklch(42% 0.035 70);
+
+  --eased-bg: var(--eased-neutral-0);
+  --eased-surface: var(--eased-neutral-0);
+  --eased-surface-sunken: var(--eased-neutral-2);
+  --eased-line-subtle: var(--eased-neutral-4);
+  --eased-line: var(--eased-neutral-6);
+  --eased-text: var(--eased-neutral-12);
+  --eased-text-secondary: var(--eased-neutral-11);
+  --eased-text-muted: var(--eased-neutral-10);
+  --eased-warning: oklch(72% 0.17 78);
+  --eased-ring: oklch(from var(--eased-brand-9) l c h / 0.45);
+
+  --eased-shadow-tint: 20% 0.01 var(--eased-neutral-hue);
+  --eased-shadow-ring: 0 0 0 1px oklch(var(--eased-shadow-tint) / 0.06);
+  --eased-shadow-resting: var(--eased-shadow-ring), 0 1px 2px oklch(var(--eased-shadow-tint) / 0.05);
+
+  --eased-radius-panel: 16px;
+  --eased-radius-control: 10px;
+  --eased-radius-control-xs: 6px;
+  --eased-radius-control-2xs: 4px;
+
+  --eased-duration-focus: 180ms;
+  --eased-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --eased-pad: 20px;
+}
+
+.dark .eased-rating-scope {
+  --eased-neutral-0: oklch(14.5% 0.006 var(--eased-neutral-hue));
+  --eased-neutral-1: oklch(17.8% 0.006 var(--eased-neutral-hue));
+  --eased-neutral-2: oklch(21.5% 0.006 var(--eased-neutral-hue));
+  --eased-neutral-3: oklch(25.5% 0.006 var(--eased-neutral-hue));
+  --eased-neutral-4: oklch(29.3% 0.006 var(--eased-neutral-hue));
+  --eased-neutral-6: oklch(36.5% 0.006 var(--eased-neutral-hue));
+  --eased-neutral-8: oklch(52.5% 0.006 var(--eased-neutral-hue));
+  --eased-neutral-10: oklch(62.5% 0.006 var(--eased-neutral-hue));
+  --eased-neutral-11: oklch(78% 0.005 var(--eased-neutral-hue));
+  --eased-neutral-12: oklch(95% 0.003 var(--eased-neutral-hue));
+
+  --eased-brand-9: oklch(93% 0.03 85);
+  --eased-brand-11: oklch(86% 0.05 75);
+
+  --eased-bg: var(--eased-neutral-1);
+  --eased-surface: var(--eased-neutral-2);
+  --eased-surface-sunken: var(--eased-neutral-1);
+  --eased-line-subtle: var(--eased-neutral-4);
+  --eased-line: var(--eased-neutral-6);
+  --eased-text: var(--eased-neutral-12);
+  --eased-text-secondary: var(--eased-neutral-11);
+  --eased-text-muted: var(--eased-neutral-10);
+  --eased-warning: oklch(80% 0.15 80);
+  --eased-ring: oklch(from var(--eased-brand-11) l c h / 0.55);
+
+  --eased-shadow-tint: 0% 0 0;
+  --eased-shadow-ring: 0 0 0 1px oklch(100% 0 0 / 0.08);
+  --eased-shadow-resting: var(--eased-shadow-ring), 0 1px 2px oklch(0% 0 0 / 0.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eased-rating-scope {
+    --eased-duration-focus: 0ms;
+  }
+}

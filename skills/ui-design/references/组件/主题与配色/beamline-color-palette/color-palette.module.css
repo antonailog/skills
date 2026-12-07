@@ -1,0 +1,207 @@
+/* Beamline UI ColorPalette styles (MIT) — @property & keyframes prefixed with beamline-color-palette */
+@property --beamline-color-palette-a {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@property --beamline-color-palette-r {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+@keyframes beamline-color-palette-enter-scale {
+  from {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.scope {
+  --pui-surface: oklch(0.995 0 0);
+  --pui-line-soft: oklch(0.925 0.002 270);
+  --pui-ink: oklch(0.17 0.003 270);
+  --pui-tooltip-bg: oklch(0.25 0.008 260);
+  --pui-tooltip-fg: oklch(0.975 0.002 260);
+  --pui-shadow-raised: 0 12px 32px -12px rgb(20 22 30 / 0.14), 0 2px 6px -2px rgb(20 22 30 / 0.06);
+  --pui-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.14), inset 0 1px 0 rgb(255 255 255 / 0.35);
+  --pui-shadow-md: 0 4px 10px -2px rgb(0 0 0 / 0.25), inset 0 1px 0 rgb(255 255 255 / 0.4);
+  --pui-duration-fast: 150ms;
+  --pui-duration-standard: 280ms;
+  --pui-motion-out: 120ms;
+  --pui-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --pui-ease-default: cubic-bezier(0.2, 0, 0, 1);
+  --pui-space-0-5: 2px;
+  --pui-space-1-5: 6px;
+  --pui-radius-chip: 5px;
+  --pui-text-2xs: 11px;
+  --pui-weight-medium: 500;
+  --pui-opacity-disabled: 0.45;
+  --pui-motion-travel: 1;
+}
+
+:global(.dark) .scope {
+  --pui-surface: oklch(0.168 0.002 270);
+  --pui-line-soft: oklch(0.215 0.002 270);
+  --pui-ink: oklch(0.965 0 0);
+  --pui-tooltip-bg: oklch(0.13 0.004 260);
+  --pui-tooltip-fg: oklch(0.955 0.003 260);
+  --pui-shadow-raised: 0 16px 40px -12px rgb(0 0 0 / 0.72), 0 2px 6px -2px rgb(0 0 0 / 0.55);
+  --pui-shadow-sm: 0 1px 3px rgb(0 0 0 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.18);
+  --pui-shadow-md: 0 6px 14px -2px rgb(0 0 0 / 0.65), inset 0 1px 0 rgb(255 255 255 / 0.24);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scope {
+    --pui-duration-fast: 1ms;
+    --pui-duration-standard: 1ms;
+    --pui-motion-out: 1ms;
+    --pui-motion-travel: 0;
+  }
+}
+
+/* a square that keeps its size (size) until its room is narrower, then shrinks with it: every part is placed in
+   percentages and container units, so the wheel scales whole */
+.root {
+  position: relative;
+  flex: none;
+  max-width: 100%;
+  aspect-ratio: 1;
+  container-type: inline-size;
+  border-radius: 50%;
+  isolation: isolate;
+}
+
+/* The rim is the hue circle itself, blurred behind as a halo and drawn crisp as a thin ring. */
+.halo,
+.rim {
+  position: absolute;
+  inset: 1%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: conic-gradient(
+    from 0deg,
+    oklch(0.7 0.17 25),
+    oklch(0.72 0.17 60),
+    oklch(0.8 0.16 90),
+    oklch(0.75 0.18 140),
+    oklch(0.75 0.14 180),
+    oklch(0.72 0.14 225),
+    oklch(0.62 0.19 270),
+    oklch(0.65 0.22 310),
+    oklch(0.68 0.2 350),
+    oklch(0.7 0.17 25)
+  );
+}
+.rim {
+  mask: radial-gradient(closest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+  opacity: 0.9;
+}
+.halo {
+  filter: blur(6cqw);
+  opacity: 0.35;
+  mask: radial-gradient(closest-side, transparent 80%, #000 96%);
+}
+.root::before {
+  content: "";
+  position: absolute;
+  inset: 3%;
+  border-radius: 50%;
+  background: var(--pui-surface);
+  box-shadow:
+    inset 0 0 0 1px var(--pui-line-soft),
+    var(--pui-shadow-raised);
+}
+.swatch {
+  position: absolute;
+  translate: -50% -50%;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  box-shadow: var(--pui-shadow-sm);
+  transition:
+    scale var(--pui-duration-fast) var(--pui-ease-standard),
+    box-shadow var(--pui-duration-fast) var(--pui-ease-standard);
+  outline-offset: 2px;
+}
+.swatch:hover:not(:disabled) {
+  scale: 1.08;
+  z-index: 6 !important;
+}
+.swatch[data-state="checked"] {
+  scale: 1.1;
+  box-shadow: var(--pui-shadow-md);
+}
+
+/* The selection ring: one ring that travels to the chosen swatch along the wheel (its angle and radius are
+   registered properties, so the path is an arc; between the rings the radius changes too) over
+   --pui-duration-standard, critically damped. */
+.ring {
+  position: absolute;
+  z-index: 7;
+  left: calc(50% + cos(var(--beamline-color-palette-a)) * var(--beamline-color-palette-r));
+  top: calc(50% + sin(var(--beamline-color-palette-a)) * var(--beamline-color-palette-r));
+  width: var(--_d);
+  height: var(--_d);
+  translate: -50% -50%;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2px var(--pui-surface),
+    0 0 0 3.5px var(--pui-ink);
+  pointer-events: none;
+  transition:
+    --beamline-color-palette-a var(--pui-duration-standard) var(--pui-ease-standard),
+    --beamline-color-palette-r var(--pui-duration-standard) var(--pui-ease-standard),
+    width var(--pui-duration-standard) var(--pui-ease-standard),
+    height var(--pui-duration-standard) var(--pui-ease-standard);
+}
+
+.swatch::after {
+  content: attr(data-name);
+  position: absolute;
+  bottom: calc(100% + var(--pui-space-1-5));
+  left: 50%;
+  z-index: 1;
+  padding: var(--pui-space-0-5) var(--pui-space-1-5);
+  border-radius: var(--pui-radius-chip);
+  background: var(--pui-tooltip-bg);
+  color: var(--pui-tooltip-fg);
+  font-size: var(--pui-text-2xs);
+  font-weight: var(--pui-weight-medium);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  translate: -50% calc(2px * var(--pui-motion-travel, 1));
+  scale: calc(1 / 1.08);
+  transition:
+    opacity var(--pui-motion-out) var(--pui-ease-default),
+    translate var(--pui-motion-out) var(--pui-ease-default);
+}
+.swatch:hover::after,
+.swatch:focus-visible::after {
+  opacity: 1;
+  translate: -50% 0;
+  transition: none;
+}
+.swatch:disabled {
+  cursor: not-allowed;
+  opacity: var(--pui-opacity-disabled);
+}
+.check {
+  width: 42%;
+  height: 42%;
+  color: oklch(0.18 0.01 260);
+  filter: drop-shadow(0 1px 0 oklch(1 0 0 / 0.4));
+  animation: beamline-color-palette-enter-scale 180ms var(--pui-ease-standard);
+}
+.swatch[data-ring="0"] .check {
+  color: white;
+  filter: drop-shadow(0 1px 1px oklch(0 0 0 / 0.35));
+}

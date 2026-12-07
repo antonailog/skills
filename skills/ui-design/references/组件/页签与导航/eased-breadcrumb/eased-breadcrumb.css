@@ -1,0 +1,198 @@
+/* Scoped Eased tokens & motion rules for eased-breadcrumb */
+.eased-breadcrumb-scope {
+  --eb-neutral-hue: 80;
+  --eb-neutral-0: oklch(100% 0 0);
+  --eb-neutral-1: oklch(99.2% 0.002 var(--eb-neutral-hue));
+  --eb-neutral-2: oklch(98% 0.003 var(--eb-neutral-hue));
+  --eb-neutral-3: oklch(95.6% 0.004 var(--eb-neutral-hue));
+  --eb-neutral-4: oklch(93% 0.005 var(--eb-neutral-hue));
+  --eb-neutral-5: oklch(90.5% 0.005 var(--eb-neutral-hue));
+  --eb-neutral-6: oklch(88% 0.006 var(--eb-neutral-hue));
+  --eb-neutral-8: oklch(78% 0.006 var(--eb-neutral-hue));
+  --eb-neutral-10: oklch(55% 0.009 var(--eb-neutral-hue));
+  --eb-neutral-11: oklch(46% 0.01 var(--eb-neutral-hue));
+  --eb-neutral-12: oklch(22% 0.012 var(--eb-neutral-hue));
+
+  --eb-brand-9: oklch(25% 0.012 70);
+  --eb-bg: var(--eb-neutral-0);
+  --eb-surface: var(--eb-neutral-0);
+  --eb-surface-raised: var(--eb-neutral-0);
+  --eb-surface-hover: var(--eb-neutral-3);
+  --eb-surface-active: var(--eb-neutral-4);
+  --eb-line-subtle: var(--eb-neutral-4);
+  --eb-line: var(--eb-neutral-6);
+  --eb-line-strong: var(--eb-neutral-8);
+  --eb-text: var(--eb-neutral-12);
+  --eb-text-muted: var(--eb-neutral-10);
+  --eb-brand: var(--eb-brand-9);
+  --eb-text-on-brand: oklch(97% 0.02 85);
+  --eb-ring: oklch(from var(--eb-brand-9) l c h / 0.45);
+
+  --eb-shadow-tint: 20% 0.01 var(--eb-neutral-hue);
+  --eb-shadow-ring: 0 0 0 1px oklch(var(--eb-shadow-tint) / 0.06);
+  --eb-shadow-resting: var(--eb-shadow-ring), 0 1px 2px oklch(var(--eb-shadow-tint) / 0.05);
+  --eb-shadow-floating: var(--eb-shadow-ring), 0 2px 4px oklch(var(--eb-shadow-tint) / 0.05), 0 12px 32px -8px oklch(var(--eb-shadow-tint) / 0.12);
+
+  --eb-radius-panel: 16px;
+  --eb-radius-control: 10px;
+  --eb-radius-control-sm: 8px;
+  --eb-radius-control-xs: 6px;
+  --eb-radius-control-2xs: 4px;
+
+  --eb-duration-instant: 100ms;
+  --eb-duration-fast: 150ms;
+  --eb-duration-standard: 200ms;
+  --eb-duration-focus: 180ms;
+  --eb-duration-spring-snappy: 350ms;
+
+  --eb-ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --eb-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --eb-spring-snappy: linear(0, 0.0347, 0.1182, 0.2269, 0.3441, 0.4591, 0.5654, 0.6594, 0.7398, 0.8064, 0.8603, 0.9028, 0.9355, 0.96, 0.9778, 0.9902, 0.9986, 1.0039, 1.007, 1.0084, 1.0088, 1.0084, 1.0077, 1.0067, 1.0057, 1.0047, 1.0038, 1.0029, 1);
+  --eb-pad: 16px;
+}
+
+.dark .eased-breadcrumb-scope {
+  --eb-neutral-0: oklch(14.5% 0.006 var(--eb-neutral-hue));
+  --eb-neutral-1: oklch(17.8% 0.006 var(--eb-neutral-hue));
+  --eb-neutral-2: oklch(21.5% 0.006 var(--eb-neutral-hue));
+  --eb-neutral-3: oklch(25.5% 0.006 var(--eb-neutral-hue));
+  --eb-neutral-4: oklch(29.3% 0.006 var(--eb-neutral-hue));
+  --eb-neutral-5: oklch(32.5% 0.006 var(--eb-neutral-hue));
+  --eb-neutral-6: oklch(36.5% 0.006 var(--eb-neutral-hue));
+  --eb-neutral-8: oklch(52.5% 0.006 var(--eb-neutral-hue));
+  --eb-neutral-10: oklch(62.5% 0.006 var(--eb-neutral-hue));
+  --eb-neutral-11: oklch(78% 0.005 var(--eb-neutral-hue));
+  --eb-neutral-12: oklch(95% 0.003 var(--eb-neutral-hue));
+
+  --eb-brand-9: oklch(93% 0.03 85);
+  --eb-brand-11: oklch(86% 0.05 75);
+  --eb-bg: var(--eb-neutral-1);
+  --eb-surface: var(--eb-neutral-2);
+  --eb-surface-raised: var(--eb-neutral-3);
+  --eb-surface-hover: var(--eb-neutral-4);
+  --eb-surface-active: var(--eb-neutral-5);
+  --eb-line-subtle: var(--eb-neutral-4);
+  --eb-line: var(--eb-neutral-6);
+  --eb-line-strong: var(--eb-neutral-8);
+  --eb-text: var(--eb-neutral-12);
+  --eb-text-muted: var(--eb-neutral-10);
+  --eb-brand: var(--eb-brand-9);
+  --eb-text-on-brand: oklch(20% 0.02 70);
+  --eb-ring: oklch(from var(--eb-brand-11) l c h / 0.55);
+
+  --eb-shadow-ring: 0 0 0 1px oklch(100% 0 0 / 0.08);
+  --eb-shadow-resting: var(--eb-shadow-ring), 0 1px 2px oklch(0% 0 0 / 0.2);
+  --eb-shadow-floating: var(--eb-shadow-ring), inset 0 1px 0 oklch(100% 0 0 / 0.06), 0 2px 4px oklch(0% 0 0 / 0.25), 0 16px 36px -8px oklch(0% 0 0 / 0.5);
+}
+
+.eased-breadcrumb-focus-ring {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  transition: box-shadow var(--eb-duration-focus) var(--eb-ease-standard);
+}
+
+.eased-breadcrumb-focus-ring:focus-visible {
+  box-shadow: 0 0 0 2px var(--eb-bg), 0 0 0 4px var(--eb-ring);
+}
+
+.eased-breadcrumb-link {
+  color: var(--eb-text-muted);
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition:
+    color 150ms var(--eb-ease-standard),
+    text-decoration-color 150ms var(--eb-ease-standard),
+    box-shadow var(--eb-duration-focus) var(--eb-ease-standard);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .eased-breadcrumb-link:hover {
+    color: var(--eb-text);
+    text-decoration-color: var(--eb-line-strong);
+  }
+}
+
+.eased-breadcrumb-link:active {
+  color: var(--eb-text);
+}
+
+.eased-breadcrumb-trigger {
+  color: var(--eb-text-muted);
+  transition:
+    color 150ms var(--eb-ease-standard),
+    background-color 150ms var(--eb-ease-standard),
+    border-color 150ms var(--eb-ease-standard),
+    box-shadow var(--eb-duration-focus) var(--eb-ease-standard);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .eased-breadcrumb-trigger:hover {
+    background-color: var(--eb-surface-hover);
+    color: var(--eb-text);
+  }
+}
+
+.eased-breadcrumb-trigger[data-popup-open] {
+  background-color: var(--eb-surface-active);
+  color: var(--eb-text);
+}
+
+.eased-breadcrumb-row {
+  transition: background-color 150ms var(--eb-ease-standard), box-shadow var(--eb-duration-focus) var(--eb-ease-standard);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .eased-breadcrumb-row:hover {
+    background-color: var(--eb-surface-hover);
+  }
+}
+
+.eased-breadcrumb-row:active {
+  background-color: var(--eb-surface-active);
+}
+
+.eased-breadcrumb-floating {
+  transform-origin: var(--transform-origin);
+  --eb-ef-d: var(--eb-float-distance);
+  --eb-ef-s: var(--eb-float-scale);
+  --eb-ef-in: var(--eb-duration-spring-snappy);
+  --eb-ef-fade: var(--eb-float-fade);
+  --eb-ef-out: var(--eb-float-exit);
+  transition-property: opacity, translate, scale;
+  transition-duration: var(--eb-ef-fade), var(--eb-ef-in), var(--eb-ef-in);
+  transition-timing-function: var(--eb-ease-enter), var(--eb-spring-snappy), var(--eb-spring-snappy);
+}
+
+.eased-breadcrumb-floating[data-side="top"] { --eb-ef-y: 1; }
+.eased-breadcrumb-floating[data-side="bottom"] { --eb-ef-y: -1; }
+.eased-breadcrumb-floating[data-side="left"] { --eb-ef-x: 1; }
+.eased-breadcrumb-floating[data-side="right"] { --eb-ef-x: -1; }
+
+.eased-breadcrumb-floating[data-starting-style] {
+  opacity: 0;
+  translate: calc(var(--eb-ef-x, 0) * var(--eb-ef-d)) calc(var(--eb-ef-y, 0) * var(--eb-ef-d));
+  scale: var(--eb-ef-s);
+}
+
+.eased-breadcrumb-floating[data-ending-style] {
+  opacity: 0;
+  translate: calc(var(--eb-ef-x, 0) * var(--eb-ef-d) * 0.5) calc(var(--eb-ef-y, 0) * var(--eb-ef-d) * 0.5);
+  scale: calc(0.5 + var(--eb-ef-s) * 0.5);
+  transition-duration: var(--eb-ef-out);
+  transition-timing-function: var(--eb-ease-standard);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eased-breadcrumb-scope {
+    --eb-duration-focus: 0ms;
+  }
+  .eased-breadcrumb-floating {
+    --eb-ef-d: 0px;
+    --eb-ef-s: 1;
+    --eb-ef-in: 0ms;
+    --eb-ef-fade: var(--eb-duration-instant);
+    --eb-ef-out: var(--eb-duration-instant);
+  }
+}

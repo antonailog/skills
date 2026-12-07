@@ -1,0 +1,110 @@
+/*
+ * Scoped tokens for rose-pine-dawn-main (never modifies global :root / .dark)
+ * Source: Rosé Pine (@rose-pine/palette v4.0.1 Dawn & Main)
+ */
+
+.pal-rose-pine-dawn-main-light {
+  color-scheme: light;
+  --background: #faf4ed;
+  --foreground: #575279;
+  --card: #fffaf3;
+  --card-foreground: #464261;
+  --popover: #fffaf3;
+  --popover-foreground: #464261;
+  --primary: #286983;
+  --primary-foreground: #fffaf3;
+  --secondary: #f2e9e1;
+  --secondary-foreground: #575279;
+  --muted: #f2e9e1;
+  --muted-foreground: #6b6782;
+  --accent: #e9e0ee;
+  --accent-foreground: #575279;
+  --destructive: #9e4962;
+  --destructive-foreground: #fffaf3;
+  --border: #dfdad9;
+  --input: #cecacd;
+  --ring: #286983;
+  --success: #286983;
+  --success-foreground: #fffaf3;
+  --success-subtle: #e3f0f2;
+  --success-subtle-foreground: #1c4d61;
+  --warning: #985e10;
+  --warning-foreground: #fffaf3;
+  --warning-subtle: #f9efd9;
+  --warning-subtle-foreground: #6b4008;
+  --error: #9e4962;
+  --error-foreground: #fffaf3;
+  --error-subtle: #f7e6eb;
+  --error-subtle-foreground: #733045;
+  --info: #6e5a8c;
+  --info-foreground: #fffaf3;
+  --info-subtle: #efeaf5;
+  --info-subtle-foreground: #4c3b66;
+  --sidebar: #f4ede8;
+  --sidebar-foreground: #575279;
+  --sidebar-primary: #286983;
+  --sidebar-primary-foreground: #fffaf3;
+  --sidebar-accent: #ebe2da;
+  --sidebar-accent-foreground: #464261;
+  --sidebar-border: #dfdad9;
+  --sidebar-ring: #286983;
+  --chart-1: #286983;
+  --chart-2: #b4637a;
+  --chart-3: #907aa9;
+  --chart-4: #ea9d34;
+  --chart-5: #56949f;
+  --radius: 0.625rem;
+}
+
+.pal-rose-pine-dawn-main-dark {
+  color-scheme: dark;
+  --background: #191724;
+  --foreground: #e0def4;
+  --card: #1f1d2e;
+  --card-foreground: #e0def4;
+  --popover: #26233a;
+  --popover-foreground: #e0def4;
+  --primary: #ebbcba;
+  --primary-foreground: #191724;
+  --secondary: #26233a;
+  --secondary-foreground: #e0def4;
+  --muted: #21202e;
+  --muted-foreground: #9a96b5;
+  --accent: #2d2a42;
+  --accent-foreground: #e0def4;
+  --destructive: #eb6f92;
+  --destructive-foreground: #191724;
+  --border: #403d52;
+  --input: #524f67;
+  --ring: #ebbcba;
+  --success: #9ccfd8;
+  --success-foreground: #191724;
+  --success-subtle: #202d36;
+  --success-subtle-foreground: #c4e5eb;
+  --warning: #f6c177;
+  --warning-foreground: #191724;
+  --warning-subtle: #342a22;
+  --warning-subtle-foreground: #fbe0b5;
+  --error: #eb6f92;
+  --error-foreground: #191724;
+  --error-subtle: #361f2b;
+  --error-subtle-foreground: #f6b4c7;
+  --info: #c4a7e7;
+  --info-foreground: #191724;
+  --info-subtle: #2b243b;
+  --info-subtle-foreground: #e0d0f5;
+  --sidebar: #1f1d2e;
+  --sidebar-foreground: #e0def4;
+  --sidebar-primary: #ebbcba;
+  --sidebar-primary-foreground: #191724;
+  --sidebar-accent: #26233a;
+  --sidebar-accent-foreground: #e0def4;
+  --sidebar-border: #403d52;
+  --sidebar-ring: #ebbcba;
+  --chart-1: #ebbcba;
+  --chart-2: #9ccfd8;
+  --chart-3: #c4a7e7;
+  --chart-4: #f6c177;
+  --chart-5: #eb6f92;
+  --radius: 0.625rem;
+}

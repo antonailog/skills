@@ -1,0 +1,100 @@
+/* Scoped styles for reui-contract-redlines */
+.rcr-editor .ProseMirror {
+  outline: none;
+  font-size: 14.5px;
+  line-height: 1.72;
+  color: var(--foreground);
+}
+
+.rcr-editor .ProseMirror > * + * {
+  margin-top: 0.7rem;
+}
+
+.rcr-editor .ProseMirror h2 {
+  font-size: 1.15rem;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin-top: 1.65rem;
+  margin-bottom: 0.5rem;
+}
+
+.rcr-editor .ProseMirror p {
+  margin: 0.55rem 0;
+}
+
+.rcr-editor .ProseMirror ul {
+  list-style-type: disc;
+  padding-left: 1.35rem;
+}
+
+.rcr-editor .ProseMirror ol {
+  list-style-type: decimal;
+  padding-left: 1.35rem;
+}
+
+/* All markup mode */
+.rcr-editor[data-view="all"] .rcr-del {
+  background-color: rgba(254, 205, 211, 0.55);
+  color: #be123c;
+  text-decoration: line-through;
+  text-decoration-color: rgba(225, 29, 72, 0.75);
+  border-radius: 2px;
+  padding: 1px 2px;
+  cursor: pointer;
+}
+
+.dark .rcr-editor[data-view="all"] .rcr-del {
+  background-color: rgba(159, 18, 57, 0.38);
+  color: #fda4af;
+}
+
+.rcr-editor[data-view="all"] .rcr-ins {
+  background-color: rgba(167, 243, 208, 0.5);
+  color: #047857;
+  text-decoration: underline;
+  text-decoration-color: rgba(16, 185, 129, 0.85);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  border-radius: 2px;
+  padding: 1px 2px;
+  cursor: pointer;
+}
+
+.dark .rcr-editor[data-view="all"] .rcr-ins {
+  background-color: rgba(6, 95, 70, 0.42);
+  color: #6ee7b7;
+}
+
+/* Active selected suggestion pulse */
+.rcr-editor[data-view="all"] .rcr-del.rcr-active {
+  background-color: rgba(251, 113, 133, 0.46);
+  box-shadow: 0 0 0 2px rgba(225, 29, 72, 0.25);
+}
+
+.rcr-editor[data-view="all"] .rcr-ins.rcr-active {
+  background-color: rgba(52, 211, 153, 0.42);
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.28);
+}
+
+/* Final mode: hide deletions, render insertions as clean text */
+.rcr-editor[data-view="final"] .rcr-del {
+  display: none;
+}
+.rcr-editor[data-view="final"] .rcr-ins {
+  background: transparent;
+  color: inherit;
+  text-decoration: none;
+  padding: 0;
+}
+
+/* Original mode: hide insertions, render deletions as clean text */
+.rcr-editor[data-view="original"] .rcr-ins {
+  display: none;
+}
+.rcr-editor[data-view="original"] .rcr-del {
+  background: transparent;
+  color: inherit;
+  text-decoration: none;
+  padding: 0;
+}

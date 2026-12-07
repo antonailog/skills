@@ -1,0 +1,20 @@
+@keyframes boardui-radar-chart-pulse {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.45;
+  }
+  70% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+.boardui-radar-chart-pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: boardui-radar-chart-pulse 1.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}

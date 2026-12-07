@@ -1,0 +1,59 @@
+/* 原作 Toggle.css 里开关那部分 + bencho-tokens.css 里用到的变量。
+   类名加 bencho-lq- 前缀；token 挂在 Demo 的 .bencho-lq-root 上，按页面深浅色分 data-fill 两套 */
+.bencho-lq-root {
+  --bencho-slab-dark: #0e0f11;
+}
+.dark .bencho-lq-root { --bencho-slab-dark: #262626; }
+.bencho-lq-root[data-fill="Light"] {
+  --bencho-fill-slab: #ffffff;
+  --bencho-fill-on: #17181a;
+  --bencho-ink: #17181a;
+  --bencho-card: #f7f7f6;
+  --bencho-board: #ffffff;
+  --bencho-pane-edge: rgba(23, 24, 26, 0.08);
+}
+.bencho-lq-root[data-fill="Dark"] {
+  --bencho-fill-slab: var(--bencho-slab-dark);
+  --bencho-fill-on: #ffffff;
+  --bencho-ink: #ffffff;
+  --bencho-card: #0a0a0a;
+  --bencho-board: #1a1a1a;
+  --bencho-pane-edge: rgba(255, 255, 255, 0.08);
+}
+
+[data-stroke="On"] .bencho-lq-sw {
+  box-shadow: 0 0 0 1px var(--bencho-pane-edge);}
+
+.bencho-lq-well {
+  width: 240px; height: 130px;
+  display: grid; place-items: center;}
+
+.bencho-lq-sw {
+  position: relative;
+  width: 92px; height: 46px;
+  padding: 0; border: 0;
+  border-radius: 999px;
+  background: var(--bencho-fill-slab, var(--bencho-card));
+  cursor: pointer;
+  touch-action: none;
+  transition: background 420ms ease;}
+
+.bencho-lq-sw[data-on="true"] { background: var(--bencho-fill-on, var(--bencho-ink)); }
+
+.bencho-lq-sw-blobs {
+  position: absolute; inset: 0;}
+
+.bencho-lq-thumb {
+  position: absolute;
+  left: 0; top: 50%;
+  width: var(--bencho-lq-thumb, 36px); height: var(--bencho-lq-thumb, 36px);
+  margin-top: calc(var(--bencho-lq-thumb, 36px) / -2);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bencho-fill-on, var(--bencho-ink)) 19%, var(--bencho-fill-slab, var(--bencho-card)));
+  transition: background 420ms ease;}
+
+.bencho-lq-sw[data-on="true"] .bencho-lq-thumb { background: var(--bencho-fill-slab, var(--bencho-board)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .bencho-lq-thumb { transition-duration: 160ms; }
+}

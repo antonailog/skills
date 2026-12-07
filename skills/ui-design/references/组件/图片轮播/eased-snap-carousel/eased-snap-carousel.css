@@ -1,0 +1,113 @@
+/* Eased Scroll-Snap Carousel scoped tokens (prefixed --esc- to avoid global collisions) */
+.eased-snap-carousel-root {
+  --esc-neutral-hue: 80;
+  --esc-neutral-0: oklch(100% 0 0);
+  --esc-neutral-1: oklch(99.2% 0.002 var(--esc-neutral-hue));
+  --esc-neutral-2: oklch(98% 0.003 var(--esc-neutral-hue));
+  --esc-neutral-3: oklch(95.6% 0.004 var(--esc-neutral-hue));
+  --esc-neutral-4: oklch(93% 0.005 var(--esc-neutral-hue));
+  --esc-neutral-6: oklch(88% 0.006 var(--esc-neutral-hue));
+  --esc-neutral-8: oklch(78% 0.006 var(--esc-neutral-hue));
+  --esc-neutral-10: oklch(55% 0.009 var(--esc-neutral-hue));
+  --esc-neutral-11: oklch(46% 0.01 var(--esc-neutral-hue));
+  --esc-neutral-12: oklch(22% 0.012 var(--esc-neutral-hue));
+
+  --esc-bg: var(--esc-neutral-0);
+  --esc-surface: var(--esc-neutral-0);
+  --esc-surface-sunken: var(--esc-neutral-2);
+  --esc-surface-hover: var(--esc-neutral-3);
+  --esc-surface-active: var(--esc-neutral-4);
+  --esc-line-subtle: var(--esc-neutral-4);
+  --esc-line: var(--esc-neutral-6);
+  --esc-line-strong: var(--esc-neutral-8);
+  --esc-text: var(--esc-neutral-12);
+  --esc-text-secondary: var(--esc-neutral-11);
+  --esc-text-muted: var(--esc-neutral-10);
+  --esc-text-disabled: var(--esc-neutral-8);
+  --esc-ring: oklch(25% 0.012 70 / 0.45);
+  --esc-shadow-resting:
+    0 0 0 1px oklch(20% 0.01 var(--esc-neutral-hue) / 0.06),
+    0 1px 2px oklch(20% 0.01 var(--esc-neutral-hue) / 0.05);
+
+  --esc-duration-instant: 100ms;
+  --esc-duration-focus: 180ms;
+  --esc-duration-spring-snappy: 350ms;
+  --esc-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --esc-spring-snappy: linear(
+    0, 0.0347, 0.1182, 0.2269, 0.3441, 0.4591, 0.5654, 0.6594, 0.7398,
+    0.8064, 0.8603, 0.9028, 0.9355, 0.96, 0.9778, 0.9902, 0.9986, 1.0039,
+    1.007, 1.0084, 1.0088, 1.0084, 1.0077, 1.0067, 1.0057, 1.0047, 1.0038,
+    1.0029, 1
+  );
+  --esc-press-scale-icon: 0.96;
+}
+
+.dark .eased-snap-carousel-root {
+  --esc-neutral-0: oklch(14.5% 0.006 var(--esc-neutral-hue));
+  --esc-neutral-1: oklch(17.8% 0.006 var(--esc-neutral-hue));
+  --esc-neutral-2: oklch(21.5% 0.006 var(--esc-neutral-hue));
+  --esc-neutral-3: oklch(25.5% 0.006 var(--esc-neutral-hue));
+  --esc-neutral-4: oklch(29.3% 0.006 var(--esc-neutral-hue));
+  --esc-neutral-6: oklch(36.5% 0.006 var(--esc-neutral-hue));
+  --esc-neutral-8: oklch(52.5% 0.006 var(--esc-neutral-hue));
+  --esc-neutral-10: oklch(62.5% 0.006 var(--esc-neutral-hue));
+  --esc-neutral-11: oklch(78% 0.005 var(--esc-neutral-hue));
+  --esc-neutral-12: oklch(95% 0.003 var(--esc-neutral-hue));
+
+  --esc-bg: var(--esc-neutral-1);
+  --esc-surface: var(--esc-neutral-2);
+  --esc-surface-sunken: var(--esc-neutral-1);
+  --esc-surface-hover: var(--esc-neutral-4);
+  --esc-surface-active: oklch(32.5% 0.006 var(--esc-neutral-hue));
+  --esc-ring: oklch(86% 0.05 75 / 0.55);
+  --esc-shadow-resting:
+    0 0 0 1px oklch(100% 0 0 / 0.08),
+    0 1px 2px oklch(0% 0 0 / 0.2);
+}
+
+.eased-snap-carousel-focus-ring {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  transition: box-shadow var(--esc-duration-focus) var(--esc-ease-standard);
+}
+
+.eased-snap-carousel-focus-ring:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--esc-bg),
+    0 0 0 4px var(--esc-ring);
+}
+
+.eased-snap-carousel-press-icon {
+  transition:
+    color 150ms var(--esc-ease-standard),
+    background-color 150ms var(--esc-ease-standard),
+    border-color 150ms var(--esc-ease-standard),
+    opacity 150ms var(--esc-ease-standard),
+    scale var(--esc-duration-spring-snappy) var(--esc-spring-snappy),
+    box-shadow var(--esc-duration-focus) var(--esc-ease-standard);
+}
+
+.eased-snap-carousel-press-icon:active:not(:disabled) {
+  scale: var(--esc-press-scale-icon);
+  transition-duration: var(--esc-duration-instant);
+  transition-timing-function: var(--esc-ease-standard);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .eased-snap-carousel-arrow:enabled:hover {
+    background-color: var(--esc-surface-hover);
+    color: var(--esc-text);
+  }
+  .eased-snap-carousel-dot-btn:hover .eased-snap-carousel-dot {
+    background-color: var(--esc-text-muted);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eased-snap-carousel-root {
+    --esc-duration-focus: 0ms;
+  }
+  .eased-snap-carousel-press-icon:active {
+    scale: none;
+  }
+}

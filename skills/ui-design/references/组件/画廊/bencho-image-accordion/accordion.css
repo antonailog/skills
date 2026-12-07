@@ -1,0 +1,45 @@
+.bencho-image-accordion-root {
+  --bencho-image-accordion-surface: #f7f7f6;
+  --bencho-image-accordion-ink: #17181a;
+  --bencho-image-accordion-ink-3: #5c5b56;
+  --bencho-image-accordion-border: rgba(23, 24, 26, 0.09);
+}
+
+.dark .bencho-image-accordion-root {
+  --bencho-image-accordion-surface: #121212;
+  --bencho-image-accordion-ink: #ffffff;
+  --bencho-image-accordion-ink-3: #9a9a9a;
+  --bencho-image-accordion-border: rgba(255, 255, 255, 0.1);
+}
+
+.bencho-image-accordion-acc {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  overflow: hidden;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.bencho-image-accordion-cell {
+  position: relative;
+  flex-basis: 0;
+  flex-shrink: 1;
+  min-width: 0;
+  overflow: hidden;
+  cursor: pointer;
+  outline: none;
+}
+
+.bencho-image-accordion-cell:focus-visible {
+  box-shadow: inset 0 0 0 2px #0d99ff;
+}
+
+.bencho-image-accordion-cell img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  -webkit-user-drag: none;
+}

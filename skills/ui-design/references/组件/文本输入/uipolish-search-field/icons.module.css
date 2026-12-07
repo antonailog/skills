@@ -1,0 +1,30 @@
+.icon {
+  flex-shrink: 0;
+  width: var(--ui-icon-md);
+  height: var(--ui-icon-md);
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: calc(var(--ui-icon-stroke, 1.25) * var(--ui-icon-stem));
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon :is(path, circle, line, polyline, rect) {
+  vector-effect: non-scaling-stroke;
+}
+
+.strand {
+  fill: currentColor;
+  fill-opacity: var(--icon-fill, 0);
+  transition:
+    fill-opacity var(--ui-dur-instant) var(--ui-ease-color),
+    stroke-width var(--ui-dur-glide) var(--ui-ease-glide),
+    translate var(--ui-dur-snap) var(--ui-ease-snap);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .strand {
+    transition: none;
+  }
+}

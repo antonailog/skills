@@ -1,0 +1,37 @@
+.boardui-dg-scope {
+  --boardui-bg-primary: #ffffff;
+  --boardui-bg-secondary: #f5f5f6;
+  --boardui-bg-secondary-hover: #ebebee;
+  --boardui-border-table: #e4e4e7;
+  --boardui-border-button: #dcdce0;
+  --boardui-border-button-active: #18181b;
+  --boardui-border-focus: #3b82f6;
+  --boardui-separator: #e4e4e7;
+  --boardui-text-primary: #18181b;
+  --boardui-text-secondary: #52525b;
+  --boardui-text-tertiary: #71717a;
+  --boardui-text-error: #dc2626;
+  --boardui-accent-100: #dbeafe;
+  --boardui-accent-200: #bfdbfe;
+  --boardui-accent-500: #3b82f6;
+  --boardui-accent-700: #1d4ed8;
+}
+
+.dark .boardui-dg-scope {
+  --boardui-bg-primary: #111113;
+  --boardui-bg-secondary: #1b1b1f;
+  --boardui-bg-secondary-hover: #26262c;
+  --boardui-border-table: #27272c;
+  --boardui-border-button: #2f2f36;
+  --boardui-border-button-active: #f4f4f5;
+  --boardui-border-focus: #60a5fa;
+  --boardui-separator: #27272c;
+  --boardui-text-primary: #fafafa;
+  --boardui-text-secondary: #a1a1aa;
+  --boardui-text-tertiary: #71717a;
+  --boardui-text-error: #f87171;
+  --boardui-accent-100: #1e3a8a;
+  --boardui-accent-200: #1d4ed8;
+  --boardui-accent-500: #60a5fa;
+  --boardui-accent-700: #bfdbfe;
+}

@@ -1,0 +1,9 @@
+.nsui-slate-gauge-scope {
+  --nsui-sg-muted: #4d4d4d;
+  --nsui-sg-accent: #006bff;
+}
+
+.dark .nsui-slate-gauge-scope {
+  --nsui-sg-muted: #8f8f8f;
+  --nsui-sg-accent: #3b82f6;
+}

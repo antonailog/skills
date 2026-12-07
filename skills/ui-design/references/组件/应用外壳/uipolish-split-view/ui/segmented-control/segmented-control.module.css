@@ -1,0 +1,140 @@
+.content {
+  composes: wrap from "../text/text.module.css";
+}
+
+@layer components {
+  .root {
+    --segmented-h: var(--ui-control-md);
+    --segmented-pad: var(--ui-track-inset);
+    --segmented-option: calc(var(--segmented-h) - var(--segmented-pad) * 2);
+    position: relative;
+    isolation: isolate;
+    display: inline-grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(max-content, 1fr);
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    padding: var(--segmented-pad);
+    border-radius: var(--ui-radius-control);
+    box-shadow: var(--ui-track-edge);
+    font-family: var(--ui-font-sans);
+    --ui-icon-stroke: var(--ui-icon-stroke-medium);
+  }
+
+  .root[data-size="sm"] {
+    --segmented-h: var(--ui-control-sm);
+    --segmented-pad: calc(var(--ui-track-inset) - 1px);
+  }
+
+  .root[data-size="sm"] .option {
+    padding-inline: 12px;
+    font-size: var(--ui-text-sm);
+  }
+
+  .root[data-widths="content"] {
+    grid-auto-columns: max-content;
+  }
+
+  .indicator {
+    position: absolute;
+    top: var(--segmented-pad);
+    left: 0;
+    z-index: -1;
+    height: var(--segmented-option);
+    border-radius: calc(var(--ui-radius-control) - var(--segmented-pad));
+    background: var(--ui-track-pill);
+    contain: strict;
+    pointer-events: none;
+    visibility: hidden;
+    transition: scale var(--ui-dur-snap) var(--ui-ease-snap);
+  }
+
+  .root:has(.option[data-checked]:active:not([data-disabled])) .indicator {
+    scale: var(--ui-scale-press);
+    transition-duration: var(--ui-dur-press);
+  }
+
+  .root[data-ready] .indicator[data-visible] {
+    visibility: visible;
+  }
+
+  .option {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    height: var(--segmented-option);
+    padding-inline: 14px;
+    border-radius: calc(var(--ui-radius-control) - var(--segmented-pad));
+    color: var(--ui-muted);
+    font: var(--ui-weight-medium) var(--ui-text-md) / 1 var(--ui-font-sans);
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      color var(--ui-dur-instant) var(--ui-ease-color),
+      background-color var(--ui-dur-instant) var(--ui-ease-color);
+    --ui-icon-stroke: var(--ui-icon-stroke-medium);
+  }
+
+  .option[data-checked] {
+    color: var(--ui-foreground);
+  }
+
+  .root:not([data-ready]) .option[data-checked] {
+    background: var(--ui-track-pill);
+  }
+
+  @media (hover: hover) {
+    .option:hover:not([data-checked], [data-disabled]) {
+      color: var(--ui-foreground);
+    }
+  }
+
+  .root[data-ready] .option:active:not([data-checked], [data-disabled]) {
+    color: var(--ui-foreground);
+    transition-duration: var(--ui-dur-press);
+  }
+
+  .option:focus-visible {
+    outline: var(--ui-ring-focus);
+    outline-offset: var(--ui-ring-offset);
+  }
+
+  .content {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ui-space-2);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .content svg {
+    width: var(--ui-icon-md);
+    height: var(--ui-icon-md);
+    flex-shrink: 0;
+  }
+
+  .option[data-disabled] {
+    opacity: 0.5;
+    cursor: default;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .root:has(.option[data-checked]:active) .indicator {
+      scale: none;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .option::after {
+      content: "";
+      position: absolute;
+      inset: -4px 0;
+    }
+  }
+}

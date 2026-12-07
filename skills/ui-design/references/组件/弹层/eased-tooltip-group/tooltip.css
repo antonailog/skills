@@ -1,0 +1,105 @@
+.etg-root {
+  --etg-neutral-hue: 80;
+  --etg-neutral-0: oklch(100% 0 0);
+  --etg-neutral-2: oklch(98% 0.003 var(--etg-neutral-hue));
+  --etg-neutral-3: oklch(95.6% 0.004 var(--etg-neutral-hue));
+  --etg-neutral-4: oklch(93% 0.005 var(--etg-neutral-hue));
+  --etg-neutral-6: oklch(88% 0.006 var(--etg-neutral-hue));
+  --etg-neutral-10: oklch(55% 0.009 var(--etg-neutral-hue));
+  --etg-neutral-11: oklch(46% 0.01 var(--etg-neutral-hue));
+  --etg-neutral-12: oklch(22% 0.012 var(--etg-neutral-hue));
+  --etg-bg: var(--etg-neutral-0);
+  --etg-surface-raised: var(--etg-neutral-0);
+  --etg-surface-hover: var(--etg-neutral-3);
+  --etg-surface-active: var(--etg-neutral-4);
+  --etg-line-subtle: var(--etg-neutral-4);
+  --etg-line: var(--etg-neutral-6);
+  --etg-text: var(--etg-neutral-12);
+  --etg-text-secondary: var(--etg-neutral-11);
+  --etg-text-muted: var(--etg-neutral-10);
+  --etg-shadow-tint: 20% 0.01 var(--etg-neutral-hue);
+  --etg-shadow-ring: 0 0 0 1px oklch(var(--etg-shadow-tint) / 0.06);
+  --etg-shadow-floating: var(--etg-shadow-ring), 0 2px 4px oklch(var(--etg-shadow-tint) / 0.05), 0 12px 32px -8px oklch(var(--etg-shadow-tint) / 0.12);
+  --etg-radius-control-sm: 8px;
+  --etg-radius-control-xs: 6px;
+  --etg-duration-instant: 100ms;
+  --etg-duration-fast: 150ms;
+  --etg-duration-spring-snappy: 350ms;
+  --etg-ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --etg-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --etg-spring-snappy: linear(0, 0.0347, 0.1182, 0.2269, 0.3441, 0.4591, 0.5654, 0.6594, 0.7398, 0.8064, 0.8603, 0.9028, 0.9355, 0.96, 0.9778, 0.9902, 0.9986, 1.0039, 1.007, 1.0084, 1.0088, 1.0084, 1.0077, 1.0067, 1.0057, 1.0047, 1.0038, 1.0029, 1);
+}
+
+.dark .etg-root {
+  --etg-neutral-0: oklch(14.5% 0.006 var(--etg-neutral-hue));
+  --etg-neutral-1: oklch(17.8% 0.006 var(--etg-neutral-hue));
+  --etg-neutral-2: oklch(21.5% 0.006 var(--etg-neutral-hue));
+  --etg-neutral-3: oklch(25.5% 0.006 var(--etg-neutral-hue));
+  --etg-neutral-4: oklch(29.3% 0.006 var(--etg-neutral-hue));
+  --etg-neutral-5: oklch(32.5% 0.006 var(--etg-neutral-hue));
+  --etg-neutral-6: oklch(36.5% 0.006 var(--etg-neutral-hue));
+  --etg-neutral-10: oklch(62.5% 0.006 var(--etg-neutral-hue));
+  --etg-neutral-11: oklch(78% 0.005 var(--etg-neutral-hue));
+  --etg-neutral-12: oklch(95% 0.003 var(--etg-neutral-hue));
+  --etg-bg: var(--etg-neutral-1);
+  --etg-surface-raised: var(--etg-neutral-3);
+  --etg-surface-hover: var(--etg-neutral-4);
+  --etg-surface-active: var(--etg-neutral-5);
+  --etg-shadow-ring: 0 0 0 1px oklch(100% 0 0 / 0.08);
+  --etg-shadow-floating: var(--etg-shadow-ring), inset 0 1px 0 oklch(100% 0 0 / 0.06), 0 2px 4px oklch(0% 0 0 / 0.25), 0 16px 36px -8px oklch(0% 0 0 / 0.5);
+}
+
+.etg-popup {
+  transform-origin: var(--transform-origin);
+  --etg-d: 3px;
+  --etg-s: 0.97;
+  --etg-in: var(--etg-duration-spring-snappy);
+  --etg-fade: var(--etg-duration-fast);
+  --etg-out: var(--etg-duration-instant);
+  border: 1px solid var(--etg-line);
+  background: var(--etg-surface-raised);
+  color: var(--etg-text);
+  box-shadow: var(--etg-shadow-floating);
+  border-radius: var(--etg-radius-control-sm);
+  outline: none;
+  transition-property: opacity, translate, scale;
+  transition-duration: var(--etg-fade), var(--etg-in), var(--etg-in);
+  transition-timing-function: var(--etg-ease-enter), var(--etg-spring-snappy), var(--etg-spring-snappy);
+}
+
+.etg-popup[data-side="top"] { --etg-y: 1; }
+.etg-popup[data-side="bottom"] { --etg-y: -1; }
+.etg-popup[data-side="left"],
+.etg-popup[data-side="inline-start"] { --etg-x: 1; }
+.etg-popup[data-side="right"],
+.etg-popup[data-side="inline-end"] { --etg-x: -1; }
+
+.etg-popup[data-starting-style] {
+  opacity: 0;
+  translate: calc(var(--etg-x, 0) * var(--etg-d)) calc(var(--etg-y, 0) * var(--etg-d));
+  scale: var(--etg-s);
+}
+
+.etg-popup[data-ending-style] {
+  opacity: 0;
+  translate: calc(var(--etg-x, 0) * var(--etg-d) * 0.5) calc(var(--etg-y, 0) * var(--etg-d) * 0.5);
+  scale: calc(0.5 + var(--etg-s) * 0.5);
+  transition-duration: var(--etg-out);
+  transition-timing-function: var(--etg-ease-standard);
+}
+
+.etg-popup[data-instant] {
+  --etg-in: 0ms;
+  --etg-fade: 0ms;
+  --etg-out: 0ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .etg-popup {
+    --etg-d: 0px;
+    --etg-s: 1;
+    --etg-in: 0ms;
+    --etg-fade: var(--etg-duration-instant);
+    --etg-out: var(--etg-duration-instant);
+  }
+}

@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 7 步 · 做出来｜功能更新海报</title>
+<style>
+  @font-face{font-family:"Title Font";src:url("素材/fonts/title.woff2") format("woff2");font-display:block}
+  @font-face{font-family:"Geist";font-weight:100 900;src:url("素材/fonts/geist-latin-wght-normal.woff2") format("woff2")}
+  *{box-sizing:border-box}
+  body{margin:0;background:#f5f5f4;color:#18181b;font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+  button{font:inherit;color:inherit;cursor:pointer}
+  .nav{position:sticky;top:0;z-index:20;background:#18181b;color:#a1a1aa;font-size:12px;padding:8px 24px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .nav .sg{padding:1px 8px;border-radius:999px;border:1px solid #3f3f46}
+  .nav .sg.ok{color:#86efac;border-color:#14532d}
+  .nav .sg.now{background:#fff;color:#18181b;border-color:#fff;font-weight:700}
+  .nav .gap{flex:1}
+  .nav a{color:#e4e4e7;text-decoration:none;padding:1px 8px;border-radius:4px;background:#27272a}
+
+  .wrap{max-width:1400px;margin:0 auto;padding:22px 20px 120px;display:grid;grid-template-columns:422px minmax(0,1fr);gap:20px;align-items:start}
+  .left{position:sticky;top:52px}
+  .left h2{font-size:15px;margin:0 0 8px;display:flex;gap:8px;align-items:center}
+  .left a{font-size:12px;font-weight:400;color:#2563eb}
+  .whole{height:calc(100vh - 110px);overflow-y:auto;border:1px solid #d4d4d8;border-radius:8px;background:#fff;padding:0 15px}
+  .whole img{display:block;width:390px}
+  h1{font-size:20px;margin:0 0 10px}
+  .done,.todo{display:flex;gap:6px;flex-wrap:wrap}
+  .done span,.done a{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;border-radius:999px;padding:2px 10px;font-size:12px;text-decoration:none}
+  .todo{margin-top:10px}
+  .todo span{background:#fff;border:1px solid #e4e4e7;border-radius:999px;padding:4px 12px;font-size:13px}
+  .todo b{color:#16a34a}
+  .q{background:#fff;border:1px solid #e4e4e7;border-radius:10px;padding:16px;margin:16px 0;scroll-margin-top:52px}
+  .qh{display:flex;gap:8px;align-items:center;margin-bottom:4px}
+  .q h2{margin:0;font-size:16px}
+  .hist{font-size:12px;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:6px;padding:2px 8px;display:inline-block;margin:0 6px 6px 0}
+  .from{font-size:12px;color:#3f3f46;background:#f4f4f5;border-radius:6px;padding:2px 8px;display:inline-block;margin:0 6px 6px 0}
+  .opts{display:flex;gap:12px;margin-top:8px;flex-wrap:wrap;align-items:flex-start}
+  .opt{border:1.5px solid #e4e4e7;border-radius:8px;padding:10px;background:#fff;cursor:pointer;flex:none;max-width:398px}
+  .opt:hover{box-shadow:0 0 0 2px #93c5fd}
+  .opt.rec{border-color:#16a34a}
+  .opt[aria-pressed=true]{box-shadow:0 0 0 3px #2563eb;border-color:#2563eb}
+  .opt .t{font-weight:700;font-size:15px;display:flex;gap:6px;align-items:center}
+  .opt .t em{font-style:normal;font-size:12px;color:#fff;background:#16a34a;border-radius:4px;padding:0 6px}
+  .opt .t i{font-style:normal;font-size:12px;color:#fff;background:#2563eb;border-radius:4px;padding:0 6px;visibility:hidden}
+  .opt[aria-pressed=true] .t i{visibility:visible}
+  .one{margin:4px 0 8px;font-size:13px;color:#3f3f46}
+  .note{display:block;width:100%;margin-top:12px;min-height:44px;font:13px/1.6 inherit;font-family:inherit;padding:8px 10px;border:1px solid #d4d4d8;border-radius:6px;resize:vertical}
+  .bar{position:fixed;right:16px;bottom:16px;z-index:40;display:flex;gap:10px;align-items:center;background:#18181b;color:#e4e4e7;padding:8px 8px 8px 14px;border-radius:10px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+  .bar button{background:#2563eb;color:#fff;border:0;border-radius:6px;padding:7px 14px;font-weight:600}
+  .bar button.ok{background:#16a34a}
+  .fix{background:#fff;border:1px solid #e4e4e7;border-radius:10px;padding:16px;margin:16px 0;scroll-margin-top:52px}
+  .fix h2{margin:0 0 10px;font-size:16px}
+  .pair{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  .pair figure{margin:0}
+  .pair figcaption{font-size:13px;margin-bottom:6px}
+  .pair figcaption b{font-weight:600}
+  .fix ul{margin:0;padding-left:18px;font-size:13px;color:#3f3f46}
+  details{font-size:13px;color:#3f3f46}
+  summary{cursor:pointer;color:#52525b}
+
+  /* 海报里的零件，样式和成品一致（brief 第五段） */
+  .pv{--ink:#37352F;--ink2:#5F5E5B;--ink3:#787774;--line:#E9E9E7;--line2:#DCDBD8;--bg2:#F7F7F5;width:374px;padding:8px;background:#fff;color:var(--ink);font:15px/1.55 "Geist","PingFang SC",sans-serif;-webkit-font-smoothing:antialiased;outline:1px solid #e4e4e7;overflow:hidden}
+  .pv :where(p){margin:0}
+  .z{position:relative;width:358px}
+  .shot{width:358px;border-radius:8px;box-shadow:0 0 0 1px var(--line2);background:#fff var(--img) 0 0/358px auto no-repeat}
+  .lens{position:absolute;left:calc(var(--x) - var(--d)/2);top:calc(var(--y) - var(--d)/2);width:var(--d);height:var(--d);border-radius:50%;background:#fff var(--img) var(--bx) var(--by)/var(--w) auto no-repeat;box-shadow:0 0 0 3px #fff,0 0 0 4px var(--line2),0 10px 28px rgba(55,53,47,.28)}
+  .row{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+  .th{width:112px;height:70px;flex:none;border-radius:5px;box-shadow:0 0 0 1px var(--line2);background:var(--bg2) var(--img) top left/cover no-repeat}
+  .row b{display:block;font-weight:600}
+  .row span{display:block;margin-top:2px;font-size:13px;color:var(--ink2)}
+  .end{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0}
+  .end b{display:block;font-size:18px}
+  .end span{font-size:12px;color:var(--ink3);word-break:break-all}
+  .qr{width:96px;height:96px;flex:none;display:block}
+  .qr.wait{background:var(--bg2);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--ink3)}
+  .ph2{font-size:22px;font-weight:700;line-height:1.3;margin-bottom:8px}
+  .pp{color:var(--ink2)}
+  .wait2{height:224px;border-radius:8px;background:var(--bg2);box-shadow:0 0 0 1px var(--line2);display:flex;align-items:center;justify-content:center;color:var(--ink3);font-size:13px}
+  .tocline{font-size:15px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="nav" aria-label="进度">
+  <span class="sg ok">1 梳理信息</span><span class="sg ok">2 设计目的</span><span class="sg ok">3 要表达什么</span><span class="sg ok">4 结构和布局</span><span class="sg ok">5 视觉风格</span><span class="sg ok">6 组件</span><span class="sg now">7 做出来</span><span class="sg">8 打磨</span>
+  <span class="gap"></span><a href="#q1">1 结尾</a><a href="#q2">2 日志截图</a><a href="#q3">3 嘉宾</a><a href="#q4">4 第 4 项叫法</a><a href="#q5">5 RSS 叫法</a><a href="#q6">6 小图</a><a href="#fixed">已改的</a>
+</div>
+
+<div class="wrap">
+  <aside class="left">
+    <h2>成品 <a href="素材/img/海报-第7步交付时.jpg" target="_blank" rel="noopener">单独打开</a></h2>
+    <div class="whole"><img src="素材/img/海报-第7步交付时.jpg" alt="功能更新海报成品"></div>
+  </aside>
+
+  <main>
+    <h1>功能更新海报 · 做出来了：6 件事要你拿主意</h1>
+    <div class="done"><span>✓ 盲测两轮 10 题全对</span><a href="#fixed">✓ 审查后已改 4 处</a></div>
+    <div class="todo"><span>1 结尾指向 · 推荐 <b>网站首页</b></span><span>2 日志截图 · 推荐 <b>换一张</b></span><span>3 嘉宾 · 推荐 <b>去掉</b></span><span>4 第 4 项叫法 · 推荐 <b>改</b></span><span>5 RSS 叫法 · 推荐 <b>改</b></span><span>6 小图 · 推荐 <b>裁局部</b></span></div>
+
+    <section class="q" id="q1" data-q="1" data-title="结尾指向哪">
+      <div class="qh"><h2>1 · 结尾的网址和二维码指向哪？</h2></div>
+      <span class="from">审查两轮都提了：想去用新功能的人，得从日志页再找回首页</span>
+      <div class="opts">
+        <div class="opt" data-v="A" data-label="更新日志页"><div class="t">A 更新日志页 <i>已选</i></div><p class="one">现在这样；看得到全部更新记录</p>
+          <div class="pv"><div class="end"><div><b>看更新日志</b><span>antonailog.com/more/ai-events/changelog/</span></div><img class="qr" src="素材/img/qr-changelog.svg" alt="二维码"></div></div></div>
+        <div class="opt rec" data-v="B" data-label="网站首页"><div class="t">B 网站首页 <em>推荐</em><i>已选</i></div><p class="one">扫了就能用；看不到更新记录</p>
+          <div class="pv"><div class="end"><div><b>去网站试试</b><span>antonailog.com/more/ai-events/</span></div><div class="qr wait">二维码待生成</div></div></div></div>
+      </div>
+    </section>
+
+    <section class="q" id="q2" data-q="2" data-title="更新日志的截图">
+      <div class="qh"><h2>2 · 更新日志的截图换不换？</h2></div>
+      <span class="from">审查两轮都提了：日志页里又嵌了一张订阅框的图，看不出日志平时的样子</span>
+      <div class="opts">
+        <div class="opt" data-v="A" data-label="保持"><div class="t">A 保持 <i>已选</i></div><p class="one">不用重截；图里套图，还带着 v0.5</p>
+          <div class="pv"><div class="z" style="--img:url('素材/img/7-effect.jpg')"><div class="shot" style="height:224px"></div></div></div></div>
+        <div class="opt rec" data-v="B" data-label="换成露出多条记录的"><div class="t">B 换一张 <em>推荐</em><i>已选</i></div><p class="one">往下滚一点，露出几条记录；要重新截</p>
+          <div class="pv"><div class="wait2">要重新截</div></div></div>
+      </div>
+    </section>
+
+    <section class="q" id="q3" data-q="3" data-title="说明里的「嘉宾」">
+      <div class="qh"><h2>3 · 说明里写了「嘉宾」，截图里那场活动没有嘉宾一栏</h2></div>
+      <span class="from">审查第二轮提的</span>
+      <div class="opts">
+        <div class="opt rec" data-v="A" data-label="说明里去掉「嘉宾」"><div class="t">A 去掉「嘉宾」 <em>推荐</em><i>已选</i></div><p class="one">不用重截；少说了一样</p>
+          <div class="pv"><p class="pp">时间、地点、议程、报名方式集中在一页，一个链接可以直接转给朋友。</p></div></div>
+        <div class="opt" data-v="B" data-label="换一场有嘉宾的活动重截"><div class="t">B 换一场活动重截 <i>已选</i></div><p class="one">说明不动；要找一场有嘉宾的重新截</p>
+          <div class="pv"><p class="pp">时间、地点、议程、嘉宾、报名方式集中在一页，一个链接可以直接转给朋友。</p></div></div>
+        <div class="opt" data-v="C" data-label="保持"><div class="t">C 保持 <i>已选</i></div><p class="one">什么都不动</p></div>
+      </div>
+    </section>
+
+    <section class="q" id="q4" data-q="4" data-title="第 4 项的叫法">
+      <div class="qh"><h2>4 · 第 2 项叫「独立页面」，第 4 项叫「单场页」，是同一个页面</h2></div>
+      <span class="from">审查两轮都提了</span>
+      <div class="opts">
+        <div class="opt" data-v="A" data-label="保持「单场页『活动图片』」"><div class="t">A 保持 <i>已选</i></div><p class="one">和网站更新日志里的写法一致</p>
+          <div class="pv"><p class="tocline">单场页「活动图片」</p></div></div>
+        <div class="opt rec" data-v="B" data-label="改成「独立页面新增『活动图片』」"><div class="t">B 改 <em>推荐</em><i>已选</i></div><p class="one">和第 2 项对得上；这句是我拟的</p>
+          <div class="pv"><p class="tocline">独立页面新增「活动图片」</p></div></div>
+      </div>
+    </section>
+
+    <section class="q" id="q5" data-q="5" data-title="RSS 的叫法">
+      <div class="qh"><h2>5 · 「新收录 RSS」会被读成「新收录了 RSS」</h2></div>
+      <span class="from">审查两轮都提了</span>
+      <div class="opts">
+        <div class="opt" data-v="A" data-label="保持「新收录 RSS」"><div class="t">A 保持 <i>已选</i></div><p class="one">和网站更新日志里的写法一致</p>
+          <div class="pv"><p class="tocline">新收录 RSS</p></div></div>
+        <div class="opt rec" data-v="B" data-label="改成「用 RSS 订阅新活动」"><div class="t">B 改 <em>推荐</em><i>已选</i></div><p class="one">一眼看懂；这句是审查建议的</p>
+          <div class="pv"><p class="tocline">用 RSS 订阅新活动</p></div></div>
+      </div>
+    </section>
+
+    <section class="q" id="q6" data-q="6" data-title="次要项的小图">
+      <div class="qh"><h2>6 · 次要项的小图认不出是什么</h2></div>
+      <span class="hist">11-27 你说过：页面上的内容不需要专门裁切（当时说的是重点截图）</span><span class="from">审查两轮都提了</span>
+      <div class="opts">
+        <div class="opt" data-v="A" data-label="整屏缩小"><div class="t">A 整屏缩小 <i>已选</i></div><p class="one">现在这样；RSS 那张几乎一片白</p>
+          <div class="pv">
+            <div class="row" style="border-top:0"><div class="th" style="--img:url('素材/img/5-entry.jpg')"></div><div><b>单场页「活动图片」</b><span>报名前先看看现场和海报。</span></div></div>
+            <div class="row"><div class="th" style="--img:url('素材/img/2-effect.jpg')"></div><div><b>城市页、类型页</b><span>只看自己所在城市，或只看黑客松、大会这类活动。</span></div></div>
+            <div class="row"><div class="th" style="--img:url('素材/img/6-effect.jpg')"></div><div><b>新收录 RSS</b><span>用 RSS 阅读器订阅，新收录的活动像文章一样推给你。</span></div></div></div></div>
+        <div class="opt rec" data-v="B" data-label="每张裁一块局部"><div class="t">B 裁一块局部 <em>推荐</em><i>已选</i></div><p class="one">认得出是什么；不是整屏了</p>
+          <div class="pv">
+            <div class="row" style="border-top:0"><div class="th" style="--img:url('素材/img/5-entry.jpg');background-size:210px auto;background-position:-17px -26px"></div><div><b>单场页「活动图片」</b><span>报名前先看看现场和海报。</span></div></div>
+            <div class="row"><div class="th" style="--img:url('素材/img/2-effect.jpg');background-size:205px auto;background-position:-16px -14px"></div><div><b>城市页、类型页</b><span>只看自己所在城市，或只看黑客松、大会这类活动。</span></div></div>
+            <div class="row"><div class="th" style="--img:url('素材/img/6-effect.jpg');background-size:187px auto;background-position:-37px -10px"></div><div><b>新收录 RSS</b><span>用 RSS 阅读器订阅，新收录的活动像文章一样推给你。</span></div></div></div></div>
+      </div>
+    </section>
+
+    <section class="q" id="q7" data-q="其他" data-title="别的想法"><div class="qh"><h2>别的想法</h2></div></section>
+
+    <section class="fix" id="fixed">
+      <h2>审查后已改的 4 处</h2>
+      <div class="pair">
+        <figure><figcaption><b>日历放大镜 · 改前</b>　切掉了字，盖住「2026年12月」</figcaption><div class="pv"><div class="z" style="--img:url('素材/img/apple-calendar.jpg')"><div class="shot" style="height:229px"></div><div class="lens" style="--x:103px;--y:100px;--d:150px;--w:640px;--bx:-110px;--by:-103px;box-shadow:0 0 0 2px #fff,0 0 0 3px #DCDBD8,0 10px 28px rgba(55,53,47,.28)"></div></div></div></figure>
+        <figure><figcaption><b>改后</b>　对准 12 月 10 日那一整格</figcaption><div class="pv"><div class="z" style="--img:url('素材/img/apple-calendar.jpg')"><div class="shot" style="height:229px"></div><div class="lens" style="--x:230px;--y:97px;--d:170px;--w:841px;--bx:-456px;--by:-142px"></div></div></div></figure>
+      </div>
+      <div class="pair">
+        <figure><figcaption><b>活动页放大镜 · 改前</b>　「房东东」没有标签，盖住了标题</figcaption><div class="pv"><div class="z" style="--img:url('素材/img/1-effect.jpg')"><div class="shot" style="height:224px"></div><div class="lens" style="--x:87px;--y:119px;--d:180px;--w:704px;--bx:-80px;--by:-144px;box-shadow:0 0 0 2px #fff,0 0 0 3px #DCDBD8,0 10px 28px rgba(55,53,47,.28)"></div></div></div></figure>
+        <figure><figcaption><b>改后</b>　对准票面上带标签的时间、地点，标题露出来</figcaption><div class="pv"><div class="z" style="--img:url('素材/img/1-effect.jpg')"><div class="shot" style="height:224px"></div><div class="lens" style="--x:274px;--y:127px;--d:160px;--w:576px;--bx:-361px;--by:-125px"></div></div></div></figure>
+      </div>
+      <ul><li>第 7 项「收录范围扩到全国」下面空了一大块，收掉了。</li><li>图的最底下多出一条 3 像素的灰线，去掉了。</li></ul>
+    </section>
+
+    <section class="fix">
+      <details><summary>审查提了、没改的 6 条</summary>
+        <ul style="margin-top:8px">
+          <li>次要四项各补一句在哪里找。没改：你 11-27 定了次要项不讲入口。</li>
+          <li>「近期」指什么时候看不出来。没改：你 11-27 定了不强调日期。</li>
+          <li>放大镜以外的截图小字看不清。没改：整屏截图缩到 28% 是第 4 步写明的代价。</li>
+          <li>小图里的字读不出来。没改：小图是让人认出页面的，不是给人读字的。认不出页面的问题在第 6 题。</li>
+          <li>「收录范围扩到全国」没有小图，文字和上面三项不在一条线上。没改：线框上就是这样，你在第 4 步看过。</li>
+          <li>圆形放大镜盖住一块截图、边上切到半个字，两轮都提。取景改过一次，没有再改：这是第 6 步选它时写明的代价。</li>
+        </ul>
+      </details>
+    </section>
+  </main>
+</div>
+<div class="bar"><span id="count"></span><button type="button" id="copy">复制我的决定</button></div>
+
+<script>
+const SAVE = 'decide:' + location.pathname;
+let st = {}; try { st = JSON.parse(localStorage.getItem(SAVE) || '{}'); } catch (e) {}
+const keep = () => { try { localStorage.setItem(SAVE, JSON.stringify(st)); } catch (e) {} };
+const qs = [...document.querySelectorAll('.q[data-q]')];
+function paint() {
+  qs.forEach(q => q.querySelectorAll('.opt').forEach(o => o.setAttribute('aria-pressed', st[q.dataset.q].v === o.dataset.v)));
+  const choose = qs.filter(q => q.querySelector('.opt'));
+  document.getElementById('count').textContent = `已选 ${choose.filter(q => st[q.dataset.q].v).length} / ${choose.length}`;
+}
+qs.forEach(q => {
+  const id = q.dataset.q; st[id] = st[id] || {v:null, note:''};
+  q.querySelectorAll('.opt').forEach(o => {
+    o.setAttribute('role', 'button'); o.tabIndex = 0;
+    const pick = () => { st[id].v = st[id].v === o.dataset.v ? null : o.dataset.v; keep(); paint(); };
+    o.addEventListener('click', pick);
+    o.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+  });
+  const ta = document.createElement('textarea'); ta.className = 'note'; ta.setAttribute('aria-label', '备注');
+  ta.placeholder = q.querySelector('.opt') ? '备注（可空）' : '可空：成品哪里不好看、哪里想改，直接写';
+  ta.value = st[id].note || ''; ta.oninput = () => { st[id].note = ta.value; keep(); };
+  q.appendChild(ta);
+});
+paint();
+document.getElementById('copy').onclick = async function () {
+  const lines = qs.map(q => {
+    const s = st[q.dataset.q], o = s.v && q.querySelector(`.opt[data-v="${s.v}"]`);
+    const pick = q.querySelector('.opt') ? (o ? `选 ${s.v}（${o.dataset.label}）` : '未选') : '';
+    return `${q.dataset.q}. ${q.dataset.title}：${[pick, s.note.trim() && '备注：' + s.note.trim()].filter(Boolean).join('；') || '无'}`;
+  });
+  const txt = '【第 7 步 · 做出来｜功能更新海报】\n' + lines.join('\n');
+  try { await navigator.clipboard.writeText(txt); this.textContent = '已复制'; this.classList.add('ok'); setTimeout(() => { this.textContent = '复制我的决定'; this.classList.remove('ok'); }, 1800); }
+  catch (e) { prompt('没能自动复制，请手动复制：', txt); }
+};
+</script>
+</body>
+</html>

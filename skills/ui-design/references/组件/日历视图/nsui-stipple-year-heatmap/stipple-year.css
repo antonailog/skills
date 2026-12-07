@@ -1,0 +1,66 @@
+.nsui-stipple-year-heatmap-root {
+  --nsui-stipple-year-heatmap-muted: #4d4d4d;
+  --nsui-stipple-year-heatmap-accent: #006bff;
+}
+
+.dark .nsui-stipple-year-heatmap-root {
+  --nsui-stipple-year-heatmap-muted: #8f8f8f;
+}
+
+.nsui-stipple-year-heatmap-cell {
+  cursor: pointer;
+  outline: none;
+  transition: stroke 120ms ease-out;
+}
+
+.nsui-stipple-year-heatmap-cell:focus-visible {
+  outline: 2px solid var(--nsui-stipple-year-heatmap-accent);
+  outline-offset: 1px;
+}
+
+@keyframes nsui-stipple-year-heatmap-zoom-in {
+  from {
+    transform: scale(0.55);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.nsui-stipple-year-heatmap-loupe {
+  transform-origin: center;
+  animation: nsui-stipple-year-heatmap-zoom-in 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes nsui-stipple-year-heatmap-ink-settle {
+  from {
+    transform: translate(
+      var(--nsui-stipple-year-heatmap-sx),
+      var(--nsui-stipple-year-heatmap-sy)
+    );
+    opacity: 0.15;
+  }
+  to {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+}
+
+.nsui-stipple-year-heatmap-loupe-dot {
+  animation: nsui-stipple-year-heatmap-ink-settle 460ms
+    cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nsui-stipple-year-heatmap-cell {
+    transition: none;
+  }
+  .nsui-stipple-year-heatmap-loupe {
+    animation: none;
+  }
+  .nsui-stipple-year-heatmap-loupe-dot {
+    animation: none;
+  }
+}

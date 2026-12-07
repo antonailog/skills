@@ -1,0 +1,446 @@
+/* 0nlyType Attachment styles scoped to .onlytype-attachment (light & html.dark nocturne) */
+.onlytype-attachment {
+  color-scheme: light;
+  --onlytype-attachment-paper: #f2f3f0;
+  --onlytype-attachment-ink: #000000;
+  --onlytype-attachment-graphite: #4a4b50;
+  --onlytype-attachment-pencil: #6b6c71;
+  --onlytype-attachment-rule: color-mix(in srgb, var(--onlytype-attachment-ink) 14%, transparent);
+  --onlytype-attachment-rule-strong: color-mix(in srgb, var(--onlytype-attachment-ink) 42%, transparent);
+  --onlytype-attachment-accent: #2b2bee;
+  --onlytype-attachment-signal: #c8102e;
+
+  --onlytype-attachment-voice: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --onlytype-attachment-expression: "Bodoni 72", Didot, "Instrument Serif", Georgia, serif;
+  --onlytype-attachment-expression-scale: 1.15;
+
+  --onlytype-attachment-pp: 0.8125rem;
+  --onlytype-attachment-pp-lh: 1.45;
+  --onlytype-attachment-p: 1.0625rem;
+  --onlytype-attachment-p-lh: 1.6;
+  --onlytype-attachment-mp: 1.375rem;
+  --onlytype-attachment-mf: 2rem;
+
+  --onlytype-attachment-space-2: 0.5rem;
+  --onlytype-attachment-space-3: 0.75rem;
+  --onlytype-attachment-space-4: 1.125rem;
+
+  --onlytype-attachment-hairline: 1px;
+  --onlytype-attachment-stroke: 1.5px;
+  --onlytype-attachment-dot: 7px;
+
+  --onlytype-attachment-allegro: 160ms;
+  --onlytype-attachment-moderato: 320ms;
+  --onlytype-attachment-andante: 640ms;
+  --onlytype-attachment-exhale: cubic-bezier(0.16, 1, 0.3, 1);
+  --onlytype-attachment-breath: cubic-bezier(0.65, 0, 0.35, 1);
+  --onlytype-attachment-spiccato: cubic-bezier(0.34, 1.5, 0.5, 1);
+
+  background: var(--onlytype-attachment-paper);
+  color: var(--onlytype-attachment-graphite);
+  font-family: var(--onlytype-attachment-voice);
+  font-size: var(--onlytype-attachment-p);
+  line-height: var(--onlytype-attachment-p-lh);
+  -webkit-font-smoothing: antialiased;
+  transition:
+    background-color var(--onlytype-attachment-andante) var(--onlytype-attachment-breath),
+    color var(--onlytype-attachment-andante) var(--onlytype-attachment-breath);
+}
+
+.dark .onlytype-attachment {
+  color-scheme: dark;
+  --onlytype-attachment-paper: #10111c;
+  --onlytype-attachment-ink: #e9eaec;
+  --onlytype-attachment-graphite: #b4b5bc;
+  --onlytype-attachment-pencil: #83848c;
+  --onlytype-attachment-accent: #8c8cff;
+  --onlytype-attachment-signal: #ff6b7f;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .onlytype-attachment {
+    --onlytype-attachment-allegro: 1ms;
+    --onlytype-attachment-moderato: 1ms;
+    --onlytype-attachment-andante: 1ms;
+  }
+}
+
+.onlytype-attachment :focus-visible {
+  outline: var(--onlytype-attachment-stroke) solid var(--onlytype-attachment-accent);
+  outline-offset: 4px;
+}
+
+@layer components {
+  /* ── 0nlyType button (bracket / quiet) ── */
+  .onlytype-attachment-btn {
+    --py: 0.45em;
+    --dir: 1;
+    --w: 500;
+    --w-on: 500;
+    --s: 100%;
+    --s-on: 100%;
+    appearance: none;
+    border: 0;
+    background: none;
+    margin: 0;
+    padding: var(--py) 0.25em;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4em;
+    font-family: var(--onlytype-attachment-voice);
+    font-size: var(--onlytype-attachment-pp);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0.005em;
+    white-space: nowrap;
+    color: var(--onlytype-attachment-ink);
+    text-decoration: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .onlytype-attachment-btn:is([dir="rtl"], [dir="rtl"] *) {
+    --dir: -1;
+  }
+  .onlytype-attachment-btn:disabled {
+    color: var(--onlytype-attachment-pencil);
+    cursor: not-allowed;
+  }
+  .onlytype-attachment-btn-label {
+    display: inline-grid;
+    justify-items: center;
+  }
+  .onlytype-attachment-btn-label > span,
+  .onlytype-attachment-btn-label::after {
+    grid-area: 1 / 1;
+  }
+  .onlytype-attachment-btn-label > span {
+    position: relative;
+    font-weight: var(--w);
+    font-stretch: var(--s);
+    transition:
+      font-weight var(--onlytype-attachment-moderato) var(--onlytype-attachment-exhale),
+      font-stretch var(--onlytype-attachment-moderato) var(--onlytype-attachment-exhale);
+  }
+  .onlytype-attachment-btn-label::after {
+    content: attr(data-text) / "";
+    visibility: hidden;
+    height: 0;
+    font-weight: var(--w-on);
+    font-stretch: var(--s-on);
+  }
+  .onlytype-attachment-btn:hover:not(:disabled) > .onlytype-attachment-btn-label > span {
+    font-weight: var(--w-on);
+    font-stretch: var(--s-on);
+  }
+
+  .onlytype-attachment-btn[data-variant="bracket"] {
+    padding-inline: 1.15em;
+  }
+  .onlytype-attachment-btn[data-variant="bracket"]::before,
+  .onlytype-attachment-btn[data-variant="bracket"]::after {
+    position: absolute;
+    inset-block: 0;
+    display: grid;
+    align-items: center;
+    font-weight: 200;
+    font-size: 1.2em;
+    line-height: 1;
+    transition: translate var(--onlytype-attachment-andante) var(--onlytype-attachment-spiccato);
+  }
+  .onlytype-attachment-btn[data-variant="bracket"]::before {
+    content: "(" / "";
+    inset-inline-start: 0.1em;
+  }
+  .onlytype-attachment-btn[data-variant="bracket"]::after {
+    content: ")" / "";
+    inset-inline-end: 0.1em;
+  }
+  .onlytype-attachment-btn[data-variant="bracket"]:hover:not(:disabled)::before {
+    translate: calc(-0.28em * var(--dir)) 0;
+  }
+  .onlytype-attachment-btn[data-variant="bracket"]:hover:not(:disabled)::after {
+    translate: calc(0.28em * var(--dir)) 0;
+  }
+  .onlytype-attachment-btn[data-variant="bracket"]:active:not(:disabled)::before {
+    translate: calc(0.12em * var(--dir)) 0;
+    transition-duration: var(--onlytype-attachment-allegro);
+  }
+  .onlytype-attachment-btn[data-variant="bracket"]:active:not(:disabled)::after {
+    translate: calc(-0.12em * var(--dir)) 0;
+    transition-duration: var(--onlytype-attachment-allegro);
+  }
+
+  .onlytype-attachment-btn[data-variant="quiet"] {
+    --at: calc(50% + 0.72em);
+    padding-inline: 0.1em;
+    transition: translate var(--onlytype-attachment-allegro) var(--onlytype-attachment-exhale);
+  }
+  .onlytype-attachment-btn[data-variant="quiet"]::before,
+  .onlytype-attachment-btn[data-variant="quiet"]::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: var(--at);
+    pointer-events: none;
+    background: currentColor;
+  }
+  .onlytype-attachment-btn[data-variant="quiet"]::before {
+    height: var(--onlytype-attachment-hairline);
+    transform-origin: calc(50% + 50% * var(--dir)) 0;
+    transition: scale var(--onlytype-attachment-moderato) var(--onlytype-attachment-breath);
+  }
+  .onlytype-attachment-btn[data-variant="quiet"]::after {
+    height: var(--onlytype-attachment-stroke);
+    scale: 0 1;
+    transform-origin: calc(50% - 50% * var(--dir)) 0;
+    transition: scale var(--onlytype-attachment-allegro) var(--onlytype-attachment-breath);
+  }
+  .onlytype-attachment-btn[data-variant="quiet"]:hover:not(:disabled)::before {
+    scale: 0 1;
+  }
+  .onlytype-attachment-btn[data-variant="quiet"]:hover:not(:disabled)::after {
+    scale: 1 1;
+    transition-duration: var(--onlytype-attachment-moderato);
+    transition-delay: var(--onlytype-attachment-moderato);
+  }
+  .onlytype-attachment-btn[data-variant="quiet"]:active:not(:disabled) {
+    translate: 0 1px;
+  }
+
+  /* ── onlytype-attachment-attach ── a file: its extension is its picture; a ring counts it in */
+  .onlytype-attachment-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: var(--onlytype-attachment-hairline) solid var(--onlytype-attachment-rule);
+  }
+  .onlytype-attachment-item {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr) auto auto;
+    align-items: center;
+    column-gap: var(--onlytype-attachment-space-4);
+    padding-block: var(--onlytype-attachment-space-3);
+    border-bottom: var(--onlytype-attachment-hairline) solid var(--onlytype-attachment-rule);
+  }
+  .onlytype-attachment-ext {
+    font-size: var(--onlytype-attachment-mf);
+    line-height: 1;
+    font-weight: 200;
+    font-stretch: 125%;
+    color: var(--onlytype-attachment-ink);
+    text-transform: lowercase;
+  }
+  .onlytype-attachment-body {
+    display: grid;
+    min-width: 0;
+  }
+  .onlytype-attachment-name {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-family: var(--onlytype-attachment-expression);
+    font-style: italic;
+    font-size: calc(var(--onlytype-attachment-expression-scale) * 1em);
+    line-height: 1.3;
+    color: var(--onlytype-attachment-ink);
+  }
+  .onlytype-attachment-meta {
+    font-size: var(--onlytype-attachment-pp);
+    line-height: var(--onlytype-attachment-pp-lh);
+    color: var(--onlytype-attachment-pencil);
+    font-variant-numeric: tabular-nums;
+  }
+  .onlytype-attachment-ring {
+    width: 22px;
+    height: 22px;
+    overflow: visible;
+    rotate: -90deg;
+  }
+  .onlytype-attachment-ring circle {
+    fill: none;
+    stroke-width: 1.5;
+  }
+  .onlytype-attachment-track {
+    stroke: var(--onlytype-attachment-rule);
+    transition: stroke-opacity var(--onlytype-attachment-moderato) var(--onlytype-attachment-breath)
+      var(--onlytype-attachment-moderato);
+  }
+  .onlytype-attachment-arc {
+    stroke: var(--onlytype-attachment-ink);
+    stroke-dasharray: 1;
+    stroke-dashoffset: calc(1 - var(--onlytype-attachment-p, 0));
+    transition:
+      stroke-dashoffset var(--onlytype-attachment-moderato) var(--onlytype-attachment-breath),
+      stroke var(--onlytype-attachment-allegro),
+      stroke-opacity var(--onlytype-attachment-moderato) var(--onlytype-attachment-breath)
+        var(--onlytype-attachment-moderato);
+  }
+  .onlytype-attachment-ring .onlytype-attachment-fill {
+    fill: var(--onlytype-attachment-ink);
+    stroke: none;
+    r: 0;
+    transition: r var(--onlytype-attachment-moderato) var(--onlytype-attachment-spiccato)
+      var(--onlytype-attachment-moderato);
+  }
+  .onlytype-attachment-item[data-state="processing"] .onlytype-attachment-arc {
+    --onlytype-attachment-p: 1;
+    stroke: var(--onlytype-attachment-pencil);
+  }
+  .onlytype-attachment-item[data-state="done"] .onlytype-attachment-arc {
+    --onlytype-attachment-p: 1;
+  }
+  /* Safe, the ring closes and gives way to a full stop */
+  .onlytype-attachment-item[data-state="done"]
+    :is(.onlytype-attachment-track, .onlytype-attachment-arc) {
+    stroke-opacity: 0;
+  }
+  .onlytype-attachment-item[data-state="done"] .onlytype-attachment-fill {
+    r: calc(var(--onlytype-attachment-dot) / 2);
+  }
+  .onlytype-attachment-item[data-state="error"] .onlytype-attachment-arc {
+    stroke: var(--onlytype-attachment-signal);
+  }
+  .onlytype-attachment-item[data-state="error"] .onlytype-attachment-meta {
+    color: var(--onlytype-attachment-signal);
+  }
+  .onlytype-attachment-item > .onlytype-attachment-btn {
+    font-size: var(--onlytype-attachment-pp);
+  }
+  @media (max-width: 30rem) {
+    .onlytype-attachment-item {
+      grid-template-columns: 3.4rem minmax(0, 1fr) auto auto;
+    }
+    .onlytype-attachment-ext {
+      font-size: var(--onlytype-attachment-mp);
+    }
+    .onlytype-attachment-item > .onlytype-attachment-btn {
+      grid-column: 2 / -1;
+      justify-self: start;
+    }
+  }
+
+  /* ── reverse ── the extension reversed out of an ink block */
+  .onlytype-attachment-list[data-variant="reverse"] .onlytype-attachment-item {
+    grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+  }
+  .onlytype-attachment-list[data-variant="reverse"] .onlytype-attachment-ring {
+    display: none;
+  }
+  .onlytype-attachment-list[data-variant="reverse"] .onlytype-attachment-ext {
+    position: relative;
+    justify-self: start;
+    padding: 0.06em 0.12em 0.12em;
+    font-weight: 700;
+    font-stretch: 100%;
+    letter-spacing: -0.04em;
+  }
+  .onlytype-attachment-list[data-variant="reverse"] .onlytype-attachment-ext::after {
+    content: attr(data-ext) / "";
+    position: absolute;
+    inset: 0;
+    padding: inherit;
+    background: var(--onlytype-attachment-ink);
+    color: var(--onlytype-attachment-paper);
+    clip-path: inset(0 calc((1 - var(--onlytype-attachment-p, 0)) * 100%) 0 0);
+    transition:
+      clip-path var(--onlytype-attachment-moderato) var(--onlytype-attachment-breath),
+      background-color var(--onlytype-attachment-moderato);
+  }
+  :is([dir="rtl"], [dir="rtl"] *)
+    .onlytype-attachment-list[data-variant="reverse"]
+    .onlytype-attachment-ext::after {
+    clip-path: inset(0 0 0 calc((1 - var(--onlytype-attachment-p, 0)) * 100%));
+  }
+  .onlytype-attachment-list[data-variant="reverse"]
+    .onlytype-attachment-item:is([data-state="processing"], [data-state="done"]) {
+    --onlytype-attachment-p: 1;
+  }
+  .onlytype-attachment-list[data-variant="reverse"]
+    .onlytype-attachment-item[data-state="processing"]
+    .onlytype-attachment-ext::after {
+    background: var(--onlytype-attachment-pencil);
+  }
+  .onlytype-attachment-list[data-variant="reverse"]
+    .onlytype-attachment-item[data-state="error"]
+    .onlytype-attachment-ext::after {
+    background: var(--onlytype-attachment-signal);
+  }
+  @media (max-width: 30rem) {
+    .onlytype-attachment-list[data-variant="reverse"] .onlytype-attachment-item {
+      grid-template-columns: 3.4rem minmax(0, 1fr);
+    }
+  }
+  @media (forced-colors: active) {
+    .onlytype-attachment-list[data-variant="reverse"] .onlytype-attachment-ext::after {
+      forced-color-adjust: none;
+      background: CanvasText;
+      color: Canvas;
+    }
+  }
+
+  /* ── enclosure ── the letter's enclosure line: "Encl. (2)" */
+  .onlytype-attachment-list[data-variant="enclosure"] {
+    border-top: 0;
+    font-size: var(--onlytype-attachment-p);
+    line-height: var(--onlytype-attachment-p-lh);
+    color: var(--onlytype-attachment-pencil);
+  }
+  .onlytype-attachment-list[data-variant="enclosure"]::before {
+    content: attr(data-enclosure-label) "\00a0(" attr(data-count) ")\00a0\00a0" / "";
+    color: var(--onlytype-attachment-graphite);
+  }
+  .onlytype-attachment-list[data-variant="enclosure"] > .onlytype-attachment-item {
+    display: inline;
+    padding: 0;
+    border: 0;
+  }
+  .onlytype-attachment-list[data-variant="enclosure"] > .onlytype-attachment-item:not(:last-child)::after {
+    content: ";" / "";
+    margin-inline-end: 0.3em;
+  }
+  .onlytype-attachment-list[data-variant="enclosure"] > .onlytype-attachment-item:last-child::after {
+    content: "." / "";
+  }
+  .onlytype-attachment-list[data-variant="enclosure"]
+    :is(.onlytype-attachment-ext, .onlytype-attachment-item[data-state="done"] .onlytype-attachment-ring) {
+    display: none;
+  }
+  .onlytype-attachment-list[data-variant="enclosure"]
+    :is(.onlytype-attachment-body, .onlytype-attachment-name, .onlytype-attachment-meta) {
+    display: inline;
+    font-size: inherit;
+    line-height: inherit;
+  }
+  .onlytype-attachment-list[data-variant="enclosure"] .onlytype-attachment-name {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: calc(var(--onlytype-attachment-expression-scale) * 1em);
+    line-height: 1;
+  }
+  .onlytype-attachment-list[data-variant="enclosure"] .onlytype-attachment-meta {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .onlytype-attachment-list[data-variant="enclosure"] .onlytype-attachment-meta::before {
+    content: "(" / "";
+  }
+  .onlytype-attachment-list[data-variant="enclosure"] .onlytype-attachment-meta::after {
+    content: ")" / "";
+  }
+  .onlytype-attachment-list[data-variant="enclosure"] .onlytype-attachment-ring {
+    display: inline;
+    width: 0.7em;
+    height: 0.7em;
+    margin-inline-start: 0.35em;
+    vertical-align: -0.05em;
+  }
+  .onlytype-attachment-list[data-variant="enclosure"]
+    .onlytype-attachment-item
+    > .onlytype-attachment-btn {
+    display: inline-flex;
+    margin-inline-start: 0.35em;
+    vertical-align: baseline;
+  }
+}

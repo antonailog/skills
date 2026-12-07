@@ -1,0 +1,913 @@
+/* Scoped Beamline Prism tokens & component styles for beamline-share-dialog.
+ * All keyframes and utility/role classes use the `bsd-` prefix to prevent collisions.
+ * No CSS Modules `composes` rules are used so Vite singlefile production build succeeds cleanly.
+ */
+
+@keyframes bsd-rise-in {
+  from {
+    opacity: 0;
+    translate: 0 -3px;
+  }
+}
+
+@keyframes bsd-turn-in {
+  from {
+    opacity: 0;
+    rotate: -90deg;
+    scale: 0.6;
+  }
+}
+
+@keyframes bsd-pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+@keyframes bsd-pop-out {
+  to {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+
+@keyframes bsd-check-in {
+  from {
+    opacity: 0;
+    scale: 0.5;
+  }
+}
+
+@keyframes bsd-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes bsd-dialog-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@keyframes bsd-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.bsd-scope {
+  color-scheme: light;
+  font-family: "Geist Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.006em;
+
+  /* Spacing & sizing */
+  --pui-space-0-5: 0.125rem;
+  --pui-space-1: 0.25rem;
+  --pui-space-1-5: 0.375rem;
+  --pui-space-2: 0.5rem;
+  --pui-space-2-5: 0.625rem;
+  --pui-space-3: 0.75rem;
+  --pui-space-4: 1rem;
+  --pui-space-5: 1.25rem;
+  --pui-pad-panel: 1.25rem;
+
+  --pui-control-height-sm: 2rem;
+  --pui-control-height-md: 2.25rem;
+  --pui-control-height-lg: 2.5rem;
+  --pui-hit-min: 1.5rem;
+
+  --pui-icon-sm: 0.875rem;
+  --pui-icon-md: 1rem;
+
+  --pui-text-2xs: 0.6875rem;
+  --pui-text-xs: 0.75rem;
+  --pui-text-sm: 0.875rem;
+  --pui-text-base: 0.9375rem;
+  --pui-leading-body: 1.4;
+  --pui-weight-medium: 500;
+  --pui-weight-semibold: 600;
+  --pui-opacity-disabled: 0.48;
+
+  /* Radii */
+  --pui-radius-chip: 5px;
+  --pui-radius-control: 8px;
+  --pui-radius-card: 14px;
+  --pui-radius-panel: 16px;
+  --pui-radius-window: 18px;
+  --pui-radius-pill: 9999px;
+
+  /* Motion */
+  --pui-duration-fast: 120ms;
+  --pui-duration-standard: 200ms;
+  --pui-duration-considered: 280ms;
+  --pui-motion-in: 170ms;
+  --pui-motion-out: 130ms;
+  --pui-fade-in: 160ms;
+  --pui-ease-default: cubic-bezier(0.2, 0, 0, 1);
+  --pui-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --pui-ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --pui-ease-out-strong: cubic-bezier(0.19, 1, 0.22, 1);
+  --pui-press-scale: 0.96;
+
+  /* Prism palette */
+  --pui-page: light-dark(oklch(0.972 0.001 270), oklch(0.118 0.001 270));
+  --pui-surface: light-dark(oklch(0.995 0 0), oklch(0.168 0.002 270));
+  --pui-surface-2: light-dark(oklch(1 0 0), oklch(0.2 0.002 270));
+  --pui-field: light-dark(oklch(0.99 0 0), oklch(0.15 0.0015 270));
+  --pui-hover: light-dark(oklch(0.945 0.002 270), oklch(0.215 0.002 270));
+  --pui-hover-2: light-dark(oklch(0.92 0.002 270), oklch(0.25 0.003 270));
+  --pui-line: light-dark(oklch(0.885 0.002 270), oklch(0.265 0.002 270));
+  --pui-line-strong: light-dark(oklch(0.82 0.003 270), oklch(0.32 0.003 270));
+  --pui-edge-control: light-dark(oklch(0.6 0.003 270), oklch(0.5 0.003 270));
+
+  --pui-ink: light-dark(oklch(0.17 0.003 270), oklch(0.965 0 0));
+  --pui-ink-2: light-dark(oklch(0.4 0.003 270), oklch(0.77 0.002 270));
+  --pui-ink-3: light-dark(oklch(0.49 0.003 270), oklch(0.63 0.003 270));
+  --pui-ink-inverse: light-dark(oklch(0.985 0.002 260), oklch(0.17 0.004 260));
+
+  --pui-accent: light-dark(oklch(0.2 0.004 270), oklch(0.97 0 0));
+  --pui-accent-foreground: light-dark(oklch(0.99 0 0), oklch(0.17 0.003 270));
+  --pui-control-on: var(--pui-accent);
+  --pui-control-glyph: var(--pui-accent-foreground);
+
+  --pui-green: light-dark(oklch(0.5 0.15 152), oklch(0.72 0.15 152));
+  --pui-orange: light-dark(oklch(0.55 0.16 55), oklch(0.77 0.15 60));
+  --pui-red: light-dark(oklch(0.54 0.2 25), oklch(0.68 0.19 22));
+  --pui-blue: light-dark(oklch(0.52 0.17 250), oklch(0.7 0.14 250));
+  --pui-green-tint: light-dark(oklch(0.955 0.03 155), oklch(0.72 0.15 152 / 0.14));
+  --pui-orange-tint: light-dark(oklch(0.96 0.03 65), oklch(0.77 0.15 60 / 0.14));
+  --pui-red-tint: light-dark(oklch(0.955 0.025 20), oklch(0.68 0.19 22 / 0.15));
+  --pui-blue-tint: light-dark(oklch(0.955 0.025 250), oklch(0.7 0.14 250 / 0.15));
+
+  --pui-series-1: light-dark(oklch(0.54 0.16 252), oklch(0.72 0.15 250));
+  --pui-series-2: light-dark(oklch(0.63 0.105 190), oklch(0.83 0.11 192));
+  --pui-series-3: light-dark(oklch(0.54 0.19 27), oklch(0.66 0.19 28));
+  --pui-series-4: light-dark(oklch(0.66 0.145 68), oklch(0.84 0.14 68));
+  --pui-series-5: light-dark(oklch(0.44 0.17 266), oklch(0.58 0.17 264));
+  --pui-series-6: light-dark(oklch(0.62 0.16 44), oklch(0.78 0.13 45));
+  --pui-series-7: light-dark(oklch(0.645 0.11 226), oklch(0.82 0.1 226));
+  --pui-series-8: light-dark(oklch(0.52 0.14 310), oklch(0.72 0.14 310));
+
+  --pui-scrim: light-dark(rgb(15 18 28 / 0.28), rgb(0 0 0 / 0.58));
+
+  /* Prism materials */
+  --m-control-bg:
+    linear-gradient(
+      180deg,
+      light-dark(rgb(255 255 255 / 1), rgb(255 255 255 / 0.1)),
+      light-dark(rgb(246 247 249 / 1), rgb(255 255 255 / 0.035))
+    );
+  --m-control-edge:
+    inset 0 -1px 0 light-dark(rgb(20 22 30 / 0.07), rgb(0 0 0 / 0.45)),
+    0 0 0 1px light-dark(rgb(20 22 30 / 0.13), rgb(255 255 255 / 0.09)),
+    0 1px 2px light-dark(rgb(20 22 30 / 0.08), rgb(0 0 0 / 0.7));
+  --m-control-edge-hover:
+    inset 0 -1px 0 light-dark(rgb(20 22 30 / 0.07), rgb(0 0 0 / 0.45)),
+    inset 0 1px 0 light-dark(rgb(255 255 255 / 1), rgb(255 255 255 / 0.12)),
+    0 0 0 1px light-dark(rgb(20 22 30 / 0.22), rgb(255 255 255 / 0.17)),
+    0 2px 6px -2px light-dark(rgb(20 22 30 / 0.14), rgb(0 0 0 / 0.75));
+  --m-field-bg: light-dark(rgb(255 255 255 / 1), rgb(0 0 0 / 0.36));
+  --m-field-edge:
+    inset 0 1px 0 light-dark(rgb(20 22 30 / 0.05), rgb(0 0 0 / 0.6)),
+    inset 0 2px 4px -2px light-dark(rgb(20 22 30 / 0.06), rgb(0 0 0 / 0.6)),
+    0 0 0 1px light-dark(rgb(20 22 30 / 0.15), rgb(255 255 255 / 0.09));
+  --m-field-edge-hover:
+    inset 0 1px 0 light-dark(rgb(20 22 30 / 0.05), rgb(0 0 0 / 0.6)),
+    0 0 0 1px light-dark(rgb(20 22 30 / 0.28), rgb(255 255 255 / 0.2));
+  --m-field-edge-focus:
+    inset 0 1px 0 light-dark(rgb(20 22 30 / 0.05), rgb(0 0 0 / 0.6)),
+    0 0 0 1.5px light-dark(rgb(20 22 30 / 0.68), rgb(255 255 255 / 0.62)),
+    0 0 0 3.5px light-dark(rgb(20 22 30 / 0.08), rgb(255 255 255 / 0.1));
+  --m-overlay-bg: light-dark(rgb(255 255 255 / 0.96), oklch(0.175 0.002 270 / 0.95));
+  --m-overlay-edge:
+    inset 0 1px 0 light-dark(rgb(255 255 255 / 1), rgb(255 255 255 / 0.12)),
+    0 0 0 1px light-dark(rgb(20 22 30 / 0.11), rgb(255 255 255 / 0.09)),
+    0 20px 50px -18px light-dark(rgb(20 22 30 / 0.22), rgb(0 0 0 / 0.85));
+  --m-solid-sheen: linear-gradient(180deg, rgb(255 255 255 / 0) 45%, rgb(0 0 0 / 0.07));
+  --m-solid-inset: inset 0 1px 0 rgb(255 255 255 / 0.35), inset 0 -1px 0 rgb(0 0 0 / 0.14);
+  --m-solid-drop: 0 1px 2px light-dark(rgb(20 22 30 / 0.2), rgb(0 0 0 / 0.6));
+  --m-tag-edge: inset 0 0 0 1px light-dark(rgb(20 22 30 / 0.12), rgb(255 255 255 / 0.1));
+
+  color: var(--pui-ink);
+}
+
+.dark .bsd-scope {
+  color-scheme: dark;
+}
+
+/* Prism Look Roles */
+.bsd-m-overlay {
+  background: var(--m-overlay-bg);
+  box-shadow: var(--m-overlay-edge);
+  backdrop-filter: blur(20px) saturate(120%);
+}
+
+.bsd-m-field {
+  background: var(--m-field-bg);
+  box-shadow: var(--m-field-edge);
+}
+
+.bsd-m-field:hover:not([data-disabled]) {
+  box-shadow: var(--m-field-edge-hover);
+}
+
+.bsd-m-field:focus-within:not([data-disabled]),
+.bsd-m-field[data-state="open"] {
+  box-shadow: var(--m-field-edge-focus);
+}
+
+.bsd-m-field[data-invalid] {
+  box-shadow:
+    inset 0 1px 0 light-dark(rgb(20 22 30 / 0.05), rgb(0 0 0 / 0.6)),
+    0 0 0 1.5px var(--pui-red);
+}
+
+.bsd-m-control {
+  background: var(--m-control-bg);
+  box-shadow: var(--m-control-edge);
+}
+
+.bsd-m-control:hover:not(:disabled, [aria-disabled="true"]) {
+  box-shadow: var(--m-control-edge-hover);
+}
+
+.bsd-m-solid {
+  background: var(--m-solid-sheen), var(--pui-ink);
+  box-shadow: var(--m-solid-inset), var(--m-solid-drop);
+}
+
+.bsd-m-solid:hover:not(:disabled, [aria-disabled="true"]) {
+  filter: brightness(1.06);
+}
+
+.bsd-m-tag {
+  box-shadow: var(--m-tag-edge);
+}
+
+/* Dialog card shell */
+.bsd-dialog-card {
+  container-type: inline-size;
+  width: 100%;
+  max-width: 440px;
+  border-radius: var(--pui-radius-window);
+  padding: var(--pui-pad-panel);
+  color: var(--pui-ink);
+  position: relative;
+  overflow: visible;
+}
+
+.bsd-dialog-scrim {
+  animation: bsd-fade-in var(--pui-fade-in) var(--pui-ease-default);
+  background: var(--pui-scrim);
+  backdrop-filter: blur(2px);
+}
+
+.bsd-dialog-animated {
+  animation: bsd-dialog-in var(--pui-duration-standard) var(--pui-ease-enter);
+}
+
+/* Button */
+.bsd-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--pui-space-1-5);
+  flex-shrink: 0;
+  height: var(--pui-control-height-md);
+  min-width: var(--pui-control-height-md);
+  padding-inline: 14px;
+  border: 0;
+  border-radius: var(--pui-radius-control);
+  font-size: var(--pui-text-sm);
+  font-weight: var(--pui-weight-medium);
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--pui-motion-out) var(--pui-ease-default),
+    color var(--pui-motion-out) var(--pui-ease-default),
+    box-shadow var(--pui-motion-out) var(--pui-ease-default),
+    transform 100ms var(--pui-ease-default);
+}
+
+.bsd-btn:active:not(:disabled, [aria-disabled="true"]) {
+  transform: scale(var(--pui-press-scale));
+}
+
+.bsd-btn:disabled,
+.bsd-btn[aria-disabled="true"]:not([data-loading]) {
+  opacity: var(--pui-opacity-disabled);
+  cursor: not-allowed;
+}
+
+.bsd-btn[data-loading] {
+  cursor: progress;
+}
+
+.bsd-btn svg {
+  width: var(--pui-icon-md);
+  height: var(--pui-icon-md);
+  flex-shrink: 0;
+}
+
+.bsd-btn-sm {
+  height: var(--pui-control-height-sm);
+  min-width: var(--pui-control-height-sm);
+  padding-inline: var(--pui-space-2-5);
+}
+
+.bsd-btn-icon {
+  padding-inline: 0;
+  width: var(--pui-control-height-sm);
+}
+
+.bsd-btn-primary {
+  color: var(--pui-ink-inverse);
+}
+
+.bsd-btn-secondary {
+  color: var(--pui-ink);
+}
+
+.bsd-btn-ghost {
+  background: transparent;
+  color: var(--pui-ink-2);
+}
+
+.bsd-btn-ghost:hover:not(:disabled, [aria-disabled="true"]) {
+  background: var(--pui-hover);
+  color: var(--pui-ink);
+  transition-duration: 0ms;
+}
+
+.bsd-spinner {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.75px solid currentColor;
+  border-top-color: transparent;
+  animation: bsd-spin 650ms linear infinite;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* Field Frame */
+.bsd-field-frame {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--pui-space-2);
+  min-height: var(--pui-control-height-md);
+  padding-inline: var(--pui-space-2-5);
+  border-radius: var(--pui-radius-control);
+  color: var(--pui-ink);
+  font-size: var(--pui-text-sm);
+  cursor: text;
+  transition: box-shadow var(--pui-motion-out) var(--pui-ease-default);
+}
+
+.bsd-field-frame-sm {
+  min-height: var(--pui-control-height-sm);
+  padding-inline: var(--pui-space-2);
+}
+
+.bsd-field-frame-multiline {
+  align-items: stretch;
+  padding-block: var(--pui-space-2);
+}
+
+.bsd-field-frame[data-disabled] {
+  opacity: var(--pui-opacity-disabled);
+  cursor: not-allowed;
+}
+
+.bsd-field-control {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+}
+
+.bsd-field-control::placeholder {
+  color: var(--pui-ink-3);
+  opacity: 1;
+}
+
+/* Avatar */
+.bsd-avatar {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  font-weight: var(--pui-weight-medium);
+  line-height: 1;
+  user-select: none;
+}
+
+.bsd-avatar-xs {
+  width: 20px;
+  height: 20px;
+  font-size: 9px;
+}
+
+.bsd-avatar-sm {
+  width: 28px;
+  height: 28px;
+  font-size: 11px;
+}
+
+.bsd-avatar-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--pui-avatar-hue) 22%, var(--pui-surface-2));
+  color: color-mix(in oklab, var(--pui-avatar-hue) 58%, var(--pui-ink));
+}
+
+/* Badge */
+.bsd-badge {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--pui-space-1);
+  height: 20px;
+  padding-inline: var(--pui-space-1-5);
+  border-radius: var(--pui-radius-pill);
+  background: var(--pui-hover);
+  color: var(--pui-ink-2);
+  font-size: var(--pui-text-2xs);
+  font-weight: var(--pui-weight-medium);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* Checkbox */
+.bsd-checkbox-row {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pui-space-2);
+  cursor: pointer;
+}
+
+.bsd-checkbox-box {
+  position: relative;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 3.5px;
+  border: 0;
+  background: var(--pui-field);
+  box-shadow: inset 0 0 0 1px var(--pui-edge-control);
+  color: var(--pui-control-glyph);
+  cursor: pointer;
+  transition:
+    background-color 120ms var(--pui-ease-default),
+    box-shadow 120ms var(--pui-ease-default),
+    transform 100ms var(--pui-ease-default);
+}
+
+.bsd-checkbox-box[data-state="checked"] {
+  background: var(--pui-control-on);
+  box-shadow: inset 0 0 0 1px var(--pui-control-on);
+}
+
+.bsd-checkbox-glyph {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bsd-checkbox-check {
+  stroke-dasharray: 14;
+  stroke-dashoffset: 14;
+  transition: stroke-dashoffset var(--pui-duration-standard) var(--pui-ease-enter);
+}
+
+.bsd-checkbox-box[data-state="checked"] .bsd-checkbox-check {
+  stroke-dashoffset: 0;
+}
+
+.bsd-checkbox-label {
+  color: var(--pui-ink);
+  font-size: var(--pui-text-sm);
+  font-weight: var(--pui-weight-medium);
+  cursor: pointer;
+  user-select: none;
+}
+
+/* IconAction */
+.bsd-icon-action {
+  position: relative;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 0;
+  background: transparent;
+  border-radius: var(--pui-radius-chip);
+  color: var(--pui-ink-3);
+  cursor: pointer;
+  transition:
+    background-color var(--pui-motion-out) var(--pui-ease-default),
+    color var(--pui-motion-out) var(--pui-ease-default);
+}
+
+.bsd-icon-action:hover:not(:disabled) {
+  background-color: var(--pui-hover);
+  color: var(--pui-ink);
+  transition-duration: 0ms;
+}
+
+/* Overlay / Menu / Listbox */
+.bsd-overlay-surface {
+  z-index: 60;
+  min-width: 8rem;
+  max-height: 280px;
+  overflow: auto;
+  border-radius: var(--pui-radius-card);
+  color: var(--pui-ink);
+  outline: none;
+}
+
+.bsd-overlay-surface[data-state="open"] {
+  animation: bsd-pop-in var(--pui-motion-in) var(--pui-ease-default);
+}
+
+.bsd-overlay-surface[data-state="closed"] {
+  animation: bsd-pop-out var(--pui-motion-out) var(--pui-ease-default) forwards;
+}
+
+.bsd-overlay-menu {
+  padding: var(--pui-space-1);
+}
+
+.bsd-menu-item {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--pui-space-2);
+  min-height: var(--pui-control-height-sm);
+  padding: 0 var(--pui-space-2);
+  border-radius: var(--pui-radius-chip);
+  color: var(--pui-ink);
+  font-size: var(--pui-text-sm);
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+}
+
+.bsd-menu-item[data-tone="danger"] {
+  color: var(--pui-red);
+}
+
+.bsd-menu-item[data-highlighted]:not([data-glide]) {
+  background: var(--pui-hover-2);
+}
+
+.bsd-menu-item svg {
+  width: var(--pui-icon-md);
+  height: var(--pui-icon-md);
+  flex-shrink: 0;
+  color: var(--pui-ink-3);
+}
+
+.bsd-menu-item[data-tone="danger"] svg {
+  color: currentColor;
+}
+
+.bsd-menu-separator {
+  height: 1px;
+  margin: var(--pui-space-1) calc(var(--pui-space-1) * -1);
+  background: var(--pui-line);
+}
+
+.bsd-menu-check {
+  margin-inline-start: auto;
+  display: inline-flex;
+  color: var(--pui-accent);
+}
+
+.bsd-menu-check svg {
+  color: var(--pui-accent);
+  animation: bsd-check-in var(--pui-motion-in) var(--pui-ease-out-strong);
+}
+
+.bsd-glide {
+  position: absolute;
+  z-index: 0;
+  inset-inline: var(--pui-space-1);
+  top: 0;
+  border-radius: var(--pui-radius-chip);
+  background: var(--pui-hover-2);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--pui-motion-out) var(--pui-ease-default);
+}
+
+.bsd-glide[data-on] {
+  opacity: 1;
+  transition:
+    transform var(--pui-duration-fast) var(--pui-ease-standard),
+    height var(--pui-duration-fast) var(--pui-ease-standard),
+    opacity 0ms;
+}
+
+.bsd-glide[data-jump] {
+  transition: opacity 0ms;
+}
+
+/* SharePanel layout */
+.bsd-panel-root {
+  container-type: inline-size;
+  display: grid;
+  gap: var(--pui-space-4);
+  min-width: 0;
+}
+
+.bsd-invite-frame {
+  height: auto;
+  min-height: var(--pui-control-height-md);
+  align-items: flex-start;
+  padding-block: calc((var(--pui-control-height-md) - 1.5rem) / 2 - 1px);
+}
+
+.bsd-chips {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pui-space-1);
+}
+
+.bsd-chip {
+  display: inline-flex;
+  height: 1.5rem;
+  max-width: 100%;
+  align-items: center;
+  gap: var(--pui-space-1);
+  border-radius: var(--pui-radius-chip);
+  background: var(--pui-hover-2);
+  padding-inline-start: var(--pui-space-2);
+  padding-inline-end: 2px;
+  font-size: var(--pui-text-xs);
+  color: var(--pui-ink);
+}
+
+.bsd-chip[data-active] {
+  box-shadow: inset 0 0 0 1px var(--pui-accent);
+}
+
+.bsd-chip-body {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--pui-space-1-5);
+}
+
+.bsd-chip-avatar {
+  margin-inline-start: calc(var(--pui-space-1) * -1);
+  width: 1rem;
+  height: 1rem;
+  font-size: 0.5rem;
+}
+
+.bsd-outside {
+  flex-shrink: 0;
+  padding: 0 var(--pui-space-1);
+  border-radius: var(--pui-radius-chip);
+  box-shadow: inset 0 0 0 1px var(--pui-orange);
+  color: var(--pui-ink-2);
+  font-size: var(--pui-text-2xs);
+  line-height: 1.1rem;
+}
+
+.bsd-input {
+  min-width: 5rem;
+  height: 1.5rem;
+  flex: 1;
+}
+
+.bsd-error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--pui-space-1-5);
+  margin-top: calc(var(--pui-space-2) * -1);
+  color: var(--pui-red);
+  font-size: var(--pui-text-xs);
+  animation: bsd-rise-in var(--pui-motion-in) var(--pui-ease-enter);
+}
+
+.bsd-error svg {
+  width: var(--pui-icon-sm);
+  height: var(--pui-icon-sm);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.bsd-invite-body {
+  display: grid;
+  gap: var(--pui-space-3);
+  animation: bsd-rise-in var(--pui-motion-in) var(--pui-ease-enter);
+}
+
+.bsd-note {
+  color: var(--pui-ink-3);
+  font-size: var(--pui-text-xs);
+}
+
+.bsd-section {
+  display: grid;
+  gap: var(--pui-space-2);
+  min-width: 0;
+}
+
+.bsd-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--pui-space-2);
+}
+
+.bsd-heading {
+  color: var(--pui-ink-2);
+  font-size: var(--pui-text-xs);
+  font-weight: var(--pui-weight-medium);
+}
+
+.bsd-status {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--pui-ink-3);
+  font-size: var(--pui-text-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bsd-status:not(:empty) {
+  animation: bsd-rise-in var(--pui-motion-in) var(--pui-ease-enter);
+}
+
+.bsd-people {
+  position: relative;
+  display: grid;
+  max-height: 17rem;
+  margin-inline: calc(var(--pui-space-2) * -1);
+  overflow-y: auto;
+  list-style: none;
+  padding: 0;
+  margin-block: 0;
+}
+
+.bsd-person,
+.bsd-removed {
+  display: flex;
+  min-height: 3rem;
+  align-items: center;
+  gap: var(--pui-space-3);
+  padding: var(--pui-space-1-5) var(--pui-space-2);
+  border-radius: var(--pui-radius-control);
+}
+
+.bsd-person {
+  transition: background-color var(--pui-motion-out) var(--pui-ease-default);
+}
+
+.bsd-person:hover {
+  background: var(--pui-hover);
+  transition-duration: 0ms;
+}
+
+.bsd-removed {
+  justify-content: space-between;
+  color: var(--pui-ink-3);
+  font-size: var(--pui-text-sm);
+  animation: bsd-rise-in var(--pui-motion-in) var(--pui-ease-enter);
+}
+
+.bsd-who {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  gap: 1px;
+}
+
+.bsd-name {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--pui-space-1-5);
+  color: var(--pui-ink);
+  font-size: var(--pui-text-sm);
+}
+
+.bsd-email {
+  overflow: hidden;
+  color: var(--pui-ink-3);
+  font-size: var(--pui-text-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bsd-role-btn {
+  flex-shrink: 0;
+  gap: var(--pui-space-1);
+  color: var(--pui-ink-2);
+}
+
+.bsd-fixed-role {
+  flex-shrink: 0;
+  padding-inline: var(--pui-space-2);
+  color: var(--pui-ink-3);
+  font-size: var(--pui-text-sm);
+}
+
+.bsd-access {
+  display: flex;
+  align-items: center;
+  gap: var(--pui-space-3);
+  min-width: 0;
+}
+
+.bsd-access-icon {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--pui-hover-2);
+  color: var(--pui-ink-2);
+  transition: background-color var(--pui-duration-standard) var(--pui-ease-standard);
+}
+
+.bsd-access[data-access="anyone"] > .bsd-access-icon {
+  background: var(--pui-green-tint);
+  color: var(--pui-green);
+}
+
+.bsd-access[data-access="organization"] > .bsd-access-icon {
+  background: var(--pui-blue-tint);
+  color: var(--pui-blue);
+}
+
+.bsd-access-glyph {
+  display: grid;
+  place-items: center;
+  animation: bsd-turn-in var(--pui-duration-considered) var(--pui-ease-standard);
+}
+
+.bsd-access-glyph svg {
+  width: var(--pui-icon-md);
+  height: var(--pui-icon-md);
+}
+
+.bsd-access-who {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  gap: 2px;
+  justify-items: start;
+}
+
+.bsd-access-line {
+  color: var(--pui-ink-3);
+  font-size: var(--pui-text-xs);
+}
+
+.bsd-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pui-space-2);
+  padding-top: var(--pui-space-1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bsd-scope * {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}

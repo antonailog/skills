@@ -1,0 +1,570 @@
+/* Beamline UI command-menu 的外观，移植时手写：
+   原作靠 Beamline 自家的 look 包（look-prism / look-glass 等，CSS 变量 + m-overlay / m-control 等全局类）和 CSS Modules
+   （overlay.module.css、command-menu.module.css、kbd.module.css）上色。这里把用到的 token 照 look-prism 预设（registry 依赖的那一个）
+   的取值收窄到 .bl-cmd 根上，深色跟 html.dark；类名、keyframes、@property 一律加 bl-cmd 前缀。时长、缓动照 motion.css。 */
+
+@property --bl-cmd-ci-t {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: -48px;
+}
+@property --bl-cmd-ci-r {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: -48px;
+}
+@property --bl-cmd-ci-b {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: -48px;
+}
+@property --bl-cmd-ci-l {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: -48px;
+}
+@property --bl-cmd-ci-x {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --bl-cmd-ci-y {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+.bl-cmd {
+  color-scheme: light;
+  /* colour roles (look-prism) */
+  --pui-canvas: light-dark(oklch(0.982 0.001 270), oklch(0.135 0.0015 270));
+  --pui-surface: light-dark(oklch(0.995 0 0), oklch(0.168 0.002 270));
+  --pui-hover: light-dark(oklch(0.945 0.002 270), oklch(0.215 0.002 270));
+  --pui-hover-2: light-dark(oklch(0.92 0.002 270), oklch(0.25 0.003 270));
+  --pui-line: light-dark(oklch(0.885 0.002 270), oklch(0.265 0.002 270));
+  --pui-line-soft: light-dark(oklch(0.925 0.002 270), oklch(0.215 0.002 270));
+  --pui-line-strong: light-dark(oklch(0.82 0.003 270), oklch(0.32 0.003 270));
+  --pui-ink: light-dark(oklch(0.17 0.003 270), oklch(0.965 0 0));
+  --pui-ink-2: light-dark(oklch(0.4 0.003 270), oklch(0.77 0.002 270));
+  --pui-ink-3: light-dark(oklch(0.49 0.003 270), oklch(0.63 0.003 270));
+  --pui-accent: light-dark(oklch(0.2 0.004 270), oklch(0.97 0 0));
+  --pui-scrim: light-dark(oklch(0.2 0.01 260 / 0.35), oklch(0.08 0.004 260 / 0.6));
+  --pui-blur-overlay: 2px;
+  /* shape */
+  --pui-radius-chip: 5px;
+  --pui-radius-card: 14px;
+  --pui-radius-window: 18px;
+  --pui-space-1: 0.25rem;
+  --pui-space-2: 0.5rem;
+  /* type */
+  --pui-text-2xs: 0.6875rem;
+  --pui-text-xs: 0.75rem;
+  --pui-text-sm: 0.8125rem;
+  --pui-text-base: 0.875rem;
+  /* motion (motion.css at the foundation default) */
+  --pui-motion-in: 90ms;
+  --pui-motion-out: 180ms;
+  --pui-duration-fast: 120ms;
+  --pui-duration-standard: 200ms;
+  --pui-duration-considered: 360ms;
+  --pui-duration-flash: 600ms;
+  --pui-ease-default: cubic-bezier(0.42, 0, 0.58, 1);
+  --pui-ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --pui-ease-exit: cubic-bezier(0.7, 0, 0.84, 0);
+  --pui-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --pui-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --pui-ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  /* surfaces (look-prism m-overlay / m-control) */
+  --bl-cmd-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 .035'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E")
+    0 0 / 160px 160px;
+  --bl-cmd-overlay-bg:
+    linear-gradient(90deg, light-dark(rgb(255 255 255 / 0), rgb(255 255 255 / 0.4)), transparent 55%) 0 0 / 100% 1px no-repeat,
+    var(--bl-cmd-grain), light-dark(rgb(255 255 255 / 0.94), oklch(0.17 0.002 270 / 0.9));
+  --bl-cmd-overlay-edge:
+    inset 0 1px 0 light-dark(rgb(255 255 255 / 1), rgb(255 255 255 / 0.13)),
+    0 0 0 1px light-dark(rgb(20 22 30 / 0.12), rgb(255 255 255 / 0.08)),
+    0 24px 60px -20px light-dark(rgb(20 22 30 / 0.25), rgb(0 0 0 / 0.9));
+  --bl-cmd-control-bg:
+    linear-gradient(
+        90deg,
+        light-dark(rgb(255 255 255 / 0), rgb(255 255 255 / 0.62)),
+        light-dark(rgb(255 255 255 / 0), rgb(255 255 255 / 0.14)) 45%,
+        transparent 80%
+      )
+      0 0 / 100% 1px no-repeat,
+    linear-gradient(180deg, light-dark(rgb(255 255 255 / 0), rgb(255 255 255 / 0.32)), transparent 85%) 0 0 / 1px 100% no-repeat,
+    linear-gradient(180deg, light-dark(rgb(255 255 255 / 1), rgb(255 255 255 / 0.1)), light-dark(rgb(246 247 249 / 1), rgb(255 255 255 / 0.035)));
+  --bl-cmd-control-edge:
+    inset 0 -1px 0 light-dark(rgb(20 22 30 / 0.07), rgb(0 0 0 / 0.45)),
+    0 0 0 1px light-dark(rgb(20 22 30 / 0.13), rgb(255 255 255 / 0.07)),
+    0 1px 2px light-dark(rgb(20 22 30 / 0.08), rgb(0 0 0 / 0.7));
+  --bl-cmd-control-edge-hover:
+    inset 0 -1px 0 light-dark(rgb(20 22 30 / 0.07), rgb(0 0 0 / 0.45)),
+    inset 0 1px 0 light-dark(rgb(255 255 255 / 1), rgb(255 255 255 / 0.1)),
+    0 0 0 1px light-dark(rgb(20 22 30 / 0.22), rgb(255 255 255 / 0.15)),
+    0 1px 2px light-dark(rgb(20 22 30 / 0.08), rgb(0 0 0 / 0.7));
+
+  font-family: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.006em;
+  color: var(--pui-ink);
+}
+.dark .bl-cmd {
+  color-scheme: dark;
+}
+
+/* ── surfaces ── */
+.bl-cmd-overlay {
+  position: relative;
+  background: var(--bl-cmd-overlay-bg);
+  box-shadow: var(--bl-cmd-overlay-edge);
+  backdrop-filter: blur(24px) saturate(120%);
+}
+.bl-cmd-control {
+  position: relative;
+  background: var(--bl-cmd-control-bg);
+  box-shadow: var(--bl-cmd-control-edge);
+}
+.bl-cmd-control:where(button):hover {
+  box-shadow: var(--bl-cmd-control-edge-hover);
+}
+
+/* ── the palette ── */
+.bl-cmd-palette {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  max-height: 420px;
+  overflow: hidden;
+  border-radius: var(--pui-radius-window);
+  color: var(--pui-ink);
+}
+.bl-cmd-field {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.5rem;
+  height: 3rem;
+  padding-inline: 0.75rem;
+  border-bottom: 1px solid var(--pui-line-soft);
+}
+/* busy: a short light runs along the field's bottom edge while results are arriving */
+.bl-cmd-field[data-busy]::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: -1px;
+  width: 40%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--pui-accent), transparent);
+  animation: bl-cmd-busy var(--pui-duration-flash) var(--pui-ease-in-out) infinite alternate;
+}
+.bl-cmd-search-icon {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  color: var(--pui-ink-3);
+}
+.bl-cmd-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  height: 1.75rem;
+  max-width: 45%;
+  padding-inline: 0.5rem;
+  border: 0;
+  border-radius: var(--pui-radius-chip);
+  color: var(--pui-ink-2);
+  font: inherit;
+  font-size: var(--pui-text-xs);
+  cursor: pointer;
+  animation: bl-cmd-chip-in var(--pui-duration-standard) var(--pui-ease-out-strong) both;
+}
+.bl-cmd-chip:hover {
+  color: var(--pui-ink);
+}
+.bl-cmd-input {
+  height: 100%;
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  background: transparent;
+  color: var(--pui-ink);
+  font: inherit;
+  font-size: var(--pui-text-base);
+  letter-spacing: inherit;
+  outline: none;
+}
+.bl-cmd-input::placeholder {
+  color: var(--pui-ink-3);
+}
+.bl-cmd-list {
+  --bl-cmd-cap-radius: 2.5px;
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.375rem;
+}
+/* a nested page slides in from the side it comes from */
+.bl-cmd-page {
+  --_from: 14px;
+  position: relative;
+}
+.bl-cmd-page[data-dir="forward"] {
+  animation: bl-cmd-page-in calc(var(--pui-duration-considered) * 0.6) var(--pui-ease-out-strong) both;
+}
+.bl-cmd-page[data-dir="back"] {
+  --_from: -14px;
+  animation: bl-cmd-page-in calc(var(--pui-duration-considered) * 0.6) var(--pui-ease-out-strong) both;
+}
+.bl-cmd-heading {
+  padding: 0.375rem 0.5rem 0.25rem;
+  color: var(--pui-ink-3);
+  font-size: var(--pui-text-xs);
+  font-weight: 500;
+}
+.bl-cmd-item {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.25rem;
+  padding: 0 0.5rem;
+  border-radius: var(--pui-radius-chip);
+  color: var(--pui-ink);
+  font-size: var(--pui-text-sm);
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+}
+.bl-cmd-item[data-disabled] {
+  color: var(--pui-ink-3);
+  pointer-events: none;
+}
+.bl-cmd-item :where(svg) {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: var(--pui-ink-3);
+}
+.bl-cmd-item:active:not([data-disabled]) {
+  background: var(--pui-hover);
+}
+.bl-cmd-text {
+  display: grid;
+  min-width: 0;
+}
+.bl-cmd-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--pui-ink-2);
+}
+.bl-cmd-item[data-active] .bl-cmd-label {
+  color: var(--pui-ink);
+}
+.bl-cmd-label mark {
+  background: transparent;
+  color: var(--pui-ink);
+  font-weight: 500;
+}
+.bl-cmd-description {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--pui-ink-3);
+  font-size: var(--pui-text-xs);
+}
+.bl-cmd-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-inline-start: auto;
+  padding-inline-start: 0.75rem;
+}
+.bl-cmd-item .bl-cmd-chevron {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+@container (width < 24rem) {
+  .bl-cmd-meta .bl-cmd-keys {
+    display: none;
+  }
+}
+/* the gliding highlight: one plate moves between rows for the pointer and the arrow keys; it appears in place */
+.bl-cmd-glide {
+  position: absolute;
+  z-index: 0;
+  inset-inline: 0;
+  top: 0;
+  border-radius: var(--pui-radius-chip);
+  background: var(--pui-hover-2);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--pui-motion-out) var(--pui-ease-default);
+}
+.bl-cmd-glide[data-on] {
+  opacity: 1;
+  transition:
+    transform var(--pui-duration-fast) var(--pui-ease-standard),
+    height var(--pui-duration-fast) var(--pui-ease-standard),
+    opacity 0ms;
+}
+.bl-cmd-glide[data-jump] {
+  transition: opacity 0ms;
+}
+.bl-cmd-empty {
+  padding: 2rem 0.75rem;
+  text-align: center;
+  color: var(--pui-ink-3);
+  font-size: var(--pui-text-sm);
+}
+.bl-cmd-hints {
+  --bl-cmd-cap-radius: 5px;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 1rem;
+  height: 2.25rem;
+  padding-inline: 0.75rem;
+  border-top: 1px solid var(--pui-line-soft);
+  color: var(--pui-ink-3);
+  font-size: var(--pui-text-2xs);
+}
+.bl-cmd-hints > span {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+@container (width < 20rem) {
+  .bl-cmd-hints .bl-cmd-hint-move {
+    display: none;
+  }
+}
+@media (pointer: coarse) {
+  .bl-cmd-hints {
+    display: none;
+  }
+}
+
+/* ── keycaps ── */
+.bl-cmd-keys {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.125rem;
+  vertical-align: middle;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.bl-cmd-cap {
+  display: inline-flex;
+  height: 18px;
+  min-width: 18px;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 0.25rem;
+  border-radius: var(--bl-cmd-cap-radius, 4px);
+  color: var(--pui-ink-2);
+  font-family: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
+  font-size: var(--pui-text-2xs);
+  font-weight: 500;
+}
+.bl-cmd-then {
+  padding-inline: 0.125rem;
+  color: var(--pui-ink-3);
+  font-size: var(--pui-text-2xs);
+  font-weight: 400;
+}
+
+/* ── loading rows ── */
+.bl-cmd-sheen {
+  position: relative;
+  display: block;
+  height: 0.75rem;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: var(--pui-radius-chip);
+  background-color: var(--pui-hover);
+}
+.bl-cmd-sheen::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 660%;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--pui-hover) 0%, var(--pui-hover-2) 45%, var(--pui-hover) 90%) 0 0 / calc(100% / 3) 100%
+    repeat-x;
+  animation: bl-cmd-sheen 1.6s linear infinite;
+}
+
+/* ── the ⌘K dialog (kept inside the demo frame) ── */
+.bl-cmd-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  background: var(--pui-scrim);
+  backdrop-filter: blur(var(--pui-blur-overlay));
+  animation: bl-cmd-fade-in var(--pui-motion-in) var(--pui-ease-default);
+}
+.bl-cmd-scrim[data-state="closed"] {
+  pointer-events: none;
+  animation: bl-cmd-fade-out var(--pui-motion-out) var(--pui-ease-default) forwards;
+}
+.bl-cmd-dialog {
+  container-type: inline-size;
+  position: absolute;
+  z-index: 51;
+  left: 50%;
+  top: 14%;
+  width: min(calc(100% - 2rem), 600px);
+  translate: -50% 0;
+  border-radius: var(--pui-radius-window);
+  outline: none;
+}
+.bl-cmd-dialog[data-state="open"] {
+  animation: bl-cmd-dialog-in var(--pui-duration-standard) var(--pui-ease-enter);
+}
+.bl-cmd-dialog[data-state="closed"] {
+  pointer-events: none;
+  animation: bl-cmd-dialog-out var(--pui-motion-out) var(--pui-ease-default) forwards;
+}
+/* opened from something it grows out of it: starts as the opener's box, offset back onto it, and grows to its place */
+.bl-cmd-dialog[data-open-from] {
+  clip-path: inset(
+    var(--bl-cmd-ci-t) var(--bl-cmd-ci-r) var(--bl-cmd-ci-b) var(--bl-cmd-ci-l) round var(--pui-radius-window)
+  );
+  transform: translate(var(--bl-cmd-ci-x), var(--bl-cmd-ci-y));
+}
+.bl-cmd-dialog[data-open-from][data-state="open"] {
+  animation:
+    bl-cmd-grow-t var(--pui-duration-considered) var(--pui-ease-out-strong),
+    bl-cmd-grow-r var(--pui-duration-considered) var(--pui-ease-out-strong),
+    bl-cmd-grow-b var(--pui-duration-considered) var(--pui-ease-out-strong),
+    bl-cmd-grow-l var(--pui-duration-considered) var(--pui-ease-out-strong),
+    bl-cmd-grow-xy calc(var(--pui-duration-considered) * 0.9) var(--pui-ease-out-strong),
+    bl-cmd-settling var(--pui-duration-considered) step-end;
+}
+.bl-cmd-dialog[data-open-from][data-state="open"] > * {
+  animation: bl-cmd-fade-in var(--pui-duration-standard) var(--pui-ease-default) calc(var(--pui-duration-standard) * 0.35) both;
+}
+.bl-cmd-dialog[data-open-from][data-state="closed"] {
+  animation: bl-cmd-shrink var(--pui-motion-out) var(--pui-ease-exit) forwards;
+}
+.bl-cmd-dialog[data-open-from][data-state="closed"] > * {
+  animation: bl-cmd-fade-out var(--pui-motion-in) var(--pui-ease-default) forwards;
+}
+
+@keyframes bl-cmd-page-in {
+  from {
+    opacity: 0;
+    translate: var(--_from) 0;
+  }
+}
+@keyframes bl-cmd-chip-in {
+  from {
+    opacity: 0;
+    scale: 0.92;
+  }
+}
+@keyframes bl-cmd-busy {
+  from {
+    translate: -100% 0;
+  }
+  to {
+    translate: 250% 0;
+  }
+}
+@keyframes bl-cmd-sheen {
+  from {
+    transform: translateX(-60.6061%);
+  }
+  to {
+    transform: translateX(-24.2424%);
+  }
+}
+@keyframes bl-cmd-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes bl-cmd-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes bl-cmd-dialog-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+@keyframes bl-cmd-dialog-out {
+  to {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+@keyframes bl-cmd-grow-t {
+  from {
+    --bl-cmd-ci-t: var(--from-t);
+  }
+}
+@keyframes bl-cmd-grow-r {
+  from {
+    --bl-cmd-ci-r: var(--from-r);
+  }
+}
+@keyframes bl-cmd-grow-b {
+  from {
+    --bl-cmd-ci-b: var(--from-b);
+  }
+}
+@keyframes bl-cmd-grow-l {
+  from {
+    --bl-cmd-ci-l: var(--from-l);
+  }
+}
+@keyframes bl-cmd-grow-xy {
+  from {
+    --bl-cmd-ci-x: var(--from-x);
+    --bl-cmd-ci-y: var(--from-y);
+  }
+}
+@keyframes bl-cmd-settling {
+  0%,
+  100% {
+    pointer-events: none;
+  }
+}
+@keyframes bl-cmd-shrink {
+  to {
+    --bl-cmd-ci-t: var(--from-t);
+    --bl-cmd-ci-r: var(--from-r);
+    --bl-cmd-ci-b: var(--from-b);
+    --bl-cmd-ci-l: var(--from-l);
+    --bl-cmd-ci-x: var(--from-x);
+    --bl-cmd-ci-y: var(--from-y);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bl-cmd-field[data-busy]::after {
+    width: 100%;
+    opacity: 0.5;
+    animation: none;
+  }
+  .bl-cmd-page[data-dir],
+  .bl-cmd-chip,
+  .bl-cmd-dialog,
+  .bl-cmd-dialog > * {
+    animation-duration: 1ms !important;
+  }
+  .bl-cmd-sheen::after {
+    animation: none;
+    transform: translateX(-33.3333%);
+  }
+}

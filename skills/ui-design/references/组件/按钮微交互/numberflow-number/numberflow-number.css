@@ -1,0 +1,10 @@
+/* 官网 Input 示例的 spin-hide：隐藏 number 输入框的上下箭头（类名加 id 前缀） */
+.numberflow-number-spin-hide {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+.numberflow-number-spin-hide::-webkit-inner-spin-button,
+.numberflow-number-spin-hide::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}

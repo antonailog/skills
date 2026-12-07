@@ -1,0 +1,116 @@
+/* Scoped Eased UI design tokens for eased-prose (light + html.dark).
+   All custom utilities are prefixed with eased-prose- to prevent global collisions. */
+
+.eased-prose-root {
+  --ep-neutral-hue: 80;
+  --ep-neutral-0: oklch(100% 0 0);
+  --ep-neutral-1: oklch(99.2% 0.002 var(--ep-neutral-hue));
+  --ep-neutral-2: oklch(98% 0.003 var(--ep-neutral-hue));
+  --ep-neutral-3: oklch(95.6% 0.004 var(--ep-neutral-hue));
+  --ep-neutral-4: oklch(93% 0.005 var(--ep-neutral-hue));
+  --ep-neutral-5: oklch(90.5% 0.005 var(--ep-neutral-hue));
+  --ep-neutral-6: oklch(88% 0.006 var(--ep-neutral-hue));
+  --ep-neutral-8: oklch(78% 0.006 var(--ep-neutral-hue));
+  --ep-neutral-10: oklch(55% 0.009 var(--ep-neutral-hue));
+  --ep-neutral-11: oklch(46% 0.01 var(--ep-neutral-hue));
+  --ep-neutral-12: oklch(22% 0.012 var(--ep-neutral-hue));
+
+  --ep-brand-3: oklch(0% 0 0 / 0.05);
+  --ep-brand-9: oklch(25% 0.012 70);
+  --ep-brand-11: oklch(42% 0.035 70);
+
+  --ep-bg: var(--ep-neutral-0);
+  --ep-surface: var(--ep-neutral-0);
+  --ep-surface-sunken: var(--ep-neutral-2);
+  --ep-surface-raised: var(--ep-neutral-0);
+  --ep-surface-hover: var(--ep-neutral-3);
+  --ep-surface-active: var(--ep-neutral-4);
+
+  --ep-line-subtle: var(--ep-neutral-4);
+  --ep-line: var(--ep-neutral-6);
+  --ep-line-strong: var(--ep-neutral-8);
+
+  --ep-text: var(--ep-neutral-12);
+  --ep-text-secondary: var(--ep-neutral-11);
+  --ep-text-muted: var(--ep-neutral-10);
+  --ep-text-disabled: var(--ep-neutral-8);
+
+  --ep-brand-text: var(--ep-brand-11);
+  --ep-brand-subtle: var(--ep-brand-3);
+  --ep-warning-subtle: oklch(96.5% 0.05 85);
+
+  --ep-ring: oklch(from var(--ep-brand-9) l c h / 0.45);
+  --ep-focus: var(--ep-ring);
+
+  --ep-shadow-tint: 20% 0.01 var(--ep-neutral-hue);
+  --ep-shadow-ring: 0 0 0 1px oklch(var(--ep-shadow-tint) / 0.06);
+  --ep-shadow-resting: var(--ep-shadow-ring), 0 1px 2px oklch(var(--ep-shadow-tint) / 0.05);
+  --ep-shadow-thumb: 0 0 0 0.5px oklch(0% 0 0 / 0.07), 0 1px 2px oklch(0% 0 0 / 0.14), 0 2px 6px oklch(0% 0 0 / 0.06);
+
+  --ep-radius-panel: 16px;
+  --ep-radius-control: 10px;
+  --ep-radius-control-sm: 8px;
+  --ep-radius-control-xs: 6px;
+  --ep-radius-control-2xs: 4px;
+
+  --ep-control-sm: 2rem;
+  --ep-control-md: 2.25rem;
+
+  --ep-duration-fast: 150ms;
+  --ep-duration-focus: 180ms;
+  --ep-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dark .eased-prose-root {
+  --ep-neutral-0: oklch(14.5% 0.006 var(--ep-neutral-hue));
+  --ep-neutral-1: oklch(17.8% 0.006 var(--ep-neutral-hue));
+  --ep-neutral-2: oklch(21.5% 0.006 var(--ep-neutral-hue));
+  --ep-neutral-3: oklch(25.5% 0.006 var(--ep-neutral-hue));
+  --ep-neutral-4: oklch(29.3% 0.006 var(--ep-neutral-hue));
+  --ep-neutral-5: oklch(32.5% 0.006 var(--ep-neutral-hue));
+  --ep-neutral-6: oklch(36.5% 0.006 var(--ep-neutral-hue));
+  --ep-neutral-8: oklch(52.5% 0.006 var(--ep-neutral-hue));
+  --ep-neutral-10: oklch(62.5% 0.006 var(--ep-neutral-hue));
+  --ep-neutral-11: oklch(78% 0.005 var(--ep-neutral-hue));
+  --ep-neutral-12: oklch(95% 0.003 var(--ep-neutral-hue));
+
+  --ep-brand-3: oklch(100% 0 0 / 0.07);
+  --ep-brand-9: oklch(93% 0.03 85);
+  --ep-brand-11: oklch(86% 0.05 75);
+
+  --ep-bg: var(--ep-neutral-1);
+  --ep-surface: var(--ep-neutral-2);
+  --ep-surface-sunken: var(--ep-neutral-1);
+  --ep-surface-raised: var(--ep-neutral-3);
+  --ep-surface-hover: var(--ep-neutral-4);
+  --ep-surface-active: var(--ep-neutral-5);
+
+  --ep-warning-subtle: oklch(27% 0.05 80);
+  --ep-ring: oklch(from var(--ep-brand-11) l c h / 0.55);
+  --ep-focus: var(--ep-ring);
+
+  --ep-shadow-tint: 0% 0 0;
+  --ep-shadow-ring: 0 0 0 1px oklch(100% 0 0 / 0.08);
+  --ep-shadow-resting: var(--ep-shadow-ring), 0 1px 2px oklch(0% 0 0 / 0.2);
+  --ep-shadow-thumb: 0 0 0 0.5px oklch(0% 0 0 / 0.3), 0 1px 2px oklch(0% 0 0 / 0.35), 0 2px 6px oklch(0% 0 0 / 0.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eased-prose-root {
+    --ep-duration-focus: 0ms;
+  }
+}
+
+.eased-prose-focus-ring {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  box-shadow: var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000), var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow, 0 0 #0000);
+}
+.eased-prose-focus-ring:focus-visible {
+  --tw-ring-offset-shadow: 0 0 0 2px var(--ep-bg);
+  --tw-ring-shadow: 0 0 0 4px var(--ep-ring);
+}
+
+.eased-prose-radius-nested {
+  border-radius: max(0px, calc(var(--radius-outer, var(--ep-radius-panel)) - var(--pad, 0px) - var(--border-w, 1px)));
+}

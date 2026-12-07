@@ -1,0 +1,38 @@
+/* 来源：https://ui.minidev.pro/docs/qr-code | 许可证：MIT（amankaushik481/minidev-ui） */
+/* 移植说明：隔离 MiniDev UI 主题 token（surface / fg / fg-muted / fg-subtle / success / shadow-raised / hatch），所有变量与类均加 minidev-qr-code- 前缀。 */
+
+.minidev-qr-code-scope {
+  --minidev-qr-code-surface: #ffffff;
+  --minidev-qr-code-fg: #09090b;
+  --minidev-qr-code-fg-muted: #52525b;
+  --minidev-qr-code-fg-subtle: #71717a;
+  --minidev-qr-code-success: #16a34a;
+  --minidev-qr-code-shadow-raised:
+    0 1px 2px rgb(0 0 0 / 0.05),
+    0 4px 12px -4px rgb(0 0 0 / 0.08);
+  --minidev-qr-code-hatch-a: rgb(0 0 0 / 0.05);
+  --minidev-qr-code-hatch-b: transparent;
+}
+
+.dark .minidev-qr-code-scope {
+  --minidev-qr-code-surface: #141417;
+  --minidev-qr-code-fg: #fafafa;
+  --minidev-qr-code-fg-muted: #a1a1aa;
+  --minidev-qr-code-fg-subtle: #71717a;
+  --minidev-qr-code-success: #4ade80;
+  --minidev-qr-code-shadow-raised:
+    0 1px 2px rgb(0 0 0 / 0.4),
+    0 8px 20px -6px rgb(0 0 0 / 0.6);
+  --minidev-qr-code-hatch-a: rgb(255 255 255 / 0.08);
+  --minidev-qr-code-hatch-b: transparent;
+}
+
+.minidev-qr-code-hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--minidev-qr-code-hatch-a),
+    var(--minidev-qr-code-hatch-a) 4px,
+    var(--minidev-qr-code-hatch-b) 4px,
+    var(--minidev-qr-code-hatch-b) 8px
+  );
+}

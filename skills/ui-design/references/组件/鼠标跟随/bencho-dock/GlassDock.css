@@ -1,0 +1,218 @@
+/* Scoped Bencho tokens & GlassDock styles (prefix: bencho-dock-) */
+
+.bencho-dock-root {
+  --bencho-dock-font-ui: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --bencho-dock-bg: #ffffff;
+  --bencho-dock-ink: #17181a;
+  --bencho-dock-ink-rgb: 23, 24, 26;
+  --bencho-dock-on-ink: #ffffff;
+  --bencho-dock-fill-slab: #ffffff;
+  --bencho-dock-fill-on: #17181a;
+  --bencho-dock-pane: var(--bencho-dock-fill-slab);
+  --bencho-dock-pane-edge: rgba(23, 24, 26, 0.1);
+  --bencho-dock-shadow-rgb: 23, 24, 26;
+}
+
+.dark .bencho-dock-root {
+  --bencho-dock-bg: #000000;
+  --bencho-dock-ink: #ffffff;
+  --bencho-dock-ink-rgb: 255, 255, 255;
+  --bencho-dock-on-ink: #000000;
+  --bencho-dock-fill-slab: #262626;
+  --bencho-dock-fill-on: #ffffff;
+  --bencho-dock-pane: var(--bencho-dock-fill-slab);
+  --bencho-dock-pane-edge: rgba(255, 255, 255, 0.12);
+  --bencho-dock-shadow-rgb: 0, 0, 0;
+}
+
+/* Glass surface recipe matching bencho.dev's frosted pane tokens */
+.bencho-dock-root[data-surface="glass"] {
+  --bencho-dock-pane: rgba(255, 255, 255, 0.62);
+  --bencho-dock-g-blur: 12px;
+  --bencho-dock-g-sat: 165%;
+  --bencho-dock-g-bright: 102%;
+  --bencho-dock-g-edge-hi: 0.88;
+  --bencho-dock-g-edge-lo: 0.16;
+  --bencho-dock-g-edge-far: 0.48;
+  --bencho-dock-g-spec: 0.72;
+  --bencho-dock-g-lift: 0.14;
+}
+
+.dark .bencho-dock-root[data-surface="glass"] {
+  --bencho-dock-pane: rgba(34, 34, 38, 0.58);
+  --bencho-dock-g-blur: 14px;
+  --bencho-dock-g-sat: 155%;
+  --bencho-dock-g-bright: 105%;
+  --bencho-dock-g-edge-hi: 0.34;
+  --bencho-dock-g-edge-lo: 0.08;
+  --bencho-dock-g-edge-far: 0.2;
+  --bencho-dock-g-spec: 0.24;
+  --bencho-dock-g-lift: 0.42;
+}
+
+.bencho-dock-bar {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 28px;
+  background: var(--bencho-dock-pane);
+  -webkit-backdrop-filter:
+    blur(var(--bencho-dock-g-blur, 2px))
+    saturate(var(--bencho-dock-g-sat, 150%))
+    brightness(var(--bencho-dock-g-bright, 100%));
+  backdrop-filter:
+    blur(var(--bencho-dock-g-blur, 2px))
+    saturate(var(--bencho-dock-g-sat, 150%))
+    brightness(var(--bencho-dock-g-bright, 100%));
+  isolation: isolate;
+  color: var(--bencho-dock-ink);
+  touch-action: pan-y;
+}
+
+.bencho-dock-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid transparent;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.bencho-dock-item {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  color: var(--bencho-dock-ink);
+  opacity: 0.42;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: opacity 220ms ease;
+}
+
+.bencho-dock-glyph {
+  display: grid;
+  place-items: center;
+  transform-origin: center bottom;
+  transition: transform 420ms cubic-bezier(0.24, 1.34, 0.38, 1);
+}
+
+.bencho-dock-item[data-near="1"] {
+  opacity: 0.66;
+}
+
+.bencho-dock-item[data-near="0"] {
+  opacity: 1;
+}
+
+.bencho-dock-item[data-active="true"] {
+  opacity: 1;
+}
+
+.bencho-dock-item:focus-visible {
+  outline: 1.5px solid var(--bencho-dock-ink);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+
+.bencho-dock-dot {
+  position: absolute;
+  left: 50%;
+  bottom: 3px;
+  width: 3px;
+  height: 3px;
+  margin-left: -1.5px;
+  border-radius: 50%;
+  background: var(--bencho-dock-ink);
+  opacity: 0;
+  transform: scale(0.4);
+  transition:
+    opacity 220ms ease,
+    transform 420ms cubic-bezier(0.24, 1.34, 0.38, 1);
+}
+
+.bencho-dock-dot[data-on="true"] {
+  opacity: 0.55;
+  transform: scale(1);
+}
+
+.bencho-dock-tip {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 8px);
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--bencho-dock-fill-on, var(--bencho-dock-ink));
+  color: var(--bencho-dock-fill-slab, var(--bencho-dock-on-ink));
+  font-family: var(--bencho-dock-font-ui);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 32px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+  transition:
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  letter-spacing: 0em;
+}
+
+.bencho-dock-tip > span {
+  flex: none;
+}
+
+.bencho-dock-tip:not([data-ready]) {
+  transition: opacity 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bencho-dock-tip[data-on="true"] {
+  opacity: 1;
+}
+
+.bencho-dock-root[data-stroke="on"] .bencho-dock-bar::before {
+  border-color: var(--bencho-dock-pane-edge);
+}
+
+.bencho-dock-root[data-surface="glass"] .bencho-dock-bar::before {
+  border-color: transparent;
+  background: linear-gradient(
+      142deg,
+      rgba(255, 255, 255, var(--bencho-dock-g-edge-hi, 0)) 0%,
+      rgba(255, 255, 255, var(--bencho-dock-g-edge-lo, 0)) 26%,
+      rgba(255, 255, 255, var(--bencho-dock-g-edge-lo, 0)) 62%,
+      rgba(255, 255, 255, var(--bencho-dock-g-edge-far, 0)) 100%
+    )
+    border-box;
+  -webkit-mask:
+    linear-gradient(#000 0 0) padding-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) padding-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+.bencho-dock-root[data-surface="glass"] .bencho-dock-bar {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, var(--bencho-dock-g-spec, 0)),
+    0 10px 40px
+      rgba(var(--bencho-dock-shadow-rgb), var(--bencho-dock-g-lift, 0));
+}
+
+.bencho-dock-root[data-surface="flat"] .bencho-dock-bar {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: 0 6px 24px rgba(var(--bencho-dock-shadow-rgb), 0.08);
+}

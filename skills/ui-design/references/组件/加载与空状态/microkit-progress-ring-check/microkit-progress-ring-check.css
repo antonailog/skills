@@ -1,0 +1,7 @@
+/* Scoped keyframes for microkit-progress-ring-check */
+
+@keyframes mprc-breathe {
+  50% {
+    opacity: 0.45;
+  }
+}

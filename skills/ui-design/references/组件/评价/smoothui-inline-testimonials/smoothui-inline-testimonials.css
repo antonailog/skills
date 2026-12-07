@@ -1,0 +1,11 @@
+/* smoothui-inline-testimonials 专属设计变量（还原 SmoothUI tokens.json 中的 brand 强调色与暗色浮卡背景） */
+
+:root {
+  --smoothui-it-brand: oklch(0.65 0.22 352);
+  --smoothui-it-card-dark: oklch(0.205 0 0);
+}
+
+.dark {
+  --smoothui-it-brand: oklch(0.72 0.2 352.53);
+  --smoothui-it-card-dark: oklch(0.22 0 0);
+}

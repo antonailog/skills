@@ -1,0 +1,30 @@
+.nsui-dc-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  background: color-mix(in srgb, var(--foreground) 22%, transparent);
+  opacity: var(--nsui-dc-scrim-op, 0);
+  pointer-events: none;
+}
+
+:where(.dark) .nsui-dc-scrim {
+  background: color-mix(in srgb, var(--background) 66%, transparent);
+}
+
+.nsui-dc-sash {
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: 40;
+  margin: 0;
+  transform: translateX(var(--nsui-dc-tx, 100%));
+}
+
+.nsui-dc-sash:not([open]) {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nsui-dc-sash {
+    transition: none;
+  }
+}

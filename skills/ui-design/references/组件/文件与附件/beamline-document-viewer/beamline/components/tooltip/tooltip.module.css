@@ -1,0 +1,64 @@
+@layer properties, theme, base, components, utilities;
+@layer components {
+  /* A tooltip arrives from its control: it starts a step toward the control on the side it opens on and moves away
+     into place as it fades in (--pui-motion-in), so on any side it reads as coming out of what it explains. Inside a
+     group, the next one opens at once where the last one stood and travels to its own control (--pui-duration-fast),
+     while the last one goes in the arrival time: one tooltip moving along the toolbar, not two blinking. It leaves
+     over the departure fade. Reduced motion keeps the fades and drops the travel (--pui-motion-travel is 0). */
+  .tip {
+    --_dx: 0px;
+    --_dy: 0px;
+    --_tx: 0px;
+    --_ty: 0px;
+    z-index: var(--pui-z-tooltip);
+    transform-origin: var(--radix-tooltip-content-transform-origin);
+  }
+  .tip[data-side="top"] {
+    --_dy: var(--pui-space-1);
+  }
+  .tip[data-side="bottom"] {
+    --_dy: calc(-1 * var(--pui-space-1));
+  }
+  .tip[data-side="left"] {
+    --_dx: var(--pui-space-1);
+  }
+  .tip[data-side="right"] {
+    --_dx: calc(-1 * var(--pui-space-1));
+  }
+  .tip[data-state="delayed-open"] {
+    animation: beamline-dv-tip-in var(--pui-motion-in) var(--pui-ease-default);
+  }
+  .tip[data-state="instant-open"] {
+    animation: beamline-dv-tip-fade var(--pui-beamline-dv-fade-in) var(--pui-ease-default);
+  }
+  .tip[data-state="instant-open"][data-travel] {
+    animation: beamline-dv-tip-travel var(--pui-duration-fast) var(--pui-ease-standard);
+  }
+  .tip[data-state="closed"] {
+    animation: beamline-dv-tip-out var(--pui-beamline-dv-fade-out) var(--pui-ease-default) forwards;
+  }
+  .tip[data-grouped][data-state="closed"] {
+    animation-duration: var(--pui-fade-in);
+  }
+}
+@keyframes beamline-dv-tip-in {
+  from {
+    opacity: 0;
+    translate: calc(var(--_dx) * var(--pui-motion-travel, 1)) calc(var(--_dy) * var(--pui-motion-travel, 1));
+  }
+}
+@keyframes beamline-dv-tip-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes beamline-dv-tip-travel {
+  from {
+    translate: calc(var(--_tx) * var(--pui-motion-travel, 1)) calc(var(--_ty) * var(--pui-motion-travel, 1));
+  }
+}
+@keyframes beamline-dv-tip-out {
+  to {
+    opacity: 0;
+  }
+}

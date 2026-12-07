@@ -1,0 +1,123 @@
+/* Scoped Milkdown Crepe theme tokens (Frame & Nord, light + dark) and mini-frame layout adjustments */
+.milkdown-crepe-root .milkdown {
+  --crepe-base-font-size: 15px;
+  min-height: 100%;
+}
+
+.milkdown-crepe-root .milkdown .ProseMirror {
+  padding: 28px 64px 56px;
+  min-height: 430px;
+}
+
+.milkdown-crepe-root .milkdown .ProseMirror h1 {
+  font-size: 2em;
+  margin-top: 12px;
+}
+
+.milkdown-crepe-root .milkdown .ProseMirror h2 {
+  font-size: 1.55em;
+  margin-top: 20px;
+}
+
+.milkdown-crepe-root .milkdown .ProseMirror h3 {
+  font-size: 1.25em;
+  margin-top: 16px;
+}
+
+/* Frame Light (exact tokens from @milkdown/crepe/theme/frame.css) */
+.milkdown-crepe-theme-frame .milkdown {
+  --crepe-color-background: #ffffff;
+  --crepe-color-on-background: #000000;
+  --crepe-color-surface: #f7f7f7;
+  --crepe-color-surface-low: #ededed;
+  --crepe-color-on-surface: #1c1c1c;
+  --crepe-color-on-surface-variant: #4d4d4d;
+  --crepe-color-outline: #a8a8a8;
+  --crepe-color-primary: #333333;
+  --crepe-color-secondary: #cfcfcf;
+  --crepe-color-on-secondary: #000000;
+  --crepe-color-inverse: #f0f0f0;
+  --crepe-color-on-inverse: #1a1a1a;
+  --crepe-color-inline-code: #ba1a1a;
+  --crepe-color-error: #ba1a1a;
+  --crepe-color-hover: #e0e0e0;
+  --crepe-color-selected: #d5d5d5;
+  --crepe-color-inline-area: #cacaca;
+  --crepe-font-title: "Noto Serif", Georgia, Cambria, "Times New Roman", serif;
+  --crepe-font-default: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --crepe-font-code: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --crepe-shadow-1: 0px 1px 3px 1px rgba(0, 0, 0, 0.12), 0px 1px 2px 0px rgba(0, 0, 0, 0.2);
+  --crepe-shadow-2: 0px 2px 6px 2px rgba(0, 0, 0, 0.14), 0px 1px 2px 0px rgba(0, 0, 0, 0.24);
+}
+
+/* Frame Dark (exact tokens from @milkdown/crepe/theme/frame-dark.css) */
+.dark .milkdown-crepe-theme-frame .milkdown {
+  --crepe-color-background: #1a1a1a;
+  --crepe-color-on-background: #e6e6e6;
+  --crepe-color-surface: #121212;
+  --crepe-color-surface-low: #1c1c1c;
+  --crepe-color-on-surface: #d1d1d1;
+  --crepe-color-on-surface-variant: #a9a9a9;
+  --crepe-color-outline: #757575;
+  --crepe-color-primary: #b5b5b5;
+  --crepe-color-secondary: #4d4d4d;
+  --crepe-color-on-secondary: #d6d6d6;
+  --crepe-color-inverse: #e5e5e5;
+  --crepe-color-on-inverse: #2a2a2a;
+  --crepe-color-inline-code: #ff6666;
+  --crepe-color-error: #ff6666;
+  --crepe-color-hover: #232323;
+  --crepe-color-selected: #2f2f2f;
+  --crepe-color-inline-area: #2b2b2b;
+  --crepe-shadow-1: 0px 1px 2px 0px rgba(0, 0, 0, 0.4), 0px 1px 3px 1px rgba(0, 0, 0, 0.3);
+  --crepe-shadow-2: 0px 2px 6px 2px rgba(0, 0, 0, 0.45), 0px 1px 2px 0px rgba(0, 0, 0, 0.35);
+}
+
+/* Nord Light (exact tokens from @milkdown/crepe/theme/nord.css) */
+.milkdown-crepe-theme-nord .milkdown {
+  --crepe-color-background: #fdfcff;
+  --crepe-color-on-background: #1b1c1d;
+  --crepe-color-surface: #f8f9ff;
+  --crepe-color-surface-low: #f2f3fa;
+  --crepe-color-on-surface: #191c20;
+  --crepe-color-on-surface-variant: #43474e;
+  --crepe-color-outline: #73777f;
+  --crepe-color-primary: #37618e;
+  --crepe-color-secondary: #d7e3f8;
+  --crepe-color-on-secondary: #101c2b;
+  --crepe-color-inverse: #2e3135;
+  --crepe-color-on-inverse: #eff0f7;
+  --crepe-color-inline-code: #ba1a1a;
+  --crepe-color-error: #ba1a1a;
+  --crepe-color-hover: #eceef4;
+  --crepe-color-selected: #e1e2e8;
+  --crepe-color-inline-area: #d8dae0;
+  --crepe-font-title: ui-serif, Georgia, Cambria, "Times New Roman", serif;
+  --crepe-font-default: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --crepe-font-code: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --crepe-shadow-1: 0px 1px 3px 1px rgba(0, 0, 0, 0.12), 0px 1px 2px 0px rgba(0, 0, 0, 0.2);
+  --crepe-shadow-2: 0px 2px 6px 2px rgba(0, 0, 0, 0.14), 0px 1px 2px 0px rgba(0, 0, 0, 0.24);
+}
+
+/* Nord Dark (exact tokens from @milkdown/crepe/theme/nord-dark.css) */
+.dark .milkdown-crepe-theme-nord .milkdown {
+  --crepe-color-background: #1b1c1d;
+  --crepe-color-on-background: #f8f9ff;
+  --crepe-color-surface: #111418;
+  --crepe-color-surface-low: #191c20;
+  --crepe-color-on-surface: #e1e2e8;
+  --crepe-color-on-surface-variant: #c3c6cf;
+  --crepe-color-outline: #8d9199;
+  --crepe-color-primary: #a1c9fd;
+  --crepe-color-secondary: #3c4858;
+  --crepe-color-on-secondary: #d7e3f8;
+  --crepe-color-inverse: #e1e2e8;
+  --crepe-color-on-inverse: #2e3135;
+  --crepe-color-inline-code: #ffb4ab;
+  --crepe-color-error: #ffb4ab;
+  --crepe-color-hover: #1d2024;
+  --crepe-color-selected: #32353a;
+  --crepe-color-inline-area: #111418;
+  --crepe-shadow-1: 0px 1px 2px 0px rgba(0, 0, 0, 0.45), 0px 1px 3px 1px rgba(0, 0, 0, 0.35);
+  --crepe-shadow-2: 0px 2px 6px 2px rgba(0, 0, 0, 0.5), 0px 1px 2px 0px rgba(0, 0, 0, 0.35);
+}

@@ -1,0 +1,560 @@
+@layer properties, theme, base, components, utilities;
+/* the source morph's moving parts: the clip's four sides, the radius and the offset back to the trigger */
+@property --beamline-dv-ci-t {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: -48px;
+}
+@property --beamline-dv-ci-r {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: -48px;
+}
+@property --beamline-dv-ci-b {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: -48px;
+}
+@property --beamline-dv-ci-l {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: -48px;
+}
+@property --beamline-dv-ci-x {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --beamline-dv-ci-y {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@layer components {
+  /* Every floating layer in the system: one surface (painted by the overlay role of the look in force), one menu-item
+   look, one scrim, one enter and exit. A layer placed against a trigger opens out of it (the source morph below); one
+   without a placement arrives in --pui-motion-in scaling from its origin. Each leaves in --pui-motion-out; Radix keeps
+   it mounted until the exit animation ends. Reduced motion makes both instant (the duration tokens become 1ms). */
+  .surface {
+    z-index: var(--pui-z-popover);
+    min-width: 8rem;
+    /* never past the screen: as wide and as tall as the room beside the trigger (Radix measures it) */
+    max-width: var(--radix-popper-available-width, none);
+    max-height: var(--radix-popper-available-height, 70vh);
+    overflow: auto;
+    border-radius: var(--pui-overlay-radius, var(--pui-radius-card));
+    color: var(--pui-ink);
+    transform-origin: var(--radix-popper-transform-origin, var(--radix-dropdown-menu-content-transform-origin, center));
+    outline: none;
+  }
+  .surface[data-state="open"],
+  .surface[data-state="delayed-open"],
+  .surface[data-state="instant-open"] {
+    animation: beamline-dv-pop-in var(--pui-motion-in) var(--pui-ease-default);
+  }
+  .surface[data-state="closed"] {
+    animation: beamline-dv-pop-out var(--pui-motion-out) var(--pui-ease-default) forwards;
+  }
+
+  /* The source morph (research/morphing-interfaces-2026-10-04, M3): a layer placed against a trigger does not fade in
+     beside it, it opens out of it. It starts as the trigger's own box (Radix gives its size and the side and alignment
+     it was placed on), offset back onto the trigger, and grows: the side nearest the trigger is there at once, the
+     sides across follow, the far side arrives last (~200 ms), so the rows by the trigger are readable within the
+     ruled 90 ms while the outline settles. Content fades in over those 90 ms. It closes back into the trigger in the
+     ruled 180 ms. The clip ends 48px outside the box so the layer's shadow is never cut. Reduced motion: instant. */
+  .surface[data-side] {
+    --_aw: var(--radix-popper-anchor-width, 0px);
+    --_ah: var(--radix-popper-anchor-height, 0px);
+    --_gap: 6px;
+    --from-t: -48px;
+    --from-r: -48px;
+    --from-b: -48px;
+    --from-l: -48px;
+    --from-x: 0px;
+    --from-y: 0px;
+    --d-near: calc(var(--pui-duration-standard) * 0.55);
+    --d-cross: calc(var(--pui-duration-standard) * 0.85);
+    --d-far: var(--pui-duration-standard);
+    clip-path: inset(
+      var(--beamline-dv-ci-t) var(--beamline-dv-ci-r) var(--beamline-dv-ci-b) var(--beamline-dv-ci-l) round var(--pui-overlay-radius, var(--pui-radius-card))
+    );
+    translate: var(--beamline-dv-ci-x) var(--beamline-dv-ci-y);
+  }
+  .surface[data-side="bottom"] {
+    --from-t: 0px;
+    --from-b: calc(100% - var(--_ah));
+    --from-y: calc(-1 * (var(--_ah) + var(--_gap)));
+    --d-t: var(--d-near);
+    --d-b: var(--d-far);
+    --d-l: var(--d-cross);
+    --d-r: var(--d-cross);
+  }
+  .surface[data-side="top"] {
+    --from-b: 0px;
+    --from-t: calc(100% - var(--_ah));
+    --from-y: calc(var(--_ah) + var(--_gap));
+    --d-b: var(--d-near);
+    --d-t: var(--d-far);
+    --d-l: var(--d-cross);
+    --d-r: var(--d-cross);
+  }
+  .surface[data-side="right"] {
+    --from-l: 0px;
+    --from-r: calc(100% - var(--_aw));
+    --from-x: calc(-1 * (var(--_aw) + var(--_gap)));
+    --d-l: var(--d-near);
+    --d-r: var(--d-far);
+    --d-t: var(--d-cross);
+    --d-b: var(--d-cross);
+  }
+  .surface[data-side="left"] {
+    --from-r: 0px;
+    --from-l: calc(100% - var(--_aw));
+    --from-x: calc(var(--_aw) + var(--_gap));
+    --d-r: var(--d-near);
+    --d-l: var(--d-far);
+    --d-t: var(--d-cross);
+    --d-b: var(--d-cross);
+  }
+  /* alignment along the trigger: which part of the layer the trigger sits over */
+  .surface:is([data-side="bottom"], [data-side="top"])[data-align="start"] {
+    --from-l: 0px;
+    --from-r: calc(100% - var(--_aw));
+  }
+  .surface:is([data-side="bottom"], [data-side="top"])[data-align="end"] {
+    --from-l: calc(100% - var(--_aw));
+    --from-r: 0px;
+  }
+  .surface:is([data-side="bottom"], [data-side="top"])[data-align="start"]:dir(rtl) {
+    --from-l: calc(100% - var(--_aw));
+    --from-r: 0px;
+  }
+  .surface:is([data-side="bottom"], [data-side="top"])[data-align="end"]:dir(rtl) {
+    --from-l: 0px;
+    --from-r: calc(100% - var(--_aw));
+  }
+  .surface:is([data-side="bottom"], [data-side="top"])[data-align="center"] {
+    --from-l: calc((100% - var(--_aw)) / 2);
+    --from-r: calc((100% - var(--_aw)) / 2);
+  }
+  .surface:is([data-side="left"], [data-side="right"])[data-align="start"] {
+    --from-t: 0px;
+    --from-b: calc(100% - var(--_ah));
+  }
+  .surface:is([data-side="left"], [data-side="right"])[data-align="end"] {
+    --from-t: calc(100% - var(--_ah));
+    --from-b: 0px;
+  }
+  .surface:is([data-side="left"], [data-side="right"])[data-align="center"] {
+    --from-t: calc((100% - var(--_ah)) / 2);
+    --from-b: calc((100% - var(--_ah)) / 2);
+  }
+  .surface[data-side]:is([data-state="open"], [data-state="delayed-open"], [data-state="instant-open"]) {
+    animation:
+      beamline-dv-grow-t var(--d-t) var(--pui-ease-out-strong),
+      beamline-dv-grow-r var(--d-r) var(--pui-ease-out-strong),
+      beamline-dv-grow-b var(--d-b) var(--pui-ease-out-strong),
+      beamline-dv-grow-l var(--d-l) var(--pui-ease-out-strong),
+      beamline-dv-grow-xy var(--d-cross) var(--pui-ease-out-strong),
+      beamline-dv-settling var(--d-far) step-end;
+  }
+  .surface[data-side]:is([data-state="open"], [data-state="delayed-open"], [data-state="instant-open"]) > * {
+    animation: beamline-dv-content-in var(--pui-motion-in) var(--pui-ease-default) both;
+  }
+  /* one duration for every part of the exit: the layer unmounts when the first of them ends */
+  .surface[data-side][data-state="closed"] {
+    animation: beamline-dv-shrink var(--pui-motion-out) var(--pui-ease-exit) forwards;
+  }
+  .surface[data-side][data-state="closed"] > * {
+    animation: beamline-dv-content-out var(--pui-motion-in) var(--pui-ease-default) forwards;
+  }
+  @keyframes beamline-dv-grow-t {
+    from {
+      --beamline-dv-ci-t: var(--from-t);
+    }
+  }
+  @keyframes beamline-dv-grow-r {
+    from {
+      --beamline-dv-ci-r: var(--from-r);
+    }
+  }
+  @keyframes beamline-dv-grow-b {
+    from {
+      --beamline-dv-ci-b: var(--from-b);
+    }
+  }
+  @keyframes beamline-dv-grow-l {
+    from {
+      --beamline-dv-ci-l: var(--from-l);
+    }
+  }
+  @keyframes beamline-dv-grow-xy {
+    from {
+      --beamline-dv-ci-x: var(--from-x);
+      --beamline-dv-ci-y: var(--from-y);
+    }
+  }
+  /* it starts over its own trigger: until it has grown, the press that opened it must not land on a row */
+  @keyframes beamline-dv-settling {
+    0%,
+    100% {
+      pointer-events: none;
+    }
+  }
+  @keyframes beamline-dv-shrink {
+    to {
+      --beamline-dv-ci-t: var(--from-t);
+      --beamline-dv-ci-r: var(--from-r);
+      --beamline-dv-ci-b: var(--from-b);
+      --beamline-dv-ci-l: var(--from-l);
+      --beamline-dv-ci-x: var(--from-x);
+      --beamline-dv-ci-y: var(--from-y);
+      opacity: 0;
+    }
+  }
+  @keyframes beamline-dv-content-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes beamline-dv-content-out {
+    to {
+      opacity: 0;
+    }
+  }
+  .padded {
+    padding: var(--pui-pad-popover);
+  }
+  .menu {
+    padding: var(--pui-space-1);
+  }
+  @keyframes beamline-dv-pop-in {
+    from {
+      opacity: 0;
+      transform: scale(0.97);
+    }
+  }
+  @keyframes beamline-dv-pop-out {
+    to {
+      opacity: 0;
+      transform: scale(0.98);
+    }
+  }
+
+  /* rows (and the gliding plate) nest in the list: its radius minus its padding, never rounder than a chip; on the
+     row itself, so any list that uses .item gets it */
+  .item,
+  .glide {
+    --_item-radius: min(
+      var(--pui-radius-chip),
+      calc(var(--pui-overlay-radius, var(--pui-radius-card)) - var(--pui-space-1))
+    );
+  }
+
+  /* menu rows: shared by dropdown, context menu, menubar, select, combobox lists */
+  .item {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: var(--pui-space-2);
+    min-height: var(--pui-control-height-sm);
+    padding: 0 var(--pui-space-2);
+    /* nested in the list: the overlay's radius minus its padding, never rounder than a chip */
+    border-radius: var(--_item-radius);
+    color: var(--pui-ink);
+    font-size: var(--pui-text-sm);
+    cursor: default;
+    user-select: none;
+    outline: none;
+  }
+  /* on a touch screen a row is a finger's target: the touch height (44px) from the tokens; a mouse keeps the dense row */
+  @media (pointer: coarse) {
+    .item {
+      min-height: var(--pui-control-height-touch);
+    }
+  }
+  /* a destructive row speaks in the danger ink only while it can be used: disabled wins (muted ink, no alarm for an
+     action that cannot happen) */
+  .item[data-tone="danger"]:not([data-disabled]) {
+    color: var(--pui-red);
+  }
+  .item[data-disabled] {
+    color: var(--pui-ink-3);
+    pointer-events: none;
+  }
+  .item :where(svg) {
+    width: var(--pui-icon-md);
+    height: var(--pui-icon-md);
+    flex-shrink: 0;
+    color: var(--pui-ink-3);
+  }
+  .item[data-tone="danger"]:not([data-disabled]) :where(svg) {
+    color: currentColor;
+  }
+  .item[data-highlighted]:not([data-glide]) {
+    background: var(--pui-hover-2);
+  }
+  /* a press is acknowledged at once, over the plate, before the menu closes or the row toggles */
+  .item:active:not([data-disabled]) {
+    background: var(--pui-hover);
+  }
+  .shortcut {
+    margin-inline-start: auto;
+    padding-inline-start: var(--pui-space-4);
+    color: var(--pui-ink-3);
+    font-size: var(--pui-text-xs);
+    letter-spacing: var(--pui-tracking-mono-caps);
+  }
+  .heading {
+    padding: var(--pui-space-1-5) var(--pui-space-2) var(--pui-space-1);
+    color: var(--pui-ink-3);
+    font-size: var(--pui-text-xs);
+    font-weight: var(--pui-weight-medium);
+  }
+  .separator {
+    height: 1px;
+    margin: var(--pui-space-1) calc(var(--pui-space-1) * -1);
+    background: var(--pui-line);
+  }
+  .check {
+    margin-inline-start: auto;
+    color: var(--pui-accent) !important;
+  }
+  /* a check arrives in its row as the value changes (at once): it grows from the middle over the arrival */
+  .check :where(svg) {
+    animation: beamline-dv-check-in var(--pui-motion-in) var(--pui-ease-out-strong);
+  }
+  @keyframes beamline-dv-check-in {
+    from {
+      opacity: 0;
+      scale: calc(1 - 0.5 * var(--pui-motion-travel, 1));
+    }
+  }
+  /* the gliding highlight: one plate moves between rows for the pointer and the arrow keys; it appears in place */
+  .glide {
+    position: absolute;
+    z-index: 0;
+    inset-inline: var(--pui-space-1);
+    top: 0;
+    border-radius: var(--_item-radius);
+    background: var(--pui-hover-2);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--pui-motion-out) var(--pui-ease-default);
+  }
+  .glide[data-on] {
+    opacity: 1;
+    transition:
+      transform var(--pui-duration-fast) var(--pui-ease-standard),
+      height var(--pui-duration-fast) var(--pui-ease-standard),
+      opacity 0ms;
+  }
+  .glide[data-jump] {
+    transition: opacity 0ms;
+  }
+  /* a plate over a row or grid of cells takes each cell's size and travels both ways */
+  .glide[data-axis="xy"] {
+    inset-inline: auto;
+    left: 0;
+  }
+  .glide[data-axis="xy"][data-on] {
+    transition:
+      transform var(--pui-duration-fast) var(--pui-ease-standard),
+      width var(--pui-duration-fast) var(--pui-ease-standard),
+      height var(--pui-duration-fast) var(--pui-ease-standard),
+      opacity 0ms;
+  }
+
+  /* a layer that has begun to close is out of the way at once: for the length of its exit it takes no pointer, so a tap
+     meant for the page behind (the next row, the button the panel covered) lands there, never on the leaving ghost.
+     Focus has already gone back (Radix) and it unmounts when the exit ends. */
+  .scrim[data-state="closed"],
+  .surface[data-state="closed"],
+  .dialog[data-state="closed"],
+  .sheet[data-state="closed"] {
+    pointer-events: none;
+  }
+
+  /* modal layers */
+  .scrim {
+    position: absolute;
+    inset: 0;
+    z-index: var(--pui-z-overlay);
+    background: var(--pui-scrim);
+    backdrop-filter: blur(var(--pui-blur-overlay));
+  }
+  .scrim[data-state="open"] {
+    animation: beamline-dv-fade-in var(--pui-fade-in) var(--pui-ease-default);
+  }
+  .scrim[data-state="closed"] {
+    animation: beamline-dv-fade-out var(--pui-fade-out) var(--pui-ease-default) forwards;
+  }
+  @keyframes beamline-dv-fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes beamline-dv-fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+  .dialog {
+    /* the content answers to the dialog's own width (a footer's buttons share the row on a phone) */
+    container-type: inline-size;
+    position: fixed;
+    z-index: var(--pui-z-modal);
+    left: 50%;
+    top: 50%;
+    width: min(calc(100vw - var(--pui-space-8)), var(--pui-dialog-width, var(--_dialog-width, 440px)));
+    max-height: calc(100dvh - var(--pui-space-12));
+    overflow: hidden;
+    translate: -50% -50%;
+    border-radius: var(--pui-dialog-radius, var(--pui-radius-window));
+    color: var(--pui-ink);
+    outline: none;
+    /* a size chosen while open (a step that needs more room) eases the width in place, centred */
+    transition: width var(--pui-duration-standard) var(--pui-ease-standard);
+  }
+  .dialog[data-state="open"] {
+    animation: beamline-dv-dialog-in var(--pui-duration-standard) var(--pui-ease-enter);
+  }
+  .dialog[data-state="closed"] {
+    animation: beamline-dv-dialog-out var(--pui-motion-out) var(--pui-ease-default) forwards;
+  }
+  /* A dialog opened from something (use-open-from.ts) grows out of it: it starts as the opener's box, offset back onto
+     it, and grows to its own place over the considered duration while its content fades in; it closes back into the
+     opener in the ruled 180 ms. Shares the source morph's moving parts and guard with .surface. */
+  .dialog[data-open-from] {
+    clip-path: inset(
+      var(--beamline-dv-ci-t) var(--beamline-dv-ci-r) var(--beamline-dv-ci-b) var(--beamline-dv-ci-l) round var(--pui-dialog-radius, var(--pui-radius-window))
+    );
+    transform: translate(var(--beamline-dv-ci-x), var(--beamline-dv-ci-y));
+  }
+  .dialog[data-open-from][data-state="open"] {
+    animation:
+      beamline-dv-grow-t var(--pui-duration-considered) var(--pui-ease-out-strong),
+      beamline-dv-grow-r var(--pui-duration-considered) var(--pui-ease-out-strong),
+      beamline-dv-grow-b var(--pui-duration-considered) var(--pui-ease-out-strong),
+      beamline-dv-grow-l var(--pui-duration-considered) var(--pui-ease-out-strong),
+      beamline-dv-grow-xy calc(var(--pui-duration-considered) * 0.9) var(--pui-ease-out-strong),
+      beamline-dv-settling var(--pui-duration-considered) step-end;
+  }
+  .dialog[data-open-from][data-state="open"] > * {
+    animation: beamline-dv-content-in var(--pui-duration-standard) var(--pui-ease-default) calc(var(--pui-duration-standard) * 0.35)
+      both;
+  }
+  .dialog[data-open-from][data-state="closed"] {
+    animation: beamline-dv-shrink var(--pui-motion-out) var(--pui-ease-exit) forwards;
+  }
+  .dialog[data-open-from][data-state="closed"] > * {
+    animation: beamline-dv-content-out var(--pui-motion-in) var(--pui-ease-default) forwards;
+  }
+  /* A sheet: a panel from an edge. It slides in from its edge over the considered duration on the drawer curve and
+     goes back out to that edge in the ruled departure (a layer closes back into where it came from). The edge is
+     logical: an end ("right") sheet comes from the left in a right-to-left page. Its content answers to its width. */
+  .sheet {
+    --_sx: 0px;
+    --_sy: 0px;
+    container-type: inline-size;
+    /* where a finger has swiped it toward its edge (sheet.tsx); it settles back over the departure */
+    translate: var(--_swipe, 0px) 0;
+  }
+  /* a side panel leaves sideways pans to the swipe and keeps vertical scrolling native, in its body too */
+  .sheet:is([data-side="left"], [data-side="right"]),
+  .sheet:is([data-side="left"], [data-side="right"]) [data-slot="sheet-body"] {
+    touch-action: pan-y;
+  }
+  .sheet:is([data-side="left"], [data-side="right"]) {
+    transition:
+      var(--m-transition),
+      translate var(--pui-motion-out) var(--pui-ease-default);
+  }
+  .sheet[data-swiping] {
+    transition: none;
+  }
+  .sheet[data-side="right"] {
+    --_sx: 100%;
+  }
+  .sheet[data-side="left"] {
+    --_sx: -100%;
+  }
+  .sheet[data-side="right"]:dir(rtl) {
+    --_sx: -100%;
+  }
+  .sheet[data-side="left"]:dir(rtl) {
+    --_sx: 100%;
+  }
+  .sheet[data-side="top"] {
+    --_sy: -100%;
+  }
+  .sheet[data-side="bottom"] {
+    --_sy: 100%;
+  }
+  .sheet[data-state="open"] {
+    animation: beamline-dv-sheet-in var(--pui-duration-considered) var(--pui-ease-drawer) both;
+  }
+  .sheet[data-state="closed"] {
+    animation: beamline-dv-sheet-out var(--pui-motion-out) var(--pui-ease-exit) forwards;
+  }
+  @keyframes beamline-dv-sheet-in {
+    from {
+      translate: var(--_sx) var(--_sy);
+    }
+  }
+  @keyframes beamline-dv-sheet-out {
+    to {
+      translate: var(--_sx) var(--_sy);
+    }
+  }
+  @keyframes beamline-dv-dialog-in {
+    from {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+  }
+  @keyframes beamline-dv-dialog-out {
+    to {
+      opacity: 0;
+      transform: scale(0.98);
+    }
+  }
+}
+
+/* Reduced motion: surfaces and dialogs fade without scaling or growing, over the fade tokens (restrained under reduced,
+   1ms under none; APPEARANCE A06). */
+@media (prefers-reduced-motion: reduce) {
+  .surface,
+  .dialog,
+  .sheet {
+    animation-name: beamline-dv-fade-in !important;
+    animation-duration: var(--pui-fade-in) !important;
+  }
+  .surface[data-state="closed"],
+  .dialog[data-state="closed"],
+  .sheet[data-state="closed"] {
+    animation-name: beamline-dv-fade-out !important;
+    animation-duration: var(--pui-fade-out) !important;
+  }
+}
+@layer components {
+  :global(.pui[data-motion="reduced"]) .surface,
+  :global(.pui[data-motion="none"]) .surface,
+  :global(.pui[data-motion="reduced"]) .dialog,
+  :global(.pui[data-motion="none"]) .dialog,
+  :global(.pui[data-motion="reduced"]) .sheet,
+  :global(.pui[data-motion="none"]) .sheet {
+    animation-name: beamline-dv-fade-in;
+    animation-duration: var(--pui-fade-in);
+  }
+  :global(.pui[data-motion="reduced"]) .surface[data-state="closed"],
+  :global(.pui[data-motion="none"]) .surface[data-state="closed"],
+  :global(.pui[data-motion="reduced"]) .dialog[data-state="closed"],
+  :global(.pui[data-motion="none"]) .dialog[data-state="closed"],
+  :global(.pui[data-motion="reduced"]) .sheet[data-state="closed"],
+  :global(.pui[data-motion="none"]) .sheet[data-state="closed"] {
+    animation-name: beamline-dv-fade-out;
+    animation-duration: var(--pui-fade-out);
+  }
+}

@@ -1,0 +1,25 @@
+@keyframes uibrik-otp-input-caret-blink {
+  0%,
+  48% {
+    opacity: 1;
+  }
+  52%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.uibrik-otp-input-caret {
+  animation: uibrik-otp-input-caret-blink 1.05s ease-in-out infinite;
+}
+
+.uibrik-otp-input-slot {
+  border-radius: 18px;
+}
+
+@supports (corner-shape: squircle) {
+  .uibrik-otp-input-slot {
+    border-radius: 26px;
+    corner-shape: squircle;
+  }
+}

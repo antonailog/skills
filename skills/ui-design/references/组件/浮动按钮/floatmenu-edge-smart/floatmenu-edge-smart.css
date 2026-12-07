@@ -1,0 +1,288 @@
+/* floatmenu-edge-smart 样式（由原作 4 份 SCSS Module 合并转为纯 CSS，所有类名与 keyframes 加 id 前缀） */
+.floatmenu-edge-smart-head {
+  align-items: center;
+  background: var(--rc-fltmenu-primary, #318ce7);
+  display: flex;
+  height: var(--dimension, 44px);
+  justify-content: center;
+  width: var(--dimension, 44px);
+  cursor: grab;
+  user-select: none;
+  position: absolute;
+  z-index: 30;
+  touch-action: none;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.18);
+}
+
+.floatmenu-edge-smart-head:active {
+  cursor: grabbing;
+}
+
+.floatmenu-edge-smart-head:not(.floatmenu-edge-smart-is-dragged) {
+  transition: left 0.12s ease, top 0.12s ease;
+}
+
+.floatmenu-edge-smart-circle {
+  border-radius: 50%;
+}
+
+.floatmenu-edge-smart-square {
+  border-radius: 6px;
+}
+
+.floatmenu-edge-smart-head:focus-visible {
+  outline: 2px solid var(--rc-fltmenu-primary, #318ce7);
+  outline-offset: 3px;
+}
+
+@keyframes floatmenu-edge-smart-pressed-anim {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(0.82);
+  }
+}
+
+@keyframes floatmenu-edge-smart-released-anim {
+  0% {
+    transform: scale(0.82);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.floatmenu-edge-smart-pressed {
+  animation: floatmenu-edge-smart-pressed-anim 0.16s ease-in-out;
+  transform: scale(0.82);
+}
+
+.floatmenu-edge-smart-released {
+  animation: floatmenu-edge-smart-released-anim 0.16s ease-in-out;
+  transform: scale(1);
+}
+
+.floatmenu-edge-smart-icon-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  pointer-events: none;
+}
+
+/* MenuContainer */
+.floatmenu-edge-smart-container {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  position: absolute;
+  width: var(--rc-fltmenu-width, 220px);
+  z-index: 25;
+}
+
+.floatmenu-edge-smart-container-open {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.floatmenu-edge-smart-container-close {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.floatmenu-edge-smart-arrow {
+  position: absolute;
+  width: 0;
+  height: 0;
+  left: var(--rc-fltmenu-arrow-left, 50%);
+  transform: translateX(-50%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.floatmenu-edge-smart-arrow-down {
+  border-left: 9px solid transparent;
+  border-right: 9px solid transparent;
+  border-bottom: 9px solid var(--rc-fltmenu-menu-bg-color, #fff);
+  top: -9px;
+}
+
+.floatmenu-edge-smart-arrow-up {
+  border-left: 9px solid transparent;
+  border-right: 9px solid transparent;
+  border-top: 9px solid var(--rc-fltmenu-menu-bg-color, #fff);
+  bottom: -9px;
+}
+
+/* Menu */
+.floatmenu-edge-smart-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  width: 100%;
+  border-radius: 6px;
+  background: var(--rc-fltmenu-menu-bg-color, #fff);
+  box-shadow: 0 8px 28px rgb(0 0 0 / 0.14), 0 0 0 1px rgb(0 0 0 / 0.06);
+  padding-bottom: 0.5rem;
+  position: relative;
+}
+
+.dark .floatmenu-edge-smart-wrapper {
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.45), 0 0 0 1px rgb(255 255 255 / 0.1);
+}
+
+.floatmenu-edge-smart-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+@keyframes floatmenu-edge-smart-menu-open-anim {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.floatmenu-edge-smart-menu-open:not(.floatmenu-edge-smart-no-anim) {
+  visibility: visible;
+  animation: floatmenu-edge-smart-menu-open-anim 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.floatmenu-edge-smart-menu-close {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.floatmenu-edge-smart-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0.35rem 0.35rem 0.25rem;
+  width: 100%;
+}
+
+.floatmenu-edge-smart-close-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  background: rgb(0 0 0 / 0.05);
+  border-radius: 4px;
+  cursor: pointer;
+  color: var(--rc-fltmenu-primary, #318ce7);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.dark .floatmenu-edge-smart-close-btn {
+  background: rgb(255 255 255 / 0.08);
+}
+
+.floatmenu-edge-smart-close-btn:hover {
+  background: var(--rc-fltmenu-primary, #318ce7);
+  color: #fff;
+}
+
+.floatmenu-edge-smart-close-btn:focus-visible {
+  outline: 2px solid var(--rc-fltmenu-primary, #318ce7);
+  outline-offset: 1px;
+}
+
+/* MenuItem */
+.floatmenu-edge-smart-item {
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  cursor: pointer;
+  position: relative;
+  touch-action: none;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 13px;
+  color: var(--rc-fltmenu-menu-item-text, #111);
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.floatmenu-edge-smart-item:hover,
+.floatmenu-edge-smart-item[data-selected="true"] {
+  background: var(--rc-fltmenu-menu-item-hover, #318ce7);
+  color: var(--rc-fltmenu-menu-item-hover-text, #fff);
+}
+
+.floatmenu-edge-smart-item:hover .floatmenu-edge-smart-item-icon,
+.floatmenu-edge-smart-item[data-selected="true"] .floatmenu-edge-smart-item-icon,
+.floatmenu-edge-smart-item:hover .floatmenu-edge-smart-chevron,
+.floatmenu-edge-smart-item[data-selected="true"] .floatmenu-edge-smart-chevron {
+  color: var(--rc-fltmenu-menu-item-hover-text, #fff);
+}
+
+.floatmenu-edge-smart-item:not(:last-child) {
+  border-bottom: 1px solid rgb(0 0 0 / 0.06);
+}
+
+.dark .floatmenu-edge-smart-item:not(:last-child) {
+  border-bottom-color: rgb(255 255 255 / 0.08);
+}
+
+.floatmenu-edge-smart-item:focus-visible {
+  outline: 2px solid var(--rc-fltmenu-primary, #318ce7);
+  outline-offset: -2px;
+}
+
+.floatmenu-edge-smart-item-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: var(--rc-fltmenu-primary, #318ce7);
+}
+
+.floatmenu-edge-smart-item-name {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.floatmenu-edge-smart-chevron {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: var(--rc-fltmenu-primary, #318ce7);
+}
+
+.floatmenu-edge-smart-chevron-flip {
+  transform: rotate(180deg);
+}
+
+.floatmenu-edge-smart-submenu {
+  position: absolute;
+  top: 0;
+  z-index: 35;
+}
+
+.floatmenu-edge-smart-submenu-right {
+  left: calc(100% + 4px);
+}
+
+.floatmenu-edge-smart-submenu-left {
+  right: calc(100% + 4px);
+}

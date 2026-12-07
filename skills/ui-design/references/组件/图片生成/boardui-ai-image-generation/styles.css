@@ -1,0 +1,54 @@
+@keyframes boardui-ai-image-generation-shimmer {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: -100% 50%;
+  }
+}
+
+.boardui-ai-image-generation-shimmer-text {
+  background: linear-gradient(
+    90deg,
+    rgb(115 115 115) 0%,
+    rgb(115 115 115) 35%,
+    rgb(23 23 23) 50%,
+    rgb(115 115 115) 65%,
+    rgb(115 115 115) 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: boardui-ai-image-generation-shimmer 2.1s linear infinite;
+}
+
+.dark .boardui-ai-image-generation-shimmer-text {
+  background: linear-gradient(
+    90deg,
+    rgb(140 140 140) 0%,
+    rgb(140 140 140) 35%,
+    rgb(245 245 245) 50%,
+    rgb(140 140 140) 65%,
+    rgb(140 140 140) 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.boardui-ai-image-generation-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(120, 120, 120, 0.22) transparent;
+}
+.boardui-ai-image-generation-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.boardui-ai-image-generation-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.boardui-ai-image-generation-scroll::-webkit-scrollbar-thumb {
+  background: rgba(120, 120, 120, 0.22);
+  border-radius: 999px;
+}

@@ -1,0 +1,11 @@
+.nsui-avatar-flock-scope {
+  --nsui-avatar-flock-muted: #4d4d4d;
+  --nsui-avatar-flock-accent: #006bff;
+  --nsui-avatar-flock-surface: #fafafa;
+}
+
+.dark .nsui-avatar-flock-scope {
+  --nsui-avatar-flock-muted: #8f8f8f;
+  --nsui-avatar-flock-accent: #3b82f6;
+  --nsui-avatar-flock-surface: #171717;
+}

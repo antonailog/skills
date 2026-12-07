@@ -1,0 +1,7 @@
+.ssych-sectors-donut-scope {
+  --chart-1: oklch(0.546 0.245 262.881);
+}
+
+.dark .ssych-sectors-donut-scope {
+  --chart-1: oklch(0.623 0.214 259.815);
+}

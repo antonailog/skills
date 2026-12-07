@@ -1,0 +1,76 @@
+/* Scoped tokens and animations for nsui-validation-error-summary */
+
+.nsui-validation-error-summary-scope {
+  --nsui-surface: #fafafa;
+  --nsui-muted: #4d4d4d;
+  --nsui-accent: #006bff;
+  --nsui-accent-hover: #0059d1;
+  --nsui-error: #ea001d;
+}
+
+.dark .nsui-validation-error-summary-scope {
+  --nsui-surface: #171717;
+  --nsui-muted: #8f8f8f;
+  --nsui-accent: #006bff;
+  --nsui-accent-hover: #0059d1;
+  --nsui-error: #ff6369;
+}
+
+.nsui-validation-error-summary-strike {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: var(--foreground);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nsui-validation-error-summary-strike[data-on="true"] {
+  transform: scaleX(1);
+}
+
+.nsui-validation-error-summary-pulse {
+  animation: nsui-validation-error-summary-pulse 520ms ease-out;
+}
+
+@keyframes nsui-validation-error-summary-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--nsui-error) 55%, transparent);
+  }
+  65% {
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--nsui-error) 0%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+.nsui-validation-error-summary-settle {
+  animation: nsui-validation-error-summary-settle 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes nsui-validation-error-summary-settle {
+  from {
+    transform: translateY(30%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nsui-validation-error-summary-strike {
+    transition: none;
+  }
+  .nsui-validation-error-summary-pulse {
+    animation: none;
+  }
+  .nsui-validation-error-summary-settle {
+    animation: none;
+  }
+}

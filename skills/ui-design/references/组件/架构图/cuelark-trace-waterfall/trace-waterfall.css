@@ -1,0 +1,19 @@
+.cuelark-tw-scope {
+  --cuelark-tw-signal: #5e6ad2;
+  --cuelark-tw-signal-fg: #ffffff;
+}
+
+.dark .cuelark-tw-scope {
+  --cuelark-tw-signal: #7170ff;
+  --cuelark-tw-signal-fg: #ffffff;
+}
+
+.cuelark-tw-label {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}

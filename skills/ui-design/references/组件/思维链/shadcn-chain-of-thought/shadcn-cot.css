@@ -1,0 +1,40 @@
+/* shadcn/tailwind.css 的 shimmer 工具类：TraceLine[status=running] 的标题流光。改成带 id 前缀的普通选择器 */
+@keyframes shadcn-cot-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
+}
+
+.shadcn-cot [data-slot="trace-line"][data-status="running"] > [data-slot="trace-title"] {
+  --shadcn-cot-spread: calc(3ch + 40px);
+  --shadcn-cot-base: currentColor;
+  --shadcn-cot-highlight: oklch(from currentColor l c h / calc(alpha * 0.2));
+  background-image: linear-gradient(
+    calc(90deg + 20deg),
+    var(--shadcn-cot-base) calc(50% - var(--shadcn-cot-spread)),
+    color-mix(in oklch, var(--shadcn-cot-highlight), var(--shadcn-cot-base) 50%)
+      calc(50% - var(--shadcn-cot-spread) * 0.5),
+    var(--shadcn-cot-highlight) 50%,
+    color-mix(in oklch, var(--shadcn-cot-highlight), var(--shadcn-cot-base) 50%)
+      calc(50% + var(--shadcn-cot-spread) * 0.5),
+    var(--shadcn-cot-base) calc(50% + var(--shadcn-cot-spread))
+  );
+  background-repeat: no-repeat;
+  background-size: calc(200% + var(--shadcn-cot-spread) * 2) 100%;
+  background-position: 0 0;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shadcn-cot-shimmer 2s linear infinite;
+}
+
+.dark .shadcn-cot [data-slot="trace-line"][data-status="running"] > [data-slot="trace-title"] {
+  --shadcn-cot-highlight: oklch(from currentColor max(0.8, calc(l + 0.4)) c h / calc(alpha + 0.4));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shadcn-cot [data-slot="trace-line"][data-status="running"] > [data-slot="trace-title"] {
+    animation: none;
+    background-image: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}

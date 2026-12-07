@@ -1,0 +1,68 @@
+/* Bencho Password Strength Meter 局部动效（带 bps- / bencho-password-strength- 前缀防冲突） */
+.bps-field[data-flip="1"] {
+  animation: bencho-password-strength-flip-a 240ms ease-out;
+}
+
+.bps-field[data-flip="0"] {
+  animation: bencho-password-strength-flip-b 240ms ease-out;
+}
+
+.bps-eye svg {
+  grid-area: 1 / 1;
+  transition:
+    opacity 200ms ease,
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 200ms ease;
+}
+
+.bps-eye svg:last-child {
+  opacity: 0;
+  transform: scale(0.72);
+  filter: blur(2px);
+}
+
+.bps-eye[data-show="true"] svg:first-child {
+  opacity: 0;
+  transform: scale(0.72);
+  filter: blur(2px);
+}
+
+.bps-eye[data-show="true"] svg:last-child {
+  opacity: 1;
+  transform: scale(1);
+  filter: none;
+}
+
+@keyframes bencho-password-strength-flip-a {
+  from {
+    filter: blur(3px);
+    opacity: 0.45;
+  }
+  to {
+    filter: blur(0px);
+    opacity: 1;
+  }
+}
+
+@keyframes bencho-password-strength-flip-b {
+  from {
+    filter: blur(3px);
+    opacity: 0.45;
+  }
+  to {
+    filter: blur(0px);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bps-field[data-flip="1"],
+  .bps-field[data-flip="0"] {
+    animation: none;
+  }
+
+  .bps-eye svg {
+    transition-duration: 120ms;
+    filter: none !important;
+  }
+}

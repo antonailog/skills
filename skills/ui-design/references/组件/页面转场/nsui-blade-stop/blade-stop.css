@@ -1,0 +1,9 @@
+.nsui-blade-stop-root {
+  --nsui-blade-stop-muted: #4d4d4d;
+  --nsui-blade-stop-accent: #006bff;
+}
+
+.dark .nsui-blade-stop-root {
+  --nsui-blade-stop-muted: #8f8f8f;
+  --nsui-blade-stop-accent: #3b82f6;
+}

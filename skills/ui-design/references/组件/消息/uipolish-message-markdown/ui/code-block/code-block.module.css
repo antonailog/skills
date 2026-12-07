@@ -1,0 +1,247 @@
+@layer theme, base, components, utilities;
+
+.name {
+  composes: wrap from "../text/text.module.css";
+}
+
+.srOnly {
+  composes: srOnly from "../text/text.module.css";
+}
+
+@layer components {
+  .block {
+    --block-inset: var(--ui-space-2);
+    --block-action: var(--ui-control-sm);
+    /* Every box's radius; also the inset plus the small Copy button's 8px
+       corner, so the two stay concentric. */
+    --block-radius: var(--ui-radius-lg);
+    position: relative;
+    min-width: 0;
+    border-radius: var(--block-radius);
+    background: var(--ui-surface);
+    /* A box at rest, like a card: the one edge and the one soft shadow. */
+    box-shadow: var(--ui-shadow-resting);
+    font-family: var(--ui-font-sans);
+  }
+
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ui-space-2);
+    padding: var(--block-inset) var(--block-inset) var(--block-inset) var(--ui-space-4);
+  }
+
+  .name {
+    color: var(--ui-muted);
+    font-size: var(--ui-text-sm);
+    font-weight: var(--ui-weight-regular);
+    line-height: var(--ui-leading-md);
+    --ui-icon-stroke: var(--ui-icon-stroke-medium);
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  /* Copy is plain text: no fill, no edge, no icon, quiet in the corner;
+     it turns to the text color on hover. Under .block so the padding and the
+     touch height outrank the button's own size rule in any stylesheet order
+     (doubled alone, they tied with it). */
+  .block .action.action {
+    --button-bg: transparent;
+    --button-bg-hover: transparent;
+    --button-bg-press: transparent;
+    padding-inline: var(--ui-space-3);
+    color: var(--ui-muted);
+    /* The name's size, so the header reads as one quiet line. */
+    font-size: var(--ui-text-sm);
+  }
+
+  @media (hover: hover) {
+    .block .action.action:hover {
+      color: var(--ui-foreground);
+    }
+  }
+
+  @media (pointer: coarse) {
+    .block {
+      --block-action: var(--ui-control-md);
+    }
+    .block .action.action {
+      height: var(--block-action);
+    }
+  }
+
+  /* ---------- Body ---------- */
+
+  .scroller {
+    position: relative;
+    overflow: auto;
+    overscroll-behavior-x: contain;
+    border-radius: 0 0 var(--block-radius) var(--block-radius);
+    scrollbar-width: thin;
+    scrollbar-color: var(--ui-border-strong) transparent;
+  }
+
+  .scroller:focus-visible {
+    outline: none;
+  }
+
+  /* Ring on the block: on the scroller the edge-fade mask would hide it. */
+  .block:has(.scroller:focus-visible) {
+    outline: var(--ui-ring-focus);
+    outline-offset: var(--ui-ring-offset);
+  }
+
+  .scroller[data-fade-end] {
+    mask-image: linear-gradient(to left, transparent, black var(--ui-space-6));
+  }
+
+  .scroller[data-fade-start] {
+    mask-image: linear-gradient(to right, transparent, black var(--ui-space-6));
+  }
+
+  .scroller[data-fade-start][data-fade-end] {
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black var(--ui-space-6),
+      black calc(100% - var(--ui-space-6)),
+      transparent
+    );
+  }
+
+  .pre {
+    /* Keeps the right padding when scrolled. */
+    width: max-content;
+    min-width: 100%;
+    margin: 0;
+    /* 16px in, as the name above it; a one-line command stays a slim box. */
+    padding: 0 var(--ui-space-4) var(--ui-space-4);
+    counter-reset: line;
+  }
+
+  .code {
+    display: block;
+    color: var(--ui-foreground);
+    font-family: var(--ui-font-mono);
+    font-size: var(--ui-text-mono);
+    line-height: var(--ui-leading-md);
+    tab-size: 2;
+    white-space: pre;
+  }
+
+  .line {
+    display: block;
+    min-height: 1lh;
+  }
+
+  /* Numbers are generated content so copying the code never picks them up. */
+  .pre[data-numbers] .line {
+    display: grid;
+    grid-template-columns: calc(var(--digits) * 1ch) max-content;
+    column-gap: var(--ui-space-4);
+  }
+
+  .pre[data-numbers] .line::before {
+    content: counter(line);
+    counter-increment: line;
+    color: var(--ui-subtle);
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+    user-select: none;
+  }
+
+  /* ---------- Tokens ---------- */
+
+  /* Four quiet hues from the accent and status text roles, the rest in the
+     text grays. Keywords, strings, numbers and types carry the color; names
+     (functions, properties) stay in the text color, so a block reads as text
+     with a few marks rather than a rainbow. Mixes with the foreground go
+     through oklab, so the gray adds no hue of its own; the one hue-to-hue mix
+     goes through oklch, so blue and red meet at violet. 30-40% foreground in
+     each keeps them calm and above 4.5:1 in both themes. */
+  .block {
+    --code-keyword: color-mix(in oklab, var(--ui-accent-text) 65%, var(--ui-foreground));
+    --code-control: var(--code-keyword);
+    --code-string: color-mix(in oklab, var(--ui-success-text) 65%, var(--ui-foreground));
+    --code-number: color-mix(in oklab, var(--ui-warning-text) 70%, var(--ui-foreground));
+    --code-function: var(--ui-foreground);
+    --code-type: color-mix(
+      in oklab,
+      color-mix(in oklch, var(--ui-danger-text) 60%, var(--ui-accent-text)) 60%,
+      var(--ui-foreground)
+    );
+    --code-attr: color-mix(in oklab, var(--ui-accent-text) 35%, var(--ui-foreground));
+    --code-property: var(--ui-foreground);
+    --code-punctuation: var(--ui-muted);
+    --code-comment: var(--ui-subtle);
+  }
+
+  .keyword {
+    color: var(--code-keyword);
+  }
+
+  .control {
+    color: var(--code-control);
+  }
+
+  .string {
+    color: var(--code-string);
+  }
+
+  .number,
+  .literal,
+  .value {
+    color: var(--code-number);
+  }
+
+  .function {
+    color: var(--code-function);
+  }
+
+  .type,
+  .tag,
+  .selector {
+    color: var(--code-type);
+  }
+
+  .attr,
+  .variable {
+    color: var(--code-attr);
+  }
+
+  .property,
+  .key {
+    color: var(--code-property);
+  }
+
+  .punctuation {
+    color: var(--code-punctuation);
+  }
+
+  .comment {
+    color: var(--code-comment);
+  }
+
+  /* ---------- Streaming ---------- */
+
+  .block[aria-busy] .line > span > span {
+    animation: uipolish-message-markdown-code-in var(--ui-dur-base) var(--ui-ease-enter) backwards;
+  }
+
+  @keyframes uipolish-message-markdown-code-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .block[aria-busy] .line > span > span {
+      animation: none;
+    }
+  }
+}

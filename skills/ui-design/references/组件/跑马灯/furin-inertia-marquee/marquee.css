@@ -1,0 +1,123 @@
+.furin-inertia-marquee {
+  --furin-inertia-marquee-gap: 36px;
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  overflow: hidden;
+  padding: 6px 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  color: #f4f5f7;
+  outline: none;
+  user-select: none;
+  border-radius: 6px;
+}
+
+.furin-inertia-marquee:focus-visible {
+  box-shadow: inset 0 0 0 2px rgba(142, 162, 255, 0.7);
+}
+
+.furin-inertia-marquee--fade {
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 12%,
+    #000 88%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 12%,
+    #000 88%,
+    transparent
+  );
+}
+
+.furin-inertia-marquee__fila {
+  overflow: hidden;
+  cursor: default;
+}
+
+.furin-inertia-marquee__pista {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.furin-inertia-marquee__set {
+  display: flex;
+  flex: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.furin-inertia-marquee__item {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+
+.furin-inertia-marquee__contenido {
+  padding-right: var(--furin-inertia-marquee-gap);
+  font-size: clamp(32px, 6vw, 52px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+
+/* 第二行使用描边字形，与实心行形成节奏反差 */
+.furin-inertia-marquee__fila--b .furin-inertia-marquee__contenido {
+  color: transparent;
+  -webkit-text-stroke: 1.2px rgba(255, 255, 255, 0.62);
+}
+
+/* 几何菱形分隔符 */
+.furin-inertia-marquee__sep {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-right: var(--furin-inertia-marquee-gap);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  transform: rotate(45deg);
+}
+
+.furin-inertia-marquee__fila--b .furin-inertia-marquee__sep {
+  background: rgba(142, 162, 255, 0.8);
+  border-color: transparent;
+}
+
+.furin-inertia-marquee__fila--a
+  .furin-inertia-marquee__item:nth-child(odd)
+  .furin-inertia-marquee__sep {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: transparent;
+}
+
+/* Reduced motion 静态降级 */
+.furin-inertia-marquee--quieto {
+  overflow-x: auto;
+  -webkit-mask-image: none;
+  mask-image: none;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+.furin-inertia-marquee--quieto .furin-inertia-marquee__fila {
+  overflow: visible;
+}
+
+/* 自定义卡片节点变体时不叠加文字描边 */
+.furin-inertia-marquee--cards .furin-inertia-marquee__contenido {
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  -webkit-text-stroke: 0;
+}
+
+.furin-inertia-marquee--cards .furin-inertia-marquee__sep {
+  display: none;
+}

@@ -1,0 +1,278 @@
+/* Eased tokens scoped to .eased-textarea-scope, following html.dark */
+.eased-textarea-scope {
+  --et-neutral-hue: 80;
+  --et-neutral-0: oklch(100% 0 0);
+  --et-neutral-1: oklch(99.2% 0.002 var(--et-neutral-hue));
+  --et-neutral-2: oklch(98% 0.003 var(--et-neutral-hue));
+  --et-neutral-3: oklch(95.6% 0.004 var(--et-neutral-hue));
+  --et-neutral-4: oklch(93% 0.005 var(--et-neutral-hue));
+  --et-neutral-5: oklch(90.5% 0.005 var(--et-neutral-hue));
+  --et-neutral-6: oklch(88% 0.006 var(--et-neutral-hue));
+  --et-neutral-8: oklch(78% 0.006 var(--et-neutral-hue));
+  --et-neutral-9: oklch(62.5% 0.008 var(--et-neutral-hue));
+  --et-neutral-10: oklch(55% 0.009 var(--et-neutral-hue));
+  --et-neutral-11: oklch(46% 0.01 var(--et-neutral-hue));
+  --et-neutral-12: oklch(22% 0.012 var(--et-neutral-hue));
+
+  --et-brand-9: oklch(25% 0.012 70);
+  --et-brand-10: oklch(33% 0.014 70);
+  --et-brand-11: oklch(42% 0.035 70);
+
+  --et-bg: var(--et-neutral-0);
+  --et-surface: var(--et-neutral-0);
+  --et-surface-sunken: var(--et-neutral-2);
+  --et-surface-hover: var(--et-neutral-3);
+  --et-surface-active: var(--et-neutral-4);
+  --et-line-subtle: var(--et-neutral-4);
+  --et-line: var(--et-neutral-6);
+  --et-line-strong: var(--et-neutral-8);
+  --et-text: var(--et-neutral-12);
+  --et-text-secondary: var(--et-neutral-11);
+  --et-text-muted: var(--et-neutral-10);
+  --et-text-disabled: var(--et-neutral-8);
+  --et-text-on-brand: oklch(97% 0.02 85);
+
+  --et-brand: var(--et-brand-9);
+  --et-brand-hover: var(--et-brand-10);
+  --et-brand-active: oklch(from var(--et-brand-10) calc(l - 0.03) c h);
+
+  --et-warning-text: oklch(48% 0.12 70);
+  --et-danger: oklch(56% 0.21 25);
+  --et-danger-text: oklch(46% 0.19 25);
+
+  --et-ring: oklch(from var(--et-brand-9) l c h / 0.45);
+  --et-ring-soft: oklch(from var(--et-brand-9) l c h / 0.18);
+  --et-ring-danger: oklch(from var(--et-danger) l c h / 0.25);
+  --et-inset-highlight: inset 0 1px 0 oklch(100% 0 0 / 0.08);
+
+  --et-radius-pill: 9999px;
+  --et-radius-panel: 16px;
+  --et-radius-control: 10px;
+  --et-radius-control-sm: 8px;
+
+  --et-control-sm: 2rem;
+  --et-control-md: 2.25rem;
+  --et-control-lg: 2.5rem;
+  --et-hit: 2.75rem;
+
+  --et-duration-instant: 100ms;
+  --et-duration-fast: 150ms;
+  --et-duration-standard: 200ms;
+  --et-duration-focus: 180ms;
+  --et-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --et-spring-snappy: linear(
+    0, 0.0347, 0.1182, 0.2269, 0.3441, 0.4591, 0.5654, 0.6594, 0.7398, 0.8064,
+    0.8603, 0.9028, 0.9355, 0.96, 0.9778, 0.9902, 0.9986, 1.0039, 1.007, 1.0084,
+    1.0088, 1.0084, 1.0077, 1.0067, 1.0057, 1.0047, 1.0038, 1.0029, 1
+  );
+  --et-duration-spring-snappy: 350ms;
+  --et-press-scale: 0.97;
+  --et-press-scale-icon: 0.96;
+  --et-press-scale-wide: 0.985;
+}
+
+.dark .eased-textarea-scope {
+  --et-neutral-0: oklch(14.5% 0.006 var(--et-neutral-hue));
+  --et-neutral-1: oklch(17.8% 0.006 var(--et-neutral-hue));
+  --et-neutral-2: oklch(21.5% 0.006 var(--et-neutral-hue));
+  --et-neutral-3: oklch(25.5% 0.006 var(--et-neutral-hue));
+  --et-neutral-4: oklch(29.3% 0.006 var(--et-neutral-hue));
+  --et-neutral-5: oklch(32.5% 0.006 var(--et-neutral-hue));
+  --et-neutral-6: oklch(36.5% 0.006 var(--et-neutral-hue));
+  --et-neutral-8: oklch(52.5% 0.006 var(--et-neutral-hue));
+  --et-neutral-9: oklch(58% 0.006 var(--et-neutral-hue));
+  --et-neutral-10: oklch(62.5% 0.006 var(--et-neutral-hue));
+  --et-neutral-11: oklch(78% 0.005 var(--et-neutral-hue));
+  --et-neutral-12: oklch(95% 0.003 var(--et-neutral-hue));
+
+  --et-brand-9: oklch(93% 0.03 85);
+  --et-brand-10: oklch(97% 0.02 85);
+  --et-brand-11: oklch(86% 0.05 75);
+
+  --et-bg: var(--et-neutral-1);
+  --et-surface: var(--et-neutral-2);
+  --et-surface-sunken: var(--et-neutral-1);
+  --et-surface-hover: var(--et-neutral-4);
+  --et-surface-active: var(--et-neutral-5);
+  --et-line-subtle: var(--et-neutral-4);
+  --et-line: var(--et-neutral-6);
+  --et-line-strong: var(--et-neutral-8);
+  --et-text: var(--et-neutral-12);
+  --et-text-secondary: var(--et-neutral-11);
+  --et-text-muted: var(--et-neutral-10);
+  --et-text-disabled: var(--et-neutral-8);
+  --et-text-on-brand: oklch(20% 0.02 70);
+
+  --et-warning-text: oklch(84% 0.13 82);
+  --et-danger: oklch(70% 0.19 25);
+  --et-danger-text: oklch(79% 0.15 25);
+
+  --et-ring: oklch(from var(--et-brand-11) l c h / 0.55);
+  --et-ring-soft: oklch(from var(--et-brand-11) l c h / 0.22);
+  --et-ring-danger: oklch(from var(--et-danger) l c h / 0.28);
+  --et-inset-highlight: inset 0 1px 0 oklch(100% 0 0 / 0.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eased-textarea-scope {
+    --et-duration-focus: 0ms;
+  }
+}
+
+.et-text-ui {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  letter-spacing: -0.006em;
+}
+
+.et-text-ui-sm {
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  letter-spacing: -0.003em;
+}
+
+.et-text-ui-xs {
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
+.et-input-group {
+  border-color: var(--et-line-strong);
+  background-color: var(--et-surface);
+  color: var(--et-text);
+  transition:
+    border-color var(--et-duration-standard) var(--et-ease-standard),
+    background-color var(--et-duration-standard) var(--et-ease-standard),
+    box-shadow var(--et-duration-standard) var(--et-ease-standard);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .et-input-group:not([data-invalid]):hover {
+    border-color: var(--et-neutral-9);
+  }
+}
+
+.et-input-group:not([data-invalid]):focus-within {
+  border-color: var(--et-neutral-9);
+  box-shadow: 0 0 0 3px var(--et-ring-soft);
+}
+
+.et-input-group[data-invalid] {
+  border-color: var(--et-danger);
+}
+
+.et-input-group[data-invalid]:focus-within {
+  box-shadow: 0 0 0 3px var(--et-ring-danger);
+}
+
+.et-input-group:has(:is(input, textarea):disabled) {
+  cursor: not-allowed;
+  border-color: var(--et-line);
+  background-color: var(--et-surface-sunken);
+  color: var(--et-text-disabled);
+}
+
+@media (pointer: coarse) {
+  .et-control {
+    font-size: 1rem;
+  }
+}
+
+.et-press {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  transition:
+    color 150ms var(--et-ease-standard),
+    background-color 150ms var(--et-ease-standard),
+    border-color 150ms var(--et-ease-standard),
+    opacity 150ms var(--et-ease-standard),
+    scale var(--et-duration-spring-snappy) var(--et-spring-snappy),
+    box-shadow var(--et-duration-focus) var(--et-ease-standard);
+}
+
+.et-press:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--et-bg),
+    0 0 0 4px var(--et-ring);
+}
+
+.et-press:active {
+  scale: var(--et-press-scale);
+  transition-duration: var(--et-duration-instant);
+  transition-timing-function: var(--et-ease-standard);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .et-press:active {
+    scale: none;
+  }
+}
+
+.et-btn-primary {
+  border-color: transparent;
+  background-color: var(--et-brand);
+  color: var(--et-text-on-brand);
+  box-shadow: var(--et-inset-highlight);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .et-btn-primary:hover:not([data-disabled]) {
+    background-color: var(--et-brand-hover);
+  }
+}
+
+.et-btn-primary:active:not([data-disabled]) {
+  background-color: var(--et-brand-active);
+}
+
+.et-btn-primary[data-disabled]:not([aria-busy="true"]) {
+  opacity: 0.5;
+}
+
+.et-btn-secondary {
+  border-color: transparent;
+  background-color: var(--et-surface-hover);
+  color: var(--et-text);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .et-btn-secondary:hover:not([data-disabled]) {
+    background-color: var(--et-surface-active);
+  }
+}
+
+.et-btn-ghost {
+  border-color: transparent;
+  color: var(--et-text-muted);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .et-btn-ghost:hover:not([data-disabled]) {
+    background-color: var(--et-surface-hover);
+    color: var(--et-text);
+  }
+}
+
+.et-btn-ghost:active:not([data-disabled]) {
+  background-color: var(--et-surface-active);
+}
+
+.et-btn-ghost[data-disabled]:not([aria-busy="true"]) {
+  color: var(--et-text-disabled);
+}
+
+@keyframes eased-textarea-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.et-spinner-arc {
+  animation: eased-textarea-spin 900ms linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .et-spinner-arc {
+    animation: none;
+  }
+}

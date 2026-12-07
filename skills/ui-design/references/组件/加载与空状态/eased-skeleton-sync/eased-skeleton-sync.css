@@ -1,0 +1,113 @@
+/* Eased Skeleton 的作用域 tokens 与同相位扫光 keyframes，作用域限定在 .eased-skeleton-sync-scope */
+.eased-skeleton-sync-scope {
+  --ess-neutral-hue: 80;
+  --ess-neutral-0: oklch(100% 0 0);
+  --ess-neutral-1: oklch(99.2% 0.002 var(--ess-neutral-hue));
+  --ess-neutral-2: oklch(98% 0.003 var(--ess-neutral-hue));
+  --ess-neutral-3: oklch(95.6% 0.004 var(--ess-neutral-hue));
+  --ess-neutral-4: oklch(93% 0.005 var(--ess-neutral-hue));
+  --ess-neutral-5: oklch(90.5% 0.005 var(--ess-neutral-hue));
+  --ess-neutral-6: oklch(88% 0.006 var(--ess-neutral-hue));
+  --ess-neutral-8: oklch(78% 0.006 var(--ess-neutral-hue));
+  --ess-neutral-10: oklch(55% 0.009 var(--ess-neutral-hue));
+  --ess-neutral-11: oklch(46% 0.01 var(--ess-neutral-hue));
+  --ess-neutral-12: oklch(22% 0.012 var(--ess-neutral-hue));
+
+  --ess-bg: var(--ess-neutral-0);
+  --ess-surface: var(--ess-neutral-0);
+  --ess-surface-sunken: var(--ess-neutral-2);
+  --ess-surface-hover: var(--ess-neutral-3);
+  --ess-surface-active: var(--ess-neutral-4);
+  --ess-line-subtle: var(--ess-neutral-4);
+  --ess-line: var(--ess-neutral-6);
+  --ess-text: var(--ess-neutral-12);
+  --ess-text-secondary: var(--ess-neutral-11);
+  --ess-text-muted: var(--ess-neutral-10);
+  --ess-text-disabled: var(--ess-neutral-8);
+
+  --ess-radius-panel: 16px;
+  --ess-radius-control: 10px;
+  --ess-radius-control-sm: 8px;
+  --ess-radius-control-xs: 6px;
+  --ess-radius-pill: 9999px;
+
+  --ess-duration-instant: 100ms;
+  --ess-duration-standard: 200ms;
+  --ess-ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --ess-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dark .eased-skeleton-sync-scope {
+  --ess-neutral-0: oklch(14.5% 0.006 var(--ess-neutral-hue));
+  --ess-neutral-1: oklch(17.8% 0.006 var(--ess-neutral-hue));
+  --ess-neutral-2: oklch(21.5% 0.006 var(--ess-neutral-hue));
+  --ess-neutral-3: oklch(25.5% 0.006 var(--ess-neutral-hue));
+  --ess-neutral-4: oklch(29.3% 0.006 var(--ess-neutral-hue));
+  --ess-neutral-5: oklch(32.5% 0.006 var(--ess-neutral-hue));
+  --ess-neutral-6: oklch(36.5% 0.006 var(--ess-neutral-hue));
+  --ess-neutral-8: oklch(52.5% 0.006 var(--ess-neutral-hue));
+  --ess-neutral-10: oklch(62.5% 0.006 var(--ess-neutral-hue));
+  --ess-neutral-11: oklch(78% 0.005 var(--ess-neutral-hue));
+  --ess-neutral-12: oklch(95% 0.003 var(--ess-neutral-hue));
+
+  --ess-bg: var(--ess-neutral-1);
+  --ess-surface: var(--ess-neutral-2);
+  --ess-surface-sunken: var(--ess-neutral-1);
+  --ess-surface-hover: var(--ess-neutral-4);
+  --ess-surface-active: var(--ess-neutral-5);
+  --ess-line-subtle: var(--ess-neutral-4);
+  --ess-line: var(--ess-neutral-6);
+  --ess-text: var(--ess-neutral-12);
+  --ess-text-secondary: var(--ess-neutral-11);
+  --ess-text-muted: var(--ess-neutral-10);
+  --ess-text-disabled: var(--ess-neutral-8);
+}
+
+@keyframes eased-skeleton-sync-shimmer {
+  from {
+    background-position: -170vw 0;
+  }
+  70%,
+  to {
+    background-position: -30vw 0;
+  }
+}
+
+.eased-skeleton-sync-bar {
+  background-color: var(--ess-surface-hover);
+  background-image: linear-gradient(
+    90deg,
+    transparent 46%,
+    oklch(from var(--ess-surface-hover) calc(l + 0.06) c h) 50%,
+    transparent 54%
+  );
+  background-size: 300vw 100%;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  animation: eased-skeleton-sync-shimmer 2000ms linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eased-skeleton-sync-bar {
+    animation: none;
+    background-image: none;
+  }
+}
+
+.eased-skeleton-sync-ghost {
+  color: var(--ess-text-muted);
+  transition:
+    color 150ms var(--ess-ease-standard),
+    background-color 150ms var(--ess-ease-standard);
+}
+.eased-skeleton-sync-ghost:hover:not(:disabled) {
+  background-color: var(--ess-surface-hover);
+  color: var(--ess-text);
+}
+.eased-skeleton-sync-ghost:active:not(:disabled) {
+  background-color: var(--ess-surface-active);
+}
+.eased-skeleton-sync-ghost:disabled {
+  color: var(--ess-text-disabled);
+  cursor: not-allowed;
+}

@@ -1,0 +1,55 @@
+/* ssych-new-items-pill scoped CSS variables & keyframes */
+.ssych-new-items-pill-root {
+  --ssych-new-items-pill-chart-up: #1a9e6a;
+  --ssych-new-items-pill-chart-down: #d0433f;
+}
+
+.dark .ssych-new-items-pill-root {
+  --ssych-new-items-pill-chart-up: #34c28a;
+  --ssych-new-items-pill-chart-down: #e06a6a;
+}
+
+@keyframes ssych-new-items-pill-eq {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes ssych-new-items-pill-glint {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+@keyframes ssych-new-items-pill-breathe {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.62);
+  }
+}
+
+@keyframes ssych-new-items-pill-weight {
+  0%,
+  100% {
+    font-weight: 460;
+  }
+  50% {
+    font-weight: 640;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ssych-new-items-pill-sig {
+    animation: none !important;
+  }
+}

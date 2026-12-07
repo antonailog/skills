@@ -1,0 +1,41 @@
+@keyframes magicui-bento-grid-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100% - var(--gap)));
+  }
+}
+
+@keyframes magicui-bento-grid-marquee-vertical {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(calc(-100% - var(--gap)));
+  }
+}
+
+.magicui-bento-grid-marquee-x {
+  animation: magicui-bento-grid-marquee var(--duration, 40s) infinite linear;
+}
+
+.magicui-bento-grid-marquee-y {
+  animation: magicui-bento-grid-marquee-vertical var(--duration, 40s) linear
+    infinite;
+}
+
+.magicui-bento-grid-marquee-reverse {
+  animation-direction: reverse;
+}
+
+.group:hover .magicui-bento-grid-marquee-pause {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .magicui-bento-grid-marquee-x,
+  .magicui-bento-grid-marquee-y {
+    animation: none;
+  }
+}

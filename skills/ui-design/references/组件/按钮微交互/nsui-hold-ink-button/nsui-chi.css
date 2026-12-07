@@ -1,0 +1,19 @@
+/* registry cssVars（--ns-muted / --ns-accent / --surface）加 nsui-chi 前缀，挂在按钮和 Demo 外壳上；
+   字体照原站：按钮 ui-rounded / Geist，Demo 标题 Geist Mono */
+.nsui-chi-btn,
+.nsui-chi-demo {
+  --nsui-chi-muted: #4d4d4d;
+  --nsui-chi-accent: #006bff;
+  --nsui-chi-surface: #fafafa;
+}
+.dark .nsui-chi-btn,
+.dark .nsui-chi-demo {
+  --nsui-chi-muted: #8f8f8f;
+  --nsui-chi-surface: #171717;
+}
+.nsui-chi-btn {
+  font-family: ui-rounded, GeistSans, ui-sans-serif, system-ui, sans-serif;
+}
+.nsui-chi-label {
+  font-family: GeistMono, ui-monospace, SFMono-Regular, Menlo, monospace;
+}

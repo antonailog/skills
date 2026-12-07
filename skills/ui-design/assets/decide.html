@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- 标题写成「第 N 步 · 步骤名｜任务名」，复制出来的文字用它做第一行 -->
+<title>第 5 步 · 视觉风格｜任务名</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#f5f5f4;color:#18181b;font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+  button{font:inherit;color:inherit;cursor:pointer}
+  .nav{position:sticky;top:0;z-index:20;background:#18181b;color:#a1a1aa;font-size:12px;padding:8px 24px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .nav .sg{padding:1px 8px;border-radius:999px;border:1px solid #3f3f46}
+  .nav .sg.ok{color:#86efac;border-color:#14532d}
+  .nav .sg.now{background:#fff;color:#18181b;border-color:#fff;font-weight:700}
+  .nav .gap{flex:1}
+  .nav a{color:#e4e4e7;text-decoration:none;padding:1px 8px;border-radius:4px;background:#27272a}
+
+  .wrap{max-width:1400px;margin:0 auto;padding:22px 20px 120px;display:grid;grid-template-columns:422px minmax(0,1fr);gap:20px;align-items:start}
+  .left{position:sticky;top:52px}
+  .left h2{font-size:15px;margin:0 0 8px;display:flex;gap:8px;align-items:center}
+  .left a{font-size:12px;font-weight:400;color:#2563eb}
+  .whole{height:calc(100vh - 110px);overflow-y:auto;border:1px solid #d4d4d8;border-radius:8px;background:#fff;padding:0 15px}
+  .whole img{display:block;width:390px}
+  h1{font-size:20px;margin:0 0 10px}
+  .done,.todo{display:flex;gap:6px;flex-wrap:wrap}
+  .done span,.done a{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;border-radius:999px;padding:2px 10px;font-size:12px;text-decoration:none}
+  .todo{margin-top:10px}
+  .todo span{background:#fff;border:1px solid #e4e4e7;border-radius:999px;padding:4px 12px;font-size:13px}
+  .todo b{color:#15803d}
+  .q{background:#fff;border:1px solid #e4e4e7;border-radius:10px;padding:16px;margin:16px 0;scroll-margin-top:52px}
+  .qh{display:flex;gap:8px;align-items:center;margin-bottom:4px}
+  .q h2{margin:0;font-size:16px}
+  .hist{font-size:12px;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:6px;padding:2px 8px;display:inline-block;margin:0 6px 6px 0}
+  .from{font-size:12px;color:#3f3f46;background:#f4f4f5;border-radius:6px;padding:2px 8px;display:inline-block;margin:0 6px 6px 0}
+  .opts{display:flex;gap:12px;margin-top:8px;flex-wrap:wrap;align-items:flex-start}
+  .opt{border:1.5px solid #e4e4e7;border-radius:8px;padding:10px;background:#fff;cursor:pointer;flex:none;max-width:398px}
+  .opt:hover{box-shadow:0 0 0 2px #93c5fd}
+  .opt.rec{border-color:#15803d}
+  .opt[aria-pressed=true]{box-shadow:0 0 0 3px #2563eb;border-color:#2563eb}
+  .opt .t{font-weight:700;font-size:15px;display:flex;gap:6px;align-items:center}
+  .opt .t em{font-style:normal;font-size:12px;color:#fff;background:#15803d;border-radius:4px;padding:0 6px}
+  .opt .t i{font-style:normal;font-size:12px;color:#fff;background:#2563eb;border-radius:4px;padding:0 6px;visibility:hidden}
+  .opt[aria-pressed=true] .t i{visibility:visible}
+  .one{margin:4px 0 8px;font-size:13px;color:#3f3f46}
+  .note{display:block;width:100%;margin-top:12px;min-height:44px;font:13px/1.6 inherit;font-family:inherit;padding:8px 10px;border:1px solid #d4d4d8;border-radius:6px;resize:vertical}
+  .bar{position:fixed;right:16px;bottom:16px;z-index:40;display:flex;gap:10px;align-items:center;background:#18181b;color:#e4e4e7;padding:8px 8px 8px 14px;border-radius:10px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+  .bar button{background:#2563eb;color:#fff;border:0;border-radius:6px;padding:7px 14px;font-weight:600}
+  .bar button.ok{background:#15803d}
+  .fix{background:#fff;border:1px solid #e4e4e7;border-radius:10px;padding:16px;margin:16px 0;scroll-margin-top:52px}
+  .fix h2{margin:0 0 10px;font-size:16px}
+  .pair{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  .pair figure{margin:0}
+  .pair figcaption{font-size:13px;margin-bottom:6px}
+  .pair figcaption b{font-weight:600}
+  .fix ul{margin:0;padding-left:18px;font-size:13px;color:#3f3f46}
+  details{font-size:13px;color:#3f3f46}
+  summary{cursor:pointer;color:#52525b}
+
+  /* 挑选页：候选横排，装不下就横向滚动；每个候选一个按实际尺寸的框 */
+  .wrap.pick{display:block}
+  .wrap.pick .opts{flex-wrap:nowrap;overflow-x:auto;padding:4px 4px 8px}
+  .wrap.pick .opt{max-width:none}
+  .frame{width:406px;height:700px;border:1px solid #d4d4d8;border-radius:8px;display:block;background:#fff}
+  .refs{display:flex;gap:8px;align-items:flex-start;margin:6px 0 8px;font-size:12px;color:#52525b;max-width:406px}
+  .refs img{width:86px;height:64px;object-fit:cover;object-position:top;border-radius:4px;border:1px solid #e4e4e7;flex:none}
+  .num{margin:6px 0 0;font-size:12px;color:#52525b;display:flex;gap:6px;flex-wrap:wrap}
+  .num span{background:#f4f4f5;border-radius:4px;padding:0 6px}
+  .tip{position:relative;width:18px;height:18px;border-radius:50%;border:1px solid #a1a1aa;background:#fff;color:#52525b;font-size:11px;font-weight:700;line-height:1;padding:0;flex:none}
+  .tip:hover::after,.tip:focus-visible::after{content:attr(data-tip);position:absolute;left:50%;top:24px;transform:translateX(-50%);width:280px;background:#18181b;color:#f4f4f5;font-weight:400;font-size:12px;line-height:1.6;text-align:left;padding:8px 10px;border-radius:6px;z-index:30}
+  /* 确认页：三种标记 */
+  .mark-src{font-size:12px;color:#52525b;background:#f4f4f5;border-radius:4px;padding:0 6px;margin-left:6px}
+  .mark-ask{font-size:12px;color:#fff;background:#2563eb;border-radius:4px;padding:0 6px;margin-left:6px}
+  .mark-guess{font-size:12px;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:4px;padding:0 6px;margin-left:6px}
+  [contenteditable]{outline:1px dashed #d4d4d8;border-radius:4px;padding:2px 4px}
+  [contenteditable]:focus{outline:2px solid #2563eb}
+  .then{margin:6px 0 0;padding:6px 10px;border-left:3px solid #d4d4d8;font-size:13px;color:#3f3f46}
+  /* 线框：直接写在挑选页里，按实际尺寸。下面的脚本会量它 */
+  .wf{position:relative;overflow:hidden;background:#fff;outline:1px solid #d4d4d8}
+  .wfbox{max-height:700px;overflow-y:auto;border:1px solid #d4d4d8;border-radius:8px}
+  body.small .wfbox{max-height:none}
+  body.small .wf{zoom:.3}
+  .seg{display:inline-flex;border:1px solid #d4d4d8;border-radius:6px;overflow:hidden;font-size:12px}
+  .seg button{border:0;background:#fff;padding:3px 10px}
+  .seg button[aria-pressed=true]{background:#18181b;color:#fff}
+  .fold{position:absolute;left:0;right:0;border-top:1.5px dashed #2563eb;pointer-events:none}
+  .fold span{position:absolute;right:0;top:0;background:#2563eb;color:#fff;font-size:11px;line-height:1.6;padding:0 6px}
+</style>
+</head>
+<body>
+<!--
+  纯文字确认页的外壳（以前挑选页、交付页也用它）。复制到任务目录里改，做法见 references/decide.md。
+  要他在选项之间挑的，用选择页模板（路径见 references/decide.md 开头）。
+  · 下面挑选页、交付页的两种排法是旧做法，只在选择页用不了时参考：挑选页 <div class="wrap pick">，候选放 .opts 里横排；交付页 <div class="wrap">，左栏 aside.left 放成品。
+  · 确认页：<div class="wrap pick">，每题用下面「确认页的写法」那一段。
+  下面每种零件各留了一个例子，用不到的删掉。页面上不放解释页面怎么用的句子，要交代的放进 .tip。
+-->
+
+<!-- 进度：做完的 .ok，当前 .now。右边是本页题目的跳转 -->
+<div class="nav" aria-label="进度">
+  <span class="sg ok">1 梳理信息</span><span class="sg ok">2 设计目的</span><span class="sg ok">3 要表达什么</span><span class="sg ok">4 结构和布局</span><span class="sg now">5 视觉风格</span><span class="sg">6 组件</span><span class="sg">7 做出来</span><span class="sg">8 打磨</span>
+  <span class="gap"></span><a href="#q1">1 题目短名</a><a href="#q2">别的想法</a>
+</div>
+
+<div class="wrap pick">
+  <!-- 交付页才要这一栏
+  <aside class="left">
+    <h2>成品 <a href="成品.png" target="_blank" rel="noopener">单独打开</a></h2>
+    <div class="whole"><img src="成品.png" alt="成品"></div>
+  </aside>
+  -->
+  <main>
+    <h1>任务名 · 步骤名：要定 1 件事</h1>
+    <!-- 已经定了的事 -->
+    <div class="done"><span>✓ 已定的一件事</span><span>✓ 已定的另一件事</span></div>
+    <!-- 这页要定的事，每件带推荐 -->
+    <div class="todo"><span>1 题目短名 · 推荐 <b>A 选项短名</b></span></div>
+
+    <!-- 一题一个决定。data-q 是题号，data-title 是复制出来时用的题目 -->
+    <section class="q" id="q1" data-q="1" data-title="题目短名">
+      <div class="qh"><h2>1 · 问题，说成他会遇到的具体情况？</h2>
+        <button class="tip" type="button" aria-label="这几张是怎么做的" data-tip="要交代的话放这里，鼠标停上来才显示。">!</button></div>
+      <!-- 他以前在这件事上说过的话，带日期。审查提的问题用 .from -->
+      <span class="hist">11-27 你说过：原话</span><span class="from">审查两轮都提了：一句话</span>
+      <div class="opts">
+        <!-- 推荐的加 .rec。data-v 是选项字母，data-label 是复制出来时用的短名 -->
+        <div class="opt rec" data-v="A" data-label="选项短名"><div class="t">A 选项短名 <em>推荐</em><i>已选</i></div>
+          <p class="one">一行取舍：换来什么；付出什么</p>
+          <p class="num"><span>量出来的数</span><span>来源：延续现有设计</span></p>
+          <!-- 借了参考的，参考原图放在这里 -->
+          <div class="refs"><a href="参考图.jpg" target="_blank" rel="noopener"><img src="参考图.jpg" alt="参考的名字"></a><span>照某某做</span></div>
+          <details><summary>展开理由</summary>借到了什么，没借到什么，适合什么，代价是什么。</details>
+          <!-- 候选本身（旧挑选页的写法）：按实际尺寸、放进整页里的样子，候选是独立的页面时用 iframe 让他在框里滚动。线框直接写进选项的写法见下面的注释 -->
+          <iframe class="frame" src="候选A.html" title="选项短名" loading="lazy"></iframe></div>
+        <div class="opt" data-v="B" data-label="另一个选项"><div class="t">B 另一个选项 <i>已选</i></div>
+          <p class="one">一行取舍</p>
+          <iframe class="frame" src="候选B.html" title="另一个选项" loading="lazy"></iframe></div>
+        <!-- 永远留一个「都不对」 -->
+        <div class="opt" data-v="Z" data-label="都不对"><div class="t">都不对 <i>已选</i></div><p class="one">请在备注里说差在哪</p></div>
+      </div>
+    </section>
+
+    <!-- 确认页的写法：一题一个决定。推断的可以直接改（data-e 是这一项的名字），后面跟「照这个做」；有出处的标出处 -->
+    <section class="q" id="q-guess" data-q="2" data-title="用户需求">
+      <div class="qh"><h2>2 · 用户需求 <span class="mark-guess">推断，待确认</span></h2></div>
+      <p contenteditable data-e="用户需求">这里是替他先写的一版，他可以直接改。</p>
+      <p class="then">照这个做：成品上会出现什么、不会出现什么、多大、多长、在第几屏。</p>
+      <p>有出处的一句话。<span class="mark-src">project.md</span></p>
+    </section>
+    <!-- 要他回答的，给选项 -->
+    <section class="q" id="q-ask" data-q="3" data-title="使用场景">
+      <div class="qh"><h2>3 · 主要在哪里看？ <span class="mark-ask">要你回答</span></h2></div>
+      <div class="opts"><div class="opt" data-v="A" data-label="手机"><div class="t">A 手机 <i>已选</i></div></div><div class="opt" data-v="B" data-label="电脑"><div class="t">B 电脑 <i>已选</i></div></div></div>
+    </section>
+
+    <!-- 旧挑选页才用：线框不用 iframe，直接写在选项里，这样页面能量它（选择页的舞台页改用选择页模块的 量线框.js）：
+      <div class="wfbox"><div class="wf" data-screen="844" style="width:390px"> …线框… </div></div>
+      .wfbox 让长的线框在框里滚动。题目旁边放这一对按钮，可以缩小看全貌：
+      <div class="seg"><button type="button" data-view="full" aria-pressed="true">实际大小</button><button type="button" data-view="small" aria-pressed="false">缩小看全貌</button></div>
+    -->
+
+    <!-- 页尾固定留一栏 -->
+    <section class="q" id="q2" data-q="其他" data-title="别的想法"><div class="qh"><h2>别的想法</h2></div></section>
+
+    <!-- 交付页：审查或检查后改了哪里，改前改后并排 -->
+    <section class="fix" id="fixed">
+      <h2>审查后已改的 N 处</h2>
+      <div class="pair">
+        <figure><figcaption><b>哪一处 · 改前</b>　问题是什么</figcaption><img src="改前.png" width="358" alt=""></figure>
+        <figure><figcaption><b>改后</b>　怎么改的</figcaption><img src="改后.png" width="358" alt=""></figure>
+      </div>
+    </section>
+    <!-- 交付页：只有不影响理解的小事才收在这里。和他定过的事冲突的问题要放进上面的题目里 -->
+    <section class="fix">
+      <details><summary>审查提了、没改的 N 条</summary><ul style="margin-top:8px"><li>哪一条。没改：原因。</li></ul></details>
+    </section>
+  </main>
+</div>
+<div class="bar"><span id="count"></span><button type="button" id="copy">复制我的决定</button></div>
+<script>
+// 「实际大小 / 缩小看全貌」的切换
+document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => {
+  document.body.classList.toggle('small', b.dataset.view === 'small');
+  document.querySelectorAll('[data-view]').forEach(x => x.setAttribute('aria-pressed', x === b));
+});
+// 量线框（旧挑选页用，只认 .opt 里的 .wf；选择页的舞台页用选择页模块的 量线框.js）。线框外层写 <div class="wf" data-screen="844">，data-screen 是一屏的高度；
+// 同一个 .opt 里放 <span data-len></span>，会填上「总长几屏」；
+// 图块写 <div data-w="1280"><u></u></div>，data-w 是原图的界面宽度，<u> 里会填上缩到百分之几；
+// 每一屏的下沿会自动画一条虚线。
+addEventListener('load', () => document.querySelectorAll('.opt').forEach(opt => {   // 等图都加载完再量，不然量出来偏小
+  const wf = opt.querySelector('.wf'); if (!wf) return;
+  wf.querySelectorAll('[data-w]').forEach(bx => { const u = bx.querySelector('u'); if (u) u.textContent = Math.round(bx.offsetWidth / bx.dataset.w * 100) + '%'; });
+  const scr = Number(wf.dataset.screen || 844), h = wf.offsetHeight, len = opt.querySelector('[data-len]');
+  if (len) len.textContent = `总长 ${(h / scr).toFixed(1)} 屏`;
+  for (let y = scr, i = 1; y < h; y += scr, i++) wf.insertAdjacentHTML('beforeend', `<div class="fold" style="top:${y}px"><span>第 ${i} 屏到这里</span></div>`);
+}));
+
+const SAVE = 'decide:' + location.pathname;
+let st = {}; try { st = JSON.parse(localStorage.getItem(SAVE) || '{}'); } catch (e) {}
+const keep = () => { try { localStorage.setItem(SAVE, JSON.stringify(st)); } catch (e) {} };
+const qs = [...document.querySelectorAll('.q[data-q]')];
+function paint() {
+  qs.forEach(q => q.querySelectorAll('.opt').forEach(o => o.setAttribute('aria-pressed', st[q.dataset.q].v === o.dataset.v)));
+  const choose = qs.filter(q => q.querySelector('.opt'));
+  document.getElementById('count').textContent = `已选 ${choose.filter(q => st[q.dataset.q].v).length} / ${choose.length}`;
+}
+qs.forEach(q => {
+  const id = q.dataset.q; st[id] = st[id] || {v:null, note:''};
+  q.querySelectorAll('.opt').forEach(o => {
+    o.setAttribute('role', 'button'); o.tabIndex = 0;
+    const pick = e => { if (e && e.target.closest('details,a,iframe,[contenteditable]')) return; st[id].v = st[id].v === o.dataset.v ? null : o.dataset.v; keep(); paint(); };
+    o.addEventListener('click', pick);
+    o.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+  });
+  const ta = document.createElement('textarea'); ta.className = 'note'; ta.setAttribute('aria-label', '备注');
+  ta.placeholder = q.querySelector('.opt') ? '备注（可空）' : '可空';
+  ta.value = st[id].note || ''; ta.oninput = () => { st[id].note = ta.value; keep(); };
+  q.appendChild(ta);
+});
+document.querySelectorAll('[contenteditable][data-e]').forEach(e => { e.dataset.orig = e.textContent.trim(); });
+paint();
+document.getElementById('copy').onclick = async function () {
+  const lines = qs.map(q => {
+    const s = st[q.dataset.q], o = s.v && q.querySelector(`.opt[data-v="${s.v}"]`);
+    const pick = q.querySelector('.opt') ? (o ? `选 ${s.v}（${o.dataset.label}）` : '未选') : '';
+    return `${q.dataset.q}. ${q.dataset.title}：${[pick, s.note.trim() && '备注：' + s.note.trim()].filter(Boolean).join('；') || '无'}`;
+  });
+  const edits = [...document.querySelectorAll('[contenteditable][data-e]')].filter(e => e.textContent.trim() !== e.dataset.orig).map(e => `改写「${e.dataset.e}」：${e.textContent.trim()}`);
+  const txt = `【${document.title}】\n` + lines.concat(edits).join('\n');
+  try { await navigator.clipboard.writeText(txt); this.textContent = '已复制'; this.classList.add('ok'); setTimeout(() => { this.textContent = '复制我的决定'; this.classList.remove('ok'); }, 1800); }
+  catch (e) { prompt('没能自动复制，请手动复制：', txt); }
+};
+</script>
+</body>
+</html>

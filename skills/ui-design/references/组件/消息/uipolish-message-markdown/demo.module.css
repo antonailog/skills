@@ -1,0 +1,89 @@
+/* 原作文档页的预览样式（preview.module.css、previews/markdown.module.css、site.module.css 的 .stage）和站点 body 排版 */
+.root {
+  color: var(--ui-foreground);
+  font: var(--ui-weight-regular) var(--ui-text-md) / var(--ui-leading-md) var(--ui-font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-wrap: pretty;
+}
+
+.stage {
+  padding: var(--ui-pad-section);
+  border-radius: var(--ui-radius-lg);
+  background: var(--ui-fill);
+  container-type: inline-size;
+}
+
+@media (max-width: 640px) {
+  .stage {
+    padding: var(--ui-pad-section) var(--ui-space-4);
+  }
+}
+
+.stack {
+  gap: var(--ui-space-7);
+  grid-template-columns: minmax(0, 1fr);
+  display: grid;
+}
+
+.group {
+  gap: var(--ui-space-3);
+  grid-template-columns: minmax(0, 1fr);
+  display: grid;
+}
+
+.label {
+  margin: 0;
+  color: var(--ui-muted);
+  font-family: var(--ui-font-sans);
+  font-size: var(--ui-text-sm);
+  font-weight: var(--ui-weight-regular);
+  line-height: var(--ui-leading-sm);
+  text-wrap: balance;
+}
+
+.measure {
+  width: 100%;
+  max-width: 560px;
+}
+
+.head {
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--ui-space-3);
+  display: flex;
+}
+
+.message {
+  composes: measure;
+  align-content: start;
+  gap: var(--ui-space-4);
+  grid-template-columns: minmax(0, 1fr);
+  display: grid;
+}
+
+/* The ghost renders the finished reply underneath, so the box is the final height from the start and nothing below jumps. */
+.reserve {
+  composes: measure;
+  grid-template-columns: minmax(0, 1fr);
+  display: grid;
+}
+
+.reserve > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.ghost {
+  visibility: hidden;
+}
+
+.prompt {
+  max-width: 80%;
+  padding: var(--ui-space-2) var(--ui-space-4);
+  border-radius: var(--ui-radius-md);
+  background: var(--ui-fill);
+  font-size: var(--ui-text-md);
+  line-height: var(--ui-leading-md);
+  justify-self: end;
+  margin: 0;
+}

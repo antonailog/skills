@@ -1,0 +1,149 @@
+@import "katex/dist/katex.min.css";
+
+/* 移植自 steven-tey/novel prosemirror.css，全部加上 .novel-ai-shell 作用域与前缀 */
+.novel-ai-shell {
+  --novel-highlight-default: transparent;
+  --novel-highlight-purple: #f6f3f8;
+  --novel-highlight-red: #fdebeb;
+  --novel-highlight-yellow: #fbf4a2;
+  --novel-highlight-blue: #c1ecf9;
+  --novel-highlight-green: #acf79f;
+  --novel-highlight-orange: #faebdd;
+  --novel-highlight-pink: #faf1f5;
+  --novel-highlight-gray: #f1f1ef;
+}
+
+.dark .novel-ai-shell {
+  --novel-highlight-default: transparent;
+  --novel-highlight-purple: #3f2c4b;
+  --novel-highlight-red: #5c1a1a;
+  --novel-highlight-yellow: #5c4b1a;
+  --novel-highlight-blue: #1a3d5c;
+  --novel-highlight-green: #1a5c20;
+  --novel-highlight-orange: #5c3a1a;
+  --novel-highlight-pink: #5c1a3a;
+  --novel-highlight-gray: #3a3a3a;
+}
+
+.novel-ai-shell .ProseMirror {
+  padding: 2rem 2.5rem 5rem 3.25rem;
+  outline: none;
+  min-height: 420px;
+  font-size: 0.96rem;
+  line-height: 1.75;
+}
+
+.novel-ai-shell .ProseMirror > * + * {
+  margin-top: 0.75rem;
+}
+
+.novel-ai-shell .ProseMirror h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+
+.novel-ai-shell .ProseMirror h2 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-top: 1.25rem;
+}
+
+.novel-ai-shell .ProseMirror h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.novel-ai-shell .ProseMirror blockquote {
+  border-left: 3px solid var(--primary);
+  padding-left: 1rem;
+  color: var(--muted-foreground);
+}
+
+.novel-ai-shell .ProseMirror pre {
+  border-radius: 0.5rem;
+  border: 1px solid var(--border);
+  background: var(--muted);
+  padding: 0.9rem 1.1rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.82rem;
+  overflow-x: auto;
+}
+
+.novel-ai-shell .ProseMirror code {
+  border-radius: 0.25rem;
+  background: var(--muted);
+  padding: 0.15rem 0.35rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.85em;
+}
+
+.novel-ai-shell .ProseMirror pre code {
+  background: transparent;
+  padding: 0;
+}
+
+.novel-ai-shell .ProseMirror ul[data-type="taskList"] {
+  list-style: none;
+  padding-left: 0.25rem;
+}
+
+.novel-ai-shell .ProseMirror ul[data-type="taskList"] li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin: 0.4rem 0;
+}
+
+.novel-ai-shell .ProseMirror ul[data-type="taskList"] li > label {
+  margin-top: 0.28rem;
+  user-select: none;
+}
+
+.novel-ai-shell .ProseMirror ul[data-type="taskList"] li[data-checked="true"] > div > p {
+  color: var(--muted-foreground);
+  text-decoration: line-through;
+}
+
+.novel-ai-shell .ProseMirror .is-editor-empty:first-child::before,
+.novel-ai-shell .ProseMirror .is-empty::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: var(--muted-foreground);
+  pointer-events: none;
+  height: 0;
+}
+
+.novel-ai-shell .ProseMirror a {
+  color: var(--muted-foreground);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.novel-ai-shell .ProseMirror a:hover {
+  color: var(--primary);
+}
+
+@keyframes novel-ai-bounce {
+  0%, 80%, 100% {
+    transform: translateY(0);
+    opacity: 0.35;
+  }
+  40% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+.novel-ai-dot-1 {
+  animation: novel-ai-bounce 1s infinite 0ms;
+}
+.novel-ai-dot-2 {
+  animation: novel-ai-bounce 1s infinite 150ms;
+}
+.novel-ai-dot-3 {
+  animation: novel-ai-bounce 1s infinite 300ms;
+}

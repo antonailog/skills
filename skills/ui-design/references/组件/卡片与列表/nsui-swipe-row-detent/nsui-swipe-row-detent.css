@@ -1,0 +1,65 @@
+/* ns-ui swipe-row-detent 主题变量与微交互样式（限定在 .nsui-swipe-row-detent-scope 内，所有类名与自定义变量加 nsui-srd- 前缀） */
+.nsui-swipe-row-detent-scope {
+  --background: #ffffff;
+  --foreground: #171717;
+  --border: #ebebeb;
+  --nsui-srd-muted: #525252;
+  --nsui-srd-accent: #006bff;
+  --nsui-srd-error: #e5484d;
+}
+
+.dark .nsui-swipe-row-detent-scope {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  --border: #2e2e2e;
+  --nsui-srd-muted: #8f8f8f;
+  --nsui-srd-accent: #3b8eff;
+  --nsui-srd-error: #ff6166;
+}
+
+.nsui-srd-restable:hover {
+  --nsui-srd-y: -1px;
+}
+
+.nsui-srd-restable:hover .nsui-srd-grip {
+  opacity: 1;
+}
+
+.nsui-srd-content {
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.nsui-srd-content:active {
+  cursor: grabbing;
+}
+
+.nsui-srd-grip {
+  transition: opacity 150ms ease-out;
+}
+
+.nsui-srd-action {
+  transition:
+    background-color 150ms ease-out,
+    border-color 150ms ease-out;
+}
+
+.nsui-srd-delete {
+  color: var(--nsui-srd-error);
+  border-left-color: var(--nsui-srd-error);
+}
+
+.nsui-srd-delete:hover {
+  background: color-mix(in srgb, var(--nsui-srd-error) 14%, transparent);
+}
+
+.nsui-srd-burn {
+  background: var(--nsui-srd-error);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nsui-srd-grip,
+  .nsui-srd-action {
+    transition: none;
+  }
+}

@@ -1,0 +1,409 @@
+/* 0nlyType · Toast（https://thedirectors.agency/ui/docs/toast/，MIT；字体 Archivo / Bodoni Moda 为 SIL OFL 1.1）
+   移植：tokens、基础排版、button（statement / bracket / quiet）和 toast.css（Fermata / Footnote / Dateline 三种变体）合在此文件。
+   - tokens 从 :root 收窄到 Demo 根 .onlytype-toast-fermata，深色（原作 nocturne）跟 html.dark
+   - 所有类名、CSS 变量与 @keyframes 的 ot- 前缀一律换成 onlytype-toast-fermata-
+   - .onlytype-toast-fermata-toaster 原作 position: fixed + 100vw，这里改为卡片内 position: absolute + 100% 宽度 */
+
+.onlytype-toast-fermata {
+  color-scheme: light;
+  interpolate-size: allow-keywords;
+
+  --onlytype-toast-fermata-paper: #f2f3f0;
+  --onlytype-toast-fermata-ink: #000;
+  --onlytype-toast-fermata-graphite: #4a4b50;
+  --onlytype-toast-fermata-pencil: #6b6c71;
+  --onlytype-toast-fermata-rule: color-mix(in srgb, var(--onlytype-toast-fermata-ink) 14%, transparent);
+  --onlytype-toast-fermata-rule-strong: color-mix(in srgb, var(--onlytype-toast-fermata-ink) 42%, transparent);
+  --onlytype-toast-fermata-accent: #2b2bee;
+  --onlytype-toast-fermata-signal: #c8102e;
+  --onlytype-toast-fermata-mark: #ffe45a;
+  --onlytype-toast-fermata-on-mark: #000;
+
+  --onlytype-toast-fermata-voice: "onlytype-toast-fermata Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --onlytype-toast-fermata-expression: "onlytype-toast-fermata Bodoni Moda", "Bodoni 72", Didot, Georgia, serif;
+  --onlytype-toast-fermata-expression-scale: 1.15;
+
+  --onlytype-toast-fermata-pp: 0.8125rem;  --onlytype-toast-fermata-pp-lh: 1.45; --onlytype-toast-fermata-pp-tr: 0.01em;
+  --onlytype-toast-fermata-p: 1.0625rem;   --onlytype-toast-fermata-p-lh: 1.6;   --onlytype-toast-fermata-p-tr: 0em;
+  --onlytype-toast-fermata-mp: 1.375rem;   --onlytype-toast-fermata-mp-lh: 1.45; --onlytype-toast-fermata-mp-tr: -0.005em;
+  --onlytype-toast-fermata-mf: 2rem;       --onlytype-toast-fermata-mf-lh: 1.15; --onlytype-toast-fermata-mf-tr: -0.015em;
+
+  --onlytype-toast-fermata-space-1: 0.25rem;
+  --onlytype-toast-fermata-space-2: 0.5rem;
+  --onlytype-toast-fermata-space-3: 0.75rem;
+  --onlytype-toast-fermata-space-4: 1.125rem;
+  --onlytype-toast-fermata-space-5: 1.6875rem;
+  --onlytype-toast-fermata-space-6: 2.5rem;
+  --onlytype-toast-fermata-space-8: 5.625rem;
+
+  --onlytype-toast-fermata-hairline: 1px;
+  --onlytype-toast-fermata-stroke: 1.5px;
+  --onlytype-toast-fermata-margin: 1.5rem;
+
+  --onlytype-toast-fermata-allegro: 160ms;
+  --onlytype-toast-fermata-moderato: 320ms;
+  --onlytype-toast-fermata-andante: 640ms;
+  --onlytype-toast-fermata-exhale: cubic-bezier(0.16, 1, 0.3, 1);
+  --onlytype-toast-fermata-breath: cubic-bezier(0.65, 0, 0.35, 1);
+  --onlytype-toast-fermata-spiccato: cubic-bezier(0.34, 1.5, 0.5, 1);
+}
+
+.dark .onlytype-toast-fermata {
+  color-scheme: dark;
+  --onlytype-toast-fermata-paper: #10111c;
+  --onlytype-toast-fermata-ink: #e9eaec;
+  --onlytype-toast-fermata-graphite: #b4b5bc;
+  --onlytype-toast-fermata-pencil: #83848c;
+  --onlytype-toast-fermata-accent: #8c8cff;
+  --onlytype-toast-fermata-signal: #ff6b7f;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .onlytype-toast-fermata {
+    --onlytype-toast-fermata-allegro: 1ms;
+    --onlytype-toast-fermata-moderato: 1ms;
+    --onlytype-toast-fermata-andante: 1ms;
+  }
+}
+
+@layer base {
+  .onlytype-toast-fermata {
+    background: var(--onlytype-toast-fermata-paper);
+    color: var(--onlytype-toast-fermata-graphite);
+    font-family: var(--onlytype-toast-fermata-voice);
+    font-size: var(--onlytype-toast-fermata-p);
+    line-height: var(--onlytype-toast-fermata-p-lh);
+    font-kerning: normal;
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition:
+      background-color var(--onlytype-toast-fermata-andante) var(--onlytype-toast-fermata-breath),
+      color var(--onlytype-toast-fermata-andante) var(--onlytype-toast-fermata-breath);
+  }
+  .onlytype-toast-fermata :where(h1, h2, h3, h4, p) { margin: 0; }
+  .onlytype-toast-fermata :where(button) { font: inherit; color: inherit; letter-spacing: inherit; }
+  .onlytype-toast-fermata :focus-visible { outline: var(--onlytype-toast-fermata-stroke) solid var(--onlytype-toast-fermata-accent); outline-offset: 4px; }
+
+  @keyframes onlytype-toast-fermata-land   { from { scale: 0.4; } }
+  @keyframes onlytype-toast-fermata-draw-x { from { scale: 0 1; } }
+
+  /* corners for statement button */
+  .onlytype-toast-fermata-btn[data-variant="statement"]::after {
+    --l: 8px;
+    --c: var(--onlytype-toast-fermata-ink);
+    content: "";
+    position: absolute;
+    inset: -9px;
+    pointer-events: none;
+    background:
+      linear-gradient(var(--c), var(--c)) 0 0 / var(--l) var(--onlytype-toast-fermata-hairline),
+      linear-gradient(var(--c), var(--c)) 0 0 / var(--onlytype-toast-fermata-hairline) var(--l),
+      linear-gradient(var(--c), var(--c)) 100% 0 / var(--l) var(--onlytype-toast-fermata-hairline),
+      linear-gradient(var(--c), var(--c)) 100% 0 / var(--onlytype-toast-fermata-hairline) var(--l),
+      linear-gradient(var(--c), var(--c)) 0 100% / var(--l) var(--onlytype-toast-fermata-hairline),
+      linear-gradient(var(--c), var(--c)) 0 100% / var(--onlytype-toast-fermata-hairline) var(--l),
+      linear-gradient(var(--c), var(--c)) 100% 100% / var(--l) var(--onlytype-toast-fermata-hairline),
+      linear-gradient(var(--c), var(--c)) 100% 100% / var(--onlytype-toast-fermata-hairline) var(--l);
+    background-repeat: no-repeat;
+  }
+}
+
+@layer components {
+  /* ── 0nlyType button (statement / bracket / quiet) ── */
+  .onlytype-toast-fermata-btn {
+    --py: 0.55em;
+    --dir: 1;
+    --w: 500;
+    --w-on: 500;
+    --s: 100%;
+    --s-on: 100%;
+    appearance: none;
+    border: 0;
+    background: none;
+    margin: 0;
+    padding: var(--py) 0.25em;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4em;
+    font-family: var(--onlytype-toast-fermata-voice);
+    font-size: var(--onlytype-toast-fermata-p);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0.005em;
+    white-space: nowrap;
+    color: var(--onlytype-toast-fermata-ink);
+    text-decoration: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .onlytype-toast-fermata-btn:is([dir="rtl"], [dir="rtl"] *) { --dir: -1; }
+  .onlytype-toast-fermata-btn-label { display: inline-grid; justify-items: center; }
+  .onlytype-toast-fermata-btn-label > span,
+  .onlytype-toast-fermata-btn-label::after { grid-area: 1 / 1; }
+  .onlytype-toast-fermata-btn-label > span {
+    position: relative;
+    font-weight: var(--w);
+    font-stretch: var(--s);
+    transition:
+      font-weight var(--onlytype-toast-fermata-moderato) var(--onlytype-toast-fermata-exhale),
+      font-stretch var(--onlytype-toast-fermata-moderato) var(--onlytype-toast-fermata-exhale);
+  }
+  .onlytype-toast-fermata-btn-label::after {
+    content: attr(data-text) / "";
+    visibility: hidden;
+    height: 0;
+    font-weight: var(--w-on);
+    font-stretch: var(--s-on);
+  }
+  .onlytype-toast-fermata-btn:hover > .onlytype-toast-fermata-btn-label > span {
+    font-weight: var(--w-on);
+    font-stretch: var(--s-on);
+  }
+
+  .onlytype-toast-fermata-btn[data-variant="statement"] {
+    --s-on: 114%;
+    background: var(--onlytype-toast-fermata-ink);
+    color: var(--onlytype-toast-fermata-paper);
+    padding-inline: 1.25em;
+    transition:
+      background-color var(--onlytype-toast-fermata-allegro),
+      color var(--onlytype-toast-fermata-allegro),
+      translate var(--onlytype-toast-fermata-allegro) var(--onlytype-toast-fermata-exhale);
+  }
+  .onlytype-toast-fermata-btn[data-variant="statement"]::after {
+    opacity: 0;
+    scale: 1.14 1.3;
+    transition:
+      opacity var(--onlytype-toast-fermata-allegro),
+      scale var(--onlytype-toast-fermata-andante) var(--onlytype-toast-fermata-spiccato);
+  }
+  .onlytype-toast-fermata-btn[data-variant="statement"]:hover::after { opacity: 1; scale: 1; }
+  .onlytype-toast-fermata-btn[data-variant="statement"]:active { translate: 0 1px; }
+  .onlytype-toast-fermata-btn[data-variant="statement"]:active::after { scale: 0.97 0.84; transition-duration: var(--onlytype-toast-fermata-allegro); }
+
+  .onlytype-toast-fermata-btn[data-variant="bracket"] { padding-inline: 1.2em; }
+  .onlytype-toast-fermata-btn[data-variant="bracket"]::before,
+  .onlytype-toast-fermata-btn[data-variant="bracket"]::after {
+    position: absolute;
+    inset-block: 0;
+    display: grid;
+    align-items: center;
+    font-weight: 200;
+    font-size: 1.2em;
+    line-height: 1;
+    transition: translate var(--onlytype-toast-fermata-andante) var(--onlytype-toast-fermata-spiccato);
+  }
+  .onlytype-toast-fermata-btn[data-variant="bracket"]::before { content: "(" / ""; inset-inline-start: 0.1em; }
+  .onlytype-toast-fermata-btn[data-variant="bracket"]::after { content: ")" / ""; inset-inline-end: 0.1em; }
+  .onlytype-toast-fermata-btn[data-variant="bracket"]:hover::before { translate: calc(-0.3em * var(--dir)) 0; }
+  .onlytype-toast-fermata-btn[data-variant="bracket"]:hover::after { translate: calc(0.3em * var(--dir)) 0; }
+  .onlytype-toast-fermata-btn[data-variant="bracket"]:active::before { translate: calc(0.12em * var(--dir)) 0; transition-duration: var(--onlytype-toast-fermata-allegro); }
+  .onlytype-toast-fermata-btn[data-variant="bracket"]:active::after { translate: calc(-0.12em * var(--dir)) 0; transition-duration: var(--onlytype-toast-fermata-allegro); }
+
+  .onlytype-toast-fermata-btn[data-variant="quiet"] {
+    --at: calc(50% + 0.74em);
+    padding-inline: 0.1em;
+    transition: translate var(--onlytype-toast-fermata-allegro) var(--onlytype-toast-fermata-exhale);
+  }
+  .onlytype-toast-fermata-btn[data-variant="quiet"]::before,
+  .onlytype-toast-fermata-btn[data-variant="quiet"]::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: var(--at);
+    pointer-events: none;
+    background: currentColor;
+  }
+  .onlytype-toast-fermata-btn[data-variant="quiet"]::before {
+    height: var(--onlytype-toast-fermata-hairline);
+    transform-origin: calc(50% + 50% * var(--dir)) 0;
+    transition: scale var(--onlytype-toast-fermata-moderato) var(--onlytype-toast-fermata-breath);
+  }
+  .onlytype-toast-fermata-btn[data-variant="quiet"]::after {
+    height: var(--onlytype-toast-fermata-stroke);
+    scale: 0 1;
+    transform-origin: calc(50% - 50% * var(--dir)) 0;
+    transition: scale var(--onlytype-toast-fermata-allegro) var(--onlytype-toast-fermata-breath);
+  }
+  .onlytype-toast-fermata-btn[data-variant="quiet"]:hover::before { scale: 0 1; }
+  .onlytype-toast-fermata-btn[data-variant="quiet"]:hover::after {
+    scale: 1 1;
+    transition-duration: var(--onlytype-toast-fermata-moderato);
+    transition-delay: var(--onlytype-toast-fermata-moderato);
+  }
+  .onlytype-toast-fermata-btn[data-variant="quiet"]:active { translate: 0 1px; }
+
+  /* ── onlytype-toast-fermata ── one line rises; a fermata held over its last word empties while it stays */
+  .onlytype-toast-fermata-toaster {
+    position: absolute;
+    z-index: 20;
+    inset-inline-start: var(--onlytype-toast-fermata-margin);
+    inset-inline-end: var(--onlytype-toast-fermata-margin);
+    inset-block-end: var(--onlytype-toast-fermata-space-5);
+    display: grid;
+    justify-items: start;
+    gap: var(--onlytype-toast-fermata-space-2);
+    pointer-events: none;
+  }
+  .onlytype-toast-fermata-toast {
+    position: relative;
+    pointer-events: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: var(--onlytype-toast-fermata-space-5);
+    row-gap: var(--onlytype-toast-fermata-space-2);
+    max-inline-size: min(34rem, 100%);
+    padding: var(--onlytype-toast-fermata-space-4) var(--onlytype-toast-fermata-space-5) calc(var(--onlytype-toast-fermata-space-4) + 2px);
+    background: var(--onlytype-toast-fermata-paper);
+    box-shadow: inset 0 0 0 var(--onlytype-toast-fermata-hairline) var(--onlytype-toast-fermata-rule);
+    color: var(--onlytype-toast-fermata-ink);
+    animation: onlytype-toast-fermata-rise var(--onlytype-toast-fermata-andante) var(--onlytype-toast-fermata-exhale);
+  }
+  .onlytype-toast-fermata-timer {
+    flex: none;
+    align-self: flex-start;
+    width: 22px;
+    height: 14px;
+    margin-inline-start: calc(var(--onlytype-toast-fermata-space-1) - var(--onlytype-toast-fermata-space-5));
+    margin-block-start: -0.1em;
+    overflow: visible;
+  }
+  .onlytype-toast-fermata-timer path {
+    fill: none;
+    stroke: var(--onlytype-toast-fermata-ink);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    animation: onlytype-toast-fermata-deplete var(--life, 5s) linear forwards;
+  }
+  .onlytype-toast-fermata-timer circle {
+    fill: var(--onlytype-toast-fermata-accent);
+  }
+  .onlytype-toast-fermata-toast:is(:hover, :focus-within, [data-force~="hover"]) :is(.onlytype-toast-fermata-timer path, .onlytype-toast-fermata-rule) {
+    animation-play-state: paused;
+  }
+  .onlytype-toast-fermata-toast > p {
+    animation: onlytype-toast-fermata-write var(--onlytype-toast-fermata-andante) var(--onlytype-toast-fermata-exhale) 140ms backwards;
+  }
+  .onlytype-toast-fermata-toast[data-leaving] {
+    overflow: clip;
+    animation: onlytype-toast-fermata-sink var(--onlytype-toast-fermata-andante) var(--onlytype-toast-fermata-breath) forwards;
+  }
+
+  @keyframes onlytype-toast-fermata-rise {
+    from { opacity: 0; translate: 0 12px; }
+  }
+  @keyframes onlytype-toast-fermata-write {
+    from { clip-path: inset(0 100% 0 0); }
+  }
+  :is([dir="rtl"], [dir="rtl"] *).onlytype-toast-fermata-toast > p {
+    animation-name: onlytype-toast-fermata-write-rtl;
+  }
+  @keyframes onlytype-toast-fermata-write-rtl {
+    from { clip-path: inset(0 0 0 100%); }
+  }
+  @keyframes onlytype-toast-fermata-sink {
+    45%  { opacity: 0; translate: 0 8px; }
+    100% { opacity: 0; translate: 0 8px; block-size: 0; padding-block: 0; margin-block-start: calc(-1 * var(--gap, var(--onlytype-toast-fermata-space-2))); }
+  }
+  @keyframes onlytype-toast-fermata-deplete {
+    to { stroke-dashoffset: -1; }
+  }
+
+  /* The footnote and the dateline keep the fermata as their clock, unseen. */
+  .onlytype-toast-fermata-toaster[data-variant] .onlytype-toast-fermata-timer {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    opacity: 0;
+  }
+
+  /* Footnote */
+  .onlytype-toast-fermata-toaster[data-variant="footnote"] {
+    --gap: 0px;
+    gap: 0;
+  }
+  .onlytype-toast-fermata-toaster[data-variant="footnote"]:has(> .onlytype-toast-fermata-toast) {
+    padding: var(--onlytype-toast-fermata-space-4) var(--onlytype-toast-fermata-space-5) var(--onlytype-toast-fermata-space-4) var(--onlytype-toast-fermata-space-6);
+    background: var(--onlytype-toast-fermata-paper);
+    box-shadow: inset 0 0 0 var(--onlytype-toast-fermata-hairline) var(--onlytype-toast-fermata-rule);
+    max-inline-size: min(34rem, 100%);
+  }
+  .onlytype-toast-fermata-toaster[data-variant="footnote"]:has(> .onlytype-toast-fermata-toast)::before {
+    content: "";
+    inline-size: var(--onlytype-toast-fermata-space-8);
+    block-size: var(--onlytype-toast-fermata-hairline);
+    margin-block-end: var(--onlytype-toast-fermata-space-3);
+    background: var(--onlytype-toast-fermata-ink);
+    transform-origin: 0 50%;
+    animation: onlytype-toast-fermata-draw-x var(--onlytype-toast-fermata-andante) var(--onlytype-toast-fermata-exhale) backwards;
+  }
+  .onlytype-toast-fermata-toaster[data-variant="footnote"] .onlytype-toast-fermata-toast {
+    column-gap: var(--onlytype-toast-fermata-space-4);
+    padding: var(--onlytype-toast-fermata-space-1) 0;
+    box-shadow: none;
+    background: none;
+    color: var(--onlytype-toast-fermata-graphite);
+  }
+  .onlytype-toast-fermata-n {
+    position: absolute;
+    inset-inline-end: calc(100% + 0.35em);
+    inset-block-start: calc(var(--onlytype-toast-fermata-space-1) + 0.1em);
+    font-size: var(--onlytype-toast-fermata-pp);
+    line-height: 1;
+    font-feature-settings: "lnum", "tnum";
+    color: var(--onlytype-toast-fermata-pencil);
+    animation: onlytype-toast-fermata-land var(--onlytype-toast-fermata-moderato) var(--onlytype-toast-fermata-spiccato) 160ms backwards;
+  }
+  .onlytype-toast-fermata-toast:last-child .onlytype-toast-fermata-n {
+    color: var(--onlytype-toast-fermata-accent);
+  }
+
+  /* Dateline */
+  .onlytype-toast-fermata-toaster[data-variant="dateline"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .onlytype-toast-fermata-toaster[data-variant="dateline"] .onlytype-toast-fermata-toast {
+    column-gap: var(--onlytype-toast-fermata-space-4);
+    inline-size: min(30rem, 100%);
+    max-inline-size: 100%;
+  }
+  .onlytype-toast-fermata-toaster[data-variant="dateline"] .onlytype-toast-fermata-toast > p {
+    flex: none;
+    max-inline-size: 70%;
+  }
+  .onlytype-toast-fermata-rule {
+    flex: 1;
+    min-inline-size: var(--onlytype-toast-fermata-space-5);
+    block-size: var(--onlytype-toast-fermata-hairline);
+    align-self: center;
+    background: var(--onlytype-toast-fermata-rule-strong);
+    transform-origin: 100% 50%;
+    animation: onlytype-toast-fermata-run var(--life, 5s) linear forwards;
+  }
+  :is([dir="rtl"], [dir="rtl"] *) .onlytype-toast-fermata-rule {
+    transform-origin: 0 50%;
+  }
+  .onlytype-toast-fermata-time {
+    flex: none;
+    font-size: var(--onlytype-toast-fermata-pp);
+    font-variant-numeric: tabular-nums lining-nums;
+    color: var(--onlytype-toast-fermata-graphite);
+  }
+  @keyframes onlytype-toast-fermata-run {
+    to { scale: 0 1; }
+  }
+
+  @media (forced-colors: active) {
+    .onlytype-toast-fermata-toast { border: var(--onlytype-toast-fermata-hairline) solid CanvasText; }
+    .onlytype-toast-fermata-toaster[data-variant="footnote"] .onlytype-toast-fermata-toast { border: 0; }
+    .onlytype-toast-fermata-toaster[data-variant="footnote"]:has(> .onlytype-toast-fermata-toast) { border: var(--onlytype-toast-fermata-hairline) solid CanvasText; }
+    .onlytype-toast-fermata-rule { forced-color-adjust: none; background: CanvasText; }
+    .onlytype-toast-fermata-toaster[data-variant="footnote"]::before { forced-color-adjust: none; background: CanvasText; }
+  }
+}

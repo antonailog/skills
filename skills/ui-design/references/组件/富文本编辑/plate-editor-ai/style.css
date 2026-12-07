@@ -1,0 +1,37 @@
+/* 作用域限定在 .plate-ai-shell，还原 Plate editor-ai 排版与动画 */
+.plate-ai-shell [data-slate-editor] {
+  outline: none;
+}
+
+.plate-ai-shell [data-slate-editor] table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75rem 0;
+  font-size: 0.85rem;
+}
+
+.plate-ai-shell [data-slate-editor] th,
+.plate-ai-shell [data-slate-editor] td {
+  border: 1px solid var(--border);
+  padding: 0.45rem 0.7rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.plate-ai-shell [data-slate-editor] th {
+  background: color-mix(in srgb, var(--muted) 75%, transparent);
+  font-weight: 600;
+}
+
+@keyframes plate-ai-pulse {
+  0%, 100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.plate-ai-streaming-dot {
+  animation: plate-ai-pulse 1s ease-in-out infinite;
+}

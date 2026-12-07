@@ -1,0 +1,83 @@
+@keyframes bencho-music-island-eq-0 {
+  0%,
+  100% {
+    height: 7px;
+  }
+  45% {
+    height: 17px;
+  }
+  75% {
+    height: 10px;
+  }
+}
+
+@keyframes bencho-music-island-eq-1 {
+  0%,
+  100% {
+    height: 14px;
+  }
+  40% {
+    height: 6px;
+  }
+  70% {
+    height: 18px;
+  }
+}
+
+@keyframes bencho-music-island-eq-2 {
+  0%,
+  100% {
+    height: 9px;
+  }
+  35% {
+    height: 18px;
+  }
+  80% {
+    height: 7px;
+  }
+}
+
+@keyframes bencho-music-island-eq-3 {
+  0%,
+  100% {
+    height: 12px;
+  }
+  50% {
+    height: 6px;
+  }
+  85% {
+    height: 15px;
+  }
+}
+
+.bencho-music-island-eq-bar {
+  animation-duration: 920ms;
+  animation-iteration-count: infinite;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.bencho-music-island-eq-bar-0 {
+  animation-name: bencho-music-island-eq-0;
+}
+
+.bencho-music-island-eq-bar-1 {
+  animation-name: bencho-music-island-eq-1;
+  animation-duration: 780ms;
+}
+
+.bencho-music-island-eq-bar-2 {
+  animation-name: bencho-music-island-eq-2;
+  animation-duration: 860ms;
+}
+
+.bencho-music-island-eq-bar-3 {
+  animation-name: bencho-music-island-eq-3;
+  animation-duration: 1020ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bencho-music-island-eq-bar {
+    animation: none;
+    height: 12px;
+  }
+}

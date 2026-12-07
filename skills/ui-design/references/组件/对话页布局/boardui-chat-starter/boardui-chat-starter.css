@@ -1,0 +1,121 @@
+/* BoardUI Chat Starter tokens, AgentThinking keyframes, and ComposerLoader beam.
+ * All custom class names and keyframes are prefixed with `boardui-chat-starter-`. */
+
+.boardui-chat-starter-root {
+  --bcs-bg-full: #ffffff;
+  --bcs-bg-primary: #ffffff;
+  --bcs-bg-primary-hover: #f5f5f5;
+  --bcs-bg-secondary: #f5f5f5;
+  --bcs-bg-secondary-hover: #ebebeb;
+  --bcs-bg-tertiary: #e5e5e5;
+  --bcs-composer-add: #f0f0f0;
+  --bcs-composer-add-hover: #e5e5e5;
+  --bcs-text-primary: oklch(0.145 0 0);
+  --bcs-text-secondary: oklch(0.556 0 0);
+  --bcs-text-tertiary: oklch(0.65 0 0);
+  --bcs-text-error: oklch(0.577 0.245 27.325);
+  --bcs-icon-primary: oklch(0.145 0 0);
+  --bcs-icon-secondary: oklch(0.52 0 0);
+  --bcs-icon-tertiary: oklch(0.68 0 0);
+  --bcs-separator: oklch(0.9 0 0);
+  --bcs-btn-primary: oklch(0.205 0 0);
+  --bcs-accent: oklch(0.623 0.214 259.815);
+  --bcs-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(0, 0, 0, 0.04);
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+.dark .boardui-chat-starter-root {
+  --bcs-bg-full: #0a0a0a;
+  --bcs-bg-primary: #262626;
+  --bcs-bg-primary-hover: #303030;
+  --bcs-bg-secondary: #171717;
+  --bcs-bg-secondary-hover: #242424;
+  --bcs-bg-tertiary: #323232;
+  --bcs-composer-add: #303030;
+  --bcs-composer-add-hover: #3c3c3c;
+  --bcs-text-primary: oklch(0.985 0 0);
+  --bcs-text-secondary: oklch(0.68 0 0);
+  --bcs-text-tertiary: oklch(0.5 0 0);
+  --bcs-text-error: oklch(0.704 0.191 22.216);
+  --bcs-icon-primary: oklch(0.96 0 0);
+  --bcs-icon-secondary: oklch(0.68 0 0);
+  --bcs-icon-tertiary: oklch(0.5 0 0);
+  --bcs-separator: oklch(1 0 0 / 10%);
+  --bcs-btn-primary: oklch(0.92 0 0);
+  --bcs-accent: oklch(0.623 0.214 259.815);
+  --bcs-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+@keyframes boardui-chat-starter-text-shimmer {
+  from {
+    background-position: 200% center;
+  }
+  to {
+    background-position: -100% center;
+  }
+}
+
+.boardui-chat-starter-thinking-label {
+  color: transparent;
+  background-image: linear-gradient(
+    100deg,
+    color-mix(in oklab, var(--bcs-text-secondary) 55%, transparent) 30%,
+    var(--bcs-text-secondary) 50%,
+    color-mix(in oklab, var(--bcs-text-secondary) 55%, transparent) 70%
+  );
+  background-position: 200% center;
+  background-size: 300% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  animation: boardui-chat-starter-text-shimmer 2.6s linear infinite;
+}
+
+@keyframes boardui-chat-starter-loader-spin {
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.boardui-chat-starter-composer-loader {
+  position: relative;
+  border-radius: 9999px;
+  padding: 1.5px;
+  overflow: hidden;
+}
+
+.boardui-chat-starter-composer-loader[data-active="true"]::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 220%;
+  aspect-ratio: 1;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 230deg,
+    rgba(59, 130, 246, 0.55) 295deg,
+    rgba(139, 92, 246, 0.85) 335deg,
+    rgba(59, 130, 246, 0.2) 360deg
+  );
+  transform: translate(-50%, -50%);
+  animation: boardui-chat-starter-loader-spin 2.2s linear infinite;
+}
+
+.boardui-chat-starter-composer-inner {
+  position: relative;
+  z-index: 1;
+  border-radius: 9999px;
+  background: var(--bcs-bg-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boardui-chat-starter-thinking-label {
+    color: var(--bcs-text-secondary);
+    background-image: none;
+    animation: none;
+  }
+  .boardui-chat-starter-composer-loader[data-active="true"]::before {
+    animation: none;
+  }
+}

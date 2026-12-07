@@ -1,0 +1,94 @@
+@layer properties, theme, base, components, utilities;
+@layer components {
+  /* The number rolls to each new value with the fill. Done, a check arrives beside it (a shape as well as the 100%). */
+  .value {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--pui-space-1);
+  }
+  /* the estimate: secondary, after the label, the first part to go when the header is tight */
+  .remaining {
+    flex: 0 1 auto;
+    min-width: 0;
+    margin-inline-end: auto;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    animation: beamline-dv-done var(--pui-duration-standard) var(--pui-ease-default) both;
+  }
+  .done {
+    width: var(--pui-icon-sm);
+    height: var(--pui-icon-sm);
+    color: var(--pui-progress-fill);
+    animation: beamline-dv-done var(--pui-duration-standard) var(--pui-ease-default) both;
+  }
+  @keyframes beamline-dv-done {
+    from {
+      opacity: 0;
+      scale: calc(1 - 0.5 * var(--pui-motion-travel, 1));
+    }
+  }
+  /* Progress: a well (the inset role) and a solid fill in the tone's colour; the indeterminate fill is a short bar
+     sweeping the track. */
+  .track {
+    --m-inset-fill: var(--pui-control-track);
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--pui-radius-pill);
+  }
+  .sm {
+    height: 4px;
+  }
+  .md {
+    height: 6px;
+  }
+  .fill {
+    --m-color: var(--pui-progress-fill);
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: 100%;
+    border-radius: inherit;
+    transform-origin: left center;
+    transition: transform var(--pui-duration-standard) var(--pui-ease-default);
+  }
+  .fill:dir(rtl) {
+    transform-origin: right center;
+  }
+  .indeterminate {
+    width: 38%;
+    animation: beamline-dv-sweep calc(1.3s * var(--pui-motion-scale, 1) * var(--pui-motion-look, 1)) var(--pui-ease-in-out) infinite;
+  }
+  /* in RTL the fill starts at the right, so the sweep runs right to left */
+  .indeterminate:dir(rtl) {
+    animation-name: beamline-dv-beamline-dv-sweep-rtl;
+  }
+  .indeterminate[data-reduced] {
+    animation: none;
+    width: 100%;
+    opacity: 0.45;
+  }
+  @keyframes beamline-dv-sweep-rtl {
+    from {
+      transform: translateX(110%);
+    }
+    to {
+      transform: translateX(-280%);
+    }
+  }
+  @keyframes beamline-dv-sweep {
+    from {
+      transform: translateX(-110%);
+    }
+    to {
+      transform: translateX(280%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .indeterminate {
+      animation: none;
+      width: 100%;
+      opacity: 0.45;
+    }
+  }
+}

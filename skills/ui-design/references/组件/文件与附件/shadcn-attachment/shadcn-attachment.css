@@ -1,0 +1,66 @@
+/* Scoped styles for shadcn-attachment (shimmer title & horizontal scroll fade) */
+@keyframes shadcn-attachment-shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+.shadcn-attachment-root
+  [data-slot="attachment"][data-state="uploading"]
+  [data-slot="attachment-title"],
+.shadcn-attachment-root
+  [data-slot="attachment"][data-state="processing"]
+  [data-slot="attachment-title"] {
+  background-image: linear-gradient(
+    90deg,
+    var(--foreground) 0%,
+    var(--foreground) 35%,
+    color-mix(in oklab, var(--muted-foreground) 55%, transparent) 50%,
+    var(--foreground) 65%,
+    var(--foreground) 100%
+  );
+  background-size: 220% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: shadcn-attachment-shimmer 1.8s linear infinite;
+}
+
+.shadcn-attachment-scroll-fade-x {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    black 12px,
+    black calc(100% - 12px),
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    black 12px,
+    black calc(100% - 12px),
+    transparent 100%
+  );
+}
+
+.shadcn-attachment-scroll-fade-x::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shadcn-attachment-root
+    [data-slot="attachment"][data-state="uploading"]
+    [data-slot="attachment-title"],
+  .shadcn-attachment-root
+    [data-slot="attachment"][data-state="processing"]
+    [data-slot="attachment-title"] {
+    animation: none;
+    background-image: none;
+    color: var(--foreground);
+  }
+}

@@ -1,0 +1,17 @@
+.bitcn-404-retro {
+  font-family:
+    "Press Start 2P",
+    "JetBrains Mono Variable",
+    "IBM Plex Mono",
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  line-height: 1.45;
+  letter-spacing: 0.5px;
+}
+
+.bitcn-404-pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}

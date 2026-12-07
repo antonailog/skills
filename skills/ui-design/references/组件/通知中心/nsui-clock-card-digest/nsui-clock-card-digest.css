@@ -1,0 +1,162 @@
+/* nsui-clock-card-digest scoped styles (ported from ns-ui Clock Card Rack, MIT) */
+.nsui-clock-card-digest-rack {
+  --nsui-clock-card-digest-muted: #4d4d4d;
+  --nsui-clock-card-digest-accent: #006bff;
+  --nsui-clock-card-digest-accent-fg: #ffffff;
+}
+
+.dark .nsui-clock-card-digest-rack {
+  --nsui-clock-card-digest-muted: #8f8f8f;
+  --nsui-clock-card-digest-accent: #006bff;
+  --nsui-clock-card-digest-accent-fg: #ffffff;
+}
+
+.nsui-clock-card-digest-datum {
+  height: 1px;
+  background: var(--border);
+  margin-bottom: 10px;
+}
+
+.nsui-clock-card-digest-slots {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 6px;
+}
+
+.nsui-clock-card-digest-card {
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--background);
+  transform: translateY(calc(-1 * var(--nsui-clock-card-digest-offset, 0px)));
+  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nsui-clock-card-digest-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.nsui-clock-card-digest-name {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.nsui-clock-card-digest-count {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 11px;
+  color: var(--nsui-clock-card-digest-muted);
+}
+
+.nsui-clock-card-digest-caughtup {
+  margin-left: auto;
+  flex-shrink: 0;
+  border-radius: 6px;
+  background: var(--nsui-clock-card-digest-accent);
+  color: var(--nsui-clock-card-digest-accent-fg);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 5px 10px;
+  cursor: pointer;
+  transition: opacity 150ms ease-out;
+}
+
+.nsui-clock-card-digest-caughtup:hover:not(:disabled) {
+  opacity: 0.82;
+}
+
+.nsui-clock-card-digest-caughtup:focus-visible {
+  outline: 2px solid var(--nsui-clock-card-digest-accent);
+  outline-offset: 2px;
+}
+
+.nsui-clock-card-digest-caughtup:disabled {
+  opacity: 0.4;
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+.nsui-clock-card-digest-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nsui-clock-card-digest-row {
+  overflow: hidden;
+}
+
+.nsui-clock-card-digest-row + .nsui-clock-card-digest-row {
+  border-top: 1px solid var(--border);
+}
+
+.nsui-clock-card-digest-row-clip {
+  padding: 7px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 8px;
+}
+
+.nsui-clock-card-digest-row[data-entering="true"] .nsui-clock-card-digest-row-clip {
+  animation: nsui-clock-card-digest-reveal 340ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes nsui-clock-card-digest-reveal {
+  from {
+    clip-path: inset(0 0 100% 0);
+    opacity: 0;
+  }
+  to {
+    clip-path: inset(0 0 0% 0);
+    opacity: 1;
+  }
+}
+
+.nsui-clock-card-digest-section {
+  font-size: 12.5px;
+  color: var(--foreground);
+  min-width: 0;
+}
+
+.nsui-clock-card-digest-times {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 11.5px;
+  color: var(--nsui-clock-card-digest-muted);
+  white-space: nowrap;
+  margin-left: auto;
+}
+
+.nsui-clock-card-digest-empty {
+  padding: 10px 12px;
+  font-size: 12px;
+  color: var(--nsui-clock-card-digest-muted);
+}
+
+.nsui-clock-card-digest-rack[data-reduced-motion="true"] .nsui-clock-card-digest-card,
+.nsui-clock-card-digest-rack[data-reduced-motion="true"] .nsui-clock-card-digest-caughtup {
+  transition: none !important;
+}
+
+.nsui-clock-card-digest-rack[data-reduced-motion="true"]
+  .nsui-clock-card-digest-row[data-entering="true"]
+  .nsui-clock-card-digest-row-clip {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nsui-clock-card-digest-card {
+    transition: none !important;
+  }
+  .nsui-clock-card-digest-row[data-entering="true"] .nsui-clock-card-digest-row-clip {
+    animation: none !important;
+  }
+  .nsui-clock-card-digest-caughtup {
+    transition: none !important;
+  }
+}

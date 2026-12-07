@@ -1,0 +1,38 @@
+/* 来源：https://ui.minidev.pro/docs/publish-bar | 许可证：MIT（amankaushik481/minidev-ui） */
+/* 移植说明：隔离 MiniDev UI 主题 token（surface / sunken / fg / fg-muted / fg-subtle / success / warning / danger / info / accent / shadow-highlight），所有变量与类均加 minidev-publish-bar- 前缀。 */
+
+.minidev-publish-bar-scope {
+  --minidev-publish-bar-surface: #ffffff;
+  --minidev-publish-bar-sunken: #f4f4f5;
+  --minidev-publish-bar-fg: #09090b;
+  --minidev-publish-bar-fg-muted: #52525b;
+  --minidev-publish-bar-fg-subtle: #71717a;
+  --minidev-publish-bar-success: #16a34a;
+  --minidev-publish-bar-warning: #d97706;
+  --minidev-publish-bar-danger: #dc2626;
+  --minidev-publish-bar-info: #0284c7;
+  --minidev-publish-bar-accent-soft: rgb(37 99 235 / 0.1);
+  --minidev-publish-bar-accent-line: rgb(37 99 235 / 0.22);
+  --minidev-publish-bar-accent-fg: #1d4ed8;
+  --minidev-publish-bar-shadow-highlight:
+    inset 0 1px 0 rgb(255 255 255 / 0.8),
+    0 1px 2px rgb(0 0 0 / 0.05);
+}
+
+.dark .minidev-publish-bar-scope {
+  --minidev-publish-bar-surface: #18181b;
+  --minidev-publish-bar-sunken: #27272a;
+  --minidev-publish-bar-fg: #fafafa;
+  --minidev-publish-bar-fg-muted: #a1a1aa;
+  --minidev-publish-bar-fg-subtle: #71717a;
+  --minidev-publish-bar-success: #4ade80;
+  --minidev-publish-bar-warning: #fbbf24;
+  --minidev-publish-bar-danger: #f87171;
+  --minidev-publish-bar-info: #38bdf8;
+  --minidev-publish-bar-accent-soft: rgb(59 130 246 / 0.16);
+  --minidev-publish-bar-accent-line: rgb(59 130 246 / 0.3);
+  --minidev-publish-bar-accent-fg: #60a5fa;
+  --minidev-publish-bar-shadow-highlight:
+    inset 0 1px 0 rgb(255 255 255 / 0.06),
+    0 1px 3px rgb(0 0 0 / 0.4);
+}

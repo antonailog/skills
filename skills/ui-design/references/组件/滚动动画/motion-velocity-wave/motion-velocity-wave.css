@@ -1,0 +1,104 @@
+.mvw-stage {
+  background-color: #000000;
+  color: #ffffff;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.mvw-scroll-box {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.mvw-scroll-box::-webkit-scrollbar {
+  display: none;
+}
+
+.mvw-scene {
+  perspective: 1120px;
+  perspective-origin: 36% 52%;
+  transform-style: preserve-3d;
+}
+
+.mvw-card-shell {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+  transform-origin: center center;
+}
+
+.mvw-card-frame {
+  position: relative;
+  width: 214px;
+  height: 292px;
+  overflow: hidden;
+  background-color: #0b0c10;
+  box-shadow:
+    0 24px 54px rgba(0, 0, 0, 0.72),
+    0 0 0 1px rgba(255, 255, 255, 0.06);
+  transition: box-shadow 220ms ease;
+}
+
+.mvw-card-shell:hover .mvw-card-frame,
+.mvw-card-shell[data-active="true"] .mvw-card-frame {
+  box-shadow:
+    0 28px 64px rgba(0, 0, 0, 0.85),
+    0 0 0 1px rgba(255, 255, 255, 0.24);
+}
+
+.mvw-card-echo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
+}
+
+.mvw-card-index {
+  position: absolute;
+  left: 0;
+  top: -17px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 9.5px;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.72);
+  pointer-events: none;
+}
+
+.mvw-title-block {
+  font-family:
+    "Inter",
+    "SF Pro Display",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Helvetica Neue",
+    sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 0.96;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.mvw-hairline {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(255, 255, 255, 0.65) 100%
+  );
+  transform-origin: left center;
+}
+
+.mvw-vignette {
+  background:
+    radial-gradient(
+      ellipse at 52% 52%,
+      rgba(0, 0, 0, 0) 48%,
+      rgba(0, 0, 0, 0.52) 100%
+    );
+  pointer-events: none;
+}

@@ -1,0 +1,58 @@
+@property --uipolish-file-upload-truncate-fade {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+.wrap {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.truncate {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  padding-block: 0.2em;
+  margin-block: -0.2em;
+}
+
+@supports (animation-timeline: scroll()) {
+  .truncate {
+    --uipolish-file-upload-truncate-to: right;
+    animation: uipolish-file-upload-truncate-overflow linear both;
+    mask-image: linear-gradient(
+      to var(--uipolish-file-upload-truncate-to),
+      #000 calc(100% - var(--uipolish-file-upload-truncate-fade)),
+      transparent
+    );
+    animation-timeline: scroll(self inline);
+  }
+
+  :is([dir="rtl"]) .truncate {
+    --uipolish-file-upload-truncate-to: left;
+  }
+}
+
+@supports not (animation-timeline: scroll()) {
+  .truncate {
+    text-overflow: ellipsis;
+  }
+}
+
+@keyframes uipolish-file-upload-truncate-overflow {
+  from,
+  to {
+    --uipolish-file-upload-truncate-fade: 24px;
+  }
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

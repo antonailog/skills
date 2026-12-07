@@ -1,0 +1,110 @@
+/*
+ * Scoped tokens for claude-warm-terracotta (never modifies global :root / .dark)
+ * Source: TweakCN claude preset (calibrated to WCAG AA 4.5:1)
+ */
+
+.pal-claude-warm-terracotta-light {
+  color-scheme: light;
+  --background: #faf9f5;
+  --foreground: #3d3929;
+  --card: #ffffff;
+  --card-foreground: #141413;
+  --popover: #ffffff;
+  --popover-foreground: #28261b;
+  --primary: #ad4f2f;
+  --primary-foreground: #ffffff;
+  --secondary: #e9e6dc;
+  --secondary-foreground: #3d3929;
+  --muted: #ede9de;
+  --muted-foreground: #66635a;
+  --accent: #e9e6dc;
+  --accent-foreground: #28261b;
+  --destructive: #b42318;
+  --destructive-foreground: #ffffff;
+  --border: #dad9d4;
+  --input: #b4b2a7;
+  --ring: #c96442;
+  --success: #2e6b46;
+  --success-foreground: #ffffff;
+  --success-subtle: #eaf4ed;
+  --success-subtle-foreground: #225235;
+  --warning: #9a5b13;
+  --warning-foreground: #ffffff;
+  --warning-subtle: #fbf3e4;
+  --warning-subtle-foreground: #73420c;
+  --error: #b42318;
+  --error-foreground: #ffffff;
+  --error-subtle: #fcece9;
+  --error-subtle-foreground: #8f1b13;
+  --info: #2c5f8a;
+  --info-foreground: #ffffff;
+  --info-subtle: #edf3f8;
+  --info-subtle-foreground: #1f4769;
+  --sidebar: #f5f4ee;
+  --sidebar-foreground: #3d3d3a;
+  --sidebar-primary: #ad4f2f;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e9e6dc;
+  --sidebar-accent-foreground: #28261b;
+  --sidebar-border: #dad9d4;
+  --sidebar-ring: #c96442;
+  --chart-1: #c96442;
+  --chart-2: #7c6b9c;
+  --chart-3: #52796f;
+  --chart-4: #b5832e;
+  --chart-5: #8b5a3c;
+  --radius: 0.5rem;
+}
+
+.pal-claude-warm-terracotta-dark {
+  color-scheme: dark;
+  --background: #262624;
+  --foreground: #edece6;
+  --card: #2f2f2c;
+  --card-foreground: #faf9f5;
+  --popover: #30302e;
+  --popover-foreground: #faf9f5;
+  --primary: #e08666;
+  --primary-foreground: #1c1613;
+  --secondary: #383834;
+  --secondary-foreground: #edece6;
+  --muted: #1f1f1d;
+  --muted-foreground: #b7b5a9;
+  --accent: #3a3833;
+  --accent-foreground: #faf9f5;
+  --destructive: #f07167;
+  --destructive-foreground: #1c1211;
+  --border: #3e3e38;
+  --input: #52514a;
+  --ring: #d97757;
+  --success: #6ec28e;
+  --success-foreground: #112218;
+  --success-subtle: #1e3026;
+  --success-subtle-foreground: #a5e0bb;
+  --warning: #e6b450;
+  --warning-foreground: #211805;
+  --warning-subtle: #332814;
+  --warning-subtle-foreground: #f5d796;
+  --error: #f07167;
+  --error-foreground: #1f0e0d;
+  --error-subtle: #3a1e1c;
+  --error-subtle-foreground: #f8b4ae;
+  --info: #7db4e0;
+  --info-foreground: #101e29;
+  --info-subtle: #1d2d3b;
+  --info-subtle-foreground: #b6d8f2;
+  --sidebar: #1f1e1d;
+  --sidebar-foreground: #d8d6ce;
+  --sidebar-primary: #e08666;
+  --sidebar-primary-foreground: #1c1613;
+  --sidebar-accent: #302f2b;
+  --sidebar-accent-foreground: #faf9f5;
+  --sidebar-border: #3e3e38;
+  --sidebar-ring: #d97757;
+  --chart-1: #d97757;
+  --chart-2: #b09cf5;
+  --chart-3: #6ec28e;
+  --chart-4: #e6b450;
+  --chart-5: #7db4e0;
+  --radius: 0.5rem;
+}

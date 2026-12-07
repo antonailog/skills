@@ -1,0 +1,12 @@
+/* nsui-compare-crack-seam scoped theme tokens (prefixed nccs-) */
+.nccs-root {
+  --nccs-muted: #4d4d4d;
+  --nccs-accent: #006bff;
+  --nccs-surface: #fafafa;
+}
+
+.dark .nccs-root {
+  --nccs-muted: #8f8f8f;
+  --nccs-accent: #3b82f6;
+  --nccs-surface: #171717;
+}

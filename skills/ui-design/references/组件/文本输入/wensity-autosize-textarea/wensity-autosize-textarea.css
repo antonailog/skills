@@ -1,0 +1,74 @@
+/* Wensity primitive tokens & data-surface="field" styles scoped to .wensity-autosize-textarea-scope */
+.wensity-autosize-textarea-scope {
+  --wat-surface-elevated: #ffffff;
+  --wat-surface-hover: color-mix(in srgb, var(--foreground) 4%, transparent);
+  --wat-surface-active: color-mix(in srgb, var(--foreground) 7%, transparent);
+  --wat-ring: color-mix(in srgb, var(--foreground) 45%, transparent);
+  --wat-text-secondary: color-mix(in srgb, var(--foreground) 72%, transparent);
+  --wat-text-placeholder: color-mix(in srgb, var(--muted-foreground) 85%, transparent);
+  --wat-text-hint: 0.6875rem;
+  --wat-radius: 0.75rem;
+  --wat-radius-control: var(--wat-radius);
+  --wat-destructive: #dc2626;
+  --wat-destructive-border: rgba(220, 38, 38, 0.45);
+  --wat-warning: #b45309;
+  --wat-edge: rgba(10, 10, 10, 0.1);
+  --wat-catchlight: rgba(10, 10, 10, 0.06);
+  --wat-shadow-drop: 0 1px 1px -0.5px rgba(10, 10, 10, 0.1), 0 2px 4px -1px rgba(10, 10, 10, 0.06);
+  --wat-field-face: var(--wat-surface-elevated);
+  --wat-motion-fast: 80ms;
+  --wat-ease: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.dark .wensity-autosize-textarea-scope {
+  --wat-surface-elevated: #0f0f10;
+  --wat-frame-face: color-mix(in srgb, var(--wat-surface-elevated) 97%, white);
+  --wat-surface-hover: color-mix(in srgb, var(--foreground) 5%, transparent);
+  --wat-surface-active: color-mix(in srgb, var(--foreground) 10%, transparent);
+  --wat-ring: color-mix(in srgb, var(--foreground) 45%, transparent);
+  --wat-text-secondary: color-mix(in srgb, var(--foreground) 72%, transparent);
+  --wat-text-placeholder: color-mix(in srgb, var(--muted-foreground) 85%, transparent);
+  --wat-destructive: #e11d2e;
+  --wat-destructive-border: rgba(225, 29, 46, 0.52);
+  --wat-warning: #fbbf24;
+  --wat-edge: rgba(255, 255, 255, 0.09);
+  --wat-catchlight: rgba(255, 255, 255, 0.16);
+  --wat-shadow-drop: 0 1px 1px -0.5px rgba(0, 0, 0, 0.6), 0 2px 4px -1px rgba(0, 0, 0, 0.4);
+  --wat-field-face: var(--wat-frame-face);
+}
+
+.wensity-autosize-textarea-scope [data-surface="field"] {
+  --wat-surface-tint: transparent;
+  --wat-surface-face: var(--wat-field-face);
+  --wat-surface-rim: var(--wat-edge);
+  --wat-surface-rim-top: var(--wat-catchlight);
+  --wat-surface-depth: var(--wat-shadow-drop);
+  border-width: 1px;
+  border-style: solid;
+  border-color: var(--wat-surface-rim);
+  border-top-color: var(--wat-surface-rim-top);
+  background-color: var(--wat-surface-face);
+  background-image: linear-gradient(var(--wat-surface-tint), var(--wat-surface-tint));
+  box-shadow: var(--wat-surface-depth);
+}
+
+.wensity-autosize-textarea-scope [data-surface="field"][data-readonly] {
+  --wat-surface-face: var(--muted);
+}
+
+.wensity-autosize-textarea-scope [data-surface="field"][aria-invalid="true"] {
+  --wat-surface-rim: var(--wat-destructive-border);
+  --wat-surface-rim-top: var(--wat-destructive-border);
+}
+
+.wensity-autosize-textarea-scope [data-surface="field"]:is(:disabled, [data-disabled], [aria-disabled="true"]) {
+  --wat-surface-tint: transparent;
+  --wat-surface-rim-top: var(--wat-surface-rim);
+  --wat-surface-depth: 0 0 #0000;
+}
+
+@media (pointer: coarse) {
+  .wensity-autosize-textarea-scope .wensity-textarea-control {
+    font-size: 1rem;
+  }
+}

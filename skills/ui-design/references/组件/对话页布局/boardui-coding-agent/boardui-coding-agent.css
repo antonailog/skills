@@ -1,0 +1,25 @@
+/* boardui-coding-agent scoped styles */
+@keyframes boardui-coding-agent-aurora {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.boardui-coding-agent-glow {
+  background: linear-gradient(
+    90deg,
+    rgba(56, 189, 248, 0.55),
+    rgba(192, 132, 252, 0.55),
+    rgba(244, 114, 182, 0.5),
+    rgba(52, 211, 153, 0.45),
+    rgba(56, 189, 248, 0.55)
+  );
+  background-size: 240% 100%;
+  animation: boardui-coding-agent-aurora 6s ease-in-out infinite;
+}

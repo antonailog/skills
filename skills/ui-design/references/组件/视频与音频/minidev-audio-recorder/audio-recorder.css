@@ -1,0 +1,54 @@
+/* MiniDev Audio Recorder 语义变量（带 minidev-ar 前缀，避免全局冲突） */
+.minidev-ar-scope {
+  --minidev-ar-surface: #ffffff;
+  --minidev-ar-sunken: #f4f4f5;
+  --minidev-ar-sunken-50: rgb(244 244 245 / 0.55);
+  --minidev-ar-fg: #18181b;
+  --minidev-ar-fg-muted: #71717a;
+  --minidev-ar-fg-subtle: #a1a1aa;
+  --minidev-ar-fg-subtle-40: rgb(161 161 170 / 0.4);
+  --minidev-ar-fg-subtle-60: rgb(161 161 170 / 0.6);
+  --minidev-ar-border: #e4e4e7;
+  --minidev-ar-border-strong: #d4d4d8;
+  --minidev-ar-accent: #2563eb;
+  --minidev-ar-danger: #dc2626;
+  --minidev-ar-danger-40: rgb(220 38 38 / 0.4);
+  --minidev-ar-danger-60: rgb(220 38 38 / 0.6);
+  --minidev-ar-danger-90: rgb(220 38 38 / 0.9);
+  --minidev-ar-ink: #18181b;
+  --minidev-ar-ink-hover: #27272a;
+  --minidev-ar-on-ink: #fafafa;
+  --minidev-ar-shadow-raised:
+    0 1px 2px rgb(0 0 0 / 0.05), 0 4px 12px rgb(0 0 0 / 0.04);
+  --minidev-ar-shadow-key:
+    0 1px 1px rgb(0 0 0 / 0.04), inset 0 1px 0 rgb(255 255 255 / 0.7);
+  --minidev-ar-shadow-ink:
+    0 1px 2px rgb(0 0 0 / 0.16), inset 0 1px 0 rgb(255 255 255 / 0.14);
+}
+
+.dark .minidev-ar-scope {
+  --minidev-ar-surface: #17171a;
+  --minidev-ar-sunken: #0e0e11;
+  --minidev-ar-sunken-50: rgb(255 255 255 / 0.06);
+  --minidev-ar-fg: #fafafa;
+  --minidev-ar-fg-muted: #a1a1aa;
+  --minidev-ar-fg-subtle: #71717a;
+  --minidev-ar-fg-subtle-40: rgb(113 113 122 / 0.45);
+  --minidev-ar-fg-subtle-60: rgb(113 113 122 / 0.65);
+  --minidev-ar-border: rgb(255 255 255 / 0.1);
+  --minidev-ar-border-strong: #3f3f46;
+  --minidev-ar-accent: #3b82f6;
+  --minidev-ar-danger: #ef4444;
+  --minidev-ar-danger-40: rgb(239 68 68 / 0.4);
+  --minidev-ar-danger-60: rgb(239 68 68 / 0.6);
+  --minidev-ar-danger-90: rgb(239 68 68 / 0.9);
+  --minidev-ar-ink: #fafafa;
+  --minidev-ar-ink-hover: #e4e4e7;
+  --minidev-ar-on-ink: #18181b;
+  --minidev-ar-shadow-raised:
+    0 1px 2px rgb(0 0 0 / 0.35), 0 6px 16px rgb(0 0 0 / 0.25);
+  --minidev-ar-shadow-key:
+    0 1px 2px rgb(0 0 0 / 0.3), inset 0 1px 0 rgb(255 255 255 / 0.06);
+  --minidev-ar-shadow-ink:
+    0 1px 3px rgb(0 0 0 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.2);
+}

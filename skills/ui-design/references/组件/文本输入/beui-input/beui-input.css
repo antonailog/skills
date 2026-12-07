@@ -1,0 +1,7 @@
+.beui-input-scope {
+  --color-success: oklch(0.627 0.194 149.214);
+}
+
+.dark .beui-input-scope {
+  --color-success: oklch(0.765 0.177 163.223);
+}

@@ -1,0 +1,168 @@
+/* 原作演示页 command-palette 预览的样式（uipolish.com 线上 CSS：command-palette-module__stack / group / heading / trigger / keys / note），
+   移植加了 .frame（520px 迷你页面）和 .page（页面背景） */
+@layer theme, base, components, utilities;
+
+.triggerText {
+  composes: truncate from "./ui/text/text.module.css";
+}
+
+@layer components {
+  .frame {
+    position: relative;
+    height: var(--uip-cmdp-h);
+    width: 100%;
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: inset 0 0 0 1px var(--ui-border);
+    background: var(--ui-canvas);
+    color: var(--ui-foreground);
+    font-family: var(--ui-font-sans);
+    font-size: var(--ui-text-md);
+    line-height: var(--ui-leading-md);
+    outline: none;
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 48px;
+    padding-inline: 16px;
+    box-shadow: inset 0 calc(var(--ui-hairline) * -1) 0 var(--ui-border);
+    background: var(--ui-surface);
+    font-weight: var(--ui-weight-medium);
+  }
+
+  .logo {
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    background: var(--ui-foreground);
+  }
+
+  .page {
+    padding: var(--ui-space-5);
+  }
+
+  .placeholder {
+    height: 12px;
+    border-radius: 4px;
+    background: var(--ui-fill);
+  }
+
+  .stack {
+    gap: var(--ui-space-6);
+    grid-template-columns: minmax(0, 1fr);
+    display: grid;
+  }
+
+  .group {
+    gap: var(--ui-space-4);
+    grid-template-columns: minmax(0, 1fr);
+    display: grid;
+  }
+
+  .heading {
+    margin: 0;
+    font-size: var(--ui-text-md);
+    font-weight: var(--ui-weight-medium);
+  }
+
+  .trigger {
+    align-items: center;
+    gap: var(--ui-space-3);
+    --trigger-key: 24px;
+    width: 100%;
+    max-width: 420px;
+    height: var(--ui-control-lg);
+    padding-inline: var(--ui-space-4) calc((var(--ui-control-lg) - var(--trigger-key)) / 2);
+    border-radius: var(--ui-radius-control);
+    background: var(--ui-surface);
+    box-shadow: inset 0 0 0 var(--ui-hairline) var(--ui-border-strong);
+    color: var(--ui-muted);
+    font: var(--ui-weight-regular) var(--ui-text-md) / 1 var(--ui-font-sans);
+    --ui-icon-stroke: var(--ui-icon-stroke-regular);
+    text-align: left;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      box-shadow var(--ui-dur-instant) var(--ui-ease-color),
+      color var(--ui-dur-instant) var(--ui-ease-color);
+    border: 0;
+    display: flex;
+  }
+
+  .trigger svg {
+    width: var(--ui-icon-md);
+    height: var(--ui-icon-md);
+    flex-shrink: 0;
+  }
+
+  @media (hover: hover) {
+    .trigger:hover {
+      box-shadow: inset 0 0 0 var(--ui-hairline) var(--ui-border-strong);
+      color: var(--ui-foreground);
+    }
+  }
+
+  .trigger:active {
+    background: var(--ui-fill-solid);
+    transition-duration: var(--ui-dur-press);
+  }
+
+  .trigger:focus-visible {
+    outline: var(--ui-ring-focus);
+    outline-offset: var(--ui-ring-offset);
+  }
+
+  .triggerText {
+    line-height: var(--ui-leading-md);
+    flex: 1;
+  }
+
+  .keys {
+    gap: 2px;
+    display: flex;
+  }
+
+  @media (pointer: coarse) {
+    .keys {
+      display: none;
+    }
+  }
+
+  .keys kbd {
+    min-width: var(--trigger-key);
+    height: var(--trigger-key);
+    border-radius: var(--ui-radius-control);
+    background: var(--ui-fill);
+    color: var(--ui-muted);
+    font: var(--ui-weight-medium) var(--ui-text-sm) / 1 var(--ui-font-sans);
+    place-items: center;
+    padding-inline: 6px;
+    display: inline-grid;
+  }
+
+  .note {
+    color: var(--ui-muted);
+    font-size: var(--ui-text-sm);
+    text-wrap: pretty;
+    margin: 0;
+  }
+
+  .ran {
+    pointer-events: none;
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    z-index: 100;
+    translate: -50% 0;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: light-dark(rgb(23 23 23 / 0.9), rgb(245 245 245 / 0.9));
+    color: light-dark(#fff, #171717);
+    font-size: 12px;
+    line-height: 16px;
+    white-space: nowrap;
+  }
+}

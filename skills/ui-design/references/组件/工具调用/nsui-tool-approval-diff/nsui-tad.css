@@ -1,0 +1,24 @@
+/* 原作 registry 的 cssVars（--ns-muted / --ns-accent / --surface）和组件内联 <style>，改成带 id 前缀 */
+.nsui-tad,
+.nsui-tad-demo {
+  --nsui-tad-muted: #4d4d4d;
+  --nsui-tad-accent: #006bff;
+  --nsui-tad-accent-hover: #0059d1;
+  --nsui-tad-surface: #fafafa;
+}
+.dark .nsui-tad,
+.dark .nsui-tad-demo {
+  --nsui-tad-muted: #8f8f8f;
+  --nsui-tad-surface: #171717;
+}
+
+@keyframes nsui-tad-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.nsui-tad-in { animation: nsui-tad-in 320ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.nsui-tad-collapse { display: grid; transition: grid-template-rows 420ms cubic-bezier(0.16, 1, 0.3, 1); }
+@media (prefers-reduced-motion: reduce) {
+  .nsui-tad-in { animation: none; }
+  .nsui-tad-collapse { transition: none; }
+}

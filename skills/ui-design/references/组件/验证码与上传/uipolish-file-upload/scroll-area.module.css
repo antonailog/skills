@@ -1,0 +1,121 @@
+@property --uipolish-file-upload-scroll-start {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+@property --uipolish-file-upload-scroll-end {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+.root {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.root:has(> .viewport:focus-visible) {
+  outline: var(--ui-ring-focus);
+  outline-offset: var(--ui-ring-offset);
+}
+
+.viewport {
+  --uipolish-file-upload-scroll-fade: var(--ui-space-6, 32px);
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  border-radius: inherit;
+  outline: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ui-border-strong) transparent;
+}
+
+.viewport[data-orientation="vertical"] {
+  overflow-x: hidden;
+  overflow-y: auto;
+  scroll-padding-block: var(--uipolish-file-upload-scroll-fade);
+}
+
+.viewport[data-orientation="horizontal"] {
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-inline: contain;
+  scroll-padding-inline: var(--uipolish-file-upload-scroll-fade);
+}
+
+.viewport[data-fade] {
+  mask-image: linear-gradient(
+    var(--uipolish-file-upload-scroll-direction, to bottom),
+    rgb(0 0 0 / var(--uipolish-file-upload-scroll-start, 1)),
+    black var(--uipolish-file-upload-scroll-fade, 32px),
+    black calc(100% - var(--uipolish-file-upload-scroll-fade, 32px)),
+    rgb(0 0 0 / var(--uipolish-file-upload-scroll-end, 1))
+  );
+}
+
+.viewport[data-fade][data-orientation="horizontal"] {
+  --uipolish-file-upload-scroll-direction: to right;
+}
+
+:is([dir="rtl"]) .viewport[data-fade][data-orientation="horizontal"] {
+  --uipolish-file-upload-scroll-direction: to left;
+}
+
+@supports (animation-timeline: scroll()) {
+  .viewport[data-fade] {
+    animation:
+      uipolish-file-upload-scroll-start linear both,
+      uipolish-file-upload-scroll-end linear both;
+    animation-timeline: scroll(self block), scroll(self block);
+    animation-range:
+      0 var(--uipolish-file-upload-scroll-fade),
+      calc(100% - var(--uipolish-file-upload-scroll-fade)) 100%;
+  }
+
+  .viewport[data-fade][data-orientation="horizontal"] {
+    animation-timeline: scroll(self inline), scroll(self inline);
+  }
+
+  .viewport[data-fade][data-fits] {
+    animation: none;
+  }
+}
+
+@keyframes uipolish-file-upload-scroll-start {
+  from {
+    --uipolish-file-upload-scroll-start: 1;
+  }
+  to {
+    --uipolish-file-upload-scroll-start: 0;
+  }
+}
+
+@keyframes uipolish-file-upload-scroll-end {
+  from {
+    --uipolish-file-upload-scroll-end: 0;
+  }
+  to {
+    --uipolish-file-upload-scroll-end: 1;
+  }
+}
+
+@supports not (animation-timeline: scroll()) {
+  .viewport[data-fade][data-ready] {
+    transition:
+      --uipolish-file-upload-scroll-start var(--ui-dur-fast) var(--ui-ease-color),
+      --uipolish-file-upload-scroll-end var(--ui-dur-fast) var(--ui-ease-color);
+  }
+}
+
+.content {
+  display: flow-root;
+}
+
+.viewport[data-orientation="horizontal"] > .content {
+  width: max-content;
+  min-width: 100%;
+}

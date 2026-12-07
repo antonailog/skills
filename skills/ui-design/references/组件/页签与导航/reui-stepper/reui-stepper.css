@@ -1,0 +1,7 @@
+.reui-stepper-scope {
+  --reui-stepper-success: oklch(0.627 0.194 149.214);
+}
+
+.dark .reui-stepper-scope {
+  --reui-stepper-success: oklch(0.696 0.17 162.48);
+}

@@ -1,0 +1,15 @@
+/* Scoped tokens for nsui-grid-magnetic-lattice */
+
+.nsui-grid-magnetic-lattice-root {
+  --nsui-grid-magnetic-lattice-muted: #4d4d4d;
+  --nsui-grid-magnetic-lattice-accent: #006bff;
+  --nsui-grid-magnetic-lattice-surface: #fafafa;
+  --nsui-grid-magnetic-lattice-line-rgb: 115, 115, 115;
+}
+
+.dark .nsui-grid-magnetic-lattice-root {
+  --nsui-grid-magnetic-lattice-muted: #8f8f8f;
+  --nsui-grid-magnetic-lattice-accent: #006bff;
+  --nsui-grid-magnetic-lattice-surface: #171717;
+  --nsui-grid-magnetic-lattice-line-rgb: 175, 175, 175;
+}

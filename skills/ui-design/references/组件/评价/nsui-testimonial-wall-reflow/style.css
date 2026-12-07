@@ -1,0 +1,11 @@
+.nsui-testimonial-wall-reflow-scope {
+  --nsui-reflow-muted: #4d4d4d;
+  --nsui-reflow-accent: #006bff;
+  --nsui-reflow-surface: #fafafa;
+}
+
+.dark .nsui-testimonial-wall-reflow-scope {
+  --nsui-reflow-muted: #8f8f8f;
+  --nsui-reflow-accent: #3b82f6;
+  --nsui-reflow-surface: #171717;
+}

@@ -1,0 +1,47 @@
+@keyframes uselayouts-infinite-grid-blob-1 {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+  33% {
+    transform: translate(8%, -6%) scale(1.15) rotate(45deg);
+  }
+  66% {
+    transform: translate(-6%, 8%) scale(0.9) rotate(-30deg);
+  }
+}
+
+@keyframes uselayouts-infinite-grid-blob-2 {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+  33% {
+    transform: translate(-10%, 8%) scale(1.2) rotate(-50deg);
+  }
+  66% {
+    transform: translate(7%, -5%) scale(0.85) rotate(35deg);
+  }
+}
+
+@keyframes uselayouts-infinite-grid-blob-3 {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(5%, 6%) scale(1.1);
+  }
+}
+
+.uselayouts-infinite-grid-blob-1 {
+  animation: uselayouts-infinite-grid-blob-1 22s ease-in-out infinite alternate;
+}
+
+.uselayouts-infinite-grid-blob-2 {
+  animation: uselayouts-infinite-grid-blob-2 26s ease-in-out infinite alternate;
+}
+
+.uselayouts-infinite-grid-blob-3 {
+  animation: uselayouts-infinite-grid-blob-3 18s ease-in-out infinite alternate;
+}

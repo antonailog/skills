@@ -1,0 +1,18 @@
+/* Scoped panel content palette aligned with Dockview themeAbyss / themeLight (prefix: dockview-ide-workbench) */
+.dockview-ide-workbench-frame {
+  --dockview-ide-workbench-surface: #0a1b2d;
+  --dockview-ide-workbench-border: #13283d;
+  --dockview-ide-workbench-text: #d6e4f2;
+  --dockview-ide-workbench-muted: #7b93ad;
+  --dockview-ide-workbench-green: #2ecc71;
+  --dockview-ide-workbench-red: #ff6b6b;
+}
+
+.dockview-ide-workbench-frame[data-scheme="light"] {
+  --dockview-ide-workbench-surface: #f8fafc;
+  --dockview-ide-workbench-border: #d8dde6;
+  --dockview-ide-workbench-text: #1f2937;
+  --dockview-ide-workbench-muted: #64748b;
+  --dockview-ide-workbench-green: #16a34a;
+  --dockview-ide-workbench-red: #dc2626;
+}

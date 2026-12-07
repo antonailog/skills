@@ -1,0 +1,45 @@
+/* Scoped theme tokens for minidev-time-grid (light + dark) */
+.minidev-time-grid-root {
+  --mtg-surface: var(--background);
+  --mtg-sunken: var(--muted);
+  --mtg-fg: var(--foreground);
+  --mtg-fg-muted: var(--muted-foreground);
+  --mtg-fg-subtle: color-mix(in oklab, var(--muted-foreground) 78%, transparent);
+  --mtg-accent: #4f46e5;
+  --mtg-accent-fg: #4338ca;
+  --mtg-accent-soft: rgb(79 70 229 / 0.1);
+  --mtg-accent-hover: rgb(79 70 229 / 0.16);
+  --mtg-on-accent: #ffffff;
+  --mtg-info: #0284c7;
+  --mtg-info-soft: rgb(2 132 199 / 0.1);
+  --mtg-info-hover: rgb(2 132 199 / 0.16);
+  --mtg-success: #059669;
+  --mtg-success-soft: rgb(5 150 105 / 0.1);
+  --mtg-success-hover: rgb(5 150 105 / 0.16);
+  --mtg-warning: #d97706;
+  --mtg-warning-soft: rgb(217 119 6 / 0.12);
+  --mtg-warning-hover: rgb(217 119 6 / 0.18);
+  --mtg-neutral-soft: rgb(15 23 42 / 0.06);
+  --mtg-neutral-hover: rgb(15 23 42 / 0.1);
+  --mtg-danger: #ef4444;
+}
+
+.dark .minidev-time-grid-root {
+  --mtg-accent: #818cf8;
+  --mtg-accent-fg: #a5b4fc;
+  --mtg-accent-soft: rgb(129 140 248 / 0.16);
+  --mtg-accent-hover: rgb(129 140 248 / 0.24);
+  --mtg-on-accent: #0f172a;
+  --mtg-info: #38bdf8;
+  --mtg-info-soft: rgb(56 189 248 / 0.15);
+  --mtg-info-hover: rgb(56 189 248 / 0.22);
+  --mtg-success: #34d399;
+  --mtg-success-soft: rgb(52 211 153 / 0.15);
+  --mtg-success-hover: rgb(52 211 153 / 0.22);
+  --mtg-warning: #fbbf24;
+  --mtg-warning-soft: rgb(251 191 36 / 0.16);
+  --mtg-warning-hover: rgb(251 191 36 / 0.24);
+  --mtg-neutral-soft: rgb(255 255 255 / 0.08);
+  --mtg-neutral-hover: rgb(255 255 255 / 0.14);
+  --mtg-danger: #f87171;
+}

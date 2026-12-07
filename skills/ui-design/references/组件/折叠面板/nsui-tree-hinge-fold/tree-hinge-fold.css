@@ -1,0 +1,11 @@
+.nsui-tree-hinge-fold-scope {
+  --nsui-tree-hinge-fold-muted: #4d4d4d;
+  --nsui-tree-hinge-fold-accent: #006bff;
+  --nsui-tree-hinge-fold-surface: #f4f4f5;
+}
+
+.dark .nsui-tree-hinge-fold-scope {
+  --nsui-tree-hinge-fold-muted: #8f8f8f;
+  --nsui-tree-hinge-fold-accent: #3b82f6;
+  --nsui-tree-hinge-fold-surface: #171717;
+}

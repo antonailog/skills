@@ -1,0 +1,322 @@
+/* 移植：视口高度换成 Demo 框高（--uip-cmdp-h），去掉按窗口宽度的手机布局，keyframes 加 uip-cmdp 前缀 */
+@layer theme, base, components, utilities;
+
+.text {
+  composes: wrap from "../text/text.module.css";
+}
+
+.loadingLabel {
+  composes: wrap from "../text/text.module.css";
+}
+
+.loadingText {
+  composes: sweep from "../text/text.module.css";
+}
+
+.srOnly {
+  composes: srOnly from "../text/text.module.css";
+}
+
+@layer components {
+  /* Doubled to win over the Modal's own rules, whatever order the sheets load in. */
+  .palette.palette {
+    --modal-width: 600px;
+    --palette-radius: var(--ui-radius-lg);
+    --palette-pad: var(--ui-inset-menu);
+    --palette-inner-radius: calc(var(--palette-radius) - var(--palette-pad));
+
+    border-radius: var(--palette-radius);
+    /* Light glass, like the menus: the glass surface over the glass blur.
+       The prefixed line comes first: the CSS build keeps only the last of the
+       pair, and Chrome and Firefox read the unprefixed one alone. */
+    background: var(--ui-surface-glass);
+    -webkit-backdrop-filter: blur(var(--ui-glass-blur));
+    backdrop-filter: blur(var(--ui-glass-blur));
+    /* The viewport pads by --ui-space-5 already; this sets the gap from the top of the screen. */
+    align-self: start;
+    margin-top: calc(min(calc(var(--uip-cmdp-h) * 0.14), 120px) - var(--ui-space-5));
+    max-height: calc(var(--uip-cmdp-h) - min(calc(var(--uip-cmdp-h) * 0.14), 120px) - var(--ui-space-5));
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ---------- Search field ---------- */
+
+  .search {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--ui-space-3);
+    height: 56px;
+    padding-inline: calc(var(--palette-pad) + var(--ui-pad-row));
+    /* Not a border: that would add its width and push everything off the grid. */
+    box-shadow: inset 0 calc(var(--ui-hairline) * -1) 0 var(--ui-border);
+  }
+
+  .searchIcon {
+    --ui-icon-stroke: var(--ui-icon-stroke-regular);
+    width: var(--ui-icon-md);
+    height: var(--ui-icon-md);
+    flex-shrink: 0;
+    color: var(--ui-subtle);
+  }
+
+  .input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ui-foreground);
+    font: var(--ui-weight-regular) var(--ui-text-md) / var(--ui-leading-md) var(--ui-font-sans);
+    outline: none;
+    --ui-icon-stroke: var(--ui-icon-stroke-regular);
+  }
+
+  .input::placeholder {
+    color: var(--ui-subtle);
+  }
+
+  /* Only the field takes focus; the caret shows where it is. */
+  .input:focus-visible {
+    outline: none;
+  }
+
+  /* ---------- Results ---------- */
+
+  /* Only this box animates its height, so the rows never re-layout per frame. */
+  .viewport {
+    flex-shrink: 1;
+    min-height: 0;
+    overflow: clip;
+    transition: height var(--ui-dur-glide) var(--ui-ease-glide);
+  }
+
+  .viewport[data-instant] {
+    transition: none;
+  }
+
+  .scroller {
+    max-height: min(400px, calc(var(--uip-cmdp-h) - min(calc(var(--uip-cmdp-h) * 0.14), 120px) - 160px));
+    padding: var(--palette-pad);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-padding-block: var(--palette-pad);
+    scrollbar-width: thin;
+    scrollbar-color: var(--ui-border-strong) transparent;
+  }
+
+  .listbox:empty {
+    display: none;
+  }
+
+  .group + .group {
+    margin-top: var(--ui-space-2);
+  }
+
+  .heading {
+    padding: var(--ui-space-2) var(--ui-pad-row) var(--ui-space-1);
+    color: var(--ui-subtle);
+    font-size: var(--ui-text-sm);
+    font-weight: var(--ui-weight-regular);
+    line-height: var(--ui-leading-sm);
+    user-select: none;
+    --ui-icon-stroke: var(--ui-icon-stroke-medium);
+  }
+
+  .option {
+    --ui-icon-stroke: var(--ui-icon-stroke-regular);
+    display: flex;
+    align-items: center;
+    gap: var(--ui-space-3);
+    min-height: var(--ui-control-md);
+    padding: var(--ui-space-2) var(--ui-pad-row);
+    border-radius: var(--palette-inner-radius);
+    color: var(--ui-foreground);
+    font-size: var(--ui-text-md);
+    line-height: var(--ui-leading-md);
+    cursor: pointer;
+    user-select: none;
+    scroll-margin-block: var(--ui-space-6);
+    transition: background-color var(--ui-dur-instant) var(--ui-ease-color);
+  }
+
+  .option[data-active] {
+    background: var(--ui-fill);
+    transition-duration: 0s;
+  }
+
+  .option:active {
+    background: var(--ui-fill-strong);
+  }
+
+  .icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: var(--ui-icon-md);
+    height: var(--ui-icon-md);
+    color: var(--ui-muted);
+  }
+
+  .icon svg {
+    width: var(--ui-icon-md);
+    height: var(--ui-icon-md);
+    stroke-width: var(--ui-icon-stroke);
+  }
+
+  .option[data-active] .icon {
+    color: var(--ui-foreground);
+  }
+
+  .label {
+    display: flex;
+    flex: 1;
+    align-items: baseline;
+    gap: var(--ui-space-2);
+    min-width: 0;
+  }
+
+  /* Color only, so the label never changes width. */
+  .text[data-dim] {
+    color: var(--ui-muted);
+  }
+
+  .match {
+    background: none;
+    color: var(--ui-foreground);
+  }
+
+  .hint {
+    flex-shrink: 0;
+    color: var(--ui-subtle);
+    font-size: var(--ui-text-sm);
+    line-height: var(--ui-leading-sm);
+  }
+
+  /* The shortcut and the Enter key are small Kbds, sharing one cell at the
+     row's end. The highlighted row shows Enter, since that's what runs it
+     now; the others show their shortcut. Faded, not removed, so the cell
+     keeps its width (opacity, not visibility: Kbd shows its platform's
+     spelling with visibility). */
+  .keys {
+    display: grid;
+    flex-shrink: 0;
+    justify-items: end;
+    color: var(--ui-muted);
+  }
+
+  .keys > * {
+    grid-area: 1 / 1;
+  }
+
+  .enter,
+  .option[data-active] .shortcut {
+    opacity: 0;
+  }
+
+  .option[data-active] .enter {
+    opacity: 1;
+  }
+
+  /* ---------- Loading, empty, footer ---------- */
+
+  .loading {
+    margin-top: var(--ui-space-2);
+    animation: uip-cmdp-fade-in var(--ui-dur-fast) var(--ui-ease-enter);
+  }
+
+  .listbox:empty + .loading {
+    margin-top: 0;
+  }
+
+  .loadingRow {
+    display: flex;
+    align-items: center;
+    gap: var(--ui-space-3);
+    min-height: var(--ui-control-md);
+    padding-inline: var(--ui-pad-row);
+    color: var(--ui-muted);
+    font-size: var(--ui-text-md);
+  }
+
+  .loadingLabel {
+    color: var(--ui-foreground);
+  }
+
+  .empty {
+    display: grid;
+    gap: var(--ui-space-1);
+    padding: var(--ui-space-6) var(--ui-space-4);
+    text-align: center;
+    animation: uip-cmdp-fade-in var(--ui-dur-fast) var(--ui-ease-enter);
+  }
+
+  .emptyTitle {
+    margin: 0;
+    overflow-wrap: anywhere;
+    color: var(--ui-foreground);
+    font-size: var(--ui-text-md);
+    font-weight: var(--ui-weight-medium);
+    --ui-icon-stroke: var(--ui-icon-stroke-medium);
+  }
+
+  .emptyHint {
+    margin: 0;
+    color: var(--ui-muted);
+    font-size: var(--ui-text-sm);
+    text-wrap: balance;
+  }
+
+  .footer {
+    display: flex;
+    flex-shrink: 0;
+    gap: var(--ui-space-4);
+    /* Its text starts where the rows' and the search's do. */
+    padding: var(--ui-space-3) calc(var(--palette-pad) + var(--ui-pad-row));
+    box-shadow: inset 0 var(--ui-hairline) 0 var(--ui-border);
+    color: var(--ui-subtle);
+    font-size: var(--ui-text-sm);
+    line-height: 1;
+  }
+
+  .footer > span {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ui-space-1);
+  }
+
+  @keyframes uip-cmdp-fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  /* 16px input text so iOS doesn't zoom on focus. */
+  @media (pointer: coarse) {
+    .option {
+      min-height: var(--ui-control-lg);
+    }
+    .input {
+      font-size: var(--ui-text-touch);
+    }
+    .footer,
+    .enter {
+      display: none;
+    }
+    .option[data-active] .shortcut {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    /* The height jumps; the loading row and the empty state still fade in. */
+    .viewport {
+      transition: none;
+    }
+    .loadingLabel {
+      color: var(--ui-muted);
+    }
+  }
+}

@@ -1,0 +1,206 @@
+/* Yet Another React Lightbox (YARL) scoped styles */
+.yarl-lightbox-root {
+  --yarl-lightbox-backdrop: #000000;
+  --yarl-lightbox-button: hsla(0, 0%, 100%, 0.8);
+  --yarl-lightbox-button-active: #ffffff;
+  --yarl-lightbox-button-disabled: hsla(0, 0%, 100%, 0.35);
+  --yarl-lightbox-shadow: drop-shadow(2px 2px 2px rgba(0, 0, 0, 0.8));
+}
+
+.yarl-lightbox-portal {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background-color: var(--yarl-lightbox-backdrop);
+  color: #ffffff;
+  user-select: none;
+  touch-action: none;
+  display: flex;
+  overflow: hidden;
+  outline: none;
+  animation: yarl-lightbox-fadein 220ms ease;
+}
+
+.yarl-lightbox-portal-bottom {
+  flex-direction: column;
+}
+
+.yarl-lightbox-portal-end {
+  flex-direction: row;
+}
+
+.yarl-lightbox-stage {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.yarl-lightbox-toolbar {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 6px 8px;
+}
+
+.yarl-lightbox-counter {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 15;
+  padding: 14px 16px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: var(--yarl-lightbox-button);
+  filter: var(--yarl-lightbox-shadow);
+  pointer-events: none;
+}
+
+.yarl-lightbox-button {
+  cursor: pointer;
+  appearance: none;
+  background: transparent;
+  border: 0;
+  margin: 0;
+  outline: none;
+  line-height: 0;
+  padding: 8px;
+  color: var(--yarl-lightbox-button);
+  filter: var(--yarl-lightbox-shadow);
+  transition: color 150ms ease, transform 150ms ease;
+}
+
+.yarl-lightbox-button:hover:not(:disabled),
+.yarl-lightbox-button:focus-visible:not(:disabled) {
+  color: var(--yarl-lightbox-button-active);
+}
+
+.yarl-lightbox-button:disabled {
+  color: var(--yarl-lightbox-button-disabled);
+  cursor: default;
+}
+
+.yarl-lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 12;
+  padding: 18px 10px;
+}
+
+.yarl-lightbox-nav-prev {
+  left: 0;
+}
+
+.yarl-lightbox-nav-next {
+  right: 0;
+}
+
+.yarl-lightbox-captions-title {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  padding: 12px 16px;
+  background: rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+
+.yarl-lightbox-captions-desc {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  padding: 10px 16px;
+  background: rgba(0, 0, 0, 0.55);
+  font-size: 12px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.92);
+  pointer-events: none;
+}
+
+.yarl-lightbox-thumbs-container {
+  flex: 0 0 auto;
+  position: relative;
+  background-color: var(--yarl-lightbox-backdrop);
+  padding: 10px 14px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.yarl-lightbox-thumbs-container-end {
+  padding: 14px 10px;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.yarl-lightbox-thumbs-vignette-bottom {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  background: linear-gradient(
+    to right,
+    #000000 0px,
+    transparent 10%,
+    transparent 90%,
+    #000000 100%
+  );
+}
+
+.yarl-lightbox-thumbs-vignette-end {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  background: linear-gradient(
+    to bottom,
+    #000000 0px,
+    transparent 10%,
+    transparent 90%,
+    #000000 100%
+  );
+}
+
+.yarl-lightbox-thumb {
+  flex: 0 0 auto;
+  cursor: pointer;
+  appearance: none;
+  background: #000000;
+  border: 1px solid hsla(0, 0%, 100%, 0.45);
+  border-radius: 4px;
+  padding: 3px;
+  overflow: hidden;
+  transition: border-color 150ms ease, opacity 150ms ease, transform 150ms ease;
+  opacity: 0.72;
+}
+
+.yarl-lightbox-thumb:hover {
+  opacity: 0.95;
+  border-color: hsla(0, 0%, 100%, 0.8);
+}
+
+.yarl-lightbox-thumb-active {
+  border-color: #ffffff;
+  opacity: 1;
+}
+
+@keyframes yarl-lightbox-fadein {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

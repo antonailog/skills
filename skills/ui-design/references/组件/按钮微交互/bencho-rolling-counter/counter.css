@@ -1,0 +1,114 @@
+/* 原作 Counter.css + bencho-tokens.css 里用到的变量。类名、自定义属性加 bencho- 前缀（.rct → .bencho-rct）；
+   token 挂在 Demo 的 .bencho-rct-root 上，按 bencho.dev 的 Fill 控件分 data-fill="Light" / "Dark" 两套 */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap");
+
+.bencho-rct-root {
+  --bencho-font-ui: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --bencho-signal: #2231dd;
+  --bencho-slab-dark: #0e0f11;
+}
+.dark .bencho-rct-root { --bencho-slab-dark: #262626; }
+.bencho-rct-root[data-fill="Light"] {
+  --bencho-fill-slab: #ffffff;
+  --bencho-fill-on: #17181a;
+  --bencho-ink: #17181a;
+  --bencho-card: #f7f7f6;
+  --bencho-pane-edge: rgba(23, 24, 26, 0.08);
+}
+.bencho-rct-root[data-fill="Dark"] {
+  --bencho-fill-slab: var(--bencho-slab-dark);
+  --bencho-fill-on: #ffffff;
+  --bencho-ink: #ffffff;
+  --bencho-card: #0a0a0a;
+  --bencho-pane-edge: rgba(255, 255, 255, 0.08);
+}
+
+/* ══ Rolling counter ═════════════════════════════════════ */
+.bencho-rct {
+  font-family: var(--bencho-font-ui);
+  /* positioned so the canvas's grab halo does not paint over
+     the buttons — see the note on .gen */
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  /* 5px round each key — above, below and at the box's end —
+     and the corner is the box's less that same 5, so the keys
+     sit concentric in it at any Corner */
+  padding: 5px;
+  border-radius: var(--bencho-rct-r);
+  background: var(--bencho-fill-slab, var(--bencho-card));
+  color: var(--bencho-fill-on, var(--bencho-ink));}
+
+[data-stroke="On"] .bencho-rct { box-shadow: 0 0 0 1px var(--bencho-pane-edge); }
+
+.bencho-rct-btn {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: var(--bencho-rct-cell);
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: var(--bencho-rct-in);
+  background: color-mix(in srgb, var(--bencho-fill-on, #17181a) 6%, var(--bencho-fill-slab, #ffffff));
+  color: inherit;
+  cursor: pointer;
+  transition: scale 200ms cubic-bezier(0.3, 0.9, 0.4, 1), background-color 160ms ease;
+  -webkit-tap-highlight-color: transparent;}
+
+.bencho-rct-btn:hover { background: color-mix(in srgb, var(--bencho-fill-on, #17181a) 10%, var(--bencho-fill-slab, #ffffff)); }
+
+.bencho-rct-btn:active { scale: 0.9; transition-duration: 110ms; }
+
+.bencho-rct-btn:focus-visible, .bencho-rct-num:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--bencho-fill-slab, #ffffff), 0 0 0 4px var(--bencho-signal, #2231dd);}
+
+/* the number hugs its digits and the buttons hug the number:
+   a column arriving or leaving animates its own width, so the
+   pill grows and shrinks with the count rather than keeping
+   room for five digits it is not showing */
+.bencho-rct-num {
+  display: flex;
+  justify-content: center;
+  padding: 0 14px;
+  height: var(--bencho-rct-cell);
+  font-size: 30px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: var(--bencho-rct-cell);
+  cursor: ns-resize;
+  touch-action: none;
+  user-select: none;
+  border-radius: 8px;
+  /* rolling digits fade at the window's top and bottom edge */
+  mask-image: linear-gradient(transparent, #000 20%, #000 80%, transparent);}
+
+.bencho-rct-pair { display: flex; }
+
+.bencho-rct-col {
+  width: 0;
+  opacity: 0;
+  overflow: hidden;
+  height: var(--bencho-rct-cell);
+  transition: width 320ms cubic-bezier(0.3, 1.2, 0.4, 1), opacity 220ms ease;}
+
+.bencho-rct-col[data-on] { width: 0.64em; opacity: 1; }
+
+.bencho-rct-strip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  will-change: transform;}
+
+.bencho-rct-strip > span { height: var(--bencho-rct-cell); }
+
+.bencho-rct-sep {
+  width: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: width 320ms cubic-bezier(0.3, 1.2, 0.4, 1), opacity 220ms ease;}
+
+.bencho-rct-sep[data-on] { width: 0.26em; opacity: 1; }

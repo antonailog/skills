@@ -1,0 +1,144 @@
+.nsui-bell-swing-root {
+  --nsui-bell-swing-muted: #4d4d4d;
+  --nsui-bell-swing-accent: #006bff;
+  position: relative;
+  display: inline-block;
+}
+
+.dark .nsui-bell-swing-root {
+  --nsui-bell-swing-muted: #8f8f8f;
+  --nsui-bell-swing-accent: #3b82f6;
+}
+
+.nsui-bell-swing-trigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--background);
+  cursor: pointer;
+}
+
+.nsui-bell-swing-trigger:focus-visible {
+  outline: 2px solid var(--nsui-bell-swing-accent);
+  outline-offset: 2px;
+}
+
+.nsui-bell-swing-badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--foreground);
+  color: var(--background);
+  font-size: 10px;
+  font-family: var(--font-geist-mono, ui-monospace, monospace);
+  line-height: 1;
+}
+
+@keyframes nsui-bell-swing-squash {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.5, 0.7);
+  }
+  65% {
+    transform: scale(0.85, 1.15);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes nsui-bell-swing-fade-pulse {
+  0% {
+    opacity: 1;
+  }
+  40% {
+    opacity: 0.35;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.nsui-bell-swing-badge-pulse {
+  animation: nsui-bell-swing-squash 340ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.nsui-bell-swing-badge-pulse-reduced {
+  animation: nsui-bell-swing-fade-pulse 340ms ease;
+}
+
+.nsui-bell-swing-tray {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 260px;
+  max-height: 280px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--background);
+  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.45);
+  padding: 10px;
+  z-index: 20;
+}
+
+.nsui-bell-swing-empty {
+  margin: 8px 4px;
+  font-size: 12px;
+  color: var(--nsui-bell-swing-muted);
+}
+
+.nsui-bell-swing-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nsui-bell-swing-row {
+  padding: 8px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--foreground);
+}
+
+.nsui-bell-swing-row:hover {
+  background: color-mix(in oklab, var(--nsui-bell-swing-muted) 10%, var(--background));
+}
+
+.nsui-bell-swing-close {
+  margin-top: 8px;
+  width: 100%;
+  padding: 6px 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--background);
+  color: var(--nsui-bell-swing-muted);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.nsui-bell-swing-close:hover {
+  color: var(--foreground);
+}
+
+.nsui-bell-swing-close:focus-visible {
+  outline: 2px solid var(--nsui-bell-swing-accent);
+  outline-offset: 1px;
+}

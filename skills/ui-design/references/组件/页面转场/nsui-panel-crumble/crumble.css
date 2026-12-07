@@ -1,0 +1,11 @@
+.nsui-panel-crumble-root {
+  --nsui-panel-crumble-muted: #4d4d4d;
+  --nsui-panel-crumble-accent: #006bff;
+  --nsui-panel-crumble-accent-hover: #0059d1;
+}
+
+.dark .nsui-panel-crumble-root {
+  --nsui-panel-crumble-muted: #8f8f8f;
+  --nsui-panel-crumble-accent: #3b82f6;
+  --nsui-panel-crumble-accent-hover: #60a5fa;
+}

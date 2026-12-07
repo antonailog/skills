@@ -1,0 +1,17 @@
+/* material-symbols 样张专用局部过渡类，前缀 ms-demo- 避免冲突 */
+.ms-demo-glyph {
+  font-variation-settings:
+    "FILL" var(--ms-demo-fill, 0),
+    "wght" var(--ms-demo-wght, 400),
+    "GRAD" var(--ms-demo-grad, 0),
+    "opsz" var(--ms-demo-opsz, 24);
+  transition:
+    font-variation-settings 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 160ms ease;
+  user-select: none;
+  line-height: 1;
+}
+
+.ms-demo-hover-fill:hover .ms-demo-glyph {
+  --ms-demo-fill: 1;
+}

@@ -1,0 +1,9 @@
+.uipkge-aao-scope {
+  --uipkge-aao-success: oklch(0.6 0.16 149);
+  --uipkge-aao-warning: oklch(0.72 0.16 72);
+}
+
+.dark .uipkge-aao-scope {
+  --uipkge-aao-success: oklch(0.72 0.17 149);
+  --uipkge-aao-warning: oklch(0.8 0.15 78);
+}

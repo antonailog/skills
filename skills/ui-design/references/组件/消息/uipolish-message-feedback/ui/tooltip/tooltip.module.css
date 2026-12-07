@@ -1,0 +1,119 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  /* Base UI's Positioner places this element; the surface inside it animates. */
+  .positioner {
+    z-index: 60;
+    max-width: min(280px, calc(100vw - 16px));
+  }
+
+  .surface {
+    position: relative;
+    display: flex;
+    align-items: baseline;
+    gap: var(--ui-space-2);
+    width: max-content;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: var(--ui-space-1) var(--ui-space-2);
+    border-radius: var(--ui-radius-sm);
+    background: var(--ui-ink);
+    box-shadow: var(--ui-shadow-raised);
+    color: var(--ui-on-ink);
+    font: var(--ui-weight-medium) var(--ui-text-sm) / var(--ui-leading-sm) var(--ui-font-sans);
+    text-wrap: pretty;
+    transform-origin: var(--transform-origin);
+    opacity: 1;
+    scale: 1;
+    filter: none;
+    transition:
+      opacity var(--ui-dur-fast) var(--ui-ease-enter),
+      scale var(--ui-dur-fast) var(--ui-ease-enter),
+      filter var(--ui-dur-fast) var(--ui-ease-enter);
+    --ui-icon-stroke: var(--ui-icon-stroke-medium);
+  }
+
+  .surface[hidden] {
+    display: none;
+  }
+
+  .surface[data-starting-style],
+  .surface[data-ending-style] {
+    opacity: 0;
+    scale: 0.97;
+    filter: blur(2px);
+  }
+
+  .surface[data-ending-style] {
+    transition-duration: var(--ui-dur-instant);
+    transition-timing-function: var(--ui-ease-exit);
+  }
+
+  /* Warm: opened while another tooltip was showing or had just closed. */
+  .surface[data-warm] {
+    transition-duration: 0s;
+  }
+
+  .content {
+    min-width: 0;
+  }
+
+  /* The shortcut's Kbd, plain. Doubled so it outranks the Kbd's own root
+     rule in any stylesheet order. */
+  .kbd.kbd {
+    flex-shrink: 0;
+    color: var(--ui-on-ink-muted);
+    font-family: var(--ui-font-mono);
+    font-size: var(--ui-text-sm);
+    font-weight: var(--ui-weight-regular);
+    /* Otherwise the mono face on the baseline makes the tooltip taller. */
+    line-height: 1;
+    --ui-icon-stroke: var(--ui-icon-stroke-medium);
+  }
+
+  /* Base UI sets the arrow's offset along the edge; the SVG points down by default. */
+  .arrow {
+    position: absolute;
+    width: 12px;
+    height: 6px;
+  }
+
+  .arrow svg {
+    display: block;
+    width: 12px;
+    height: 6px;
+    fill: var(--ui-ink);
+  }
+
+  .arrow[data-side="top"] {
+    top: 100%;
+  }
+
+  .arrow[data-side="bottom"] {
+    bottom: 100%;
+    rotate: 180deg;
+  }
+
+  .arrow[data-side="left"] {
+    left: calc(100% - 3px);
+    rotate: -90deg;
+  }
+
+  .arrow[data-side="right"] {
+    right: calc(100% - 3px);
+    rotate: 90deg;
+  }
+
+  /* Movement becomes a fade: it still arrives and leaves, without the scale
+     and the blur. */
+  @media (prefers-reduced-motion: reduce) {
+    .surface {
+      transition-property: opacity;
+    }
+    .surface[data-starting-style],
+    .surface[data-ending-style] {
+      scale: none;
+      filter: none;
+    }
+  }
+}

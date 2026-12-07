@@ -1,0 +1,122 @@
+/* 来源：https://smoothui.dev/r/ai-message.json 组件里内联的 ACTION_STYLES，和 https://smoothui.dev/r/siri-orb.json 里内联的 <style>（educlopez/smoothui，MIT）
+   移植：从 <style> 标签挪进这个文件；类名、keyframes、@property 全部加 smoothui-ai-message 前缀，其余照抄 */
+
+/* ---------------- ai-message ---------------- */
+.smoothui-ai-message-action {
+  opacity: 0;
+  transform: translateX(var(--smoothui-ai-message-slide)) scale(0.9);
+  transition:
+    opacity 200ms cubic-bezier(.23, 1, .32, 1),
+    transform 200ms cubic-bezier(.23, 1, .32, 1),
+    background-color 150ms ease,
+    color 150ms ease;
+}
+.smoothui-ai-message-action-agent { --smoothui-ai-message-slide: -6px; }
+.smoothui-ai-message-action-user { --smoothui-ai-message-slide: 6px; }
+.smoothui-ai-message-root:hover .smoothui-ai-message-action,
+.smoothui-ai-message-root:focus-within .smoothui-ai-message-action {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+}
+.smoothui-ai-message-pop { animation: smoothui-ai-message-pop 250ms cubic-bezier(.23, 1, .32, 1); }
+@keyframes smoothui-ai-message-pop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .smoothui-ai-message-action { transition-duration: 0ms; transition-delay: 0ms !important; transform: none; }
+  .smoothui-ai-message-root:hover .smoothui-ai-message-action,
+  .smoothui-ai-message-root:focus-within .smoothui-ai-message-action { transform: none; }
+  .smoothui-ai-message-pop { animation: none; }
+}
+
+/* ---------------- siri-orb ---------------- */
+@property --smoothui-ai-message-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.smoothui-ai-message-orb {
+  display: grid;
+  grid-template-areas: "stack";
+  overflow: hidden;
+  border-radius: 50%;
+  position: relative;
+  isolation: isolate;
+}
+
+.smoothui-ai-message-orb::before,
+.smoothui-ai-message-orb::after,
+.smoothui-ai-message-orb > .smoothui-ai-message-orb-layer {
+  content: "";
+  display: block;
+  grid-area: stack;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+.smoothui-ai-message-orb-sheen {
+  background:
+    radial-gradient(circle at 30% 24%, hsl(0 0% 100% / 0.32), transparent 34%),
+    radial-gradient(circle at 72% 80%, hsl(0 0% 100% / 0.07), transparent 48%);
+  mix-blend-mode: screen;
+  animation: smoothui-ai-message-orb-drift var(--drift-duration) ease-in-out infinite alternate;
+}
+
+.smoothui-ai-message-orb-rim {
+  box-shadow:
+    inset 0 0 0 1px hsl(0 0% 100% / 0.16),
+    inset 0 calc(var(--rim) * 1) calc(var(--rim) * 2) hsl(0 0% 100% / 0.22),
+    inset 0 calc(var(--rim) * -1.2) calc(var(--rim) * 2.4) hsl(0 0% 0% / 0.4);
+  pointer-events: none;
+}
+
+@keyframes smoothui-ai-message-orb-drift {
+  0% { transform: translate(-6%, -4%) scale(1.05); }
+  100% { transform: translate(7%, 6%) scale(1.12); }
+}
+
+.smoothui-ai-message-orb::before {
+  background:
+    conic-gradient(from calc(var(--smoothui-ai-message-angle) * 2) at 25% 70%, var(--c3), transparent 20% 80%, var(--c3)),
+    conic-gradient(from calc(var(--smoothui-ai-message-angle) * 2) at 45% 75%, var(--c2), transparent 30% 60%, var(--c2)),
+    conic-gradient(from calc(var(--smoothui-ai-message-angle) * -3) at 80% 20%, var(--c1), transparent 40% 60%, var(--c1)),
+    conic-gradient(from calc(var(--smoothui-ai-message-angle) * 1.5) at 60% 35%, var(--c4), transparent 25% 75%, var(--c4)),
+    conic-gradient(from calc(var(--smoothui-ai-message-angle) * 2) at 15% 5%, var(--c2), transparent 10% 90%, var(--c2)),
+    conic-gradient(from calc(var(--smoothui-ai-message-angle) * 1) at 20% 80%, var(--c1), transparent 10% 90%, var(--c1)),
+    conic-gradient(from calc(var(--smoothui-ai-message-angle) * -2) at 85% 10%, var(--c3), transparent 20% 80%, var(--c3));
+  box-shadow: inset var(--bg) 0 0 var(--shadow-spread) calc(var(--shadow-spread) * 0.2);
+  filter: blur(var(--blur-amount)) contrast(var(--contrast-amount)) saturate(1.4);
+  animation: smoothui-ai-message-orb-rotate var(--animation-duration) linear infinite;
+}
+
+.smoothui-ai-message-orb::after {
+  background-image: radial-gradient(circle at center, var(--bg) var(--dot-size), transparent var(--dot-size));
+  background-size: calc(var(--dot-size) * 2) calc(var(--dot-size) * 2);
+  backdrop-filter: blur(calc(var(--blur-amount) * 2)) contrast(calc(var(--contrast-amount) * 2));
+  mix-blend-mode: overlay;
+}
+
+.smoothui-ai-message-orb[style*="--mask-radius: 0%"]::after {
+  mask-image: none;
+}
+
+.smoothui-ai-message-orb:not([style*="--mask-radius: 0%"])::after {
+  mask-image: radial-gradient(black var(--mask-radius), transparent 75%);
+}
+
+@keyframes smoothui-ai-message-orb-rotate {
+  to {
+    --smoothui-ai-message-angle: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .smoothui-ai-message-orb::before,
+  .smoothui-ai-message-orb-sheen {
+    animation: none;
+  }
+}

@@ -1,0 +1,34 @@
+@keyframes shadcnspace-marquee-vertical-x {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100% - var(--gap)));
+  }
+}
+
+@keyframes shadcnspace-marquee-vertical-y {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(calc(-100% - var(--gap)));
+  }
+}
+
+.shadcnspace-marquee-vertical-anim-x {
+  animation: shadcnspace-marquee-vertical-x var(--duration) linear infinite;
+}
+
+.shadcnspace-marquee-vertical-anim-y {
+  animation: shadcnspace-marquee-vertical-y var(--duration) linear infinite;
+}
+
+.shadcnspace-marquee-vertical-reverse {
+  animation-direction: reverse;
+}
+
+.shadcnspace-marquee-vertical-pause:hover .shadcnspace-marquee-vertical-anim-x,
+.shadcnspace-marquee-vertical-pause:hover .shadcnspace-marquee-vertical-anim-y {
+  animation-play-state: paused;
+}

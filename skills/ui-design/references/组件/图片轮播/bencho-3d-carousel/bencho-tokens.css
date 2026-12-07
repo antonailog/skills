@@ -1,0 +1,14 @@
+/* Scoped Bencho tokens for bencho-3d-carousel (MIT, cabralorenzo/bencho) */
+.bencho-3d-carousel {
+  --bencho-3d-carousel-font-ui: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --bencho-3d-carousel-bg: #ffffff;
+  --bencho-3d-carousel-ink-rgb: 23, 24, 26;
+  --bencho-3d-carousel-shadow-rgb: 23, 24, 26;
+}
+
+.dark .bencho-3d-carousel,
+[data-theme="dark"] .bencho-3d-carousel {
+  --bencho-3d-carousel-bg: #000000;
+  --bencho-3d-carousel-ink-rgb: 255, 255, 255;
+  --bencho-3d-carousel-shadow-rgb: 0, 0, 0;
+}

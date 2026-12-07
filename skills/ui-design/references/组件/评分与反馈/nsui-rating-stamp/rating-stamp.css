@@ -1,0 +1,149 @@
+/* Scoped styles for nsui-rating-stamp (ChopPress) */
+.nsui-rating-stamp-scope {
+  --nsui-rating-stamp-muted: #4d4d4d;
+  --nsui-rating-stamp-accent: #006bff;
+}
+
+.dark .nsui-rating-stamp-scope {
+  --nsui-rating-stamp-muted: #8f8f8f;
+}
+
+.nsui-rating-stamp-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nsui-rating-stamp-seal {
+  position: relative;
+  width: var(--nsui-rating-stamp-size, 34px);
+  height: var(--nsui-rating-stamp-size, 34px);
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nsui-rating-stamp-seal:hover {
+  background: color-mix(in oklab, var(--foreground) 4%, transparent);
+}
+
+.nsui-rating-stamp-seal:focus-visible {
+  outline: 2px solid var(--nsui-rating-stamp-accent);
+  outline-offset: 2px;
+}
+
+.nsui-rating-stamp-glyph {
+  width: 68%;
+  height: 68%;
+  overflow: visible;
+}
+
+.nsui-rating-stamp-base {
+  fill: var(--foreground);
+  fill-opacity: 0;
+  stroke: var(--nsui-rating-stamp-muted);
+  stroke-width: 1.5px;
+  transition:
+    fill-opacity var(--nsui-rating-stamp-fill-ms, 140ms) ease var(--nsui-rating-stamp-delay, 0ms),
+    stroke 140ms ease var(--nsui-rating-stamp-delay, 0ms),
+    stroke-dasharray 120ms ease;
+}
+
+.nsui-rating-stamp-base[data-filled] {
+  fill-opacity: 1;
+  stroke-opacity: 0.4;
+}
+
+.nsui-rating-stamp-base[data-preview] {
+  stroke-dasharray: 3 2.5;
+  stroke: color-mix(in oklab, var(--foreground) 55%, var(--nsui-rating-stamp-muted));
+}
+
+.nsui-rating-stamp-edge-hi,
+.nsui-rating-stamp-edge-lo {
+  fill: none;
+  stroke-width: 1px;
+  opacity: 0;
+  transition: opacity var(--nsui-rating-stamp-fill-ms, 140ms) ease var(--nsui-rating-stamp-delay, 0ms);
+}
+
+.nsui-rating-stamp-edge-hi[data-filled],
+.nsui-rating-stamp-edge-lo[data-filled] {
+  opacity: 1;
+}
+
+.nsui-rating-stamp-edge-hi {
+  stroke: color-mix(in oklab, var(--background) 45%, transparent);
+}
+
+.nsui-rating-stamp-edge-lo {
+  stroke: var(--border);
+}
+
+.nsui-rating-stamp-seal[data-transition="press"] {
+  animation: nsui-rating-stamp-press 140ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--nsui-rating-stamp-delay, 0ms);
+}
+
+.nsui-rating-stamp-ring {
+  position: absolute;
+  inset: 2px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  pointer-events: none;
+  opacity: 0.9;
+  transform: scale(0.85);
+  animation: nsui-rating-stamp-ring 380ms ease-out both;
+  animation-delay: var(--nsui-rating-stamp-delay, 0ms);
+}
+
+@keyframes nsui-rating-stamp-press {
+  from {
+    transform: scale(1.15);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes nsui-rating-stamp-ring {
+  from {
+    opacity: 0.9;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+.nsui-rating-stamp-group[data-reduced] .nsui-rating-stamp-base,
+.nsui-rating-stamp-group[data-reduced] .nsui-rating-stamp-edge-hi,
+.nsui-rating-stamp-group[data-reduced] .nsui-rating-stamp-edge-lo {
+  transition: none;
+}
+
+.nsui-rating-stamp-group[data-reduced] .nsui-rating-stamp-seal[data-transition],
+.nsui-rating-stamp-group[data-reduced] .nsui-rating-stamp-ring {
+  animation: none;
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nsui-rating-stamp-base,
+  .nsui-rating-stamp-edge-hi,
+  .nsui-rating-stamp-edge-lo {
+    transition: none;
+  }
+  .nsui-rating-stamp-seal[data-transition],
+  .nsui-rating-stamp-ring {
+    animation: none;
+  }
+}

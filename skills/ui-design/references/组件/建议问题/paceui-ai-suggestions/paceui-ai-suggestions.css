@@ -1,0 +1,9 @@
+/* paceui-ai-suggestions: 隐藏原生滚动条 */
+.paceui-ai-suggestions-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.paceui-ai-suggestions-scrollbar::-webkit-scrollbar {
+  display: none;
+}

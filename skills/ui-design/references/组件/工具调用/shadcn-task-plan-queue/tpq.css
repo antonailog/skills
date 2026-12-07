@@ -1,0 +1,40 @@
+/* shadcn/tailwind.css 的 shimmer 工具类：Trace 里 TraceLine[status=running] 的标题闪光。改成带 id 前缀的普通选择器 */
+@keyframes shadcn-tpq-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
+}
+
+.shadcn-tpq [data-slot="trace-line"][data-status="running"] > [data-slot="trace-title"] {
+  --shadcn-tpq-spread: calc(3ch + 40px);
+  --shadcn-tpq-base: currentColor;
+  --shadcn-tpq-highlight: oklch(from currentColor l c h / calc(alpha * 0.2));
+  background-image: linear-gradient(
+    calc(90deg + 20deg),
+    var(--shadcn-tpq-base) calc(50% - var(--shadcn-tpq-spread)),
+    color-mix(in oklch, var(--shadcn-tpq-highlight), var(--shadcn-tpq-base) 50%)
+      calc(50% - var(--shadcn-tpq-spread) * 0.5),
+    var(--shadcn-tpq-highlight) 50%,
+    color-mix(in oklch, var(--shadcn-tpq-highlight), var(--shadcn-tpq-base) 50%)
+      calc(50% + var(--shadcn-tpq-spread) * 0.5),
+    var(--shadcn-tpq-base) calc(50% + var(--shadcn-tpq-spread))
+  );
+  background-repeat: no-repeat;
+  background-size: calc(200% + var(--shadcn-tpq-spread) * 2) 100%;
+  background-position: 0 0;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shadcn-tpq-shimmer 2s linear infinite;
+}
+
+.dark .shadcn-tpq [data-slot="trace-line"][data-status="running"] > [data-slot="trace-title"] {
+  --shadcn-tpq-highlight: oklch(from currentColor max(0.8, calc(l + 0.4)) c h / calc(alpha + 0.4));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shadcn-tpq [data-slot="trace-line"][data-status="running"] > [data-slot="trace-title"] {
+    animation: none;
+    background-image: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}

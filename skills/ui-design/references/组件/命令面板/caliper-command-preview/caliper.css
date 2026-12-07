@@ -1,0 +1,261 @@
+/* Caliper UI 的 tokens.css / base.css / dialog.css / dialog-overlay.css / button.css / command-palette.css 中本组件用到的部分。
+   tokens 只挂在 .caliper-command-preview-root 上（深色跟 html.dark），data-slot 和 keyframes 加了 ccp- / caliper-command-preview- 前缀。 */
+
+.caliper-command-preview-root {
+  color-scheme: light;
+  --background: #f4f4f5;
+  --foreground: #0a0a0b;
+  --surface: #ffffff;
+  --elevated: #ffffff;
+  --elevated-glass: rgb(255 255 255 / 97%);
+  --edge-light: rgb(255 255 255 / 80%);
+  --edge-glow: rgb(20 20 28 / 8%);
+  --blur-overlay: 20px;
+  --muted: #e9e9ec;
+  --muted-foreground: #5f5f68;
+  --border: rgb(0 0 0 / 8%);
+  --border-strong: #8a8a94;
+  --accent: #18181b;
+  --accent-foreground: #ffffff;
+  --accent-text: #27272a;
+  --accent-soft: rgb(24 24 27 / 8%);
+  --primary: #0a0a0b;
+  --primary-foreground: #ffffff;
+  --primary-hover: #2a2a2e;
+  --primary-press: #000000;
+  --brand-subtle: var(--accent-soft);
+  --ring: var(--accent-text);
+  --overlay: rgb(12 12 18 / 30%);
+  --shadow-overlay: 0 12px 40px rgb(20 20 28 / 14%);
+  --radius-control: 16px;
+  --radius-surface: 20px;
+  --radius-overlay: 28px;
+  --radius-button: 16px;
+  --duration-instant: 0ms;
+  --duration-fast: 120ms;
+  --duration-normal: 180ms;
+  --motion-enter-distance: 4px;
+  --motion-press-scale: 0.97;
+  --motion-press-travel: 1px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-settle: cubic-bezier(0.22, 1.2, 0.36, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --control-height: 40px;
+  --raised: #e9e9ec;
+  --raised-hover: #dfdfe3;
+  --raised-press: #d6d6db;
+  --sunken: #e9e9ec;
+  --shadow-raised: none;
+  --shadow-raised-press: none;
+  --shadow-accent: none;
+  --shadow-accent-press: none;
+}
+
+.dark .caliper-command-preview-root {
+  color-scheme: dark;
+  --background: #161616;
+  --foreground: #f5f5f5;
+  --surface: #1b1b1b;
+  --elevated: #212121;
+  --elevated-glass: rgb(33 33 33 / 97%);
+  --edge-light: rgb(255 255 255 / 16%);
+  --edge-glow: rgb(255 255 255 / 8%);
+  --muted: #2a2a2a;
+  --muted-foreground: #a3a3a3;
+  --border: rgb(255 255 255 / 8%);
+  --border-strong: #7a7a7a;
+  --accent: #ececec;
+  --accent-foreground: #161616;
+  --accent-text: #e4e4e4;
+  --accent-soft: rgb(236 236 236 / 12%);
+  --primary: #fafafa;
+  --primary-foreground: #0a0a0b;
+  --primary-hover: #e4e4e7;
+  --primary-press: #d4d4d8;
+  --overlay: rgb(0 0 0 / 55%);
+  --shadow-overlay: 0 12px 40px rgb(0 0 0 / 40%);
+  --raised: #2a2a2a;
+  --raised-hover: #333333;
+  --raised-press: #1f1f1f;
+  --sunken: #1b1b1b;
+  --brand-subtle: var(--accent-soft);
+  --ring: var(--accent-text);
+}
+
+@media (pointer: coarse), (max-width: 767px) {
+  .caliper-command-preview-root {
+    --control-height: 44px;
+  }
+}
+
+@layer components {
+  .caliper-command-preview-root .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .caliper-command-preview-root .lucide {
+    stroke-width: 1.75;
+  }
+
+  /* dialog-overlay.css */
+  [data-slot="ccp-dialog-overlay"][data-state="open"] {
+    animation: caliper-command-preview-fade-in var(--duration-normal) var(--ease-out);
+  }
+  [data-slot="ccp-dialog-overlay"][data-state="closed"] {
+    animation: caliper-command-preview-fade-out var(--duration-fast) var(--ease-in) forwards;
+    pointer-events: none;
+  }
+
+  /* dialog.css */
+  [data-slot="ccp-dialog-content"][data-state="open"] {
+    animation: caliper-command-preview-dialog-enter var(--duration-normal) var(--ease-settle);
+  }
+  [data-slot="ccp-dialog-content"][data-state="closed"] {
+    animation: caliper-command-preview-fade-out var(--duration-fast) var(--ease-in) forwards;
+    pointer-events: none;
+  }
+
+  /* button.css（只取 default / secondary / ghost） */
+  [data-slot="ccp-button"] {
+    --b-bg: var(--raised);
+    --b-bg-hover: var(--raised-hover);
+    --b-bg-press: var(--raised-press);
+    --b-fg: var(--foreground);
+    --b-shadow: var(--shadow-raised);
+    --b-shadow-press: var(--shadow-raised-press);
+    background-color: var(--b-bg);
+    color: var(--b-fg);
+    box-shadow: var(--b-shadow);
+    transition-property: background-color, color, border-color, translate, scale;
+    transition-duration: var(--duration-fast), var(--duration-fast), var(--duration-fast), var(--duration-normal),
+      var(--duration-normal);
+    transition-timing-function: var(--ease-out), var(--ease-out), var(--ease-out), var(--ease-settle),
+      var(--ease-settle);
+  }
+  [data-slot="ccp-button"][data-variant="default"] {
+    --b-bg: var(--primary);
+    --b-bg-hover: var(--primary-hover);
+    --b-bg-press: var(--primary-press);
+    --b-fg: var(--primary-foreground);
+    --b-shadow: var(--shadow-accent);
+    --b-shadow-press: var(--shadow-accent-press);
+  }
+  [data-slot="ccp-button"][data-variant="ghost"] {
+    --b-bg: transparent;
+    --b-bg-hover: var(--muted);
+    --b-bg-press: var(--muted);
+    --b-fg: var(--muted-foreground);
+    --b-shadow: none;
+    --b-shadow-press: none;
+  }
+  @media (hover: hover) {
+    [data-slot="ccp-button"]:hover {
+      background-color: var(--b-bg-hover);
+    }
+    [data-slot="ccp-button"][data-variant="ghost"]:hover {
+      color: var(--foreground);
+    }
+  }
+  [data-slot="ccp-button"]:active:not(:disabled) {
+    translate: 0 var(--motion-press-travel);
+    scale: var(--motion-press-scale);
+    background-color: var(--b-bg-press);
+    box-shadow: var(--b-shadow-press);
+    transition-duration: var(--duration-fast), var(--duration-fast), var(--duration-fast), 90ms, 90ms;
+    transition-timing-function: var(--ease-out);
+  }
+
+  /* command-palette.css */
+  [data-slot="ccp-command-option"] {
+    transition-property: background-color, color, border-color;
+    transition-duration: var(--duration-fast);
+    transition-timing-function: var(--ease-out);
+  }
+  [data-slot="ccp-command-highlight"] {
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: var(--radius-surface);
+    background: var(--muted);
+    transition:
+      transform var(--duration-normal) var(--ease-settle),
+      height var(--duration-normal) var(--ease-settle);
+  }
+  [data-slot="ccp-command-scope"] {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    height: 22px;
+    padding: 0 8px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--accent-text);
+    background: var(--brand-subtle);
+  }
+  [data-slot="ccp-command-match"] {
+    background: none;
+    color: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--ring);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+  }
+  [data-slot="ccp-command-preview"] {
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+    box-shadow: inset 1px 0 0 var(--border);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-slot="ccp-command-highlight"],
+    [data-slot="ccp-command-option"],
+    [data-slot="ccp-button"] {
+      transition: none;
+    }
+  }
+}
+
+/* dialog.css 组件层外的部分 */
+[data-slot="ccp-dialog-content"] {
+  background-color: var(--elevated-glass);
+  border-color: color-mix(in srgb, var(--edge-light) 45%, var(--border));
+  backdrop-filter: blur(var(--blur-overlay));
+  box-shadow:
+    var(--shadow-overlay),
+    0 0 40px var(--edge-glow),
+    inset 0 1px 0 var(--edge-light);
+}
+[data-slot="ccp-dialog-overlay"] {
+  backdrop-filter: blur(2px);
+}
+
+@keyframes caliper-command-preview-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes caliper-command-preview-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes caliper-command-preview-dialog-enter {
+  from {
+    opacity: 0;
+    transform: translateY(var(--motion-enter-distance)) scale(var(--motion-press-scale));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

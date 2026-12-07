@@ -1,0 +1,7 @@
+.ssych-onboarding-checklist-scope {
+  --ssych-onboarding-checklist-chart-up: #1a9e6a;
+}
+
+.dark .ssych-onboarding-checklist-scope {
+  --ssych-onboarding-checklist-chart-up: #34c28a;
+}

@@ -1,0 +1,7 @@
+.smoothui-reviews-carousel-root {
+  --smoothui-reviews-carousel-brand: oklch(0.62 0.22 12);
+}
+
+.dark .smoothui-reviews-carousel-root {
+  --smoothui-reviews-carousel-brand: oklch(0.72 0.19 12);
+}

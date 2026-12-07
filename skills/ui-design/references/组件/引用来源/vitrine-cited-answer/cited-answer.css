@@ -1,0 +1,229 @@
+/* Vitrine Cited Answer — scoped & prefixed to avoid global collisions */
+.vitrine-cited-answer {
+  --vca-bg: #fcfcf9;
+  --vca-card: #f3f3ee;
+  --vca-ink: #13343b;
+  --vca-muted: #5f7479;
+  --vca-line: rgb(19 52 59 / 0.1);
+  --vca-accent: #20808d;
+  --vca-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  width: min(100%, 42rem);
+  container-type: inline-size;
+  font-family: "Geist", "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  color: var(--vca-ink);
+}
+
+.vitrine-cited-answer--night {
+  --vca-bg: #191a1a;
+  --vca-card: #202222;
+  --vca-ink: #e8e8e6;
+  --vca-muted: #8d9191;
+  --vca-line: rgb(255 255 255 / 0.08);
+  --vca-accent: #3ec5d3;
+}
+
+.vitrine-cited-answer__q {
+  margin: 0 0 1.4rem;
+  font: 400 clamp(1.45rem, 3.2vw, 1.95rem) / 1.15 "Instrument Serif", Georgia, serif;
+  letter-spacing: -0.015em;
+}
+
+.vitrine-cited-answer__label {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.65rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.vitrine-cited-answer__label span {
+  font: 500 0.75rem "Geist Mono", ui-monospace, monospace;
+  color: var(--vca-muted);
+}
+
+.vitrine-cited-answer__label svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: var(--vca-accent);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.vitrine-cited-answer__sources {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0 0 1.6rem;
+  padding: 0;
+  list-style: none;
+}
+
+.vitrine-cited-answer__source {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.5rem;
+  height: 5.4rem;
+  padding: 0.65rem 0.7rem;
+  border-radius: 10px;
+  background: var(--vca-card);
+  color: inherit;
+  text-decoration: none;
+  box-shadow: inset 0 0 0 1px transparent;
+  transition:
+    transform 420ms var(--vca-ease),
+    box-shadow 260ms ease,
+    background 260ms ease,
+    opacity 260ms ease;
+  animation: vitrine-cited-answer-in 480ms var(--vca-ease) both;
+  animation-delay: calc(var(--vca-i) * 60ms);
+}
+
+.vitrine-cited-answer__source[data-hot] {
+  transform: translateY(-4px);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--vca-accent) 55%, transparent),
+    0 12px 24px -16px rgb(0 0 0 / 0.35);
+  background: var(--vca-bg);
+}
+
+.vitrine-cited-answer[data-hot] .vitrine-cited-answer__source:not([data-hot]) {
+  opacity: 0.55;
+}
+
+.vitrine-cited-answer__source:focus-visible {
+  outline: 2px solid var(--vca-accent);
+  outline-offset: 2px;
+}
+
+.vitrine-cited-answer__title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+}
+
+.vitrine-cited-answer__domain {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+  font-size: 0.6875rem;
+  color: var(--vca-muted);
+}
+
+.vitrine-cited-answer__domain-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vitrine-cited-answer__domain i {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 4px;
+  background: var(--vca-ink);
+  color: var(--vca-bg);
+  font: 600 0.5625rem inherit;
+  font-style: normal;
+}
+
+.vitrine-cited-answer__domain b {
+  margin-left: auto;
+  flex-shrink: 0;
+  font: 500 0.6875rem "Geist Mono", ui-monospace, monospace;
+  color: var(--vca-muted);
+}
+
+.vitrine-cited-answer__answer {
+  margin: 0;
+  font-size: 0.96875rem;
+  line-height: 1.75;
+}
+
+.vitrine-cited-answer__sentence {
+  background-image: linear-gradient(
+    color-mix(in srgb, var(--vca-accent) 22%, transparent),
+    color-mix(in srgb, var(--vca-accent) 22%, transparent)
+  );
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 0.35em;
+  transition: background-size 460ms var(--vca-ease);
+  animation: vitrine-cited-answer-in 520ms var(--vca-ease) both;
+  animation-delay: calc(240ms + var(--vca-k) * 90ms);
+}
+
+.vitrine-cited-answer__sentence[data-lit] {
+  background-size: 100% 0.35em;
+}
+
+.vitrine-cited-answer__cite {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.15rem;
+  height: 1.15rem;
+  margin: 0 0.1rem;
+  padding: 0 0.25rem;
+  border: 0;
+  border-radius: 999px;
+  vertical-align: 0.15em;
+  background: var(--vca-card);
+  color: var(--vca-muted);
+  font: 500 0.625rem "Geist Mono", ui-monospace, monospace;
+  cursor: pointer;
+  transition:
+    background 200ms ease,
+    color 200ms ease,
+    transform 300ms var(--vca-ease);
+}
+
+.vitrine-cited-answer__cite[data-hot] {
+  background: var(--vca-accent);
+  color: var(--vca-bg);
+  transform: translateY(-1px) scale(1.08);
+}
+
+.vitrine-cited-answer__cite:focus-visible {
+  outline: 2px solid var(--vca-accent);
+  outline-offset: 2px;
+}
+
+@keyframes vitrine-cited-answer-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+@container (max-width: 31rem) {
+  .vitrine-cited-answer__sources {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vitrine-cited-answer * {
+    animation: none !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+@media (pointer: coarse) {
+  .vitrine-cited-answer__cite {
+    position: relative;
+  }
+  .vitrine-cited-answer__cite::after {
+    content: "";
+    position: absolute;
+    inset: -9px -5px;
+  }
+}
