@@ -1,0 +1,16 @@
+计划（加 --go 才真删）：可用 110.6G
+- 常规缓存：全清，要删 1625 处 2.1G，命令 uv cache clean；pnpm store prune；跳过 61 处（正在被打开：Code、Code Helper、Code Helper (Plugin)、Creative Cloud Content Manager. 等）、15 处（已经没了）、5 处（.forge/active.md 里登记着）
+- Claude 会话临时文件：删做完的，要删 113 处 5.1G；跳过 3 处（是 git 仓库或里面套着仓库）、3 处（正在被打开：Python、Typora）
+- VS Code 图片缓存：我自己跑
+- Arc 缓存：退出 Arc 后删，要删 454 处 2.4G
+- VS Code 旧版插件：删，要删 4 处 1.2G
+- 安装包 WeChatMac-4.1.13.8.dmg：删，要删 1 处 0.5G
+- 安装包 tracememo-2.7.1-arm64.dmg：删，要删 1 处 0.2G
+- 废纸篓：不动
+- Skill/skills/tools/阅读器 的 node_modules：不动
+- 项目/日记应用 的 .next：不动
+- 项目/第三方/发布台扩展/同步插件 的 node_modules：不动
+- 工具/活动网站/页面/统计看板 的 node_modules：不动
+- 项目/资讯应用/frontend-react 的 node_modules：删，要删 1 处 0.2G
+- 零碎构建产物：删，要删 155 处 0.1G；跳过 1 处（.forge/active.md 里登记着）
+- 要你自己做：VS Code 图片缓存：rm -rf ~/Library/Application\ Support/Code/WebStorage/*/CacheStorage

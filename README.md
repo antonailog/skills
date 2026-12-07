@@ -6,7 +6,7 @@
 
 知识整理、写作发布、写 Skill 和 prompt，以及写代码和做设计时用的 Skill，由 [@antonailog](https://github.com/antonailog) 构建与维护。开发流程的整套 Skill 在 [forge-skills](https://github.com/antonailog/forge-skills)。
 
-![Skills](https://img.shields.io/badge/skills-20-blue)
+![Skills](https://img.shields.io/badge/skills-22-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Platform](https://img.shields.io/badge/Claude%20Code-compatible-8A2BE2)
 
@@ -24,7 +24,7 @@
 
 ## Skill 一览
 
-按用途分五类。每张图是一个真实跑过的例子：左边是给它的输入，右边是它交出的东西；点「看这个例子」能看到完整的输入、产物和过程。
+按用途分六类。每张图是一个真实跑过的例子：左边是给它的输入，右边是它交出的东西；点「看这个例子」能看到完整的输入、产物和过程。
 
 ### AI 编程
 
@@ -73,6 +73,14 @@
 <tr><td width="50%" valign="top"><a href="skills/agent-context-trace/"><img src="skills/agent-context-trace/examples/cafe-poster-trace/shots/card.jpg" alt="agent-context-trace：看清一次运行读了什么、先后做了什么"></a><br><a href="skills/agent-context-trace/"><b>agent-context-trace</b></a> · 看清一次运行读了什么、先后做了什么<br><sub>调 skill 或 prompt 时结果不对，原因多半出在模型当时手里有什么、按什么顺序做的，可这些都埋在几万行会话记录里：改过的 SKILL.md 读到没有、参考文件读全了没有、派给子 agent 的 prompt 原文是什么，光看对话都看不出来。这个 Skill 先圈出影响某个产出的那段链路，从本机会话记录还原每个 Agent 开工时带着的上下文、读过的文件、执行的命令和写出的文件，按「几次操作之后写入了什么」排好，标出每次读取是全文还是一部分、和现在的文件一不一致，点开文件名就能看全文。最后给出一个只留在本机的离线页面，只摆事实，不替你下结论。</sub><br><sub><a href="skills/agent-context-trace/examples/cafe-poster-trace/">看这个例子 →</a></sub></td><td width="50%"></td></tr>
 </table>
 
+### 日常工具
+
+替你打理电脑上的杂事，比如磁盘满了清一轮：看清谁占着、点选确认再删。
+
+<table>
+<tr><td width="50%" valign="top"><a href="skills/disk-cleanup/"><img src="skills/disk-cleanup/examples/one-round/shots/card.jpg" alt="disk-cleanup：磁盘满了清一轮，点选确认再删"></a><br><a href="skills/disk-cleanup/"><b>disk-cleanup</b></a> · 磁盘满了清一轮，点选确认再删<br><sub>Mac 的磁盘隔一阵就满，清理软件给一张很长的清单，名字看不懂、删了会怎样说不清，按路径算的大小还常常虚高，说过别动的东西下次也没人记得。这个 Skill 先在后台扫三分钟左右、只看不删，出一页报告：环形图看清磁盘被什么占着，和上一轮比哪里变大，哪些能优化；再出一页选择页，常规缓存合成一题，其余逐项写清是什么、多大、删了会怎样、怎么找回，默认做法已经选好。你点完贴回去，它逐项查过有没有程序在用、是不是 git 跟踪的才删，只有一份的资料先传到备份盘、核对一致再删本机，每一轮都记下来给下一轮比。最后给出腾出来的空间，和一份下次接着用的清理记录。</sub><br><sub><a href="skills/disk-cleanup/examples/one-round/">看这个例子 →</a></sub></td><td width="50%"></td></tr>
+</table>
+
 ### 每个 Skill 怎么运转
 
 下列结构图展示部分 Skill 的阶段、门禁、回退和产出。点图进 Skill 目录，看说明和完整的 SKILL.md。
@@ -87,7 +95,7 @@
 <tr><td width="50%" valign="top"><a href="skills/ai-events-push/"><img src="docs/diagrams/ai-events-push.jpg" alt="ai-events-push 结构图"></a><br><a href="skills/ai-events-push/"><b>ai-events-push</b></a> · AI 活动推荐的群推送和小红书多图</td><td width="50%" valign="top"><a href="skills/human-article/"><img src="docs/diagrams/human-article.jpg" alt="human-article 结构图"></a><br><a href="skills/human-article/"><b>human-article</b></a> · 以作者身份写公众号宣传和知识介绍</td></tr>
 <tr><td width="50%" valign="top"><a href="skills/image-prompt/"><img src="docs/diagrams/image-prompt.jpg" alt="image-prompt 结构图"></a><br><a href="skills/image-prompt/"><b>image-prompt</b></a> · 把出图需求写成生图 prompt</td><td width="50%" valign="top"><a href="skills/research-with-gpt/"><img src="docs/diagrams/research-with-gpt.jpg" alt="research-with-gpt 结构图"></a><br><a href="skills/research-with-gpt/"><b>research-with-gpt</b></a> · 拆好 Deep Research 的题，在官网跑完收回</td></tr>
 <tr><td width="50%" valign="top"><a href="skills/study-guide/"><img src="docs/diagrams/study-guide.jpg" alt="study-guide 结构图"></a><br><a href="skills/study-guide/"><b>study-guide</b></a> · 没读过的材料写成一篇能学的指南</td><td width="50%" valign="top"><a href="skills/agent-context-trace/"><img src="docs/diagrams/agent-context-trace.jpg" alt="agent-context-trace 结构图"></a><br><a href="skills/agent-context-trace/"><b>agent-context-trace</b></a> · 看清一次运行读了什么、先后做了什么</td></tr>
-<tr><td width="50%" valign="top"><a href="skills/html-deck/"><img src="docs/diagrams/html-deck.jpg" alt="html-deck 结构图"></a><br><a href="skills/html-deck/"><b>html-deck</b></a> · 能上台、能在页面上改的 HTML 演示稿</td><td width="50%"></td></tr>
+<tr><td width="50%" valign="top"><a href="skills/html-deck/"><img src="docs/diagrams/html-deck.jpg" alt="html-deck 结构图"></a><br><a href="skills/html-deck/"><b>html-deck</b></a> · 能上台、能在页面上改的 HTML 演示稿</td><td width="50%" valign="top"><a href="skills/disk-cleanup/"><img src="docs/diagrams/disk-cleanup.jpg" alt="disk-cleanup 结构图"></a><br><a href="skills/disk-cleanup/"><b>disk-cleanup</b></a> · Mac 磁盘清一轮：看清占用，点选确认再删</td></tr>
 </table>
 
 ## 已归档
@@ -159,6 +167,7 @@ skills/
 │   ├── book-to-mindmap/
 │   ├── codex-delegate/
 │   ├── deep-survey/
+│   ├── disk-cleanup/
 │   ├── html-deck/
 │   ├── human-article/
 │   ├── image-prompt/
