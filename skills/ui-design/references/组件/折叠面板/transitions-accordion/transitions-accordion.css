@@ -1,0 +1,64 @@
+/* transitions-accordion: 纯 CSS grid-template-rows 0fr -> 1fr 高度动画与箭头翻转 */
+
+.transitions-accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.transitions-accordion-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.transitions-accordion-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.transitions-accordion-content {
+  opacity: 0;
+  transform: translateY(-4px);
+  transition:
+    opacity 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.transitions-accordion-panel[data-open="true"] .transitions-accordion-content {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 40ms;
+}
+
+.transitions-accordion-chevron {
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: center;
+}
+
+.transitions-accordion-chevron[data-open="true"] {
+  transform: scaleY(-1);
+}
+
+/* 演示区可手动开启的减弱动效模式 + 原生系统守卫 */
+.transitions-accordion-reduced .transitions-accordion-panel,
+.transitions-accordion-reduced .transitions-accordion-content,
+.transitions-accordion-reduced .transitions-accordion-chevron {
+  transition: none !important;
+  transition-delay: 0ms !important;
+}
+
+.transitions-accordion-reduced .transitions-accordion-content {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .transitions-accordion-panel,
+  .transitions-accordion-content,
+  .transitions-accordion-chevron {
+    transition: none;
+    transition-delay: 0ms;
+  }
+
+  .transitions-accordion-content {
+    transform: none;
+  }
+}

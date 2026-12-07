@@ -1,0 +1,21 @@
+.smoothui-card-swipe-deck-scope {
+  --smoothui-card-swipe-deck-green: oklch(0.7 0.17 152);
+}
+
+.dark .smoothui-card-swipe-deck-scope {
+  --smoothui-card-swipe-deck-green: oklch(0.73 0.16 152);
+}
+
+.smoothui-card-swipe-deck-like-wash {
+  background-image: linear-gradient(
+    to left,
+    color-mix(in oklab, var(--smoothui-card-swipe-deck-green) 55%, transparent),
+    color-mix(in oklab, var(--smoothui-card-swipe-deck-green) 15%, transparent),
+    transparent
+  );
+}
+
+.smoothui-card-swipe-deck-like-stamp {
+  border-color: var(--smoothui-card-swipe-deck-green);
+  color: var(--smoothui-card-swipe-deck-green);
+}

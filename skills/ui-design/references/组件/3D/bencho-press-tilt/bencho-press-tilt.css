@@ -1,0 +1,30 @@
+/* bencho.dev Press-In Tilt Card scoped styles (prefixed with bpt-) */
+
+.bpt-root {
+  --bpt-surface-2: #f1f1f0;
+}
+
+.dark .bpt-root {
+  --bpt-surface-2: #181818;
+}
+
+.bpt-frame {
+  position: relative;
+  touch-action: none;
+}
+
+.bpt-card {
+  position: absolute;
+  inset: 0;
+  background-color: var(--bpt-surface-2);
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+
+.bpt-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}

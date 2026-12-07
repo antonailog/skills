@@ -1,0 +1,14 @@
+.cuelark-stepper-scope {
+  --cuelark-stepper-motion: 1;
+  --cuelark-stepper-shade: rgb(0 0 0 / 0.07);
+  --cuelark-stepper-signal: #5e6ad2;
+  --primary: #5e6ad2;
+  --primary-foreground: #ffffff;
+}
+
+.dark .cuelark-stepper-scope {
+  --cuelark-stepper-shade: rgb(0 0 0 / 0.5);
+  --cuelark-stepper-signal: #7170ff;
+  --primary: #5e6ad2;
+  --primary-foreground: #ffffff;
+}

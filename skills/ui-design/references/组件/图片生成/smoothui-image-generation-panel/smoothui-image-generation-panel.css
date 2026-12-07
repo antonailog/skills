@@ -1,0 +1,8 @@
+/* SmoothUI Image Generation Panel 作用域品牌色（SmoothUI tokens.json 默认粉红品牌色） */
+.smoothui-image-generation-panel-scope {
+  --smoothui-image-generation-panel-brand: oklch(0.72 0.2 352.53);
+}
+
+.dark .smoothui-image-generation-panel-scope {
+  --smoothui-image-generation-panel-brand: oklch(0.76 0.19 352.53);
+}

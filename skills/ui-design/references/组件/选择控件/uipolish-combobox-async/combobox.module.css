@@ -1,0 +1,82 @@
+@layer components {
+  .control {
+    display: grid;
+  }
+
+  .input {
+    width: 100%;
+    border-radius: inherit;
+    text-overflow: ellipsis;
+  }
+
+  .control .input {
+    padding-inline: calc(var(--shell-inset) + var(--ui-space-2)) calc(var(--ui-control-sm) * 2 + var(--shell-inset) + 2px);
+  }
+
+  .adornments {
+    position: absolute;
+    inset-block: var(--shell-inset);
+    inset-inline-end: var(--shell-inset);
+    display: flex;
+    gap: 2px;
+  }
+
+  .adornment[data-hidden] {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .popup {
+    --listbox-width: var(--anchor-width);
+  }
+
+  .viewport {
+    flex: 0 1 auto;
+    min-height: 0;
+    overflow: clip;
+    transition: height var(--ui-dur-glide) var(--ui-ease-glide);
+  }
+
+  .viewport[data-instant] {
+    transition: none;
+  }
+
+  .content {
+    display: flex;
+    flex-direction: column;
+    max-height: var(--available-height, none);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .viewport {
+      transition: none;
+    }
+  }
+
+  .option {
+    gap: var(--ui-space-3);
+  }
+
+  .option[data-kind] {
+    gap: var(--ui-space-2);
+  }
+
+  .list[data-highlights] :is(.optionLabel, .description)[data-match] {
+    color: var(--ui-muted);
+  }
+
+  .status[data-searching],
+  .panel[data-waiting] {
+    animation: uipolish-combobox-async-wait var(--ui-dur-fast) var(--ui-ease-enter) var(--combobox-wait, var(--ui-delay-busy)) both;
+  }
+
+  .panel[data-waiting] .status[data-searching] {
+    animation: none;
+  }
+
+  @keyframes uipolish-combobox-async-wait {
+    from {
+      opacity: 0;
+    }
+  }
+}

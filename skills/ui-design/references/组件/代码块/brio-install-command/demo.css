@@ -1,0 +1,19 @@
+/* brioui.com 文档站的主题 token（@layer brio-tokens 与 :root[data-theme=dark]），收窄到 Demo 根，深色跟 html.dark。
+   站点用 Geist Mono 网络字体，这里没打包字体文件，退回系统等宽字体（Chrome 不认 ui-monospace，补上 SF Mono / Menlo） */
+.brio-install-command-demo {
+  color-scheme: light;
+  --ui-ink: #17140f;
+  --ui-surface: #fbf8f1;
+  --ui-accent: #d4452b;
+  --ui-danger: #c2410c;
+  --ui-radius: 16px;
+  --ui-radius-sm: 8px;
+  --ui-font-mono: "Geist Mono", ui-monospace, "SF Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+}
+.dark .brio-install-command-demo {
+  color-scheme: dark;
+  --ui-ink: #efe8da;
+  --ui-surface: #1c1915;
+  --ui-accent: #ff6b4a;
+  --ui-danger: #ff7a59;
+}

@@ -1,0 +1,113 @@
+/* Radix Colors · Slate × Indigo 12 级功能色阶（作用域隔离，不污染全局 :root/.dark） */
+
+.radix-slate-indigo-light {
+  --background: #fcfcfd;
+  --foreground: #1c2024;
+  --card: #f9f9fb;
+  --card-foreground: #1c2024;
+  --popover: #ffffff;
+  --popover-foreground: #1c2024;
+  --primary: #3e63dd;
+  --primary-foreground: #ffffff;
+  --secondary: #f0f0f3;
+  --secondary-foreground: #1c2024;
+  --muted: #f0f0f3;
+  --muted-foreground: #60646c;
+  --accent: #edf2fe;
+  --accent-foreground: #1f2d5c;
+  --destructive: #ca244d;
+  --destructive-foreground: #ffffff;
+  --border: #d9d9e0;
+  --input: #cdced6;
+  --ring: #3e63dd;
+  --success: #2a7e3b;
+  --success-foreground: #ffffff;
+  --success-subtle: #e9f6e9;
+  --success-subtle-foreground: #203c25;
+  --warning: #9a5700;
+  --warning-foreground: #ffffff;
+  --warning-subtle: #fff7c2;
+  --warning-subtle-foreground: #4f3422;
+  --error: #ca244d;
+  --error-foreground: #ffffff;
+  --error-subtle: #feeaed;
+  --error-subtle-foreground: #64172b;
+  --info: #0d74ce;
+  --info-foreground: #ffffff;
+  --info-subtle: #e6f4fe;
+  --info-subtle-foreground: #113264;
+  --sidebar: #f9f9fb;
+  --sidebar-foreground: #1c2024;
+  --sidebar-primary: #3e63dd;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e8e8ec;
+  --sidebar-accent-foreground: #1c2024;
+  --sidebar-border: #d9d9e0;
+  --sidebar-ring: #3e63dd;
+  --chart-1: #3e63dd;
+  --chart-2: #0090ff;
+  --chart-3: #46a758;
+  --chart-4: #e2a336;
+  --chart-5: #e54666;
+  --radius: 0.5rem;
+  color-scheme: light;
+}
+
+.radix-slate-indigo-dark {
+  --background: #111113;
+  --foreground: #edeef0;
+  --card: #18191b;
+  --card-foreground: #edeef0;
+  --popover: #212225;
+  --popover-foreground: #edeef0;
+  --primary: #9eb1ff;
+  --primary-foreground: #11131f;
+  --secondary: #212225;
+  --secondary-foreground: #edeef0;
+  --muted: #18191b;
+  --muted-foreground: #b0b4ba;
+  --accent: #182449;
+  --accent-foreground: #d6e1ff;
+  --destructive: #ff949d;
+  --destructive-foreground: #191113;
+  --border: #363a3f;
+  --input: #43484e;
+  --ring: #9eb1ff;
+  --success: #71d083;
+  --success-foreground: #0e1511;
+  --success-subtle: #1b2a1e;
+  --success-subtle-foreground: #c2f0c2;
+  --warning: #ffc53d;
+  --warning-foreground: #16120c;
+  --warning-subtle: #302008;
+  --warning-subtle-foreground: #ffe7b3;
+  --error: #ff949d;
+  --error-foreground: #191113;
+  --error-subtle: #3a141e;
+  --error-subtle-foreground: #fed2e1;
+  --info: #70b8ff;
+  --info-foreground: #0d1520;
+  --info-subtle: #0d2847;
+  --info-subtle-foreground: #c2e6ff;
+  --sidebar: #18191b;
+  --sidebar-foreground: #edeef0;
+  --sidebar-primary: #9eb1ff;
+  --sidebar-primary-foreground: #11131f;
+  --sidebar-accent: #272a2d;
+  --sidebar-accent-foreground: #edeef0;
+  --sidebar-border: #363a3f;
+  --sidebar-ring: #9eb1ff;
+  --chart-1: #9eb1ff;
+  --chart-2: #70b8ff;
+  --chart-3: #71d083;
+  --chart-4: #ffc53d;
+  --chart-5: #ff949d;
+  --radius: 0.5rem;
+  color-scheme: dark;
+}
+
+.radix-slate-indigo-input:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring);
+  border-color: var(--ring);
+}

@@ -1,0 +1,31 @@
+/* SmoothUI UserAccountAvatar 作用域设计变量（SmoothUI tokens.json 品牌色体系） */
+.smoothui-uap-scope {
+  --smoothui-uap-brand: oklch(0.72 0.2 352.53);
+  --smoothui-uap-brand-secondary: oklch(0.65 0.21 352.53);
+  --smoothui-uap-brand-ink: oklch(0.55 0.2 352.53);
+  --smoothui-uap-on-brand: #ffffff;
+  --smoothui-uap-smooth-900: #18181b;
+  --smoothui-uap-amber: #f59e0b;
+  --smoothui-uap-amber-hover: #d97706;
+  --smoothui-uap-amber-ink: #b45309;
+  --smoothui-uap-amber-fg: #ffffff;
+  --smoothui-uap-blue: #3b82f6;
+  --smoothui-uap-blue-hover: #2563eb;
+  --smoothui-uap-blue-ink: #1d4ed8;
+  --smoothui-uap-blue-fg: #ffffff;
+  --smoothui-uap-green: #10b981;
+  --smoothui-uap-green-hover: #059669;
+  --smoothui-uap-green-ink: #047857;
+  --smoothui-uap-green-fg: #ffffff;
+  --smoothui-uap-destructive-hover: #dc2626;
+  --smoothui-uap-destructive-ink: #b91c1c;
+  --smoothui-uap-destructive-fg: #ffffff;
+}
+
+.dark .smoothui-uap-scope {
+  --smoothui-uap-brand: oklch(0.76 0.19 352.53);
+  --smoothui-uap-brand-secondary: oklch(0.69 0.2 352.53);
+  --smoothui-uap-brand-ink: oklch(0.82 0.16 352.53);
+  --smoothui-uap-on-brand: #ffffff;
+  --smoothui-uap-smooth-900: #e4e4e7;
+}

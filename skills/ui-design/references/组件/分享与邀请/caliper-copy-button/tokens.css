@@ -1,0 +1,184 @@
+/* 来源：https://caliperui.site/docs/components/copy-button | 许可证：MIT */
+/* 移植说明：Caliper tokens.css 选择器从 :root / [data-theme] 收窄到 .caliper-copy-button-scope，深色跟随 html.dark；其余变量值照原作。 */
+
+.caliper-copy-button-scope {
+  color-scheme: light;
+  --background: #f4f4f5;
+  --foreground: #0a0a0b;
+  --surface: #ffffff;
+  --elevated: #ffffff;
+  --elevated-glass: rgb(255 255 255 / 97%);
+  --edge-light: rgb(255 255 255 / 80%);
+  --edge-glow: rgb(20 20 28 / 8%);
+  --blur-overlay: 20px;
+  --muted: #e9e9ec;
+  --muted-foreground: #5f5f68;
+  --foreground-2: #8e8e96;
+  --faint: #6c6c75;
+  --knob: #ffffff;
+  --border: rgb(0 0 0 / 8%);
+  --border-strong: #8a8a94;
+  --accent: #18181b;
+  --accent-foreground: #ffffff;
+  --accent-hover: #2a2a2e;
+  --accent-press: #000000;
+  --accent-text: #27272a;
+  --accent-soft: rgb(24 24 27 / 8%);
+  --accent-deep: #4b4b52;
+  --primary: #0a0a0b;
+  --primary-foreground: #ffffff;
+  --primary-hover: #2a2a2e;
+  --primary-press: #000000;
+  --brand: var(--accent-text);
+  --brand-foreground: #ffffff;
+  --brand-subtle: var(--accent-soft);
+  --ring: var(--accent-text);
+  --success: #0e793c;
+  --success-subtle: #dff7e9;
+  --warning: #8a5a00;
+  --warning-subtle: #fdf1dc;
+  --destructive: #cf0f52;
+  --destructive-foreground: #ffffff;
+  --destructive-subtle: #fee3ec;
+  --danger: #cf0f52;
+  --danger-foreground: #ffffff;
+  --overlay: rgb(12 12 18 / 30%);
+  --shadow-overlay: 0 12px 40px rgb(20 20 28 / 14%);
+  --shadow-feedback: 0 4px 12px rgb(20 20 28 / 8%);
+  --shadow-resting: 0 1px 2px rgb(20 20 28 / 5%), 0 4px 16px -6px rgb(20 20 28 / 9%);
+  --shadow-control: none;
+  --radius-control: 16px;
+  --radius-surface: 20px;
+  --radius-overlay: 28px;
+  --duration-instant: 0ms;
+  --duration-fast: 120ms;
+  --duration-normal: 180ms;
+  --duration-deliberate: 280ms;
+  --duration-travel: 400ms;
+  --duration-showcase: 600ms;
+  --delay-stagger: 60ms;
+  --duration-loading: 1000ms;
+  --duration-skeleton: 1600ms;
+  --motion-enter-distance: 4px;
+  --motion-showcase-distance: 16px;
+  --motion-press-scale: 0.97;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-settle: cubic-bezier(0.22, 1.2, 0.36, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-showcase: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-linear: linear;
+  --control-height: 40px;
+  --nav-height: 40px;
+  --row-padding: 16px;
+  --raised: #e9e9ec;
+  --raised-hover: #dfdfe3;
+  --raised-press: #d6d6db;
+  --sunken: #e9e9ec;
+  --selected: color-mix(in srgb, var(--accent) 22%, var(--background));
+  --danger-fill: #f31260;
+  --danger-fill-hover: #e00f58;
+  --danger-fill-press: #c70c4d;
+  --danger-fill-foreground: #ffffff;
+  --shadow-raised: none;
+  --shadow-raised-press: none;
+  --shadow-accent: none;
+  --shadow-accent-press: none;
+  --shadow-danger: none;
+  --shadow-danger-press: none;
+  --shadow-plate: 0 1px 3px rgb(0 0 0 / 20%);
+  --shadow-sunken: none;
+  --field: #ffffff;
+  --shadow-field: inset 0 0 0 1px var(--border-strong);
+  --shadow-field-hover: inset 0 0 0 1px color-mix(in srgb, var(--border-strong) 60%, var(--foreground));
+  --ring-halo: transparent;
+  --shadow-field-focus: 0 0 0 2px var(--ring);
+  --shadow-field-invalid: 0 0 0 2px var(--danger-fill);
+  --shadow-field-quiet: inset 0 0 0 1px var(--border);
+  --radius-mark: 8px;
+  --radius-button: 16px;
+  --radius-touch: 16px;
+  --motion-press-travel: 1px;
+}
+
+.dark .caliper-copy-button-scope {
+  color-scheme: dark;
+  --background: #161616;
+  --foreground: #f5f5f5;
+  --surface: #1b1b1b;
+  --elevated: #212121;
+  --elevated-glass: rgb(33 33 33 / 97%);
+  --edge-light: rgb(255 255 255 / 16%);
+  --edge-glow: rgb(255 255 255 / 8%);
+  --muted: #2a2a2a;
+  --muted-foreground: #a3a3a3;
+  --foreground-2: #737373;
+  --faint: #8a8a8a;
+  --knob: #444444;
+  --border: rgb(255 255 255 / 8%);
+  --border-strong: #7a7a7a;
+  --accent: #ececec;
+  --accent-foreground: #161616;
+  --accent-hover: #ffffff;
+  --accent-press: #d4d4d4;
+  --accent-text: #e4e4e4;
+  --accent-soft: rgb(236 236 236 / 12%);
+  --accent-deep: #4b4b52;
+  --primary: #fafafa;
+  --primary-foreground: #0a0a0b;
+  --primary-hover: #e4e4e7;
+  --primary-press: #d4d4d8;
+  --brand: var(--accent);
+  --brand-foreground: var(--accent-foreground);
+  --success: #17c964;
+  --success-subtle: #153524;
+  --warning: #f5a524;
+  --warning-subtle: #3d2e19;
+  --destructive: #ff5c8a;
+  --destructive-foreground: #161616;
+  --destructive-subtle: #3c1423;
+  --danger: #ff5c8a;
+  --danger-foreground: #161616;
+  --overlay: rgb(0 0 0 / 55%);
+  --shadow-overlay: 0 12px 40px rgb(0 0 0 / 40%);
+  --shadow-feedback: 0 4px 12px rgb(0 0 0 / 24%);
+  --shadow-resting: 0 1px 2px rgb(0 0 0 / 28%), 0 6px 18px -8px rgb(0 0 0 / 50%);
+  --raised: #2a2a2a;
+  --raised-hover: #333333;
+  --raised-press: #1f1f1f;
+  --sunken: #1b1b1b;
+  --shadow-plate: 0 1px 3px rgb(0 0 0 / 40%);
+  --field: #2a2a2a;
+  --brand-subtle: var(--accent-soft);
+  --ring: var(--accent-text);
+  --selected: color-mix(in srgb, var(--accent) 24%, var(--background));
+  --shadow-field: inset 0 0 0 1px var(--border-strong);
+  --shadow-field-hover: inset 0 0 0 1px color-mix(in srgb, var(--border-strong) 60%, var(--foreground));
+  --shadow-field-focus: 0 0 0 2px var(--ring);
+  --shadow-field-quiet: inset 0 0 0 1px var(--border);
+}
+
+@media (pointer: coarse), (max-width: 767px) {
+  .caliper-copy-button-scope {
+    --control-height: 44px;
+    --nav-height: 44px;
+    --radius-button: var(--radius-touch);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caliper-copy-button-scope {
+    --duration-fast: var(--duration-instant);
+    --duration-normal: var(--duration-instant);
+    --duration-deliberate: var(--duration-instant);
+    --duration-travel: var(--duration-instant);
+    --duration-showcase: var(--duration-instant);
+    --delay-stagger: var(--duration-instant);
+    --duration-loading: var(--duration-instant);
+    --duration-skeleton: var(--duration-instant);
+    --motion-enter-distance: 0px;
+    --motion-showcase-distance: 0px;
+    --motion-press-scale: 1;
+    --motion-press-travel: 0px;
+  }
+}

@@ -1,0 +1,30 @@
+/* Scoped tokens and transitions for nsui-mull-hinge */
+.nsui-mull-hinge-scope {
+  --nsui-mull-hinge-muted: #4d4d4d;
+  --nsui-mull-hinge-accent: #006bff;
+}
+
+.dark .nsui-mull-hinge-scope {
+  --nsui-mull-hinge-muted: #8f8f8f;
+  --nsui-mull-hinge-accent: #006bff;
+}
+
+.nsui-mull-hinge-marker {
+  transition:
+    transform 80ms linear,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.nsui-mull-hinge-stub,
+.nsui-mull-hinge-dangler {
+  transition: transform 300ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nsui-mull-hinge-marker,
+  .nsui-mull-hinge-stub,
+  .nsui-mull-hinge-dangler {
+    transition: none;
+  }
+}

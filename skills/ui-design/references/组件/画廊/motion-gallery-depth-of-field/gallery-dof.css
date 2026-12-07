@@ -1,0 +1,38 @@
+.motion-gallery-depth-of-field-stage {
+  background-color: #09090d;
+  background-image:
+    radial-gradient(
+      circle at 50% 46%,
+      rgba(36, 42, 58, 0.28) 0%,
+      rgba(15, 16, 22, 0.12) 42%,
+      rgba(9, 9, 13, 0) 72%
+    );
+}
+
+.motion-gallery-depth-of-field-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  will-change: transform, filter, opacity;
+  transform-origin: center center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.motion-gallery-depth-of-field-card-inner {
+  transition:
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    outline-color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.motion-gallery-depth-of-field-card:hover .motion-gallery-depth-of-field-card-inner {
+  box-shadow:
+    0 22px 46px rgba(0, 0, 0, 0.72),
+    0 0 0 1px rgba(255, 255, 255, 0.28);
+}
+
+.motion-gallery-depth-of-field-card[data-focused="true"] .motion-gallery-depth-of-field-card-inner {
+  box-shadow:
+    0 26px 56px rgba(0, 0, 0, 0.85),
+    0 0 0 1.5px rgba(255, 255, 255, 0.55);
+}

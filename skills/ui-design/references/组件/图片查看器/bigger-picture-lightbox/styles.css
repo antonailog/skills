@@ -1,0 +1,127 @@
+/* Bigger Picture scoped styles (from dist/bigger-picture.css) */
+@keyframes bigger-picture-lightbox-fadein {
+  from {
+    opacity: 0.01;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.bigger-picture-lightbox-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  outline: none;
+}
+
+.bigger-picture-lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.78);
+  animation: bigger-picture-lightbox-fadein 0.36s cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+.bigger-picture-lightbox-controls {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+  animation: bigger-picture-lightbox-fadein 0.25s ease;
+}
+
+.bigger-picture-lightbox-controls button {
+  pointer-events: auto;
+  cursor: pointer;
+  position: absolute;
+  border: 0;
+  background: rgba(0, 0, 0, 0.22);
+  color: #ffffff;
+  opacity: 0.9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 120ms ease, opacity 120ms ease;
+}
+
+.bigger-picture-lightbox-controls button:hover {
+  background-color: rgba(0, 0, 0, 0.38);
+  opacity: 1;
+}
+
+.bigger-picture-lightbox-count {
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: 14px 16px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1;
+}
+
+.bigger-picture-lightbox-x {
+  top: 0;
+  right: 0;
+  height: 48px;
+  width: 52px;
+  border-radius: 0 0 0 4px;
+}
+
+.bigger-picture-lightbox-prev,
+.bigger-picture-lightbox-next {
+  top: 50%;
+  margin-top: -30px;
+  height: 60px;
+  width: 50px;
+}
+
+.bigger-picture-lightbox-prev {
+  left: 0;
+  border-radius: 0 4px 4px 0;
+}
+
+.bigger-picture-lightbox-next {
+  right: 0;
+  border-radius: 4px 0 0 4px;
+}
+
+.bigger-picture-lightbox-prev:hover svg {
+  transform: translateX(-2px);
+}
+
+.bigger-picture-lightbox-next:hover svg {
+  transform: translateX(2px);
+}
+
+.bigger-picture-lightbox-prev svg,
+.bigger-picture-lightbox-next svg {
+  transition: transform 180ms ease;
+}
+
+.bigger-picture-lightbox-cap {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 18;
+  max-width: 90%;
+  background: rgba(9, 9, 9, 0.82);
+  color: rgba(255, 255, 255, 0.92);
+  border-radius: 4px;
+  padding: 0.55em 1.15em;
+  font-size: 12px;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: opacity 250ms ease;
+  pointer-events: none;
+}
+
+.bigger-picture-lightbox-zoomed .bigger-picture-lightbox-cap {
+  opacity: 0;
+}

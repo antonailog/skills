@@ -1,0 +1,442 @@
+/* 0nlyType Tree (https://thedirectors.agency/ui/docs/tree/, MIT)
+ * Scoped under .onlytype-contents-tree-scope; keyframes & counter names prefixed with onlytype-contents-tree-.
+ */
+
+@keyframes onlytype-contents-tree-arrive {
+  from {
+    opacity: 0;
+    translate: 0 0.3em;
+  }
+}
+
+@keyframes onlytype-contents-tree-draw-y {
+  from {
+    scale: 1 0;
+  }
+}
+
+.onlytype-contents-tree-scope {
+  color-scheme: light;
+  interpolate-size: allow-keywords;
+
+  --ot-paper: #f2f3f0;
+  --ot-ink: #000000;
+  --ot-graphite: #4a4b50;
+  --ot-pencil: #6b6c71;
+  --ot-rule: color-mix(in srgb, var(--ot-ink) 14%, transparent);
+  --ot-rule-strong: color-mix(in srgb, var(--ot-ink) 42%, transparent);
+  --ot-accent: #2b2bee;
+
+  --ot-voice: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  --ot-pp: 0.8125rem;
+  --ot-p: 1rem;
+  --ot-p-lh: 1.55;
+  --ot-p-tr: 0em;
+
+  --ot-space-1: 0.25rem;
+  --ot-space-2: 0.5rem;
+  --ot-space-3: 0.75rem;
+  --ot-space-4: 1.125rem;
+  --ot-space-5: 1.6875rem;
+
+  --ot-hairline: 1px;
+  --ot-stroke: 1.5px;
+
+  --ot-allegro: 160ms;
+  --ot-moderato: 320ms;
+  --ot-andante: 640ms;
+  --ot-exhale: cubic-bezier(0.16, 1, 0.3, 1);
+  --ot-spiccato: cubic-bezier(0.34, 1.5, 0.5, 1);
+  --ot-arpeggio: 36ms;
+
+  background: var(--ot-paper);
+  color: var(--ot-graphite);
+  font-family: var(--ot-voice);
+  -webkit-font-smoothing: antialiased;
+}
+
+.dark .onlytype-contents-tree-scope {
+  color-scheme: dark;
+  --ot-paper: #10111c;
+  --ot-ink: #e9eaec;
+  --ot-graphite: #b4b5bc;
+  --ot-pencil: #83848c;
+  --ot-accent: #8c8cff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .onlytype-contents-tree-scope {
+    --ot-allegro: 1ms;
+    --ot-moderato: 1ms;
+    --ot-andante: 1ms;
+    --ot-arpeggio: 0ms;
+  }
+}
+
+.onlytype-contents-tree-scope .ot-sr {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.onlytype-contents-tree-scope :focus-visible {
+  outline: var(--ot-stroke) solid var(--ot-accent);
+  outline-offset: 3px;
+}
+
+/* Item & dotted leader */
+.onlytype-contents-tree-scope .ot-item-title {
+  color: inherit;
+}
+
+.onlytype-contents-tree-scope .ot-item-leader {
+  position: relative;
+  flex: 1 1 auto;
+  min-inline-size: 1rem;
+  block-size: 1px;
+  align-self: baseline;
+  background-image: radial-gradient(circle, var(--ot-rule-strong) 0.75px, transparent 0.75px);
+  background-size: 6px 1px;
+  background-repeat: repeat-x;
+  background-position: left center;
+}
+
+.onlytype-contents-tree-scope .ot-item-leader::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, var(--ot-ink) 0.75px, transparent 0.75px);
+  background-size: 6px 1px;
+  background-repeat: repeat-x;
+  background-position: left center;
+  mask-image: linear-gradient(90deg, #000 0 100%);
+  mask-repeat: no-repeat;
+  mask-size: 0% 100%;
+  mask-position: 0 0;
+  transition: mask-size var(--ot-moderato) var(--ot-exhale);
+}
+
+.onlytype-contents-tree-scope .ot-tree-row:is(:hover, :focus-within) .ot-item-leader::after {
+  mask-size: 100% 100%;
+}
+
+.onlytype-contents-tree-scope .ot-item-end {
+  flex: none;
+  font-size: var(--ot-pp);
+  font-variant-numeric: tabular-nums;
+  color: var(--ot-graphite);
+}
+
+/* Native collapsible tail ("and N more") */
+.onlytype-contents-tree-scope .ot-collapse > summary {
+  list-style: none;
+  cursor: pointer;
+  color: var(--ot-pencil);
+  font-size: var(--ot-pp);
+  padding-block: var(--py, var(--ot-space-2));
+  transition: color var(--ot-allegro);
+}
+
+.onlytype-contents-tree-scope .ot-collapse > summary::-webkit-details-marker {
+  display: none;
+}
+
+.onlytype-contents-tree-scope .ot-collapse > summary:hover {
+  color: var(--ot-ink);
+}
+
+.onlytype-contents-tree-scope .ot-collapse:not([open]) > summary .ot-collapse-open {
+  display: none;
+}
+
+.onlytype-contents-tree-scope .ot-collapse[open] > summary .ot-collapse-closed {
+  display: none;
+}
+
+.onlytype-contents-tree-scope .ot-collapse-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── ot-tree ── */
+.onlytype-contents-tree-scope .ot-tree {
+  --ot-tree-pad: var(--ot-space-2);
+  --ot-tree-indent: var(--ot-space-5);
+  --d: 7px;
+  padding-inline-start: calc(var(--d) / 2);
+  min-width: 0;
+  font-size: var(--ot-p);
+  line-height: var(--ot-p-lh);
+  letter-spacing: var(--ot-p-tr);
+}
+
+.onlytype-contents-tree-scope .ot-tree-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.onlytype-contents-tree-scope .ot-tree-list .ot-tree-list {
+  padding-inline-start: var(--ot-tree-indent);
+}
+
+.onlytype-contents-tree-scope .ot-tree .ot-tree-node {
+  position: relative;
+  padding: 0;
+  border: 0;
+}
+
+.onlytype-contents-tree-scope .ot-tree .ot-tree-row {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: var(--ot-space-3);
+  padding-block: var(--ot-tree-pad);
+  padding-inline-start: var(--ot-tree-indent);
+  border: 0;
+}
+
+.onlytype-contents-tree-scope .ot-tree-folder > summary {
+  list-style: none;
+  cursor: pointer;
+  color: var(--ot-ink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.onlytype-contents-tree-scope .ot-tree-folder > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Hairline branch */
+.onlytype-contents-tree-scope .ot-tree-node::before,
+.onlytype-contents-tree-scope .ot-tree-tail::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(var(--ot-hairline) / -2);
+  inline-size: var(--ot-hairline);
+  background: var(--ot-rule-strong);
+  transform-origin: top;
+}
+
+.onlytype-contents-tree-scope
+  :is(.ot-tree-list, .ot-tree .ot-collapse-list)
+  > :is(.ot-tree-node, .ot-tree-tail):last-child::before {
+  inset-block-end: auto;
+  block-size: calc(var(--ot-tree-pad) + 0.5lh);
+}
+
+.onlytype-contents-tree-scope .ot-tree > .ot-tree-list > :first-child::before {
+  inset-block-start: calc(var(--ot-tree-pad) + 0.5lh);
+}
+
+.onlytype-contents-tree-scope .ot-tree > .ot-tree-list > :only-child::before {
+  content: none;
+}
+
+.onlytype-contents-tree-scope .ot-tree-list > .ot-tree-tail:has(> .ot-collapse[open])::before {
+  block-size: calc(2 * var(--ot-tree-pad) + 1lh);
+}
+
+/* Dots */
+.onlytype-contents-tree-scope .ot-tree-row::after {
+  content: "";
+  position: absolute;
+  box-sizing: border-box;
+  inset-inline-start: calc(var(--d) / -2);
+  inset-block-start: calc(var(--ot-tree-pad) + 0.5lh - var(--d) / 2);
+  inline-size: var(--d);
+  block-size: var(--d);
+  border-radius: 50%;
+  border: var(--ot-hairline) solid var(--c, var(--ot-graphite));
+  background: var(--c, var(--ot-graphite));
+  scale: 0.6;
+  transition:
+    scale var(--ot-moderato) var(--ot-spiccato),
+    background-color var(--ot-allegro),
+    border-color var(--ot-allegro);
+}
+
+.onlytype-contents-tree-scope .ot-tree-folder > .ot-tree-row::after {
+  --c: var(--ot-ink);
+  scale: 1;
+  background: var(--ot-paper);
+}
+
+.onlytype-contents-tree-scope .ot-tree-folder[open] > .ot-tree-row::after {
+  background: var(--ot-ink);
+}
+
+.onlytype-contents-tree-scope .ot-tree-row[data-selected]::after {
+  --c: var(--ot-accent);
+  scale: 1;
+}
+
+/* Names */
+.onlytype-contents-tree-scope .ot-tree-name {
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  color: var(--ot-graphite);
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color var(--ot-allegro);
+}
+
+.onlytype-contents-tree-scope .ot-tree-row:is(:hover, :focus-within) .ot-tree-name,
+.onlytype-contents-tree-scope .ot-tree-name[aria-current] {
+  color: var(--ot-ink);
+}
+
+.onlytype-contents-tree-scope .ot-tree-name[aria-current] .ot-item-title {
+  font-style: italic;
+}
+
+.onlytype-contents-tree-scope .ot-tree-folder > summary .ot-item-title {
+  font-weight: 500;
+}
+
+.onlytype-contents-tree-scope .ot-tree-count {
+  margin-inline-start: 0.2em;
+  font-size: var(--ot-pp);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  color: var(--ot-pencil);
+}
+
+.onlytype-contents-tree-scope .ot-tree-empty {
+  margin: 0;
+  padding-block: var(--ot-tree-pad);
+  padding-inline-start: calc(2 * var(--ot-tree-indent));
+  font-size: var(--ot-pp);
+  color: var(--ot-pencil);
+}
+
+/* Tail */
+.onlytype-contents-tree-scope .ot-tree-tail {
+  position: relative;
+}
+
+.onlytype-contents-tree-scope .ot-tree .ot-tree-tail > .ot-collapse:is(*, [open]) > summary {
+  --py: var(--ot-tree-pad);
+  display: flex;
+  inline-size: fit-content;
+  margin-block: 0;
+  margin-inline: var(--ot-tree-indent) 0;
+  line-height: inherit;
+}
+
+.onlytype-contents-tree-scope .ot-tree .ot-collapse-list > li {
+  padding-block: 0;
+  border: 0;
+}
+
+.onlytype-contents-tree-scope .ot-tree .ot-tree-tail > .ot-collapse::details-content {
+  overflow-clip-margin: var(--d);
+}
+
+.onlytype-contents-tree-scope .ot-tree .ot-collapse-list > .ot-tree-row {
+  padding-block: var(--ot-tree-pad);
+}
+
+/* Folder opening animation */
+.onlytype-contents-tree-scope .ot-tree-folder::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition:
+    block-size var(--ot-andante) var(--ot-exhale),
+    content-visibility var(--ot-andante) allow-discrete;
+}
+
+.onlytype-contents-tree-scope .ot-tree-folder[open]::details-content {
+  block-size: auto;
+}
+
+.onlytype-contents-tree-scope .ot-tree-folder[data-arriving][open] > .ot-tree-list > li {
+  animation: onlytype-contents-tree-arrive var(--ot-moderato) var(--ot-exhale) backwards;
+  animation-delay: calc(var(--otct-i, 0) * 2 * var(--ot-arpeggio));
+}
+
+.onlytype-contents-tree-scope .ot-tree-folder[data-arriving][open] > .ot-tree-list > li::before {
+  animation: onlytype-contents-tree-draw-y var(--ot-andante) var(--ot-exhale) backwards;
+  animation-delay: calc(max(0, var(--otct-i, 1) - 1) * 2 * var(--ot-arpeggio));
+}
+
+/* ── outline variant ── */
+.onlytype-contents-tree-scope .ot-tree[data-variant="outline"] {
+  --ot-tree-indent: calc(3em + var(--ot-space-4));
+  padding-inline-start: 0;
+}
+
+.onlytype-contents-tree-scope .ot-tree[data-variant="outline"] .ot-tree-list {
+  padding-inline-start: 0;
+  counter-reset: onlytype-contents-tree-counter;
+}
+
+.onlytype-contents-tree-scope .ot-tree[data-variant="outline"] .ot-tree-node {
+  counter-increment: onlytype-contents-tree-counter;
+}
+
+.onlytype-contents-tree-scope .ot-tree[data-variant="outline"] :is(.ot-tree-node, .ot-tree-tail)::before {
+  content: none;
+}
+
+.onlytype-contents-tree-scope .ot-tree[data-variant="outline"] .ot-tree-row {
+  padding-inline-start: 0;
+}
+
+.onlytype-contents-tree-scope .ot-tree[data-variant="outline"] .ot-tree-row::after {
+  content: counters(onlytype-contents-tree-counter, ".");
+  position: static;
+  order: -1;
+  flex: none;
+  inline-size: 3em;
+  block-size: auto;
+  scale: 1;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-variant-numeric: tabular-nums;
+  color: var(--c, var(--ot-pencil));
+  transition: color var(--ot-allegro);
+}
+
+.onlytype-contents-tree-scope .ot-tree[data-variant="outline"] .ot-tree-folder[open] > .ot-tree-row::after {
+  --c: var(--ot-ink);
+}
+
+.onlytype-contents-tree-scope .ot-tree[data-variant="outline"] .ot-tree-row[data-selected]::after {
+  --c: var(--ot-accent);
+}
+
+.onlytype-contents-tree-scope
+  .ot-tree[data-variant="outline"]
+  .ot-tree-list
+  .ot-tree-list
+  .ot-tree-folder
+  > summary
+  .ot-item-title {
+  font-weight: 400;
+}
+
+.onlytype-contents-tree-scope
+  .ot-tree[data-variant="outline"]
+  > .ot-tree-list
+  > .ot-tree-node
+  > .ot-tree-folder
+  > summary
+  .ot-item-title {
+  font-weight: 600;
+}

@@ -1,0 +1,29 @@
+@keyframes hextaui-image-studio-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.hextaui-image-studio-orb {
+  background: conic-gradient(from 40deg, #3b82f6, #a855f7, #ec4899, #f59e0b, #10b981, #3b82f6);
+}
+
+.hextaui-image-studio-spinner {
+  background: conic-gradient(from 0deg, #2563eb, #93c5fd, #dbeafe, #2563eb);
+  animation: hextaui-image-studio-spin 1.4s linear infinite;
+}
+
+.hextaui-image-studio-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(115, 115, 115, 0.25) transparent;
+}
+.hextaui-image-studio-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.hextaui-image-studio-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.hextaui-image-studio-scroll::-webkit-scrollbar-thumb {
+  background: rgba(115, 115, 115, 0.25);
+  border-radius: 999px;
+}

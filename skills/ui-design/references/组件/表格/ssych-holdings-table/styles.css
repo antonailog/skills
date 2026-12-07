@@ -1,0 +1,12 @@
+/* Scoped design tokens from ssych ui holdings-table registry cssVars */
+.ssych-holdings-table-root {
+  --ssych-holdings-table-chart-1: #e26f04;
+  --ssych-holdings-table-chart-up: #1a9e6a;
+  --ssych-holdings-table-chart-down: #d0433f;
+}
+
+.dark .ssych-holdings-table-root {
+  --ssych-holdings-table-chart-1: #fe821e;
+  --ssych-holdings-table-chart-up: #34c28a;
+  --ssych-holdings-table-chart-down: #e06a6a;
+}

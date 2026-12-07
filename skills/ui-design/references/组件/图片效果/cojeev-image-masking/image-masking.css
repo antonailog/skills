@@ -1,0 +1,71 @@
+/* 来源：https://cojeev.com/ui/docs/image-masking/，许可证：MIT（luv-jeri/cojeev-ui）
+   移植说明：按任务书要求为类名与 CSS 变量加上 cojeev-image-masking- 前缀，避免与全局或其它候选冲突。 */
+
+.cojeev-image-masking {
+  --cojeev-image-masking-gap: 20px;
+  --cojeev-image-masking-beige: #eee9e1;
+  --cojeev-image-masking-text-2: #464951;
+  --cojeev-image-masking-fs-control: 14px;
+
+  display: grid;
+  gap: var(--cojeev-image-masking-gap);
+  justify-items: center;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+.dark .cojeev-image-masking {
+  --cojeev-image-masking-beige: #292f37;
+  --cojeev-image-masking-text-2: #bdc1c5;
+}
+
+.cojeev-image-masking__defs {
+  position: absolute;
+}
+
+.cojeev-image-masking__frame {
+  width: min(100%, 340px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--cojeev-image-masking-beige);
+  mask-size: 100% 100%;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  -webkit-mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+}
+
+.cojeev-image-masking__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cojeev-image-masking figcaption {
+  text-align: center;
+  color: var(--cojeev-image-masking-text-2);
+  font-size: var(--cojeev-image-masking-fs-control);
+  line-height: 1.5;
+  max-width: 40ch;
+}
+
+@media (hover: hover) {
+  .cojeev-image-masking[data-motion="on"]:hover .cojeev-image-masking__image {
+    transform: scale(1.045);
+  }
+}
+
+.cojeev-image-masking[data-motion="off"] .cojeev-image-masking__image {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cojeev-image-masking[data-motion="on"]:hover .cojeev-image-masking__image,
+  .cojeev-image-masking .cojeev-image-masking__image {
+    transition: none;
+    transform: none;
+  }
+}

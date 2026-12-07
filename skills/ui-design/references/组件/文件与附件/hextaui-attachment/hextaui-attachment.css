@@ -1,0 +1,47 @@
+/* Scoped styles for hextaui-attachment */
+@keyframes hextaui-attachment-shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+.hextaui-attachment-root
+  [data-slot="attachment"][data-state="uploading"]
+  [data-slot="attachment-title"],
+.hextaui-attachment-root
+  [data-slot="attachment"][data-state="processing"]
+  [data-slot="attachment-title"] {
+  background-image: linear-gradient(
+    90deg,
+    var(--foreground) 0%,
+    var(--foreground) 35%,
+    color-mix(in oklab, var(--muted-foreground) 50%, transparent) 50%,
+    var(--foreground) 65%,
+    var(--foreground) 100%
+  );
+  background-size: 220% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: hextaui-attachment-shimmer 1.8s linear infinite;
+}
+
+.hextaui-attachment-scroll-viewport {
+  scrollbar-width: thin;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hextaui-attachment-root
+    [data-slot="attachment"][data-state="uploading"]
+    [data-slot="attachment-title"],
+  .hextaui-attachment-root
+    [data-slot="attachment"][data-state="processing"]
+    [data-slot="attachment-title"] {
+    animation: none;
+    background-image: none;
+    color: var(--foreground);
+  }
+}

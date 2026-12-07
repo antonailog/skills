@@ -1,0 +1,111 @@
+/* PhotoSwipe v5 scoped styles (from src/photoswipe.css) */
+.photoswipe-lightbox-root {
+  --photoswipe-lightbox-bg: #000000;
+  --photoswipe-lightbox-icon: #ffffff;
+  --photoswipe-lightbox-icon-shadow: #4f4f4f;
+}
+
+.photoswipe-lightbox-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  overflow: hidden;
+  user-select: none;
+  touch-action: none;
+  outline: none;
+}
+
+.photoswipe-lightbox-bg {
+  position: absolute;
+  inset: 0;
+  background: var(--photoswipe-lightbox-bg);
+}
+
+.photoswipe-lightbox-topbar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 54px;
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  align-items: center;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.photoswipe-lightbox-topbar > * {
+  pointer-events: auto;
+}
+
+.photoswipe-lightbox-counter {
+  margin-right: auto;
+  margin-left: 18px;
+  font-size: 14px;
+  line-height: 30px;
+  font-variant-numeric: tabular-nums;
+  color: var(--photoswipe-lightbox-icon);
+  text-shadow: 1px 1px 3px var(--photoswipe-lightbox-icon-shadow);
+  opacity: 0.85;
+}
+
+.photoswipe-lightbox-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 54px;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  color: var(--photoswipe-lightbox-icon);
+  opacity: 0.85;
+  transition: opacity 140ms ease;
+}
+
+.photoswipe-lightbox-btn:hover {
+  opacity: 1;
+}
+
+.photoswipe-lightbox-btn:disabled {
+  opacity: 0.28;
+  cursor: default;
+}
+
+.photoswipe-lightbox-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 60px;
+  height: 88px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: var(--photoswipe-lightbox-icon);
+  opacity: 0.85;
+  transition: opacity 150ms ease;
+}
+
+.photoswipe-lightbox-arrow:hover {
+  opacity: 1;
+}
+
+.photoswipe-lightbox-arrow-prev {
+  left: 4px;
+}
+
+.photoswipe-lightbox-arrow-next {
+  right: 4px;
+}
+
+.photoswipe-lightbox-icn {
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.7));
+}

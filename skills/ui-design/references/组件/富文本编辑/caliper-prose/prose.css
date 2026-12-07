@@ -1,0 +1,184 @@
+/* Ported from Caliper UI ui/prose.css (MIT - caliperui.site)
+   Tokens and [data-slot="prose"] rules are scoped strictly under .caliper-prose-root
+   so they never collide with other candidates or pollute global styles. */
+
+.caliper-prose-root {
+  color-scheme: light;
+  --background: #f4f4f5;
+  --foreground: #0a0a0b;
+  --surface: #ffffff;
+  --muted: #e9e9ec;
+  --muted-foreground: #5f5f68;
+  --border: rgb(0 0 0 / 8%);
+  --border-strong: #8a8a94;
+  --radius-mark: 8px;
+  --radius-surface: 20px;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.dark .caliper-prose-root {
+  color-scheme: dark;
+  --background: #161616;
+  --foreground: #f5f5f5;
+  --surface: #1b1b1b;
+  --muted: #2a2a2a;
+  --muted-foreground: #a3a3a3;
+  --border: rgb(255 255 255 / 8%);
+  --border-strong: #7a7a7a;
+}
+
+/* Original Caliper Prose rules (scoped to .caliper-prose-root) */
+.caliper-prose-root [data-slot="prose"] {
+  display: grid;
+  gap: 16px;
+  max-inline-size: 64ch;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--foreground);
+}
+
+.caliper-prose-root [data-slot="prose"][data-size="reading"] {
+  font-size: 17px;
+  line-height: 1.7;
+  color: color-mix(in srgb, var(--foreground) 86%, var(--muted-foreground));
+}
+
+.caliper-prose-root [data-slot="prose"] > * {
+  margin: 0;
+}
+
+.caliper-prose-root [data-slot="prose"] h1 {
+  font-size: 28px;
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  color: var(--foreground);
+}
+
+.caliper-prose-root [data-slot="prose"] h2 {
+  margin-block-start: 12px;
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--foreground);
+}
+
+.caliper-prose-root [data-slot="prose"] h3 {
+  margin-block-start: 8px;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--foreground);
+}
+
+.caliper-prose-root [data-slot="prose"] h4 {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.caliper-prose-root [data-slot="prose"] a {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: text-decoration-thickness 120ms ease;
+}
+
+.caliper-prose-root [data-slot="prose"] a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.caliper-prose-root [data-slot="prose"] ul,
+.caliper-prose-root [data-slot="prose"] ol {
+  display: grid;
+  gap: 8px;
+  padding-inline-start: 1.25em;
+}
+
+.caliper-prose-root [data-slot="prose"] ul {
+  list-style: disc;
+}
+
+.caliper-prose-root [data-slot="prose"] ol {
+  list-style: decimal;
+}
+
+.caliper-prose-root [data-slot="prose"] li::marker {
+  color: var(--muted-foreground);
+}
+
+.caliper-prose-root [data-slot="prose"] blockquote {
+  padding-inline-start: 16px;
+  border-inline-start: 2px solid var(--border-strong);
+  color: var(--muted-foreground);
+}
+
+.caliper-prose-root [data-slot="prose"] code {
+  padding: 1px 5px;
+  border-radius: var(--radius-mark);
+  background: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  color: var(--foreground);
+}
+
+.caliper-prose-root [data-slot="prose"] pre {
+  overflow-x: auto;
+  padding: 12px 16px;
+  border-radius: var(--radius-surface);
+  background: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.caliper-prose-root [data-slot="prose"] pre code {
+  padding: 0;
+  background: none;
+  border-radius: 0;
+}
+
+.caliper-prose-root [data-slot="prose"] hr {
+  height: 1px;
+  border: 0;
+  background: var(--border);
+}
+
+.caliper-prose-root [data-slot="prose"] small {
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+
+/* Subtle table rhythm for Markdown GFM tables inside Prose */
+.caliper-prose-root [data-slot="prose"] table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+.caliper-prose-root [data-slot="prose"] th {
+  text-align: start;
+  font-weight: 600;
+  color: var(--foreground);
+  padding: 8px 12px 8px 0;
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.caliper-prose-root [data-slot="prose"] td {
+  padding: 8px 12px 8px 0;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.caliper-prose-root [data-slot="prose"] tbody tr:last-child td {
+  border-bottom: 0;
+}

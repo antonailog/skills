@@ -1,0 +1,215 @@
+@layer properties, theme, base, components, utilities;
+@layer components {
+  /* A field: label (with an optional aside at the end of its row), the control, then one message line. The gap under
+   the control belongs to the message (--pui-field-gap), so a message that arrives or leaves takes its gap with it. */
+  /* a column, not a grid: a message (or a fold) that leaves pulls its gap away with a negative margin, which a flex
+     column honours and a grid track does not (it would stop at zero and stretch the leaving part back open) */
+  .field {
+    --pui-field-gap: var(--pui-space-1-5);
+    /* positioned: a hidden label or a count's spoken words (sr-only, absolutely placed) stay inside the field */
+    position: relative;
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: var(--pui-field-gap);
+  }
+  .labelRow {
+    display: flex;
+    min-width: 0;
+    align-items: baseline;
+    gap: var(--pui-space-2);
+  }
+  .aside {
+    margin-inline-start: auto;
+    flex-shrink: 0;
+    color: var(--pui-ink-3);
+    font-size: var(--pui-text-xs);
+  }
+
+  /* The message: one line at a time. A new line grows in to its own height (0fr to 1fr, no measuring) while the one it
+   replaces folds away above it, so the height glides from one to the other; a line that leaves with nothing after it
+   takes the gap with it. Arrival over --pui-motion-in, departure over --pui-motion-out; reduced motion keeps the fades. */
+  .messages {
+    display: grid;
+    margin-top: calc(var(--pui-field-gap, var(--pui-space-1-5)) * -1);
+  }
+  .line {
+    display: grid;
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transition:
+      grid-template-rows var(--pui-motion-in) var(--pui-ease-default),
+      opacity var(--pui-fade-in, var(--pui-motion-in)) var(--pui-ease-default);
+  }
+  @starting-style {
+    .line {
+      grid-template-rows: 0fr;
+      opacity: 0;
+    }
+  }
+  /* the line a field is first drawn with does not grow in */
+  .line[data-initial] {
+    transition: none;
+  }
+  /* a swap is one change of size: the old line folds and the new one grows over the same duration and curve, so their
+     sum (the field's height) moves straight from one to the other, with no swell between; the old words fade first */
+  .line[data-leaving] {
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows var(--pui-motion-out) var(--pui-ease-default),
+      opacity var(--pui-fade-in, var(--pui-motion-in)) var(--pui-ease-default);
+    pointer-events: none;
+  }
+  .messages:has(> .line[data-leaving]) > .line:not([data-leaving], [data-initial]) {
+    transition-duration: var(--pui-motion-out), var(--pui-fade-in, var(--pui-motion-in));
+  }
+  .clip {
+    min-height: 0;
+    overflow: clip;
+    overflow-clip-margin: var(--pui-space-1);
+  }
+  .message {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--pui-space-1-5);
+    padding-top: var(--pui-field-gap, var(--pui-space-1-5));
+    font-size: var(--pui-text-xs);
+    line-height: 1.375;
+  }
+  .description {
+    display: block;
+    color: var(--pui-ink-3);
+  }
+  .error {
+    color: var(--pui-red);
+  }
+  .success {
+    color: var(--pui-green);
+  }
+  .icon {
+    flex-shrink: 0;
+    width: var(--pui-icon-sm);
+    height: var(--pui-icon-sm);
+    margin-top: 1px;
+  }
+
+  /* The count in the label's row: tabular, quiet, shown with attention (.reveal) and in words near the limit. */
+  .count {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .count[data-state="near"],
+  .count[data-state="full"] {
+    color: var(--pui-orange);
+  }
+  .count[data-state="over"] {
+    color: var(--pui-red);
+  }
+
+  /* The status at the end of the frame: the spinner arrives scaled in from its centre, and closes into the check. */
+  .status {
+    display: inline-grid;
+    flex-shrink: 0;
+    place-items: center;
+    animation: beamline-dv-status-in var(--pui-motion-in) var(--pui-ease-default);
+  }
+  @keyframes beamline-dv-status-in {
+    from {
+      opacity: 0;
+      scale: calc(1 - 0.4 * var(--pui-motion-travel, 1));
+    }
+  }
+
+  /* The one frame every text-like control sits in: input, textarea, password, search, number, the select and date
+   triggers. Its paint (fill, edge, hover, focus) is the field role of the look in force (looks.css); invalid,
+   read-only and disabled are drawn here so they read the same in every look. */
+  .frame {
+    --_field-height: var(--pui-control-height-md);
+    position: relative;
+    display: flex;
+    min-width: 0; /* a grid or flex parent may make it narrower than the input's natural width */
+    align-items: center;
+    gap: var(--pui-space-2);
+    min-height: var(--_field-height);
+    padding-inline: var(--pui-space-2-5);
+    border-radius: var(--pui-field-radius, var(--pui-radius-control));
+    color: var(--pui-ink);
+    font-size: var(--pui-text-sm);
+    cursor: text;
+    transition:
+      box-shadow var(--pui-motion-out) var(--pui-ease-default),
+      background-color var(--pui-motion-out) var(--pui-ease-default);
+  }
+  .frame:hover:not([data-disabled]) {
+    transition-duration: 0ms;
+  }
+  .frame[data-state="open"] {
+    box-shadow: var(--m-field-edge-focus);
+  }
+  .frame:focus-within {
+    transition: none;
+  }
+  .frame[data-disabled] {
+    opacity: var(--pui-opacity-disabled);
+    cursor: not-allowed;
+  }
+  .frame[data-readonly] {
+    --m-field-bg: transparent;
+  }
+  .sm {
+    --_field-height: var(--pui-control-height-sm);
+    padding-inline: var(--pui-space-2);
+  }
+  .lg {
+    --_field-height: var(--pui-control-height-lg);
+    padding-inline: var(--pui-space-3);
+    font-size: var(--pui-text-base);
+  }
+  .multiline {
+    align-items: stretch;
+    padding-block: var(--pui-space-2);
+  }
+
+  /* The control itself: borderless, it takes the frame's look. Focus shows on the frame, so the control's own ring is off
+   (the frame's ring is the visible focus indicator, which is always present when the control has focus). */
+  .control {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    min-height: calc(var(--_field-height) - 2px);
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    padding: 0;
+  }
+  .control:focus-visible {
+    outline: none;
+  }
+  .control::placeholder {
+    color: var(--pui-ink-3);
+    opacity: 1;
+  }
+  .control:disabled {
+    cursor: not-allowed;
+  }
+  textarea.control {
+    min-height: 0;
+    resize: none;
+    line-height: 1.5;
+    field-sizing: content;
+  }
+  .adornment {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    color: var(--pui-ink-3);
+  }
+  .adornment :where(svg) {
+    width: var(--pui-icon-md);
+    height: var(--pui-icon-md);
+  }
+}

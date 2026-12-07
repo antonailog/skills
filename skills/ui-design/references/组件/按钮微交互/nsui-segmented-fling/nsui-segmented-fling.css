@@ -1,0 +1,17 @@
+/* ns-ui app/globals.css 的主题色（亮 / 暗），只作用在 Demo 框内，变量名加 id 前缀 */
+.nsui-segmented-fling-scope {
+  --background: #ffffff;
+  --foreground: #171717;
+  --border: #ebebeb;
+  --nsui-fling-surface: #fafafa;
+  --nsui-fling-muted: #4d4d4d;
+  --nsui-fling-accent: #006bff;
+  font-family: ui-rounded, ui-sans-serif, system-ui, sans-serif;
+}
+.dark .nsui-segmented-fling-scope {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  --border: #2e2e2e;
+  --nsui-fling-surface: #171717;
+  --nsui-fling-muted: #8f8f8f;
+}

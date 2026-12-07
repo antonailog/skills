@@ -1,0 +1,33 @@
+.nsui-afr-scope {
+  --nsui-afr-muted: #4d4d4d;
+  --nsui-afr-accent: #006bff;
+}
+
+.dark .nsui-afr-scope {
+  --nsui-afr-muted: #8f8f8f;
+  --nsui-afr-accent: #3b82f6;
+}
+
+.nsui-afr-muted {
+  color: var(--nsui-afr-muted);
+}
+
+.nsui-afr-node {
+  border-color: var(--border);
+  color: var(--nsui-afr-muted);
+}
+
+.nsui-afr-node[data-hovered="true"] {
+  border-color: color-mix(in srgb, var(--nsui-afr-accent) 40%, transparent);
+  color: var(--foreground);
+}
+
+.nsui-afr-node[data-selected="true"] {
+  border-color: var(--nsui-afr-accent);
+  color: var(--foreground);
+}
+
+.nsui-afr-node:focus-visible {
+  outline: 2px solid var(--nsui-afr-accent);
+  outline-offset: 2px;
+}

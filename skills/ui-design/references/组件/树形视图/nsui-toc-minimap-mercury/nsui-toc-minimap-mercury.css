@@ -1,0 +1,18 @@
+.nsui-toc-minimap-mercury-scope {
+  --nsui-mercury-muted: #4d4d4d;
+  --nsui-mercury-accent: #006bff;
+}
+
+.dark .nsui-toc-minimap-mercury-scope {
+  --nsui-mercury-muted: #8f8f8f;
+  --nsui-mercury-accent: #3b82f6;
+}
+
+.nsui-mercury-label-muted {
+  color: var(--nsui-mercury-muted);
+}
+
+.nsui-mercury-btn:focus-visible {
+  outline: 2px solid var(--nsui-mercury-accent);
+  outline-offset: 2px;
+}

@@ -1,0 +1,22 @@
+@keyframes shadcnblocks-vinyl-coverflow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.shadcnblocks-vinyl-coverflow-disc {
+  animation: shadcnblocks-vinyl-coverflow-spin 4.2s linear infinite;
+}
+
+.shadcnblocks-vinyl-coverflow-disc[data-playing="false"] {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shadcnblocks-vinyl-coverflow-disc {
+    animation: none;
+  }
+}

@@ -1,0 +1,200 @@
+/* Scoped styles for reui-ai-writing-assistant */
+.rawa-editor .ProseMirror {
+  outline: none;
+  font-size: 15px;
+  line-height: 1.72;
+  color: var(--foreground);
+}
+
+.rawa-editor .ProseMirror > * + * {
+  margin-top: 0.72rem;
+}
+
+.rawa-editor .ProseMirror h1 {
+  font-size: 1.65rem;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin: 0 0 0.9rem 0;
+}
+
+.rawa-editor .ProseMirror h2 {
+  font-size: 1.22rem;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin-top: 1.7rem;
+  margin-bottom: 0.55rem;
+}
+
+.rawa-editor .ProseMirror h3 {
+  font-size: 1.05rem;
+  line-height: 1.4;
+  font-weight: 600;
+  margin-top: 1.3rem;
+  margin-bottom: 0.4rem;
+}
+
+.rawa-editor .ProseMirror p {
+  margin: 0.5rem 0;
+}
+
+.rawa-editor .ProseMirror ol {
+  list-style-type: decimal;
+  padding-left: 1.45rem;
+  margin: 0.65rem 0;
+}
+
+.rawa-editor .ProseMirror ul {
+  list-style-type: disc;
+  padding-left: 1.45rem;
+  margin: 0.65rem 0;
+}
+
+.rawa-editor .ProseMirror li {
+  margin: 0.35rem 0;
+}
+
+.rawa-editor .ProseMirror li::marker {
+  color: var(--muted-foreground);
+}
+
+.rawa-editor .ProseMirror li p {
+  margin: 0.1rem 0;
+}
+
+.rawa-editor .ProseMirror blockquote {
+  border-left: 2.5px solid var(--border);
+  padding-left: 0.95rem;
+  color: var(--muted-foreground);
+  margin: 0.85rem 0;
+}
+
+.rawa-editor .ProseMirror pre {
+  background: var(--muted);
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+}
+
+.rawa-editor .ProseMirror code {
+  background: var(--muted);
+  border-radius: 0.25rem;
+  padding: 0.1rem 0.3rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.86em;
+}
+
+/* Inline tracked edits: All Markup (default) */
+.rawa-editor[data-markup="all"] .rawa-del {
+  background-color: rgba(254, 205, 211, 0.55);
+  color: #be123c;
+  text-decoration: line-through;
+  text-decoration-color: rgba(225, 29, 72, 0.75);
+  border-radius: 2px;
+  padding: 1px 2px;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.dark .rawa-editor[data-markup="all"] .rawa-del {
+  background-color: rgba(159, 18, 57, 0.38);
+  color: #fda4af;
+  text-decoration-color: rgba(251, 113, 133, 0.8);
+}
+
+.rawa-editor[data-markup="all"] .rawa-ins {
+  background-color: rgba(167, 243, 208, 0.48);
+  color: #047857;
+  text-decoration: underline;
+  text-decoration-color: rgba(16, 185, 129, 0.8);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  border-radius: 2px;
+  padding: 1px 2px;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.dark .rawa-editor[data-markup="all"] .rawa-ins {
+  background-color: rgba(6, 95, 70, 0.42);
+  color: #6ee7b7;
+  text-decoration-color: rgba(52, 211, 153, 0.85);
+}
+
+/* Focused edit emphasis (matches ai-edit2.png) */
+.rawa-editor[data-markup="all"] .rawa-del.rawa-focused {
+  background-color: rgba(251, 113, 133, 0.42);
+}
+
+.rawa-editor[data-markup="all"] .rawa-ins.rawa-focused {
+  background-color: rgba(52, 211, 153, 0.38);
+}
+
+/* Final view: hide deletions, show insertions as normal text */
+.rawa-editor[data-markup="final"] .rawa-del {
+  display: none;
+}
+.rawa-editor[data-markup="final"] .rawa-ins {
+  background: transparent;
+  color: inherit;
+  text-decoration: none;
+  padding: 0;
+}
+
+/* Original view: hide insertions, show deletions as normal text */
+.rawa-editor[data-markup="original"] .rawa-ins {
+  display: none;
+}
+.rawa-editor[data-markup="original"] .rawa-del {
+  background: transparent;
+  color: inherit;
+  text-decoration: none;
+  padding: 0;
+}
+
+/* Animated iridescent border for floating AI dock */
+@keyframes rawa-gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.rawa-dock-ring {
+  background: linear-gradient(
+    120deg,
+    #d8b4fe 0%,
+    #f9a8d4 22%,
+    #fde047 45%,
+    #86efac 68%,
+    #93c5fd 88%,
+    #d8b4fe 100%
+  );
+  background-size: 260% 260%;
+  animation: rawa-gradient-shift 7s ease infinite;
+  box-shadow:
+    0 12px 32px -6px rgba(15, 23, 42, 0.14),
+    0 0 18px -2px rgba(192, 132, 252, 0.25);
+}
+
+.dark .rawa-dock-ring {
+  background: linear-gradient(
+    120deg,
+    #9333ea 0%,
+    #db2777 25%,
+    #ca8a04 50%,
+    #059669 75%,
+    #2563eb 100%
+  );
+  background-size: 260% 260%;
+  box-shadow:
+    0 14px 36px -6px rgba(0, 0, 0, 0.55),
+    0 0 22px -2px rgba(168, 85, 247, 0.35);
+}

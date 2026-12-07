@@ -1,0 +1,267 @@
+/* 移植说明：合并 Caliper button.css / action-label.css / loading-indicator.css / copy-button.css，全部规则限定在 .caliper-copy-button-scope 内，所有 keyframes 加 caliper-copy-button- 前缀。 */
+@layer theme, base, components, utilities;
+
+@layer components {
+  .caliper-copy-button-scope .lucide {
+    stroke-width: 1.75;
+  }
+
+  /* ── Button ─────────────────────────────────────── */
+  .caliper-copy-button-scope [data-slot="button"] {
+    --b-bg: var(--raised);
+    --b-bg-hover: var(--raised-hover);
+    --b-bg-press: var(--raised-press);
+    --b-fg: var(--foreground);
+    --b-shadow: var(--shadow-raised);
+    --b-shadow-press: var(--shadow-raised-press);
+    background-color: var(--b-bg);
+    color: var(--b-fg);
+    box-shadow: var(--b-shadow);
+    cursor: pointer;
+    transition-property: background-color, color, border-color, translate, scale;
+    transition-duration:
+      var(--duration-fast), var(--duration-fast), var(--duration-fast),
+      var(--duration-normal), var(--duration-normal);
+    transition-timing-function:
+      var(--ease-out), var(--ease-out), var(--ease-out), var(--ease-settle),
+      var(--ease-settle);
+  }
+  .caliper-copy-button-scope [data-slot="button"][data-variant="default"] {
+    --b-bg: var(--primary);
+    --b-bg-hover: var(--primary-hover);
+    --b-bg-press: var(--primary-press);
+    --b-fg: var(--primary-foreground);
+    --b-shadow: var(--shadow-accent);
+    --b-shadow-press: var(--shadow-accent-press);
+  }
+  .caliper-copy-button-scope [data-slot="button"][data-variant="destructive"] {
+    --b-bg: var(--danger-fill);
+    --b-bg-hover: var(--danger-fill-hover);
+    --b-bg-press: var(--danger-fill-press);
+    --b-fg: var(--danger-fill-foreground);
+    --b-shadow: var(--shadow-danger);
+    --b-shadow-press: var(--shadow-danger-press);
+  }
+  .caliper-copy-button-scope [data-slot="button"][data-variant="ghost"] {
+    --b-bg: transparent;
+    --b-bg-hover: var(--muted);
+    --b-bg-press: var(--muted);
+    --b-fg: var(--muted-foreground);
+    --b-shadow: none;
+    --b-shadow-press: none;
+  }
+  @media (hover: hover) {
+    .caliper-copy-button-scope [data-slot="button"]:hover {
+      background-color: var(--b-bg-hover);
+    }
+    .caliper-copy-button-scope [data-slot="button"][data-variant="ghost"]:hover {
+      color: var(--foreground);
+    }
+  }
+  .caliper-copy-button-scope
+    [data-slot="button"]:active:not(:disabled):not([aria-disabled="true"]):not(
+      [aria-busy="true"]
+    ) {
+    translate: 0 var(--motion-press-travel);
+    scale: var(--motion-press-scale);
+    background-color: var(--b-bg-press);
+    box-shadow: var(--b-shadow-press);
+    transition-duration:
+      var(--duration-fast), var(--duration-fast), var(--duration-fast), 90ms,
+      90ms;
+    transition-timing-function: var(--ease-out);
+  }
+  .caliper-copy-button-scope
+    [data-slot="button"]:is(:disabled, [aria-disabled="true"]):not(
+      [aria-busy="true"]
+    ) {
+    background-color: var(--sunken);
+    color: var(--muted-foreground);
+  }
+  .caliper-copy-button-scope
+    [data-slot="button"][data-variant="ghost"]:is(
+      :disabled,
+      [aria-disabled="true"]
+    ):not([aria-busy="true"]) {
+    background-color: transparent;
+    box-shadow: none;
+  }
+  .caliper-copy-button-scope [data-slot="button-label"] {
+    display: inline-flex;
+    align-items: center;
+    gap: inherit;
+  }
+  .caliper-copy-button-scope [data-slot="button-label"][data-hidden="true"] {
+    opacity: 0;
+  }
+  .caliper-copy-button-scope [data-slot="button-busy"] {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+  }
+  .caliper-copy-button-scope [data-slot="button-feedback"] {
+    display: inline-flex;
+    align-items: center;
+    gap: inherit;
+    overflow: clip;
+    transition: width var(--duration-normal) var(--ease-out);
+  }
+  .caliper-copy-button-scope [data-slot="button-feedback-label"] {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: inherit;
+    width: max-content;
+  }
+  .caliper-copy-button-scope
+    [data-slot="button-feedback-label"][data-enter="true"] {
+    animation: caliper-copy-button-feedback-enter var(--duration-normal)
+      var(--ease-out);
+  }
+  .caliper-copy-button-scope [data-slot="button"][aria-busy="true"] {
+    pointer-events: none;
+  }
+  .caliper-copy-button-scope [data-slot="loading-indicator"] {
+    animation: caliper-copy-button-spin var(--duration-loading)
+      var(--ease-linear) infinite;
+  }
+
+  /* ── Action labels ──────────────────────────────── */
+  .caliper-copy-button-scope [data-slot="action-labels"] {
+    display: inline-grid;
+    justify-items: center;
+  }
+  .caliper-copy-button-scope [data-slot="action-label"] {
+    grid-area: 1 / 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      opacity var(--duration-fast) var(--ease-out),
+      visibility 0s linear var(--duration-fast);
+  }
+  .caliper-copy-button-scope [data-slot="action-label"][data-active="true"] {
+    visibility: visible;
+    opacity: 1;
+    transition:
+      opacity var(--duration-fast) var(--ease-out),
+      visibility 0s;
+  }
+
+  /* ── Copy button & ticket ───────────────────────── */
+  .caliper-copy-button-scope [data-slot="copy-icon"] {
+    position: relative;
+    display: inline-grid;
+    width: 16px;
+    height: 16px;
+  }
+  .caliper-copy-button-scope [data-slot="copy-icon"] svg {
+    grid-area: 1 / 1;
+    transition:
+      opacity var(--duration-fast) var(--ease-out),
+      scale var(--duration-normal) var(--ease-settle);
+  }
+  .caliper-copy-button-scope [data-slot="copy-icon"] svg:last-child,
+  .caliper-copy-button-scope
+    [data-slot="copy-icon"][data-copied="true"]
+    svg:first-child {
+    opacity: 0;
+    scale: 0.6;
+  }
+  .caliper-copy-button-scope
+    [data-slot="copy-icon"][data-copied="true"]
+    svg:last-child {
+    opacity: 1;
+    scale: 1;
+  }
+  .caliper-copy-button-scope [data-slot="copy-ticket"] {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 8px);
+    z-index: 30;
+    pointer-events: none;
+  }
+  .caliper-copy-button-scope [data-slot="copy-ticket-body"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: var(--primary);
+    color: var(--primary-foreground);
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 500;
+    white-space: nowrap;
+    box-shadow: var(--shadow-feedback);
+    animation: caliper-copy-button-ticket-in var(--duration-normal)
+      var(--ease-out);
+  }
+  .caliper-copy-button-scope [data-slot="copy-ticket-body"] svg {
+    width: 14px;
+    height: 14px;
+  }
+  .caliper-copy-button-scope [data-slot="copy-ticket-body"][data-tone="error"] {
+    display: grid;
+    width: min(320px, calc(100vw - 32px));
+    gap: 8px;
+    padding: 10px;
+    white-space: normal;
+    background: var(--elevated);
+    color: var(--danger);
+    box-shadow: var(--shadow-overlay), inset 0 0 0 1px var(--border);
+    pointer-events: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .caliper-copy-button-scope [data-slot="button"],
+    .caliper-copy-button-scope [data-slot="button-feedback"],
+    .caliper-copy-button-scope [data-slot="copy-icon"] svg {
+      transition: none;
+    }
+    .caliper-copy-button-scope
+      [data-slot="button"]:active:not(:disabled):not(
+        [aria-disabled="true"]
+      ):not([aria-busy="true"]) {
+      translate: none;
+    }
+    .caliper-copy-button-scope [data-slot="action-label"],
+    .caliper-copy-button-scope [data-slot="action-label"][data-active="true"] {
+      transition: none !important;
+    }
+    .caliper-copy-button-scope [data-slot="copy-ticket-body"],
+    .caliper-copy-button-scope [data-slot="button-feedback-label"],
+    .caliper-copy-button-scope
+      [data-slot="button-feedback-label"][data-enter="true"],
+    .caliper-copy-button-scope [data-slot="loading-indicator"] {
+      animation: none;
+    }
+  }
+}
+
+@keyframes caliper-copy-button-ticket-in {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+  }
+}
+
+@keyframes caliper-copy-button-feedback-enter {
+  from {
+    opacity: 0;
+    transform: translateY(var(--motion-enter-distance));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes caliper-copy-button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

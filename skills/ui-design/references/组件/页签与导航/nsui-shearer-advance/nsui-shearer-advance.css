@@ -1,0 +1,7 @@
+.nsui-sa-scope {
+  --nsui-sa-muted: #4d4d4d;
+}
+
+.dark .nsui-sa-scope {
+  --nsui-sa-muted: #8f8f8f;
+}

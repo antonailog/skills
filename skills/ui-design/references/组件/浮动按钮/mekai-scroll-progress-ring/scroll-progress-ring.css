@@ -1,0 +1,19 @@
+.mekai-scroll-progress-ring-scope {
+  --mekai-scroll-progress-ring-ink-950: #070606;
+  --mekai-scroll-progress-ring-ink-900: #0c0a09;
+  --mekai-scroll-progress-ring-ink-850: #110f0d;
+  --mekai-scroll-progress-ring-ink-850-90: rgb(17 15 13 / 0.9);
+  --mekai-scroll-progress-ring-ink-800: #171412;
+  --mekai-scroll-progress-ring-ink-700: #211d1a;
+  --mekai-scroll-progress-ring-ink-600: #2d2824;
+  --mekai-scroll-progress-ring-bone: #f4ede3;
+  --mekai-scroll-progress-ring-bone-muted: #b9b0a4;
+  --mekai-scroll-progress-ring-bone-dim: #857c71;
+  --mekai-scroll-progress-ring-ember: #ff784f;
+  --mekai-scroll-progress-ring-gold: #ffc24a;
+}
+
+.mekai-scroll-progress-ring-thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--mekai-scroll-progress-ring-ink-600) transparent;
+}

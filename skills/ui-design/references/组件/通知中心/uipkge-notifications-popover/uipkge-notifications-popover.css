@@ -1,0 +1,76 @@
+.uipkge-notifications-popover-scope {
+  --uipkge-notifications-popover-success: #16a34a;
+  --uipkge-notifications-popover-success-bg: rgb(22 163 74 / 0.12);
+  --uipkge-notifications-popover-info: #0284c7;
+  --uipkge-notifications-popover-info-bg: rgb(2 132 199 / 0.12);
+  --uipkge-notifications-popover-chart-3: #7c3aed;
+  --uipkge-notifications-popover-chart-3-bg: rgb(124 58 237 / 0.12);
+  --uipkge-notifications-popover-warning: #d97706;
+  --uipkge-notifications-popover-warning-bg: rgb(217 119 6 / 0.12);
+}
+
+.dark .uipkge-notifications-popover-scope {
+  --uipkge-notifications-popover-success: #4ade80;
+  --uipkge-notifications-popover-success-bg: rgb(74 222 128 / 0.15);
+  --uipkge-notifications-popover-info: #38bdf8;
+  --uipkge-notifications-popover-info-bg: rgb(56 189 248 / 0.15);
+  --uipkge-notifications-popover-chart-3: #a78bfa;
+  --uipkge-notifications-popover-chart-3-bg: rgb(167 139 250 / 0.15);
+  --uipkge-notifications-popover-warning: #fbbf24;
+  --uipkge-notifications-popover-warning-bg: rgb(251 191 36 / 0.15);
+}
+
+.uipkge-notifications-popover-panel {
+  --uipkge-notifications-popover-scrollbar-size: 4px;
+}
+
+.uipkge-notifications-popover-scroll {
+  position: relative;
+}
+
+.uipkge-notifications-popover-scroll::-webkit-scrollbar {
+  width: var(--uipkge-notifications-popover-scrollbar-size);
+}
+
+.uipkge-notifications-popover-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.uipkge-notifications-popover-scroll::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 2px;
+}
+
+.uipkge-notifications-popover-item {
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  animation: uipkge-notifications-popover-slide-in 0.25s ease both;
+}
+
+.uipkge-notifications-popover-item:hover {
+  background-color: var(--muted);
+}
+
+@keyframes uipkge-notifications-popover-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.uipkge-notifications-popover-scroll::after {
+  content: "";
+  position: sticky;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: block;
+  height: 24px;
+  margin-top: -24px;
+  background: linear-gradient(to bottom, transparent, var(--popover));
+  pointer-events: none;
+}

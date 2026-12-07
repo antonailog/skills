@@ -1,0 +1,34 @@
+/* 原作的 shimmer 来自 assistant-ui 的 tw-shimmer 插件（Tailwind @utility），这里按它的取色思路写成普通 CSS：
+   文字本色打底，一道淡化的光带从右往左扫过；深色模式光带变亮 */
+@keyframes aui-shimmer-sweep {
+  from { background-position: 100% 0; }
+  to { background-position: 0% 0; }
+}
+
+[data-slot="composer"] .shimmer,
+[data-slot="mobile-composer"] .shimmer {
+  --_bg: currentColor;
+  --_fg: color-mix(in oklch, currentColor 20%, transparent);
+  background: linear-gradient(
+    105deg,
+    var(--_bg) 35%,
+    color-mix(in oklch, var(--_fg), var(--_bg) 50%) 45%,
+    var(--_fg) 50%,
+    color-mix(in oklch, var(--_fg), var(--_bg) 50%) 55%,
+    var(--_bg) 65%
+  );
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: aui-shimmer-sweep 1.4s linear infinite;
+}
+
+.dark [data-slot="composer"] .shimmer,
+.dark [data-slot="mobile-composer"] .shimmer {
+  --_fg: color-mix(in oklch, currentColor 40%, white);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="composer"] .shimmer { animation: none; }
+}

@@ -1,0 +1,25 @@
+/* ns-ui toast-gravity-stack 主题变量（亮 / 暗），只作用在 Demo 框内，自定义变量名加 id 前缀 */
+.nsui-toast-gravity-stack-scope {
+  --background: #ffffff;
+  --foreground: #171717;
+  --border: #ebebeb;
+  --nsui-toast-gravity-stack-muted: #4d4d4d;
+  --nsui-toast-gravity-stack-accent: #006bff;
+  --nsui-toast-gravity-stack-surface: #fafafa;
+  --nsui-toast-gravity-stack-error: #ea001d;
+  --nsui-toast-gravity-stack-warning: #7a5200;
+  --nsui-toast-gravity-stack-success: #2d7a2d;
+  font-family: ui-rounded, ui-sans-serif, system-ui, sans-serif;
+}
+
+.dark .nsui-toast-gravity-stack-scope {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  --border: #2e2e2e;
+  --nsui-toast-gravity-stack-muted: #8f8f8f;
+  --nsui-toast-gravity-stack-accent: #3b8eff;
+  --nsui-toast-gravity-stack-surface: #171717;
+  --nsui-toast-gravity-stack-error: #ff6369;
+  --nsui-toast-gravity-stack-warning: #f5a623;
+  --nsui-toast-gravity-stack-success: #47a447;
+}

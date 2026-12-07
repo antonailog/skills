@@ -1,0 +1,20 @@
+.manifest-event-list-root {
+  isolation: isolate;
+}
+
+.manifest-event-list-root .leaflet-container {
+  font-family: inherit;
+  z-index: 0;
+}
+
+.manifest-event-list-root .leaflet-popup-content-wrapper {
+  background: var(--popover);
+  color: var(--popover-foreground);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.12);
+}
+
+.manifest-event-list-root .leaflet-popup-tip {
+  background: var(--popover);
+}

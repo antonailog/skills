@@ -1,0 +1,37 @@
+@layer properties, theme, base, components, utilities;
+/* A row of a list that you press as a whole: a ticket in an inbox, a service on a status page, a key in a table, a
+   disclosure header. The caller lays out its content (grid or flex, with utilities); the row owns how it answers:
+   the hover plate arrives at once and leaves over --pui-motion-out, a press deepens the plate (a wide row never
+   scales), the focus ring sits inside its edge so a clipped list never cuts it, and the current row wears
+   .row-current. */
+@layer components {
+  .root {
+    inline-size: 100%;
+    min-inline-size: 0;
+    border-radius: var(--pui-radius-control);
+    text-align: start;
+    outline-offset: calc(-1 * var(--pui-focus-width));
+    transition:
+      background-color var(--pui-motion-out) var(--pui-ease-default),
+      color var(--pui-motion-out) var(--pui-ease-default);
+  }
+  .root:disabled {
+    cursor: default;
+  }
+  .root[data-plate]:hover:not(:disabled) {
+    background-color: var(--pui-hover);
+    transition-duration: 0ms;
+  }
+  .root[data-plate]:active:not(:disabled) {
+    background-color: var(--pui-hover-2);
+    transition-duration: 0ms;
+  }
+  /* neutral current: an ink edge on a quiet plate, for a side list whose choice is only "the one open" */
+  .root[data-current][data-tone="neutral"] {
+    background-color: var(--pui-hover-2);
+    box-shadow: inset 2px 0 0 var(--pui-ink-2);
+  }
+  .root[data-current][data-tone="neutral"]:dir(rtl) {
+    box-shadow: inset -2px 0 0 var(--pui-ink-2);
+  }
+}

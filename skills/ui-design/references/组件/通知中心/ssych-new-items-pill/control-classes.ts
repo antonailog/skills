@@ -1,0 +1,10 @@
+// provenance: original (savvasicevs/ssych-ui, MIT)
+export const GLIDE = { type: "spring", stiffness: 440, damping: 34 } as const;
+
+export const THUMB =
+  "bg-white shadow-[inset_0_0_0_1px_var(--light-outline,rgba(0,0,0,0.09)),0_1px_3px_rgba(0,0,0,0.08)] dark:bg-[var(--control-fill,color-mix(in_oklab,var(--foreground)_8%,transparent))] dark:shadow-[var(--control-shadow,inset_0_1px_0_0_color-mix(in_srgb,var(--foreground)_6%,transparent))]";
+
+export const TRACK =
+  "rounded-[13.5px] border border-transparent bg-[color-mix(in_srgb,var(--foreground)_5%,var(--background))] p-0.5 dark:border-foreground/[0.04] dark:bg-transparent";
+
+export const SEGMENT_OFF = "text-foreground/60 hover:text-foreground/90";

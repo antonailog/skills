@@ -1,0 +1,149 @@
+/* Eased tokens scoped to .eased-field-input-scope, following html.dark */
+.eased-field-input-scope {
+  --efi-neutral-hue: 80;
+  --efi-neutral-0: oklch(100% 0 0);
+  --efi-neutral-1: oklch(99.2% 0.002 var(--efi-neutral-hue));
+  --efi-neutral-2: oklch(98% 0.003 var(--efi-neutral-hue));
+  --efi-neutral-3: oklch(95.6% 0.004 var(--efi-neutral-hue));
+  --efi-neutral-4: oklch(93% 0.005 var(--efi-neutral-hue));
+  --efi-neutral-5: oklch(90.5% 0.005 var(--efi-neutral-hue));
+  --efi-neutral-6: oklch(88% 0.006 var(--efi-neutral-hue));
+  --efi-neutral-8: oklch(78% 0.006 var(--efi-neutral-hue));
+  --efi-neutral-9: oklch(62.5% 0.008 var(--efi-neutral-hue));
+  --efi-neutral-10: oklch(55% 0.009 var(--efi-neutral-hue));
+  --efi-neutral-11: oklch(46% 0.01 var(--efi-neutral-hue));
+  --efi-neutral-12: oklch(22% 0.012 var(--efi-neutral-hue));
+
+  --efi-brand-9: oklch(25% 0.012 70);
+  --efi-brand-10: oklch(33% 0.014 70);
+  --efi-brand-11: oklch(42% 0.035 70);
+
+  --efi-bg: var(--efi-neutral-0);
+  --efi-surface: var(--efi-neutral-0);
+  --efi-surface-sunken: var(--efi-neutral-2);
+  --efi-surface-hover: var(--efi-neutral-3);
+  --efi-surface-active: var(--efi-neutral-4);
+  --efi-line-subtle: var(--efi-neutral-4);
+  --efi-line: var(--efi-neutral-6);
+  --efi-line-strong: var(--efi-neutral-8);
+  --efi-text: var(--efi-neutral-12);
+  --efi-text-secondary: var(--efi-neutral-11);
+  --efi-text-muted: var(--efi-neutral-10);
+  --efi-text-disabled: var(--efi-neutral-8);
+
+  --efi-danger: oklch(56% 0.21 25);
+  --efi-danger-text: oklch(46% 0.19 25);
+
+  --efi-ring: oklch(from var(--efi-brand-9) l c h / 0.45);
+  --efi-ring-soft: oklch(from var(--efi-brand-9) l c h / 0.18);
+  --efi-ring-danger: oklch(from var(--efi-danger) l c h / 0.25);
+
+  --efi-radius-panel: 16px;
+  --efi-radius-control: 10px;
+  --efi-radius-control-sm: 8px;
+
+  --efi-control-sm: 2rem;
+  --efi-control-md: 2.25rem;
+  --efi-control-lg: 2.5rem;
+
+  --efi-duration-standard: 200ms;
+  --efi-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dark .eased-field-input-scope {
+  --efi-neutral-0: oklch(14.5% 0.006 var(--efi-neutral-hue));
+  --efi-neutral-1: oklch(17.8% 0.006 var(--efi-neutral-hue));
+  --efi-neutral-2: oklch(21.5% 0.006 var(--efi-neutral-hue));
+  --efi-neutral-3: oklch(25.5% 0.006 var(--efi-neutral-hue));
+  --efi-neutral-4: oklch(29.3% 0.006 var(--efi-neutral-hue));
+  --efi-neutral-5: oklch(32.5% 0.006 var(--efi-neutral-hue));
+  --efi-neutral-6: oklch(36.5% 0.006 var(--efi-neutral-hue));
+  --efi-neutral-8: oklch(52.5% 0.006 var(--efi-neutral-hue));
+  --efi-neutral-9: oklch(58% 0.006 var(--efi-neutral-hue));
+  --efi-neutral-10: oklch(62.5% 0.006 var(--efi-neutral-hue));
+  --efi-neutral-11: oklch(78% 0.005 var(--efi-neutral-hue));
+  --efi-neutral-12: oklch(95% 0.003 var(--efi-neutral-hue));
+
+  --efi-brand-9: oklch(93% 0.03 85);
+  --efi-brand-10: oklch(97% 0.02 85);
+  --efi-brand-11: oklch(86% 0.05 75);
+
+  --efi-bg: var(--efi-neutral-1);
+  --efi-surface: var(--efi-neutral-2);
+  --efi-surface-sunken: var(--efi-neutral-1);
+  --efi-surface-hover: var(--efi-neutral-4);
+  --efi-surface-active: var(--efi-neutral-5);
+  --efi-line-subtle: var(--efi-neutral-4);
+  --efi-line: var(--efi-neutral-6);
+  --efi-line-strong: var(--efi-neutral-8);
+  --efi-text: var(--efi-neutral-12);
+  --efi-text-secondary: var(--efi-neutral-11);
+  --efi-text-muted: var(--efi-neutral-10);
+  --efi-text-disabled: var(--efi-neutral-8);
+
+  --efi-danger: oklch(70% 0.19 25);
+  --efi-danger-text: oklch(79% 0.15 25);
+
+  --efi-ring: oklch(from var(--efi-brand-11) l c h / 0.55);
+  --efi-ring-soft: oklch(from var(--efi-brand-11) l c h / 0.22);
+  --efi-ring-danger: oklch(from var(--efi-danger) l c h / 0.28);
+}
+
+.efi-text-ui {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  letter-spacing: -0.006em;
+}
+
+.efi-text-ui-sm {
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  letter-spacing: -0.003em;
+}
+
+.efi-text-ui-xs {
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
+.efi-input-group {
+  border-color: var(--efi-line-strong);
+  background-color: var(--efi-surface);
+  color: var(--efi-text);
+  transition:
+    border-color var(--efi-duration-standard) var(--efi-ease-standard),
+    background-color var(--efi-duration-standard) var(--efi-ease-standard),
+    box-shadow var(--efi-duration-standard) var(--efi-ease-standard);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .efi-input-group:not([data-invalid]):hover {
+    border-color: var(--efi-neutral-9);
+  }
+}
+
+.efi-input-group:not([data-invalid]):focus-within {
+  border-color: var(--efi-neutral-9);
+  box-shadow: 0 0 0 3px var(--efi-ring-soft);
+}
+
+.efi-input-group[data-invalid] {
+  border-color: var(--efi-danger);
+}
+
+.efi-input-group[data-invalid]:focus-within {
+  box-shadow: 0 0 0 3px var(--efi-ring-danger);
+}
+
+.efi-input-group:has(:is(input, textarea):disabled) {
+  cursor: not-allowed;
+  border-color: var(--efi-line);
+  background-color: var(--efi-surface-sunken);
+  color: var(--efi-text-disabled);
+}
+
+@media (pointer: coarse) {
+  .efi-control {
+    font-size: 1rem;
+  }
+}

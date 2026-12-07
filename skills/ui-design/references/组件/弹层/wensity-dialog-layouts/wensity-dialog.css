@@ -1,0 +1,164 @@
+/* Scoped Wensity primitive tokens & surface rules for wensity-dialog-layouts */
+.wensity-dialog-layouts-scope {
+  --wensity-surface-elevated: #ffffff;
+  --wensity-surface-overlay: #ffffff;
+  --wensity-surface-hover: color-mix(in srgb, var(--foreground) 4%, transparent);
+  --wensity-surface-active: color-mix(in srgb, var(--foreground) 7%, transparent);
+  --wensity-border-subtle: color-mix(in srgb, var(--border) 60%, transparent);
+  --wensity-ring: color-mix(in srgb, var(--foreground) 45%, transparent);
+  --wensity-radius: 0.75rem;
+  --wensity-radius-control: var(--wensity-radius);
+  --wensity-radius-control-sm: min(calc(var(--wensity-radius) * 0.8), 12px);
+  --wensity-radius-surface: calc(var(--wensity-radius) * 1.4);
+  --wensity-control-solid: #24292d;
+  --wensity-control-solid-hover: #2c3237;
+  --wensity-control-solid-active: #1e2326;
+  --wensity-control-solid-foreground: #ffffff;
+  --wensity-destructive: #dc2626;
+  --wensity-destructive-hover: #b91c1c;
+  --wensity-destructive-active: #991b1b;
+  --wensity-destructive-foreground: #ffffff;
+  --wensity-destructive-surface: rgba(220, 38, 38, 0.1);
+  --wensity-destructive-border: rgba(220, 38, 38, 0.45);
+  --wensity-shadow-modal:
+    0 4px 8px -2px rgba(10, 10, 10, 0.06),
+    0 16px 32px -8px rgba(10, 10, 10, 0.12),
+    0 32px 64px -16px rgba(10, 10, 10, 0.2);
+  --wensity-edge: rgba(10, 10, 10, 0.1);
+  --wensity-catchlight: rgba(10, 10, 10, 0.06);
+  --wensity-groove-shadow: rgba(10, 10, 10, 0.08);
+  --wensity-groove-highlight: rgba(255, 255, 255, 0.85);
+  --wensity-shadow-drop:
+    0 1px 1px -0.5px rgba(10, 10, 10, 0.1),
+    0 2px 4px -1px rgba(10, 10, 10, 0.06);
+  --wensity-shadow-recess: inset 0 2px 3px -1px rgba(10, 10, 10, 0.1);
+  --wensity-control-face: var(--wensity-surface-elevated);
+  --wensity-field-face: var(--wensity-surface-elevated);
+  --wensity-tint-hover: rgba(10, 10, 10, 0.045);
+  --wensity-tint-press: rgba(10, 10, 10, 0.06);
+  --wensity-footer: color-mix(in srgb, var(--wensity-surface-elevated) 97%, black);
+  --wensity-z-overlay: 50;
+  --wensity-backdrop: rgba(0, 0, 0, 0.6);
+  --wensity-motion-fast: 80ms;
+  --wensity-motion-slow: 240ms;
+  --wensity-motion-slow-exit: 160ms;
+  --wensity-ease: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.dark .wensity-dialog-layouts-scope {
+  --wensity-surface-elevated: #0f0f10;
+  --wensity-surface-overlay: #141415;
+  --wensity-surface-hover: color-mix(in srgb, var(--foreground) 5%, transparent);
+  --wensity-surface-active: color-mix(in srgb, var(--foreground) 10%, transparent);
+  --wensity-control-solid: #f5f3ee;
+  --wensity-control-solid-hover: #ffffff;
+  --wensity-control-solid-active: #e8e4da;
+  --wensity-control-solid-foreground: #151719;
+  --wensity-destructive: #e11d2e;
+  --wensity-destructive-hover: #c1121f;
+  --wensity-destructive-active: #a4161a;
+  --wensity-destructive-surface: rgba(225, 29, 46, 0.12);
+  --wensity-destructive-border: rgba(225, 29, 46, 0.52);
+  --wensity-shadow-modal:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.06),
+    0 4px 8px -2px rgba(0, 0, 0, 0.4),
+    0 16px 32px -8px rgba(0, 0, 0, 0.55),
+    0 32px 64px -16px rgba(0, 0, 0, 0.75);
+  --wensity-edge: rgba(255, 255, 255, 0.09);
+  --wensity-catchlight: rgba(255, 255, 255, 0.16);
+  --wensity-groove-shadow: rgba(0, 0, 0, 0.55);
+  --wensity-groove-highlight: rgba(255, 255, 255, 0.05);
+  --wensity-shadow-drop:
+    0 1px 1px -0.5px rgba(0, 0, 0, 0.6),
+    0 2px 4px -1px rgba(0, 0, 0, 0.4);
+  --wensity-shadow-recess: inset 0 2px 3px -1px rgba(0, 0, 0, 0.5);
+  --wensity-frame-face: color-mix(in srgb, var(--wensity-surface-elevated) 97%, white);
+  --wensity-control-face: var(--wensity-frame-face);
+  --wensity-field-face: var(--wensity-frame-face);
+  --wensity-tint-hover: rgba(255, 255, 255, 0.06);
+  --wensity-tint-press: rgba(0, 0, 0, 0.2);
+  --wensity-footer: color-mix(in srgb, var(--wensity-surface-elevated) 97%, white);
+}
+
+.wensity-dialog-layouts-scope [data-wensity-surface] {
+  --surface-tint: transparent;
+  border-width: 1px;
+  border-style: solid;
+  border-color: var(--surface-rim);
+  border-top-color: var(--surface-rim-top);
+  background-color: var(--surface-face);
+  background-image: linear-gradient(var(--surface-tint), var(--surface-tint));
+  box-shadow: var(--surface-depth);
+}
+
+.wensity-dialog-layouts-scope [data-wensity-surface="control"] {
+  --surface-face: var(--wensity-control-face);
+  --surface-rim: var(--wensity-edge);
+  --surface-rim-top: var(--wensity-catchlight);
+  --surface-depth: var(--wensity-shadow-drop);
+}
+
+.wensity-dialog-layouts-scope [data-wensity-surface="field"] {
+  --surface-face: var(--wensity-field-face);
+  --surface-rim: var(--wensity-edge);
+  --surface-rim-top: var(--wensity-catchlight);
+  --surface-depth: var(--wensity-shadow-drop);
+}
+
+.wensity-dialog-layouts-scope [data-wensity-surface="fill"] {
+  --surface-face: var(--wensity-control-solid);
+  --surface-rim: color-mix(in srgb, var(--surface-face) 88%, black);
+  --surface-rim-top: color-mix(in srgb, var(--surface-face) 80%, white);
+  --surface-depth: var(--wensity-shadow-drop);
+}
+
+.wensity-dialog-layouts-scope [data-wensity-surface="modal"] {
+  --surface-face: var(--wensity-surface-elevated);
+  --surface-rim: var(--wensity-edge);
+  --surface-rim-top: var(--wensity-edge);
+  --surface-depth: var(--wensity-shadow-modal);
+}
+
+.wensity-dialog-layouts-scope [data-wensity-surface="footer"] {
+  --surface-face: var(--wensity-footer);
+  --surface-rim: transparent;
+  --surface-rim-top: transparent;
+  --surface-depth: 0 0 #0000;
+  border-width: 0;
+  background-image: linear-gradient(
+    to bottom,
+    var(--wensity-groove-shadow) 0 1px,
+    var(--wensity-groove-highlight) 1px 2px
+  );
+  background-size: 100% 2px;
+  background-repeat: no-repeat;
+  background-position: top;
+}
+
+@media (hover: hover) {
+  .wensity-dialog-layouts-scope
+    [data-wensity-surface]:where(button):not(:disabled):hover {
+    --surface-tint: var(--wensity-tint-hover);
+  }
+}
+
+.wensity-dialog-layouts-scope
+  :is([data-wensity-surface="control"], [data-wensity-surface="fill"]):where(button):not(:disabled):active {
+  --surface-tint: var(--wensity-tint-press);
+  --surface-rim-top: var(--surface-rim);
+  --surface-depth: var(--wensity-shadow-recess);
+}
+
+.wensity-dialog-layouts-scope [data-wensity-carve] {
+  background-image: linear-gradient(
+    to bottom,
+    var(--wensity-groove-shadow) 0 1px,
+    var(--wensity-groove-highlight) 1px 2px
+  );
+  background-repeat: no-repeat;
+  background-size: 100% 2px;
+}
+
+.wensity-dialog-layouts-scope [data-wensity-carve="bottom"] {
+  background-position: bottom;
+}

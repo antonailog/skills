@@ -1,0 +1,50 @@
+/* shadcn/tailwind.css 的 scroll-fade-x / scroll-fade-y（shadcn 4.23.0），类名、@property、keyframes 加 shadcn-code-block 前缀。
+   原作 CodeBlockContent 上 data-wrap 时加 scroll-fade-y，这里用 [data-wrap] 选择器代替 */
+@property --shadcn-code-block-fade-t { syntax: "<length-percentage>"; inherits: false; initial-value: 0px; }
+@property --shadcn-code-block-fade-b { syntax: "<length-percentage>"; inherits: false; initial-value: 0px; }
+@property --shadcn-code-block-fade-s { syntax: "<length-percentage>"; inherits: false; initial-value: 0px; }
+@property --shadcn-code-block-fade-e { syntax: "<length-percentage>"; inherits: false; initial-value: 0px; }
+
+@keyframes shadcn-code-block-fade-reveal-t { from { --shadcn-code-block-fade-t: 0px; } to { --shadcn-code-block-fade-t: min(12%, 2.5rem); } }
+@keyframes shadcn-code-block-fade-reveal-b { from { --shadcn-code-block-fade-b: min(12%, 2.5rem); } to { --shadcn-code-block-fade-b: 0px; } }
+@keyframes shadcn-code-block-fade-reveal-s { from { --shadcn-code-block-fade-s: 0px; } to { --shadcn-code-block-fade-s: min(12%, 2.5rem); } }
+@keyframes shadcn-code-block-fade-reveal-e { from { --shadcn-code-block-fade-e: min(12%, 2.5rem); } to { --shadcn-code-block-fade-e: 0px; } }
+
+.shadcn-code-block-fade-x {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--shadcn-code-block-fade-s, 0px), #000 calc(100% - var(--shadcn-code-block-fade-e, 0px)), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 var(--shadcn-code-block-fade-s, 0px), #000 calc(100% - var(--shadcn-code-block-fade-e, 0px)), transparent 100%);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+@supports (animation-timeline: scroll()) {
+  .shadcn-code-block-fade-x {
+    animation: shadcn-code-block-fade-reveal-s 1ms ease-in-out, shadcn-code-block-fade-reveal-e 1ms ease-in-out;
+    animation-timeline: scroll(self inline), scroll(self inline);
+    animation-range: 0 6rem, calc(100% - 6rem) 100%;
+    animation-fill-mode: both;
+  }
+}
+@supports not (animation-timeline: scroll()) {
+  .shadcn-code-block-fade-x { --shadcn-code-block-fade-s: min(12%, 2.5rem); --shadcn-code-block-fade-e: min(12%, 2.5rem); }
+}
+
+.shadcn-code-block-fade-y,
+.shadcn-code-block-fade-x[data-wrap] {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--shadcn-code-block-fade-t, 0px), #000 calc(100% - var(--shadcn-code-block-fade-b, 0px)), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 var(--shadcn-code-block-fade-t, 0px), #000 calc(100% - var(--shadcn-code-block-fade-b, 0px)), transparent 100%);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+@supports (animation-timeline: scroll()) {
+  .shadcn-code-block-fade-y,
+  .shadcn-code-block-fade-x[data-wrap] {
+    animation: shadcn-code-block-fade-reveal-t 1ms ease-in-out, shadcn-code-block-fade-reveal-b 1ms ease-in-out;
+    animation-timeline: scroll(self y), scroll(self y);
+    animation-range: 0 6rem, calc(100% - 6rem) 100%;
+    animation-fill-mode: both;
+  }
+}
+@supports not (animation-timeline: scroll()) {
+  .shadcn-code-block-fade-y,
+  .shadcn-code-block-fade-x[data-wrap] { --shadcn-code-block-fade-t: min(12%, 2.5rem); --shadcn-code-block-fade-b: min(12%, 2.5rem); }
+}

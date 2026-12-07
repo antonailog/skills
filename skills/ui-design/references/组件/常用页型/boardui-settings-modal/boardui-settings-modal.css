@@ -1,0 +1,124 @@
+/* Scoped tokens and animations for boardui-settings-modal */
+.boardui-settings-modal-root {
+  --bui-bg-full: #ffffff;
+  --bui-bg-primary: #ffffff;
+  --bui-bg-primary-hover: #f5f5f5;
+  --bui-bg-primary-active: #ebebeb;
+  --bui-bg-secondary: #f7f7f7;
+  --bui-bg-secondary-hover: #ebebeb;
+  --bui-bg-tertiary: #ebebeb;
+  --bui-bg-tertiary-hover: #dfdfdf;
+  --bui-bg-quaternary: #c7c7cc;
+  --bui-separator: rgba(0, 0, 0, 0.08);
+  --bui-border-button: rgba(0, 0, 0, 0.1);
+  --bui-border-button-hover: rgba(0, 0, 0, 0.18);
+  --bui-border-button-active: rgba(0, 0, 0, 0.24);
+  --bui-border-table: rgba(0, 0, 0, 0.09);
+  --bui-border-checkbox: rgba(0, 0, 0, 0.2);
+  --bui-focus-ring: #3392ff;
+  --bui-text-primary: #171717;
+  --bui-text-secondary: #666666;
+  --bui-text-tertiary: #8c8c8c;
+  --bui-icon-primary: #171717;
+  --bui-icon-secondary: #666666;
+  --bui-icon-tertiary: #8c8c8c;
+  --bui-shadow-dropdown: 0 8px 24px -4px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.06);
+  --bui-blue-400: #3392ff;
+  --bui-blue-500: #1a7aff;
+  --bui-lime-400: #9ae600;
+  --bui-orange-400: #ff8904;
+}
+
+.dark .boardui-settings-modal-root {
+  --bui-bg-full: #18181b;
+  --bui-bg-primary: #202024;
+  --bui-bg-primary-hover: #2a2a30;
+  --bui-bg-primary-active: #32323a;
+  --bui-bg-secondary: #222227;
+  --bui-bg-secondary-hover: #2e2e35;
+  --bui-bg-tertiary: #2d2d34;
+  --bui-bg-tertiary-hover: #3a3a44;
+  --bui-bg-quaternary: #4a4a55;
+  --bui-separator: rgba(255, 255, 255, 0.09);
+  --bui-border-button: rgba(255, 255, 255, 0.14);
+  --bui-border-button-hover: rgba(255, 255, 255, 0.24);
+  --bui-border-button-active: rgba(255, 255, 255, 0.32);
+  --bui-border-table: rgba(255, 255, 255, 0.11);
+  --bui-border-checkbox: rgba(255, 255, 255, 0.26);
+  --bui-focus-ring: #52a4ff;
+  --bui-text-primary: #fafafa;
+  --bui-text-secondary: #a1a1aa;
+  --bui-text-tertiary: #71717a;
+  --bui-icon-primary: #fafafa;
+  --bui-icon-secondary: #a1a1aa;
+  --bui-icon-tertiary: #71717a;
+  --bui-shadow-dropdown: 0 12px 32px -4px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.boardui-settings-modal-root .boardui-settings-modal-asset-dark {
+  display: none;
+}
+
+.dark .boardui-settings-modal-root .boardui-settings-modal-asset-light {
+  display: none;
+}
+
+.dark .boardui-settings-modal-root .boardui-settings-modal-asset-dark {
+  display: block;
+}
+
+@keyframes boardui-settings-modal-row-grow-in {
+  from {
+    grid-template-rows: 0fr;
+  }
+  to {
+    grid-template-rows: 1fr;
+  }
+}
+
+@keyframes boardui-settings-modal-row-collapse-out {
+  from {
+    grid-template-rows: 1fr;
+  }
+  to {
+    grid-template-rows: 0fr;
+  }
+}
+
+@keyframes boardui-settings-modal-row-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes boardui-settings-modal-row-slide-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+.boardui-settings-modal-grow-in {
+  animation: boardui-settings-modal-row-grow-in 260ms cubic-bezier(0.32, 0.72, 0, 1) forwards;
+}
+
+.boardui-settings-modal-collapse-out {
+  animation: boardui-settings-modal-row-collapse-out 220ms cubic-bezier(0.32, 0.72, 0, 1) forwards;
+}
+
+.boardui-settings-modal-slide-in {
+  animation: boardui-settings-modal-row-slide-in 260ms cubic-bezier(0.32, 0.72, 0, 1) forwards;
+}
+
+.boardui-settings-modal-slide-out {
+  animation: boardui-settings-modal-row-slide-out 220ms cubic-bezier(0.32, 0.72, 0, 1) forwards;
+}

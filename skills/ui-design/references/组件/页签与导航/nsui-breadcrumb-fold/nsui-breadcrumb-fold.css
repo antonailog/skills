@@ -1,0 +1,10 @@
+/* Scoped CSS tokens for nsui-breadcrumb-fold */
+.nsui-bf-scope {
+  --nsui-bf-muted: #4d4d4d;
+  --nsui-bf-accent: #006bff;
+}
+
+.dark .nsui-bf-scope {
+  --nsui-bf-muted: #8f8f8f;
+  --nsui-bf-accent: #006bff;
+}

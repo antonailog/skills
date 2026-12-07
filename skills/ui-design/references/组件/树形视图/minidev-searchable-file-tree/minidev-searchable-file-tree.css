@@ -1,0 +1,38 @@
+.minidev-searchable-file-tree-scope {
+  --minidev-sft-bg: #ffffff;
+  --minidev-sft-surface: #ffffff;
+  --minidev-sft-sunken: #f4f4f5;
+  --minidev-sft-border: #e4e4e7;
+  --minidev-sft-fg: #09090b;
+  --minidev-sft-fg-muted: #52525b;
+  --minidev-sft-fg-subtle: #71717a;
+  --minidev-sft-accent: #2563eb;
+  --minidev-sft-accent-soft: rgb(37 99 235 / 0.12);
+  --minidev-sft-accent-fg: #1d4ed8;
+  --minidev-sft-info: #0284c7;
+  --minidev-sft-warning: #d97706;
+  --minidev-sft-success: #16a34a;
+  --minidev-sft-danger: #dc2626;
+  --minidev-sft-shadow-raised:
+    0 1px 2px rgb(0 0 0 / 0.05), 0 4px 12px -2px rgb(0 0 0 / 0.06);
+  --minidev-sft-ease-hairline: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dark .minidev-searchable-file-tree-scope {
+  --minidev-sft-bg: #09090b;
+  --minidev-sft-surface: #18181b;
+  --minidev-sft-sunken: #27272a;
+  --minidev-sft-border: rgb(255 255 255 / 0.1);
+  --minidev-sft-fg: #fafafa;
+  --minidev-sft-fg-muted: #a1a1aa;
+  --minidev-sft-fg-subtle: #71717a;
+  --minidev-sft-accent: #3b82f6;
+  --minidev-sft-accent-soft: rgb(59 130 246 / 0.18);
+  --minidev-sft-accent-fg: #60a5fa;
+  --minidev-sft-info: #38bdf8;
+  --minidev-sft-warning: #f59e0b;
+  --minidev-sft-success: #4ade80;
+  --minidev-sft-danger: #f87171;
+  --minidev-sft-shadow-raised:
+    0 1px 2px rgb(0 0 0 / 0.35), 0 8px 20px -6px rgb(0 0 0 / 0.45);
+}

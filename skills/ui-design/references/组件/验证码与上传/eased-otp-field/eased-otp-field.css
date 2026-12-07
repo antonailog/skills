@@ -1,0 +1,12 @@
+.eased-otp-field-scope {
+  --eased-neutral-9: oklch(0.45 0 0);
+  --eased-ring-soft: oklch(0 0 0 / 0.08);
+  --eased-ring-danger: oklch(0.577 0.245 27.325 / 0.2);
+  --eased-duration-standard: 200ms;
+}
+
+.dark .eased-otp-field-scope {
+  --eased-neutral-9: oklch(0.72 0 0);
+  --eased-ring-soft: oklch(1 0 0 / 0.14);
+  --eased-ring-danger: oklch(0.704 0.191 22.216 / 0.28);
+}

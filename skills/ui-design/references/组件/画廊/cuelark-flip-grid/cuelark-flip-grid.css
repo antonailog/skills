@@ -1,0 +1,50 @@
+/* Cuelark UI theme tokens scoped to cuelark-flip-grid mini-app container */
+.cuelark-flip-grid-scope {
+  --cuelark-flip-grid-highlight: oklch(1 0 0 / 0.18);
+  --cuelark-flip-grid-shade: rgb(0 0 0 / 0.07);
+  --cuelark-flip-grid-signal: #5e6ad2;
+  --cuelark-flip-grid-motion: 1;
+  --background: #f9f8f9;
+  --foreground: #282a30;
+  --card: #ffffff;
+  --card-foreground: #282a30;
+  --primary: #5e6ad2;
+  --primary-foreground: #ffffff;
+  --secondary: #f1f0f2;
+  --secondary-foreground: #282a30;
+  --muted: #f1f0f2;
+  --muted-foreground: #6f6e77;
+  --accent: #eeedef;
+  --accent-foreground: #282a30;
+  --border: #e9e8ea;
+  --input: #dcdbdd;
+  --ring: #7170ff;
+  color: var(--foreground);
+}
+
+.dark .cuelark-flip-grid-scope {
+  --cuelark-flip-grid-highlight: oklch(1 0 0 / 0.08);
+  --cuelark-flip-grid-shade: rgb(0 0 0 / 0.45);
+  --cuelark-flip-grid-signal: #7170ff;
+  --background: #08090a;
+  --foreground: #f7f8f8;
+  --card: #0f1011;
+  --card-foreground: #f7f8f8;
+  --primary: #5e6ad2;
+  --primary-foreground: #ffffff;
+  --secondary: #1c1c1f;
+  --secondary-foreground: #f7f8f8;
+  --muted: #1c1c1f;
+  --muted-foreground: #8a8f98;
+  --accent: #232326;
+  --accent-foreground: #f7f8f8;
+  --border: #23252a;
+  --input: #34343a;
+  --ring: #7170ff;
+}
+
+.cuelark-flip-grid-shadow-control {
+  box-shadow:
+    0 1px 2px var(--cuelark-flip-grid-shade),
+    inset 0 1px 0 var(--cuelark-flip-grid-highlight);
+}

@@ -1,0 +1,10 @@
+/* Scoped geometry tokens from 21st.dev Agent Elements (agent-ui.css) */
+.agent-elements-file-attachment-root {
+  --an-border-radius: 16px;
+  --an-input-border-radius: var(--an-border-radius);
+  --an-context-padding: 10px;
+}
+
+.dark .agent-elements-file-attachment-root {
+  --an-context-padding: 12px;
+}

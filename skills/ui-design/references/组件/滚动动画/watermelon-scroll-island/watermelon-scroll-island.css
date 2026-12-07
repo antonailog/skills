@@ -1,0 +1,22 @@
+@keyframes watermelon-scroll-island-flash {
+  0%,
+  100% {
+    background-color: transparent;
+  }
+  50% {
+    background-color: rgba(128, 128, 128, 0.14);
+  }
+}
+
+.watermelon-scroll-island-flash {
+  animation: watermelon-scroll-island-flash 0.6s ease-in-out 3;
+}
+
+.watermelon-scroll-island-scrollbar::-webkit-scrollbar {
+  width: 3px;
+}
+
+.watermelon-scroll-island-scrollbar::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 10px;
+}

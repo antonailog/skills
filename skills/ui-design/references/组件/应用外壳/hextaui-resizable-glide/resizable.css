@@ -1,0 +1,92 @@
+/* HextaUI Resizable scoped tokens & glide transitions (prefix: hextaui-resizable-glide) */
+.hextaui-resizable-glide-scope {
+  --hextaui-resizable-glide-hairline: 1px;
+  --hextaui-resizable-glide-ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
+  --hextaui-resizable-glide-focus-ring: color-mix(in oklab, var(--foreground) 40%, transparent);
+}
+
+@media (min-resolution: 2dppx) {
+  .hextaui-resizable-glide-scope {
+    --hextaui-resizable-glide-hairline: 0.5px;
+  }
+}
+
+/* Smooth glide on programmatic collapse/expand/reset; disabled during active drag */
+.hextaui-resizable-glide-group[data-ready]:not(:has(> [data-separator="active"])) > [data-panel] {
+  transition: flex-grow 300ms var(--hextaui-resizable-glide-ease-out-quint);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hextaui-resizable-glide-group[data-ready] > [data-panel] {
+    transition: none !important;
+  }
+}
+
+.hextaui-resizable-glide-handle {
+  --resizable-line: 1px;
+}
+
+.hextaui-resizable-glide-handle::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 50%;
+  width: var(--resizable-line);
+  transform: translateX(-50%);
+  background-color: transparent;
+  transition:
+    width 150ms var(--hextaui-resizable-glide-ease-out-quint),
+    height 150ms var(--hextaui-resizable-glide-ease-out-quint),
+    background-color 150ms var(--hextaui-resizable-glide-ease-out-quint);
+}
+
+[dir="rtl"] .hextaui-resizable-glide-handle::before {
+  transform: translateX(50%);
+}
+
+.hextaui-resizable-glide-handle[aria-orientation="horizontal"]::before {
+  inset-inline: 0;
+  inset-block: auto;
+  inset-inline-start: 0;
+  top: 50%;
+  height: var(--resizable-line);
+  width: auto;
+  transform: translateY(-50%);
+}
+
+.hextaui-resizable-glide-handle[data-separator="hover"] {
+  --resizable-line: 3px;
+}
+
+.hextaui-resizable-glide-handle[data-separator="hover"]::before {
+  background-color: color-mix(in oklab, var(--muted-foreground) 40%, transparent);
+}
+
+.hextaui-resizable-glide-handle[data-separator="active"] {
+  --resizable-line: 3px;
+}
+
+.hextaui-resizable-glide-handle[data-separator="active"]::before {
+  background-color: var(--primary);
+}
+
+.hextaui-resizable-glide-handle:focus-visible {
+  --resizable-line: 3px;
+}
+
+.hextaui-resizable-glide-handle:focus-visible::before {
+  background-color: var(--hextaui-resizable-glide-focus-ring);
+}
+
+/* Wider pointer hit zone without affecting 1px visual layout */
+.hextaui-resizable-glide-handle::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline: -6px;
+}
+
+.hextaui-resizable-glide-handle[aria-orientation="horizontal"]::after {
+  inset-inline: 0;
+  inset-block: -6px;
+}

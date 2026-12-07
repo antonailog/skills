@@ -1,0 +1,159 @@
+/* Scoped Capitalio Dashboard tokens & utility styles */
+.watermelon-capitalio-wealth {
+  --radius: 0.5rem;
+  --background: #ffffff;
+  --foreground: oklch(0.145 0 0);
+  --card: #ffffff;
+  --card-foreground: oklch(0.145 0 0);
+  --card-hover: oklch(0.97 0 0);
+  --popover: #ffffff;
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.613082 0.211962 256.3304);
+  --primary-foreground: #ffffff;
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.574 0.232 29.36);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: var(--primary);
+  --chart-1: var(--primary);
+  --chart-2: #7466F6;
+  --chart-3: #FF7A00;
+  --chart-4: #00DA92;
+  --chart-5: #E10B05;
+  --dashboard-icon-bg: conic-gradient(from 90deg, #5e5959 0%, #413f3f 6.25%, #242424 12.5%, #1d1b1b 28.481%, #2c2a2a 31.034%, #3b3838 33.588%, #585656 38.694%, #3e3c3c 46.951%, #242222 55.208%, #353232 62.885%, #464242 70.562%, #353333 76.351%, #242424 82.14%, #413f3f 91.07%, #5e5959 100%);
+  --dashboard-icon-shadow: 1px 1px 0 rgb(0 0 0 / 25%);
+  --sidebar: #ffffff;
+  --sidebar-foreground: oklch(0.32 0 0);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: oklch(0.95 0 0);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: oklch(0.9 0 0);
+  --sidebar-ring: var(--primary);
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+.watermelon-capitalio-wealth.dark,
+.dark .watermelon-capitalio-wealth:not(.force-light) {
+  --background: #151517;
+  --foreground: #ffffff;
+  --card: #151517;
+  --card-foreground: #ffffff;
+  --card-hover: #202020;
+  --popover: #151517;
+  --popover-foreground: #ffffff;
+  --primary-foreground: #ffffff;
+  --secondary: #202020;
+  --secondary-foreground: #ffffff;
+  --muted: #202020;
+  --muted-foreground: #9e9e9e;
+  --accent: #202020;
+  --accent-foreground: #ffffff;
+  --destructive: oklch(0.574 0.232 29.36);
+  --border: #262629;
+  --input: #202020;
+  --ring: var(--primary);
+  --chart-1: var(--primary);
+  --chart-2: #7466F6;
+  --chart-3: #FF7A00;
+  --chart-4: #00DA92;
+  --chart-5: #E10B05;
+  --sidebar: #151517;
+  --sidebar-foreground: #b3b3b3;
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #202020;
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: #202020;
+  --sidebar-ring: var(--primary);
+}
+
+.watermelon-capitalio-wealth .shadow-custom {
+  box-shadow: inset 4px 0 4px 0 rgb(0 0 0 / 1%);
+}
+
+.watermelon-capitalio-wealth.dark .shadow-custom,
+.dark .watermelon-capitalio-wealth:not(.force-light) .shadow-custom {
+  box-shadow: inset 4px 0 4px 0 rgb(255 255 255 / 3%);
+}
+
+.watermelon-capitalio-wealth .active-sidebar-item {
+  position: relative;
+  box-shadow:
+    0 0 5px 0 rgb(0 0 0 / 10%),
+    inset 0 0 4px 2px rgb(0 0 0 / 3%);
+}
+
+.watermelon-capitalio-wealth .active-sidebar-item::before {
+  position: absolute;
+  inset: 0;
+  padding: 0.5px;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #f4f4f4 0%, #e3e3e3 50%, #ececec 100%);
+  content: "";
+  pointer-events: none;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.watermelon-capitalio-wealth.dark .active-sidebar-item,
+.dark .watermelon-capitalio-wealth:not(.force-light) .active-sidebar-item {
+  box-shadow:
+    0 0 5px 0 rgb(0 0 0 / 60%),
+    inset 0 0 4px 2px rgb(255 255 255 / 3%);
+}
+
+.watermelon-capitalio-wealth.dark .active-sidebar-item::before,
+.dark .watermelon-capitalio-wealth:not(.force-light) .active-sidebar-item::before {
+  background: linear-gradient(90deg, #202020 0%, #353232 50%, #000000 100%);
+}
+
+.watermelon-capitalio-wealth .premium-badge {
+  display: inline-block;
+  align-self: flex-start;
+  width: fit-content;
+  padding: 0.25rem 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.55rem;
+  font-weight: 600;
+  line-height: 1;
+  background: linear-gradient(90deg, #efe189 0%, #ebc745 50%, #e7ad00 100%);
+  color: #5a3300;
+}
+
+.watermelon-capitalio-wealth .dashboard-icon-badge {
+  background-image: var(--dashboard-icon-bg);
+  box-shadow: var(--dashboard-icon-shadow);
+}
+
+.watermelon-capitalio-wealth .dashboard-dot-grid {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in oklab, var(--foreground) 12%, transparent) 0.0625rem,
+    transparent 0.0625rem
+  );
+  background-size: 1.5rem 1.5rem;
+}
+
+.watermelon-capitalio-wealth .dashboard-progress-fill {
+  transform-origin: left;
+  animation: watermelon-capitalio-wealth-progress-grow 700ms ease-out both;
+}
+
+@keyframes watermelon-capitalio-wealth-progress-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}

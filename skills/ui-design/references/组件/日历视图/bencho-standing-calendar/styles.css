@@ -1,0 +1,43 @@
+.bencho-standing-calendar-scene {
+  perspective: 900px;
+  perspective-origin: 50% 44%;
+}
+
+.bencho-standing-calendar-plane {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.bencho-standing-calendar-plane-dragging {
+  transition: none;
+}
+
+.bencho-standing-calendar-bar {
+  position: absolute;
+  transform-style: preserve-3d;
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bencho-standing-calendar-face {
+  position: absolute;
+  pointer-events: none;
+  backface-visibility: visible;
+  transition:
+    height 340ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 340ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 340ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 200ms ease,
+    opacity 260ms ease;
+}
+
+.bencho-standing-calendar-top {
+  position: absolute;
+  inset: 0;
+  transition:
+    transform 340ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 200ms ease,
+    border-radius 220ms ease,
+    box-shadow 200ms ease;
+}

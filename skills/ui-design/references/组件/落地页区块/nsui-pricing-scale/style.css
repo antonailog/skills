@@ -1,0 +1,13 @@
+.nsui-pricing-scale-root {
+  --nsui-pricing-scale-muted: #4d4d4d;
+  --nsui-pricing-scale-accent: #006bff;
+  --nsui-pricing-scale-accent-hover: #0059d1;
+  --nsui-pricing-scale-surface: #fafafa;
+}
+
+.dark .nsui-pricing-scale-root {
+  --nsui-pricing-scale-muted: #8f8f8f;
+  --nsui-pricing-scale-accent: #006bff;
+  --nsui-pricing-scale-accent-hover: #257eff;
+  --nsui-pricing-scale-surface: #171717;
+}

@@ -1,0 +1,32 @@
+/* Scoped BoardUI free design tokens */
+.boardui-free-kpi-charts-root {
+  --bfkc-surface: #f4f4f6;
+  --bfkc-inner: #ffffff;
+  --bfkc-icon-bg: #e7e7ec;
+  --bfkc-lime-bg: #e4f7d4;
+  --bfkc-lime-text: #3d7a1c;
+  --bfkc-rose-bg: #fde2e8;
+  --bfkc-rose-text: #c81e4a;
+  --bfkc-neutral-bg: #e8e8ed;
+  --bfkc-chart-rev: #6366f1;
+  --bfkc-chart-rev-fill: #818cf8;
+  --bfkc-chart-ord: #10b981;
+  --bfkc-chart-neutral: #c4c4cc;
+  --bfkc-chart-track: rgba(0, 0, 0, 0.045);
+}
+
+.dark .boardui-free-kpi-charts-root {
+  --bfkc-surface: #18181b;
+  --bfkc-inner: #232329;
+  --bfkc-icon-bg: #27272e;
+  --bfkc-lime-bg: rgba(132, 204, 22, 0.16);
+  --bfkc-lime-text: #a3e635;
+  --bfkc-rose-bg: rgba(244, 63, 94, 0.18);
+  --bfkc-rose-text: #fb7185;
+  --bfkc-neutral-bg: #27272e;
+  --bfkc-chart-rev: #818cf8;
+  --bfkc-chart-rev-fill: #6366f1;
+  --bfkc-chart-ord: #34d399;
+  --bfkc-chart-neutral: #52525b;
+  --bfkc-chart-track: rgba(255, 255, 255, 0.06);
+}

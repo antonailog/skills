@@ -1,0 +1,104 @@
+.coolors-palette-generator-root {
+  container-type: inline-size;
+  container-name: coolors-palette-generator-shell;
+}
+
+.coolors-palette-generator-hint-full {
+  display: none;
+}
+
+.coolors-palette-generator-hint-short {
+  display: inline;
+}
+
+@container coolors-palette-generator-shell (min-width: 680px) {
+  .coolors-palette-generator-hint-full {
+    display: inline;
+  }
+  .coolors-palette-generator-hint-short {
+    display: none;
+  }
+}
+
+.coolors-palette-generator-export-label {
+  display: none;
+}
+
+@container coolors-palette-generator-shell (min-width: 540px) {
+  .coolors-palette-generator-export-label {
+    display: inline;
+  }
+}
+
+/* Tooltip bubble matching Coolors dark pill with bottom pointer */
+.coolors-palette-generator-tip {
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 3px) scale(0.96);
+  transition: opacity 120ms ease, transform 120ms ease;
+}
+
+.coolors-palette-generator-action-btn:hover .coolors-palette-generator-tip,
+.coolors-palette-generator-action-btn:focus-visible .coolors-palette-generator-tip {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+/* Hover add-column seam button */
+.coolors-palette-generator-seam-btn {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.72);
+  transition: opacity 150ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.coolors-palette-generator-seam:hover .coolors-palette-generator-seam-btn,
+.coolors-palette-generator-seam:focus-within .coolors-palette-generator-seam-btn {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+@keyframes coolors-palette-generator-toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+.coolors-palette-generator-toast {
+  animation: coolors-palette-generator-toast-in 180ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Custom slim range slider for Adjust Palette popover */
+.coolors-palette-generator-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: #e5e5e5;
+  outline: none;
+}
+
+.dark .coolors-palette-generator-slider {
+  background: #404040;
+}
+
+.coolors-palette-generator-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #171717;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.3);
+  cursor: pointer;
+}
+
+.dark .coolors-palette-generator-slider::-webkit-slider-thumb {
+  background: #fafafa;
+  border-color: #171717;
+}

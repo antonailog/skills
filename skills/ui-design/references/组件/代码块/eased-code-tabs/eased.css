@@ -1,0 +1,136 @@
+/* Eased 的 eased-tokens（只取本组件用到的）收窄到 .eased-code-tabs 作用域，深色跟随 html.dark；
+   原作的 @utility（focus-ring、hit-area、radius-nested、fade-x）改成加 eased-code-tabs 前缀的普通类 */
+.eased-code-tabs {
+  --eased-neutral-hue: 80;
+  --eased-neutral-0: oklch(100% 0 0);
+  --eased-neutral-1: oklch(99.2% 0.002 var(--eased-neutral-hue));
+  --eased-neutral-2: oklch(98% 0.003 var(--eased-neutral-hue));
+  --eased-neutral-3: oklch(95.6% 0.004 var(--eased-neutral-hue));
+  --eased-neutral-4: oklch(93% 0.005 var(--eased-neutral-hue));
+  --eased-neutral-5: oklch(90.5% 0.005 var(--eased-neutral-hue));
+  --eased-neutral-6: oklch(88% 0.006 var(--eased-neutral-hue));
+  --eased-neutral-8: oklch(78% 0.006 var(--eased-neutral-hue));
+  --eased-neutral-10: oklch(55% 0.009 var(--eased-neutral-hue));
+  --eased-neutral-11: oklch(46% 0.01 var(--eased-neutral-hue));
+  --eased-neutral-12: oklch(22% 0.012 var(--eased-neutral-hue));
+  --eased-brand-3: oklch(0% 0 0 / 0.05);
+  --eased-brand-9: oklch(25% 0.012 70);
+  --eased-brand-11: oklch(42% 0.035 70);
+  --eased-bg: var(--eased-neutral-0);
+  --eased-surface: var(--eased-neutral-0);
+  --eased-surface-sunken: var(--eased-neutral-2);
+  --eased-surface-raised: var(--eased-neutral-0);
+  --eased-surface-hover: var(--eased-neutral-3);
+  --eased-surface-active: var(--eased-neutral-4);
+  --eased-line-subtle: var(--eased-neutral-4);
+  --eased-line: var(--eased-neutral-6);
+  --eased-line-strong: var(--eased-neutral-8);
+  --eased-text: var(--eased-neutral-12);
+  --eased-text-secondary: var(--eased-neutral-11);
+  --eased-text-muted: var(--eased-neutral-10);
+  --eased-text-disabled: var(--eased-neutral-8);
+  --eased-brand-subtle: var(--eased-brand-3);
+  --eased-success: oklch(56% 0.17 150);
+  --eased-success-subtle: oklch(95.5% 0.04 150);
+  --eased-success-text: oklch(42% 0.13 150);
+  --eased-danger: oklch(56% 0.21 25);
+  --eased-danger-subtle: oklch(95.5% 0.03 25);
+  --eased-danger-text: oklch(46% 0.19 25);
+  --eased-ring: oklch(from var(--eased-brand-9) l c h / 0.45);
+  --eased-focus: var(--eased-ring);
+  --eased-shadow-tint: 20% 0.01 var(--eased-neutral-hue);
+  --eased-shadow-ring: 0 0 0 1px oklch(var(--eased-shadow-tint) / 0.06);
+  --eased-shadow-resting: var(--eased-shadow-ring), 0 1px 2px oklch(var(--eased-shadow-tint) / 0.05);
+  --eased-shadow-thumb: 0 0 0 0.5px oklch(0% 0 0 / 0.07), 0 1px 2px oklch(0% 0 0 / 0.14), 0 2px 6px oklch(0% 0 0 / 0.06);
+  --eased-radius-panel: 16px;
+  --eased-radius-control: 10px;
+  --eased-radius-control-sm: 8px;
+  --eased-radius-control-xs: 6px;
+  --eased-control-sm: 2rem;
+  --eased-control-md: 2.25rem;
+  --eased-control-lg: 2.5rem;
+  --eased-hit: 2.75rem;
+  --eased-duration-instant: 100ms;
+  --eased-duration-fast: 150ms;
+  --eased-duration-standard: 200ms;
+  --eased-duration-focus: 180ms;
+  --eased-ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --eased-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --eased-spring-snappy: linear(0, 0.0347, 0.1182, 0.2269, 0.3441, 0.4591, 0.5654, 0.6594, 0.7398, 0.8064, 0.8603, 0.9028, 0.9355, 0.96, 0.9778, 0.9902, 0.9986, 1.0039, 1.007, 1.0084, 1.0088, 1.0084, 1.0077, 1.0067, 1.0057, 1.0047, 1.0038, 1.0029, 1);
+  --eased-duration-spring-snappy: 350ms;
+  --eased-press-scale: 0.97;
+  --eased-press-scale-icon: 0.96;
+}
+.dark .eased-code-tabs {
+  --eased-neutral-0: oklch(14.5% 0.006 var(--eased-neutral-hue));
+  --eased-neutral-1: oklch(17.8% 0.006 var(--eased-neutral-hue));
+  --eased-neutral-2: oklch(21.5% 0.006 var(--eased-neutral-hue));
+  --eased-neutral-3: oklch(25.5% 0.006 var(--eased-neutral-hue));
+  --eased-neutral-4: oklch(29.3% 0.006 var(--eased-neutral-hue));
+  --eased-neutral-5: oklch(32.5% 0.006 var(--eased-neutral-hue));
+  --eased-neutral-6: oklch(36.5% 0.006 var(--eased-neutral-hue));
+  --eased-neutral-8: oklch(52.5% 0.006 var(--eased-neutral-hue));
+  --eased-neutral-10: oklch(62.5% 0.006 var(--eased-neutral-hue));
+  --eased-neutral-11: oklch(78% 0.005 var(--eased-neutral-hue));
+  --eased-neutral-12: oklch(95% 0.003 var(--eased-neutral-hue));
+  --eased-brand-3: oklch(100% 0 0 / 0.07);
+  --eased-brand-9: oklch(93% 0.03 85);
+  --eased-brand-11: oklch(86% 0.05 75);
+  --eased-bg: var(--eased-neutral-1);
+  --eased-surface: var(--eased-neutral-2);
+  --eased-surface-sunken: var(--eased-neutral-1);
+  --eased-surface-raised: var(--eased-neutral-3);
+  --eased-surface-hover: var(--eased-neutral-4);
+  --eased-surface-active: var(--eased-neutral-5);
+  --eased-success: oklch(74% 0.16 150);
+  --eased-success-subtle: oklch(26% 0.05 150);
+  --eased-success-text: oklch(80% 0.14 150);
+  --eased-danger: oklch(70% 0.19 25);
+  --eased-danger-subtle: oklch(26% 0.06 25);
+  --eased-danger-text: oklch(79% 0.15 25);
+  --eased-ring: oklch(from var(--eased-brand-11) l c h / 0.55);
+  --eased-shadow-tint: 0% 0 0;
+  --eased-shadow-ring: 0 0 0 1px oklch(100% 0 0 / 0.08);
+  --eased-shadow-resting: var(--eased-shadow-ring), 0 1px 2px oklch(0% 0 0 / 0.2);
+  --eased-shadow-thumb: 0 0 0 0.5px oklch(0% 0 0 / 0.3), 0 1px 2px oklch(0% 0 0 / 0.35), 0 2px 6px oklch(0% 0 0 / 0.2);
+}
+@media (prefers-reduced-motion: reduce) {
+  .eased-code-tabs {
+    --eased-duration-focus: 0ms;
+  }
+}
+
+/* @utility focus-ring（transition 交给元素自己的 transition 类，它们都带了 box-shadow） */
+.eased-code-tabs-focus-ring {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  box-shadow: var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000), var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow, 0 0 #0000);
+}
+.eased-code-tabs-focus-ring:focus-visible {
+  --tw-ring-offset-shadow: 0 0 0 2px var(--eased-bg);
+  --tw-ring-shadow: 0 0 0 4px var(--eased-ring);
+}
+
+/* @utility hit-area */
+.eased-code-tabs-hit-area {
+  position: relative;
+}
+.eased-code-tabs-hit-area::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: max(100%, var(--eased-hit));
+  height: max(100%, var(--eased-hit));
+}
+
+/* @utility radius-nested */
+.eased-code-tabs-radius-nested {
+  border-radius: max(0px, calc(var(--radius-outer, var(--eased-radius-panel)) - var(--pad, 0px) - var(--border-w, 1px)));
+}
+
+/* @utility fade-x */
+.eased-code-tabs-fade-x {
+  mask-image: linear-gradient(to right, transparent, #000 var(--fade-start, 0px), #000 calc(100% - var(--fade-end, 0px)), transparent);
+}

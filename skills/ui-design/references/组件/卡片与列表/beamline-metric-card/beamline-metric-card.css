@@ -1,0 +1,212 @@
+/* Beamline UI Metric Card — 自建仿制样式（id 前缀隔离） */
+
+.beamline-metric-card-scope {
+  --beamline-metric-card-bg: #ffffff;
+  --beamline-metric-card-bezel-shell: #f5f5f7;
+  --beamline-metric-card-bezel-inset: #ffffff;
+  --beamline-metric-card-border: rgba(0, 0, 0, 0.09);
+  --beamline-metric-card-border-hi: rgba(0, 0, 0, 0.16);
+  --beamline-metric-card-divider: rgba(0, 0, 0, 0.08);
+  --beamline-metric-card-fg: #111114;
+  --beamline-metric-card-muted: #64646e;
+  --beamline-metric-card-subtle: #8a8a96;
+  --beamline-metric-card-pos: #15803d;
+  --beamline-metric-card-pos-line: #16a34a;
+  --beamline-metric-card-pos-bg: rgba(22, 163, 74, 0.12);
+  --beamline-metric-card-neg: #dc2626;
+  --beamline-metric-card-neg-line: #ef4444;
+  --beamline-metric-card-neg-bg: rgba(239, 68, 68, 0.12);
+  --beamline-metric-card-neutral: #52525b;
+  --beamline-metric-card-neutral-bg: rgba(113, 113, 122, 0.12);
+  --beamline-metric-card-bar-track: rgba(0, 0, 0, 0.07);
+  --beamline-metric-card-bar-prev: #a1a1aa;
+  --beamline-metric-card-code-bg: #f4f4f6;
+  --beamline-metric-card-code-fg: #3f3f46;
+  --beamline-metric-card-tooltip-bg: #18181b;
+  --beamline-metric-card-tooltip-fg: #fafafa;
+  --beamline-metric-card-tooltip-muted: #a1a1aa;
+  --beamline-metric-card-hatch-a: #e4e4e7;
+  --beamline-metric-card-hatch-b: #d4d4d8;
+  --beamline-metric-card-skel-a: rgba(0, 0, 0, 0.06);
+  --beamline-metric-card-skel-b: rgba(0, 0, 0, 0.11);
+  --beamline-metric-card-specular: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(0, 0, 0, 0.08) 32%,
+    rgba(0, 0, 0, 0.06) 100%
+  );
+}
+
+.dark .beamline-metric-card-scope {
+  --beamline-metric-card-bg: #0b0b0d;
+  --beamline-metric-card-bezel-shell: #0e0e11;
+  --beamline-metric-card-bezel-inset: #060607;
+  --beamline-metric-card-border: rgba(255, 255, 255, 0.1);
+  --beamline-metric-card-border-hi: rgba(255, 255, 255, 0.24);
+  --beamline-metric-card-divider: rgba(255, 255, 255, 0.09);
+  --beamline-metric-card-fg: #f4f4f6;
+  --beamline-metric-card-muted: #9898a1;
+  --beamline-metric-card-subtle: #7c7c86;
+  --beamline-metric-card-pos: #4ade80;
+  --beamline-metric-card-pos-line: #4ade80;
+  --beamline-metric-card-pos-bg: rgba(34, 197, 94, 0.14);
+  --beamline-metric-card-neg: #f87171;
+  --beamline-metric-card-neg-line: #f87171;
+  --beamline-metric-card-neg-bg: rgba(248, 113, 113, 0.14);
+  --beamline-metric-card-neutral: #a1a1aa;
+  --beamline-metric-card-neutral-bg: rgba(255, 255, 255, 0.08);
+  --beamline-metric-card-bar-track: rgba(255, 255, 255, 0.08);
+  --beamline-metric-card-bar-prev: #9ca3af;
+  --beamline-metric-card-code-bg: rgba(255, 255, 255, 0.08);
+  --beamline-metric-card-code-fg: #d4d4d8;
+  --beamline-metric-card-tooltip-bg: rgba(24, 24, 28, 0.96);
+  --beamline-metric-card-tooltip-fg: #f4f4f6;
+  --beamline-metric-card-tooltip-muted: #9898a1;
+  --beamline-metric-card-hatch-a: #222226;
+  --beamline-metric-card-hatch-b: #323238;
+  --beamline-metric-card-skel-a: rgba(255, 255, 255, 0.06);
+  --beamline-metric-card-skel-b: rgba(255, 255, 255, 0.12);
+  --beamline-metric-card-specular: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(255, 255, 255, 0.1) 24%,
+    rgba(255, 255, 255, 0.06) 65%,
+    rgba(255, 255, 255, 0.11) 100%
+  );
+}
+
+/* 卡片容器：独立容器查询上下文 + 顶部高光描边 + 悬停微棱镜光晕 */
+.beamline-metric-card-tile {
+  container-type: inline-size;
+  position: relative;
+  border-radius: 16px;
+  background-color: var(--beamline-metric-card-bg);
+  color: var(--beamline-metric-card-fg);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  isolation: isolate;
+}
+
+.dark .beamline-metric-card-tile {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.04) inset,
+    0 8px 24px -12px rgba(0, 0, 0, 0.7);
+}
+
+.beamline-metric-card-tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--beamline-metric-card-specular);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Beamline Prism 悬停指针追踪微棱镜边缘光泽 */
+.beamline-metric-card-tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(
+    220px circle at var(--beamline-metric-card-px, 50%) var(--beamline-metric-card-py, 0%),
+    rgba(251, 146, 60, 0.55) 0%,
+    rgba(56, 189, 248, 0.45) 42%,
+    rgba(167, 139, 250, 0.25) 70%,
+    transparent 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 220ms ease;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.beamline-metric-card-tile:hover::after,
+.beamline-metric-card-tile:focus-within::after {
+  opacity: 0.72;
+}
+
+.dark .beamline-metric-card-tile:hover::after,
+.dark .beamline-metric-card-tile:focus-within::after {
+  opacity: 0.92;
+}
+
+/* Bezel 外壳与内嵌凹槽 */
+.beamline-metric-card-bezel {
+  background-color: var(--beamline-metric-card-bezel-shell);
+}
+
+.beamline-metric-card-bezel-inset {
+  border-radius: 12px;
+  background-color: var(--beamline-metric-card-bezel-inset);
+  border: 1px solid var(--beamline-metric-card-border);
+}
+
+/* 宽幅容器自适应：>= 460px 时左侧数值 + 右侧趋势图并排 */
+.beamline-metric-card-wide-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+@container (min-width: 460px) {
+  .beamline-metric-card-wide-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(190px, 46%);
+    align-items: end;
+    gap: 20px;
+  }
+}
+
+/* 未采集斜纹占位条 */
+.beamline-metric-card-hatched {
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--beamline-metric-card-hatch-a),
+    var(--beamline-metric-card-hatch-a) 3.5px,
+    var(--beamline-metric-card-hatch-b) 3.5px,
+    var(--beamline-metric-card-hatch-b) 7px
+  );
+}
+
+/* 加载骨架微光动画 */
+@keyframes beamline-metric-card-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.beamline-metric-card-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--beamline-metric-card-skel-a) 0%,
+    var(--beamline-metric-card-skel-b) 50%,
+    var(--beamline-metric-card-skel-a) 100%
+  );
+  background-size: 200% 100%;
+  animation: beamline-metric-card-shimmer 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .beamline-metric-card-skeleton {
+    animation: none;
+  }
+  .beamline-metric-card-tile::after {
+    transition: none;
+  }
+}

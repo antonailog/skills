@@ -1,0 +1,82 @@
+@property --uip-sv-truncate-fade {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@layer components {
+  .wrap {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
+  }
+
+  .truncate {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    padding-block: 0.2em;
+    margin-block: -0.2em;
+  }
+
+  .truncateLines {
+    overflow: hidden;
+    max-height: calc(var(--truncate-lines, 2) * 1lh);
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .truncate,
+    .truncateLines {
+      --truncate-to: right;
+      animation: uip-sv-truncate-overflow linear both;
+    }
+
+    :is([dir="rtl"]) .truncate,
+    :is([dir="rtl"]) .truncateLines {
+      --truncate-to: left;
+    }
+
+    .truncate {
+      mask-image: linear-gradient(to var(--truncate-to), #000 calc(100% - var(--uip-sv-truncate-fade)), transparent);
+      animation-timeline: scroll(self inline);
+    }
+
+    .truncateLines {
+      mask-image:
+        linear-gradient(#000 0 0),
+        linear-gradient(to var(--truncate-to), #000 calc(100% - var(--uip-sv-truncate-fade)), transparent);
+      mask-size: 100% calc(100% - 1lh), 100% 1lh;
+      mask-position: top, bottom;
+      mask-repeat: no-repeat;
+      animation-timeline: scroll(self block);
+    }
+  }
+
+  @supports not (animation-timeline: scroll()) {
+    .truncate {
+      text-overflow: ellipsis;
+    }
+
+    .truncateLines {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: var(--truncate-lines, 2);
+    }
+  }
+
+  @keyframes uip-sv-truncate-overflow {
+    from,
+    to {
+      --uip-sv-truncate-fade: 24px;
+    }
+  }
+
+  .srOnly {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

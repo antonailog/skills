@@ -1,0 +1,207 @@
+/* Scoped UI Polish foundation tokens for uipolish-inline-edit */
+
+.uipolish-inline-edit-scope {
+  color-scheme: light;
+}
+
+.dark .uipolish-inline-edit-scope {
+  color-scheme: dark;
+}
+
+.uipolish-inline-edit-scope,
+.dark .uipolish-inline-edit-scope {
+  /* Space */
+  --ui-space-1: 4px;
+  --ui-space-2: 8px;
+  --ui-space-3: 12px;
+  --ui-space-4: 16px;
+  --ui-space-5: 24px;
+  --ui-space-6: 32px;
+  --ui-space-7: 48px;
+  --ui-space-8: 64px;
+
+  --ui-pad-tag: var(--ui-space-3);
+  --ui-pad-tag-sm: var(--ui-space-2);
+  --ui-pad-row: var(--ui-space-3);
+  --ui-inset-menu: var(--ui-space-1);
+  --ui-pad-card: round(clamp(12px, 4cqi - 2.4px, 20px), 4px);
+  --ui-pad-section: round(clamp(20px, 3cqi + 6px, 32px), 4px);
+
+  --ui-gap-tight: var(--ui-space-1);
+  --ui-gap-inline: var(--ui-space-2);
+  --ui-gap-stack: var(--ui-space-3);
+  --ui-gap-group: round(clamp(12px, 2cqi + 4.8px, 20px), 4px);
+  --ui-gap-block: round(clamp(16px, 2cqi + 8.8px, 24px), 4px);
+  --ui-gap-section: round(clamp(40px, 2cqi + 28px, 56px), 8px);
+
+  /* Radius */
+  --ui-radius: 4px;
+  --ui-radius-xs: var(--ui-radius);
+  --ui-radius-sm: calc(var(--ui-radius) * 2);
+  --ui-radius-md: calc(var(--ui-radius) * 3);
+  --ui-radius-lg: calc(var(--ui-radius) * 4);
+  --ui-radius-full: 9999px;
+  --ui-radius-control: var(--ui-radius-md);
+  --ui-radius-control-sm: var(--ui-radius-sm);
+  --ui-radius-pill: var(--ui-radius-full);
+  --ui-radius-button: var(--ui-radius-pill);
+
+  /* Control heights */
+  --ui-control-sm: 32px;
+  --ui-control-md: 40px;
+  --ui-control-lg: 48px;
+  --ui-capsule: 1.375;
+  --ui-icon-button: 1;
+
+  /* Type */
+  --ui-font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --ui-font-display: var(--ui-font-sans);
+  --ui-font-mono: ui-monospace, "SF Mono", SFMono-Regular, "Cascadia Code", "Segoe UI Mono", "Roboto Mono", Menlo, Consolas, monospace;
+
+  --ui-text-sm: 12px;
+  --ui-text-md: 14px;
+  --ui-text-2xl: 20px;
+  --ui-text-display: var(--ui-text-2xl);
+  --ui-leading-sm: 16px;
+  --ui-leading-md: 20px;
+  --ui-leading-2xl: 28px;
+  --ui-leading-display: var(--ui-leading-2xl);
+
+  --ui-leading-prose: 1.5;
+  --ui-measure: 65ch;
+  --ui-text-code: 0.875em;
+  --ui-text-mono: 12px;
+  --ui-text-touch: 16px;
+
+  --ui-weight-regular: 400;
+  --ui-weight-title: 500;
+  --ui-weight-medium: var(--ui-weight-regular);
+  --ui-weight-semibold: var(--ui-weight-regular);
+
+  --ui-tracking-heading: -0.01em;
+  --ui-tracking-title: -0.01em;
+  --ui-tracking-control: -0.01em;
+  --ui-tracking-caps: 0.06em;
+
+  --ui-icon-stroke-regular: 1.25;
+  --ui-icon-stroke-title: 1.5;
+  --ui-icon-stroke-medium: var(--ui-icon-stroke-regular);
+  --ui-icon-stroke-semibold: var(--ui-icon-stroke-medium);
+  --ui-icon-stroke: var(--ui-icon-stroke-regular);
+  --ui-icon-stem: 0.0704em;
+
+  --ui-icon-xs: 12px;
+  --ui-icon-sm: 14px;
+  --ui-icon-md: 16px;
+  --ui-icon-lg: 20px;
+  --ui-icon-chevron: var(--ui-icon-sm);
+
+  /* Motion */
+  --ui-dur-press: 80ms;
+  --ui-dur-instant: 120ms;
+  --ui-dur-fast: 160ms;
+  --ui-dur-base: 200ms;
+  --ui-dur-panel: 280ms;
+  --ui-ease-enter: cubic-bezier(0.2, 1, 0.3, 1);
+  --ui-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ui-scale-press: 0.985;
+  --ui-dur-move: 380ms;
+  --ui-ease-move: linear(0, 0.0197, 0.0712, 0.1442, 0.2303, 0.3231, 0.4171, 0.5086, 0.5948, 0.6739, 0.7446, 0.8066, 0.8597, 0.9043, 0.9409, 0.9702, 0.993, 1.0102, 1.0225, 1.0307, 1.0357, 1.038, 1.0383, 1.0371, 1.0348, 1.0318, 1.0284, 1.0248, 1.0212, 1.0177, 1.0145, 1.0116, 1.009, 1.0067, 1.0048, 1.0032, 1.0019, 1.0008, 1, 0.9994, 1);
+  --ui-dur-glide: 320ms;
+  --ui-ease-glide: linear(0, 0.0269, 0.0928, 0.1802, 0.277, 0.3749, 0.4687, 0.555, 0.6324, 0.7001, 0.7583, 0.8075, 0.8485, 0.8823, 0.9097, 0.9317, 0.9491, 0.9628, 0.9734, 0.9815, 0.9875, 0.992, 0.9953, 0.9976, 0.9992, 1.0003, 1.0009, 1.0013, 1.0015, 1.0015, 1.0015, 1.0014, 1.0012, 1.0011, 1.0009, 1.0008, 1.0007, 1.0005, 1.0004, 1.0004, 1);
+  --ui-dur-snap: 240ms;
+  --ui-ease-snap: linear(0, 0.0284, 0.0988, 0.1935, 0.2993, 0.4069, 0.5099, 0.6045, 0.6883, 0.7607, 0.8215, 0.8714, 0.9114, 0.9427, 0.9666, 0.9842, 0.9968, 1.0053, 1.0107, 1.0137, 1.015, 1.0151, 1.0143, 1.013, 1.0115, 1.0099, 1.0083, 1.0067, 1.0054, 1.0042, 1.0032, 1.0023, 1);
+  --ui-dur-bounce: 380ms;
+  --ui-ease-bounce: linear(0, 0.0142, 0.0531, 0.1113, 0.1838, 0.2661, 0.3543, 0.4449, 0.535, 0.6221, 0.7045, 0.7807, 0.8496, 0.9107, 0.9635, 1.0082, 1.0448, 1.0738, 1.0958, 1.1112, 1.1209, 1.1256, 1.126, 1.1229, 1.1169, 1.1088, 1.099, 1.0883, 1.077, 1.0655, 1.0543, 1.0435, 1.0334, 1.0241, 1.0158, 1.0085, 1.0022, 0.997, 0.9928, 0.9895, 0.987, 0.9854, 0.9844, 0.9841, 0.9842, 0.9847, 0.9856, 0.9867, 1);
+  --ui-ease-expand: cubic-bezier(0.32, 0.72, 0, 1);
+  --ui-ease-collapse: cubic-bezier(0.4, 0, 0.2, 1);
+  --ui-ease-color: cubic-bezier(0.2, 0, 0, 1);
+  --ui-ease-draw: cubic-bezier(0.35, 0, 0.15, 1);
+  --ui-ease-pulse: cubic-bezier(0.37, 0, 0.63, 1);
+  --ui-dur-pulse: 700ms;
+  --ui-dur-sweep: 2400ms;
+  --ui-delay-busy: 300ms;
+
+  /* Color */
+  --ui-canvas: light-dark(oklch(0.99 0 0), oklch(0.145 0 0));
+  --ui-surface: light-dark(oklch(1 0 0), oklch(0.19 0 0));
+  --ui-foreground: light-dark(oklch(0.21 0 0), oklch(0.93 0 0));
+  --ui-muted: light-dark(oklch(0.5 0 0), oklch(0.71 0 0));
+  --ui-subtle: light-dark(oklch(0.55 0 0), oklch(0.62 0 0));
+  --ui-border-strong: light-dark(oklch(0.93 0 0), oklch(0.28 0 0));
+  --ui-border-control: var(--ui-border-strong);
+  --ui-fill-control: var(--ui-fill-solid);
+  --ui-border: light-dark(oklch(0.955 0 0), oklch(0.245 0 0));
+  --ui-border-subtle: var(--ui-border);
+  --ui-border-tint: 30%;
+  --ui-fill: color-mix(in oklch, var(--ui-foreground) 4.5%, transparent);
+  --ui-fill-strong: color-mix(in oklch, var(--ui-foreground) 8%, transparent);
+  --ui-fill-solid: color-mix(in oklch, var(--ui-foreground) 4.5%, var(--ui-surface));
+  --ui-fill-strong-solid: color-mix(in oklch, var(--ui-foreground) 8%, var(--ui-surface));
+  --ui-field-focus-fill: light-dark(var(--ui-fill-solid), var(--ui-fill-strong-solid));
+  --ui-ink: var(--ui-foreground);
+  --ui-on-ink: light-dark(oklch(0.99 0 0), oklch(0.17 0 0));
+  --ui-on-ink-muted: color-mix(in oklch, var(--ui-on-ink) 60%, var(--ui-ink));
+  --ui-control-on: var(--ui-accent);
+  --ui-on-control-on: var(--ui-on-accent);
+  --ui-accent: light-dark(oklch(0.56 0.245 263), oklch(0.56 0.23 262));
+  --ui-on-accent: oklch(0.99 0 0);
+  --ui-success: light-dark(oklch(0.62 0.2 148), oklch(0.74 0.22 148));
+  --ui-on-success: oklch(0.17 0 0);
+  --ui-warning: light-dark(oklch(0.66 0.2 48), oklch(0.8 0.18 65));
+  --ui-danger: light-dark(oklch(0.565 0.235 27), oklch(0.57 0.235 27));
+  --ui-on-danger: oklch(0.99 0 0);
+  --ui-accent-text: light-dark(oklch(0.5 0.25 264), oklch(0.78 0.15 258));
+  --ui-success-text: light-dark(oklch(0.5 0.16 148), oklch(0.82 0.2 150));
+  --ui-warning-text: light-dark(oklch(0.52 0.155 48), oklch(0.86 0.16 75));
+  --ui-danger-text: light-dark(oklch(0.49 0.215 27), oklch(0.76 0.18 22));
+  --ui-scrim: light-dark(oklch(0.2 0 0 / 0.2), oklch(0 0 0 / 0.5));
+  --ui-selection: color-mix(in oklch, var(--ui-accent) 24%, transparent);
+  --ui-border-accent: color-mix(in oklch, var(--ui-accent) var(--ui-border-tint), transparent);
+  --ui-border-success: color-mix(in oklch, var(--ui-success) var(--ui-border-tint), transparent);
+  --ui-border-warning: color-mix(in oklch, var(--ui-warning) var(--ui-border-tint), transparent);
+  --ui-border-danger: color-mix(in oklch, var(--ui-danger) var(--ui-border-tint), transparent);
+  --ui-accent-tint: light-dark(color-mix(in oklch, var(--ui-accent) 16%, transparent), color-mix(in oklch, var(--ui-accent) 26%, transparent));
+  --ui-success-tint: light-dark(color-mix(in oklch, var(--ui-success) 16%, transparent), color-mix(in oklch, var(--ui-success) 26%, transparent));
+  --ui-warning-tint: light-dark(color-mix(in oklch, var(--ui-warning) 16%, transparent), color-mix(in oklch, var(--ui-warning) 26%, transparent));
+  --ui-danger-tint: light-dark(color-mix(in oklch, var(--ui-danger) 16%, transparent), color-mix(in oklch, var(--ui-danger) 26%, transparent));
+
+  --ui-ring-focus: 1px solid color-mix(in oklch, currentColor 45%, transparent);
+  --ui-ring-offset: -1px;
+  --ui-field-focus: color-mix(in oklch, var(--ui-foreground) 26%, var(--ui-border-strong));
+  --ui-hairline: 1px;
+
+  --ui-edge: 0 0 0 var(--ui-hairline) var(--ui-border);
+  --ui-track-edge: inset 0 0 0 var(--ui-hairline) var(--ui-border-strong);
+  --ui-track-inset: 4px;
+  --ui-track-pill: var(--ui-fill-strong);
+  --ui-shadow-resting:
+    var(--ui-edge),
+    0 12px 32px -12px light-dark(oklch(0.21 0 0 / 0.09), transparent);
+  --ui-shadow-raised:
+    0 1px 2px light-dark(oklch(0.21 0 0 / 0.05), transparent),
+    0 4px 12px -4px light-dark(oklch(0.21 0 0 / 0.06), transparent),
+    0 16px 40px -12px light-dark(oklch(0.21 0 0 / 0.12), transparent);
+  --ui-surface-glass: color-mix(in oklch, var(--ui-surface) 96%, transparent);
+  --ui-glass-blur: 12px;
+  --ui-shadow-floating:
+    var(--ui-edge),
+    0 1px 2px light-dark(oklch(0.21 0 0 / 0.04), transparent),
+    0 8px 24px -8px light-dark(oklch(0.21 0 0 / 0.08), transparent),
+    0 24px 56px -24px light-dark(oklch(0.21 0 0 / 0.09), transparent);
+  --ui-shadow-control: 0 3px 6px -4px light-dark(oklch(0.21 0 0 / 0.08), transparent);
+  --ui-shadow-knob:
+    0 0 0 var(--ui-hairline) light-dark(oklch(0.21 0 0 / 0.08), transparent),
+    0 1px 2px light-dark(oklch(0.21 0 0 / 0.14), transparent),
+    0 2px 6px -1px light-dark(oklch(0.21 0 0 / 0.12), transparent);
+  --ui-knockout: 2px;
+
+  font-family: var(--ui-font-sans);
+  color: var(--ui-foreground);
+  background: var(--ui-canvas);
+}
+
+.uipolish-inline-edit-scope textarea {
+  overflow-x: hidden;
+  overflow-wrap: break-word;
+}

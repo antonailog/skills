@@ -1,0 +1,11 @@
+.nsui-feature-ascii-rule-scope {
+  --nsui-feature-ascii-rule-muted: #4d4d4d;
+  --nsui-feature-ascii-rule-accent: #006bff;
+  --nsui-feature-ascii-rule-surface: #fafafa;
+}
+
+.dark .nsui-feature-ascii-rule-scope {
+  --nsui-feature-ascii-rule-muted: #8f8f8f;
+  --nsui-feature-ascii-rule-accent: #3b82f6;
+  --nsui-feature-ascii-rule-surface: #171717;
+}

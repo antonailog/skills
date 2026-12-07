@@ -1,0 +1,62 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .root {
+    min-width: 0;
+  }
+
+  .root[data-axis="width"],
+  .root[data-axis="both"] {
+    display: inline-block;
+    max-width: 100%;
+    vertical-align: top;
+  }
+
+  .content {
+    display: flow-root;
+  }
+
+  .root[data-axis="width"] > .content,
+  .root[data-axis="both"] > .content {
+    /* Its own width, not the box's: the box follows it. */
+    width: max-content;
+  }
+
+  /* Set these on an ancestor to pace one use differently. */
+  .root[data-armed] {
+    transition:
+      height var(--animated-size-grow, var(--ui-dur-panel)) var(--animated-size-ease, var(--ui-ease-expand)),
+      width var(--animated-size-grow, var(--ui-dur-panel)) var(--animated-size-ease, var(--ui-ease-expand));
+  }
+
+  /* Closing folds on the collapse curve: on the expand curve it would drop
+     most of the height at once and crawl shut. */
+  .root[data-armed][data-direction="shrink"] {
+    transition-duration: var(--animated-size-shrink, var(--ui-dur-base));
+    transition-timing-function: var(--animated-size-ease, var(--ui-ease-collapse));
+  }
+
+  /* Content that is easing its own size (a panel opening inside) is followed
+     as it goes, not eased a second time behind it. */
+  .root[data-armed][data-following] {
+    transition: none;
+  }
+
+  .root[data-moving][data-axis="height"] {
+    overflow-y: clip;
+  }
+
+  .root[data-moving][data-axis="width"] {
+    overflow-x: clip;
+  }
+
+  .root[data-moving][data-axis="both"] {
+    overflow: clip;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .root[data-armed] {
+      transition: none;
+    }
+  }
+}

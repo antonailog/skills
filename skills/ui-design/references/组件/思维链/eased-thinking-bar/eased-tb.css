@@ -1,0 +1,125 @@
+/* Eased 的 eased-tokens（只取 thinking-bar 用到的）收窄到 .eased-tb 作用域，深色跟随 html.dark；
+   shimmer-text 原本内联的 <style>、focus-ring 工具类也放这里，类名和 keyframes 都加 eased-tb 前缀 */
+.eased-tb {
+  --eased-neutral-hue: 80;
+  --eased-neutral-0: oklch(100% 0 0);
+  --eased-neutral-1: oklch(99.2% 0.002 var(--eased-neutral-hue));
+  --eased-neutral-2: oklch(98% 0.003 var(--eased-neutral-hue));
+  --eased-neutral-3: oklch(95.6% 0.004 var(--eased-neutral-hue));
+  --eased-neutral-4: oklch(93% 0.005 var(--eased-neutral-hue));
+  --eased-neutral-5: oklch(90.5% 0.005 var(--eased-neutral-hue));
+  --eased-neutral-6: oklch(88% 0.006 var(--eased-neutral-hue));
+  --eased-neutral-7: oklch(84.5% 0.006 var(--eased-neutral-hue));
+  --eased-neutral-8: oklch(78% 0.006 var(--eased-neutral-hue));
+  --eased-neutral-9: oklch(62.5% 0.008 var(--eased-neutral-hue));
+  --eased-neutral-10: oklch(55% 0.009 var(--eased-neutral-hue));
+  --eased-neutral-11: oklch(46% 0.01 var(--eased-neutral-hue));
+  --eased-neutral-12: oklch(22% 0.012 var(--eased-neutral-hue));
+  --eased-brand-9: oklch(25% 0.012 70);
+  --eased-brand-11: oklch(42% 0.035 70);
+  --eased-bg: var(--eased-neutral-0);
+  --eased-surface: var(--eased-neutral-0);
+  --eased-surface-sunken: var(--eased-neutral-2);
+  --eased-surface-hover: var(--eased-neutral-3);
+  --eased-line-subtle: var(--eased-neutral-4);
+  --eased-text: var(--eased-neutral-12);
+  --eased-text-secondary: var(--eased-neutral-11);
+  --eased-text-muted: var(--eased-neutral-10);
+  --eased-ring: oklch(from var(--eased-brand-9) l c h / 0.45);
+  --eased-radius-panel: 16px;
+  --eased-radius-control-sm: 8px;
+  --eased-radius-control-xs: 6px;
+  --eased-duration-focus: 180ms;
+  --eased-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --eased-ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --eased-spring-smooth: linear(0, 0.0323, 0.1079, 0.2039, 0.3059, 0.4053, 0.4974, 0.5799, 0.6519, 0.7138, 0.7661, 0.8099, 0.8462, 0.8761, 0.9006, 0.9205, 0.9366, 0.9495, 0.9599, 0.9683, 0.9749, 0.9802, 0.9844, 0.9877, 0.9904, 0.9924, 0.9941, 0.9954, 1);
+  --eased-spring-snappy: linear(0, 0.0347, 0.1182, 0.2269, 0.3441, 0.4591, 0.5654, 0.6594, 0.7398, 0.8064, 0.8603, 0.9028, 0.9355, 0.96, 0.9778, 0.9902, 0.9986, 1.0039, 1.007, 1.0084, 1.0088, 1.0084, 1.0077, 1.0067, 1.0057, 1.0047, 1.0038, 1.0029, 1);
+  --eased-duration-spring-smooth: 450ms;
+  --eased-duration-spring-snappy: 350ms;
+}
+.dark .eased-tb {
+  --eased-neutral-0: oklch(14.5% 0.006 var(--eased-neutral-hue));
+  --eased-neutral-1: oklch(17.8% 0.006 var(--eased-neutral-hue));
+  --eased-neutral-2: oklch(21.5% 0.006 var(--eased-neutral-hue));
+  --eased-neutral-3: oklch(25.5% 0.006 var(--eased-neutral-hue));
+  --eased-neutral-4: oklch(29.3% 0.006 var(--eased-neutral-hue));
+  --eased-neutral-5: oklch(32.5% 0.006 var(--eased-neutral-hue));
+  --eased-neutral-6: oklch(36.5% 0.006 var(--eased-neutral-hue));
+  --eased-neutral-7: oklch(42.8% 0.006 var(--eased-neutral-hue));
+  --eased-neutral-8: oklch(52.5% 0.006 var(--eased-neutral-hue));
+  --eased-neutral-9: oklch(57.8% 0.006 var(--eased-neutral-hue));
+  --eased-neutral-10: oklch(62.5% 0.006 var(--eased-neutral-hue));
+  --eased-neutral-11: oklch(78% 0.005 var(--eased-neutral-hue));
+  --eased-neutral-12: oklch(95% 0.003 var(--eased-neutral-hue));
+  --eased-brand-9: oklch(93% 0.03 85);
+  --eased-brand-11: oklch(86% 0.05 75);
+  --eased-bg: var(--eased-neutral-1);
+  --eased-surface: var(--eased-neutral-2);
+  --eased-surface-sunken: var(--eased-neutral-1);
+  --eased-surface-hover: var(--eased-neutral-4);
+  --eased-line-subtle: var(--eased-neutral-4);
+  --eased-text: var(--eased-neutral-12);
+  --eased-text-secondary: var(--eased-neutral-11);
+  --eased-text-muted: var(--eased-neutral-10);
+  --eased-ring: oklch(from var(--eased-brand-11) l c h / 0.55);
+}
+@media (prefers-reduced-motion: reduce) {
+  .eased-tb {
+    --eased-duration-focus: 0ms;
+  }
+}
+
+/* @utility focus-ring */
+.eased-tb-focus-ring {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+.eased-tb-focus-ring:focus-visible {
+  box-shadow: 0 0 0 2px var(--eased-bg), 0 0 0 4px var(--eased-ring);
+}
+
+/* shimmer-text.tsx 原内联 CSS */
+@property --eased-tb-shimmer-hl {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@keyframes eased-tb-shimmer-sweep {
+  from {
+    background-position: calc(0% - var(--eased-tb-shimmer-band)) 0, 0 0;
+  }
+  70%,
+  to {
+    background-position: calc(100% + var(--eased-tb-shimmer-band)) 0, 0 0;
+  }
+}
+.eased-tb-shimmer {
+  --eased-tb-shimmer-band: 5em;
+  -webkit-text-fill-color: transparent;
+  background-image: linear-gradient(90deg, transparent, var(--eased-tb-shimmer-hl) 50%, transparent), linear-gradient(currentColor, currentColor);
+  background-size: var(--eased-tb-shimmer-band) 100%, 100% 100%;
+  background-position: calc(0% - var(--eased-tb-shimmer-band)) 0, 0 0;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: --eased-tb-shimmer-hl 300ms var(--eased-ease-standard), color 150ms var(--eased-ease-standard);
+}
+.eased-tb-shimmer[data-on] {
+  --eased-tb-shimmer-hl: var(--shimmer-highlight, var(--eased-text));
+}
+.eased-tb-shimmer[data-sweep] {
+  animation: eased-tb-shimmer-sweep var(--eased-tb-shimmer-dur, 2.4s) cubic-bezier(0.45, 0, 0.3, 1) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .eased-tb-shimmer[data-sweep] {
+    animation: none;
+  }
+}
+@media (forced-colors: active) {
+  .eased-tb-shimmer {
+    -webkit-text-fill-color: currentColor;
+    background: none;
+  }
+}

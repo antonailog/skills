@@ -1,0 +1,2 @@
+/* 原作按钮写死 font-family: Inter，候选页没有全局加载 Inter，这里补上（同对话输入框里几个候选的做法） */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");

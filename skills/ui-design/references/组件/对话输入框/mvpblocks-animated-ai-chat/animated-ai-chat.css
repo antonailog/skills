@@ -1,0 +1,5 @@
+/* 原作在模块顶层往 <head> 注入的 keyframes（原名 ripple，组件里没有用到；加前缀避免和别的候选撞名） */
+@keyframes mvpblocks-ripple {
+  0% { transform: scale(0.5); opacity: 0.6; }
+  100% { transform: scale(2); opacity: 0; }
+}

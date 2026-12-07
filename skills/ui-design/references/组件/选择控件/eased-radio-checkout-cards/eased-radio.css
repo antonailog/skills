@@ -1,0 +1,166 @@
+/* Eased tokens scoped to eased-radio-checkout-cards (no global collisions) */
+.eased-radio-checkout-cards-scope {
+  --eased-rg-neutral-hue: 80;
+  --eased-rg-neutral-0: oklch(100% 0 0);
+  --eased-rg-neutral-2: oklch(98% 0.003 var(--eased-rg-neutral-hue));
+  --eased-rg-neutral-3: oklch(95.6% 0.004 var(--eased-rg-neutral-hue));
+  --eased-rg-neutral-4: oklch(93% 0.005 var(--eased-rg-neutral-hue));
+  --eased-rg-neutral-6: oklch(88% 0.006 var(--eased-rg-neutral-hue));
+  --eased-rg-neutral-8: oklch(78% 0.006 var(--eased-rg-neutral-hue));
+  --eased-rg-neutral-10: oklch(55% 0.009 var(--eased-rg-neutral-hue));
+  --eased-rg-neutral-11: oklch(46% 0.01 var(--eased-rg-neutral-hue));
+  --eased-rg-neutral-12: oklch(22% 0.012 var(--eased-rg-neutral-hue));
+
+  --eased-rg-bg: var(--eased-rg-neutral-0);
+  --eased-rg-surface: var(--eased-rg-neutral-0);
+  --eased-rg-surface-sunken: var(--eased-rg-neutral-2);
+  --eased-rg-surface-hover: var(--eased-rg-neutral-3);
+  --eased-rg-line-subtle: var(--eased-rg-neutral-4);
+  --eased-rg-line: var(--eased-rg-neutral-6);
+  --eased-rg-line-strong: var(--eased-rg-neutral-8);
+  --eased-rg-text: var(--eased-rg-neutral-12);
+  --eased-rg-text-secondary: var(--eased-rg-neutral-11);
+  --eased-rg-text-muted: var(--eased-rg-neutral-10);
+  --eased-rg-text-disabled: var(--eased-rg-neutral-8);
+
+  --eased-rg-brand: oklch(25% 0.012 70);
+  --eased-rg-brand-subtle: oklch(0% 0 0 / 0.05);
+  --eased-rg-brand-line: var(--eased-rg-brand);
+  --eased-rg-text-on-brand: oklch(97% 0.02 85);
+  --eased-rg-ring: oklch(from var(--eased-rg-brand) l c h / 0.45);
+
+  --eased-rg-shadow-tint: 20% 0.01 var(--eased-rg-neutral-hue);
+  --eased-rg-shadow-ring: 0 0 0 1px oklch(var(--eased-rg-shadow-tint) / 0.06);
+  --eased-rg-shadow-resting:
+    var(--eased-rg-shadow-ring),
+    0 1px 2px oklch(var(--eased-rg-shadow-tint) / 0.05);
+
+  --eased-rg-radius-panel: 16px;
+  --eased-rg-radius-control: 10px;
+  --eased-rg-radius-control-xs: 6px;
+
+  --eased-rg-duration-instant: 100ms;
+  --eased-rg-duration-focus: 180ms;
+  --eased-rg-duration-spring-snappy: 350ms;
+  --eased-rg-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --eased-rg-ease-exit: cubic-bezier(0.7, 0, 0.84, 0);
+  --eased-rg-spring-snappy: linear(
+    0, 0.0347, 0.1182, 0.2269, 0.3441, 0.4591, 0.5654, 0.6594, 0.7398, 0.8064,
+    0.8603, 0.9028, 0.9355, 0.96, 0.9778, 0.9902, 0.9986, 1.0039, 1.007, 1.0084,
+    1.0088, 1.0084, 1.0077, 1.0067, 1.0057, 1.0047, 1.0038, 1.0029, 1
+  );
+  --eased-rg-pad: 16px;
+}
+
+.dark .eased-radio-checkout-cards-scope {
+  --eased-rg-neutral-1: oklch(17.8% 0.006 var(--eased-rg-neutral-hue));
+  --eased-rg-neutral-2: oklch(21.5% 0.006 var(--eased-rg-neutral-hue));
+  --eased-rg-neutral-4: oklch(29.3% 0.006 var(--eased-rg-neutral-hue));
+  --eased-rg-neutral-6: oklch(36.5% 0.006 var(--eased-rg-neutral-hue));
+  --eased-rg-neutral-8: oklch(52.5% 0.006 var(--eased-rg-neutral-hue));
+  --eased-rg-neutral-10: oklch(62.5% 0.006 var(--eased-rg-neutral-hue));
+  --eased-rg-neutral-11: oklch(78% 0.005 var(--eased-rg-neutral-hue));
+  --eased-rg-neutral-12: oklch(95% 0.003 var(--eased-rg-neutral-hue));
+
+  --eased-rg-bg: var(--eased-rg-neutral-1);
+  --eased-rg-surface: var(--eased-rg-neutral-2);
+  --eased-rg-surface-sunken: var(--eased-rg-neutral-1);
+  --eased-rg-surface-hover: var(--eased-rg-neutral-4);
+  --eased-rg-line-subtle: var(--eased-rg-neutral-4);
+  --eased-rg-line: var(--eased-rg-neutral-6);
+  --eased-rg-line-strong: var(--eased-rg-neutral-8);
+  --eased-rg-text: var(--eased-rg-neutral-12);
+  --eased-rg-text-secondary: var(--eased-rg-neutral-11);
+  --eased-rg-text-muted: var(--eased-rg-neutral-10);
+  --eased-rg-text-disabled: var(--eased-rg-neutral-8);
+
+  --eased-rg-brand: oklch(93% 0.03 85);
+  --eased-rg-brand-subtle: oklch(100% 0 0 / 0.07);
+  --eased-rg-brand-line: var(--eased-rg-line-strong);
+  --eased-rg-text-on-brand: oklch(20% 0.02 70);
+  --eased-rg-ring: oklch(86% 0.05 75 / 0.55);
+
+  --eased-rg-shadow-ring: 0 0 0 1px oklch(100% 0 0 / 0.08);
+  --eased-rg-shadow-resting:
+    var(--eased-rg-shadow-ring),
+    0 1px 2px oklch(0% 0 0 / 0.2);
+}
+
+.eased-radio-checkout-cards-text-ui {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  letter-spacing: -0.006em;
+}
+
+.eased-radio-checkout-cards-text-ui-sm {
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  letter-spacing: -0.003em;
+}
+
+.eased-radio-checkout-cards-focus-ring {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  transition: box-shadow var(--eased-rg-duration-focus) var(--eased-rg-ease-standard);
+}
+
+.eased-radio-checkout-cards-focus-ring:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--eased-rg-bg),
+    0 0 0 4px var(--eased-rg-ring);
+}
+
+.eased-radio-checkout-cards-control {
+  transition:
+    color 150ms var(--eased-rg-ease-standard),
+    background-color 150ms var(--eased-rg-ease-standard),
+    border-color 150ms var(--eased-rg-ease-standard);
+}
+
+.eased-radio-checkout-cards-dot {
+  scale: 0.5;
+  opacity: 0;
+  transition:
+    scale var(--eased-rg-duration-instant) var(--eased-rg-ease-exit),
+    opacity var(--eased-rg-duration-instant) var(--eased-rg-ease-exit);
+}
+
+[data-checked] .eased-radio-checkout-cards-dot {
+  scale: 1;
+  opacity: 1;
+  transition:
+    scale var(--eased-rg-duration-spring-snappy) var(--eased-rg-spring-snappy),
+    opacity var(--eased-rg-duration-spring-snappy) var(--eased-rg-spring-snappy);
+}
+
+.eased-radio-checkout-cards-card {
+  transition:
+    color 150ms var(--eased-rg-ease-standard),
+    background-color 150ms var(--eased-rg-ease-standard),
+    border-color 150ms var(--eased-rg-ease-standard),
+    box-shadow var(--eased-rg-duration-focus) var(--eased-rg-ease-standard);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .eased-radio-checkout-cards-item:hover[data-unchecked]:not([data-disabled])
+    .eased-radio-checkout-cards-control {
+    border-color: var(--eased-rg-text-muted);
+  }
+
+  .eased-radio-checkout-cards-card:hover[data-unchecked]:not([data-disabled]) {
+    border-color: var(--eased-rg-line);
+    background-color: var(--eased-rg-surface-hover);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eased-radio-checkout-cards-scope {
+    --eased-rg-duration-focus: 0ms;
+  }
+
+  .eased-radio-checkout-cards-dot,
+  [data-checked] .eased-radio-checkout-cards-dot {
+    scale: 1;
+    transition-duration: var(--eased-rg-duration-instant);
+  }
+}

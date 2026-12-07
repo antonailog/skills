@@ -1,0 +1,64 @@
+.minidev-spw-scope {
+  --minidev-spw-fg: #09090b;
+  --minidev-spw-fg-muted: #52525b;
+  --minidev-spw-fg-subtle: #71717a;
+  --minidev-spw-surface: #ffffff;
+  --minidev-spw-sunken: #f4f4f5;
+  --minidev-spw-accent-soft: rgb(37 99 235 / 0.1);
+  --minidev-spw-accent-fg: #1d4ed8;
+  --minidev-spw-shadow-raised: 0 1px 2px rgb(0 0 0 / 0.04), 0 4px 12px -4px rgb(0 0 0 / 0.06);
+}
+
+.dark .minidev-spw-scope {
+  --minidev-spw-fg: #fafafa;
+  --minidev-spw-fg-muted: #a1a1aa;
+  --minidev-spw-fg-subtle: #71717a;
+  --minidev-spw-surface: #18181b;
+  --minidev-spw-sunken: #27272a;
+  --minidev-spw-accent-soft: rgb(96 165 250 / 0.14);
+  --minidev-spw-accent-fg: #60a5fa;
+  --minidev-spw-shadow-raised: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 12px -4px rgb(0 0 0 / 0.35);
+}
+
+@keyframes minidev-spw-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes minidev-spw-wall-up {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(calc(-50% - 8px));
+  }
+}
+
+.minidev-spw-marquee-track {
+  animation: minidev-spw-marquee 40s linear infinite;
+}
+
+.minidev-spw-marquee-wrap:hover .minidev-spw-marquee-track,
+.minidev-spw-marquee-track[data-paused="true"] {
+  animation-play-state: paused;
+}
+
+.minidev-spw-col-track {
+  animation: minidev-spw-wall-up var(--minidev-spw-wall-d, 38s) linear infinite;
+}
+
+.minidev-spw-col-track:hover,
+.minidev-spw-col-track[data-paused="true"] {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .minidev-spw-marquee-track,
+  .minidev-spw-col-track {
+    animation: none;
+  }
+}

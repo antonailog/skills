@@ -1,0 +1,141 @@
+/* 原作 component.tsx 里的内联 <style>，时长常量（GHOST_MS 720 / BOUNCE_MS 260 / BOUNCE_DELAY_MS 420）代入成字面值；
+   类名、keyframes、自定义属性全部加 nsui-cbt 前缀。registry cssVars（--ns-muted / --ns-accent）挂在 .nsui-cbt-row 和 Demo 外壳上 */
+.nsui-cbt-row,
+.nsui-cbt-demo {
+  --nsui-cbt-muted: #4d4d4d;
+  --nsui-cbt-accent: #006bff;
+  --nsui-cbt-surface: #fafafa;
+}
+.dark .nsui-cbt-row,
+.dark .nsui-cbt-demo {
+  --nsui-cbt-muted: #8f8f8f;
+  --nsui-cbt-surface: #171717;
+}
+.nsui-cbt-row {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+}
+.nsui-cbt-source {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 260px;
+  font-family: var(--font-geist-mono, ui-monospace, monospace);
+  font-size: 13px;
+  color: var(--foreground);
+  opacity: 0.85;
+}
+.nsui-cbt-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--foreground);
+  font-family: var(--font-geist-mono, ui-monospace, monospace);
+  font-size: 12px;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 150ms ease, background 150ms ease;
+}
+.nsui-cbt-button:hover {
+  border-color: color-mix(in oklab, var(--foreground) 30%, var(--border));
+  background: color-mix(in oklab, var(--foreground) 4%, transparent);
+}
+.nsui-cbt-button:focus-visible {
+  outline: 2px solid var(--nsui-cbt-accent);
+  outline-offset: 2px;
+}
+.nsui-cbt-button[data-state="copied"] {
+  border-color: color-mix(in oklab, var(--foreground) 35%, var(--border));
+}
+
+.nsui-cbt-icon {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+}
+.nsui-cbt-icon-glyph {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+.nsui-cbt-icon-glyph[data-visible] {
+  opacity: 1;
+}
+.nsui-cbt-icon-check {
+  color: var(--foreground);
+}
+.nsui-cbt-icon[data-bounce] {
+  animation: nsui-cbt-bounce 260ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation-delay: 420ms;
+}
+
+.nsui-cbt-label {
+  display: inline-block;
+  min-width: 3.6em;
+  text-align: left;
+  animation: nsui-cbt-tick 150ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.nsui-cbt-ghost {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  white-space: nowrap;
+  pointer-events: none;
+  color: var(--foreground);
+  opacity: 0.85;
+  letter-spacing: 0;
+  transform: translate(0, 0);
+  animation: nsui-cbt-lift 720ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Holds near-full opacity through the first half of the flight —
+   the duplicate needs to visibly separate from the source before it
+   starts fading, or the two overlapping copies read as one string
+   that never moved. Fade and letter-spacing crimp happen entirely
+   in the second half, timed to finish as it reaches the glyph. */
+@keyframes nsui-cbt-lift {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0.85;
+    letter-spacing: 0em;
+  }
+  45% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate(var(--nsui-cbt-tx), var(--nsui-cbt-ty));
+    opacity: 0;
+    letter-spacing: -0.03em;
+  }
+}
+@keyframes nsui-cbt-bounce {
+  0% { transform: scale(1); }
+  55% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+@keyframes nsui-cbt-tick {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nsui-cbt-ghost { display: none; animation: none; }
+  .nsui-cbt-icon[data-bounce] { animation: none; }
+  .nsui-cbt-label { animation: none; }
+  .nsui-cbt-button { transition: none; }
+}
+      

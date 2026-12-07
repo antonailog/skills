@@ -1,0 +1,377 @@
+/* 0nlyType 的基础样式（registry:base 的 tokens.css、base.css）里命令面板用到的部分 + command.css + scrollbar.css（inner 变体）。
+   移植：类名、keyframes 的 ot- 前缀换成 onlytype-command-typeset-；tokens 从 :root 收窄到 Demo 根 .onlytype-command-typeset，深色（原作 data-mode="nocturne"）跟 html.dark；
+   元素级的 reset（selection、mark、focus-visible、滚动条颜色）也只作用在 Demo 根里。
+   弹层：原作 Radix Dialog portal 到 body、position: fixed、top 12vh、宽 min(44rem, 100vw - 2*margin)、列表 max-height min(28rem, 50vh)；
+   这里关进 Demo 的框里：absolute、top 2.5rem、宽 min(44rem, 100% - 2*space-5)、列表 max-height min(28rem, 15rem)，其余照原作。 */
+
+.onlytype-command-typeset {
+  color-scheme: light;
+  interpolate-size: allow-keywords;
+
+  /* Colour: one note. Ink on paper, one accent for "where you are". */
+  --ot-paper: #f2f3f0;
+  --ot-ink: #000;
+  --ot-graphite: #4a4b50;
+  --ot-pencil: #6b6c71;
+  --ot-rule: color-mix(in srgb, var(--ot-ink) 14%, transparent);
+  --ot-rule-strong: color-mix(in srgb, var(--ot-ink) 42%, transparent);
+  --ot-accent: #2b2bee;
+  --ot-signal: #c8102e;
+  --ot-mark: #ffe45a;
+  --ot-on-mark: #000;
+
+  /* Type: the voice (ours) and the expression (yours). */
+  --ot-voice: "onlytype-command-typeset Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ot-expression: "onlytype-command-typeset Bodoni Moda", "Bodoni 72", Didot, Georgia, serif;
+  --ot-expression-scale: 1.15; /* matches Bodoni's x-height to Archivo's */
+  /* Reading grade: the same italic, cut for a line of text. Display keeps its own scale and optical sizing. */
+  --ot-expression-text-opsz: 6;
+  --ot-expression-text-variation: "opsz" var(--ot-expression-text-opsz);
+  --ot-expression-text-weight: 500;
+  --ot-expression-text-tracking: 0.012em;
+  --ot-expression-text-scale: 1.18;
+
+  /* Dynamics: text steps by a fourth, headings by a fifth. */
+  --ot-pp: 0.8125rem;   --ot-pp-lh: 1.45;  --ot-pp-tr: 0.01em;
+  --ot-p: 1.0625rem;    --ot-p-lh: 1.6;    --ot-p-tr: 0em;
+  --ot-mp: 1.375rem;    --ot-mp-lh: 1.45;  --ot-mp-tr: -0.005em;
+  --ot-mf: 2rem;        --ot-mf-lh: 1.15;  --ot-mf-tr: -0.015em;
+  --ot-f: 3rem;         --ot-f-lh: 1.05;   --ot-f-tr: -0.025em;
+  --ot-ff: 4.5rem;      --ot-ff-lh: 0.95;  --ot-ff-tr: -0.035em;
+  --ot-fff: clamp(4rem, 11vw, 10rem);       --ot-fff-lh: 0.9;  --ot-fff-tr: -0.045em;
+  --ot-ffff: clamp(4rem, 17.5vw, 17rem);  --ot-ffff-lh: 0.82; --ot-ffff-tr: -0.055em;
+  --ot-measure: 62ch;
+
+  /* Space: perfect fifths from 8. */
+  --ot-space-1: 0.25rem;   /*   4 */
+  --ot-space-2: 0.5rem;    /*   8 */
+  --ot-space-3: 0.75rem;   /*  12 */
+  --ot-space-4: 1.125rem;  /*  18 */
+  --ot-space-5: 1.6875rem; /*  27 */
+  --ot-space-6: 2.5rem;    /*  40 */
+  --ot-space-7: 3.75rem;   /*  60 */
+  --ot-space-8: 5.625rem;  /*  90 */
+  --ot-space-9: 8.4375rem; /* 135 */
+  --ot-space-10: 12.5rem;  /* 200 */
+
+  /* Line and shape. */
+  --ot-hairline: 1px;
+  --ot-stroke: 1.5px;
+  --ot-dot: 7px;
+  --ot-gutter: 24px;
+  --ot-margin: clamp(20px, 5vw, 80px);
+
+  /* Tempo. */
+  --ot-allegro: 160ms;   /* hover, press */
+  --ot-moderato: 320ms;  /* a state changes */
+  --ot-andante: 640ms;   /* panels, toast, dialog */
+  --ot-adagio: 1400ms;   /* the overture, once */
+  --ot-exhale: cubic-bezier(0.16, 1, 0.3, 1);   /* arriving */
+  --ot-breath: cubic-bezier(0.65, 0, 0.35, 1);  /* moving between states */
+  --ot-spiccato: cubic-bezier(0.34, 1.5, 0.5, 1); /* landing: a bounced bow, one small rebound */
+  --ot-arpeggio: 36ms;                           /* the step between things arriving in turn */
+}
+.dark .onlytype-command-typeset {
+  color-scheme: dark;
+  --ot-paper: #10111c;
+  --ot-ink: #e9eaec;
+  --ot-graphite: #b4b5bc;
+  --ot-pencil: #83848c;
+  --ot-accent: #8c8cff;
+  --ot-signal: #ff6b7f;
+}
+@media (prefers-reduced-motion: reduce) {
+  .onlytype-command-typeset {
+    --ot-allegro: 1ms;
+    --ot-moderato: 1ms;
+    --ot-andante: 1ms;
+    --ot-adagio: 1ms;
+    --ot-arpeggio: 0ms;
+  }
+}
+
+@layer base {
+  /* 原作 body 上的排版，放到 Demo 根 */
+  .onlytype-command-typeset {
+    background: var(--ot-paper);
+    color: var(--ot-graphite);
+    font-family: var(--ot-voice);
+    font-size: var(--ot-p);
+    line-height: var(--ot-p-lh);
+    font-kerning: normal;
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color var(--ot-andante) var(--ot-breath), color var(--ot-andante) var(--ot-breath);
+    scrollbar-color: var(--ot-rule-strong) transparent;
+  }
+  .onlytype-command-typeset :where(h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote) { margin: 0; }
+  .onlytype-command-typeset :where(h1, h2, h3, h4) { color: var(--ot-ink); font-weight: 400; }
+  .onlytype-command-typeset :where(input, textarea, select, button) { font: inherit; color: inherit; letter-spacing: inherit; }
+  .onlytype-command-typeset :where(input, textarea) { caret-color: var(--ot-accent); }
+  .onlytype-command-typeset ::selection { background: var(--ot-mark); color: var(--ot-on-mark); -webkit-text-fill-color: var(--ot-on-mark); text-shadow: none; }
+  .onlytype-command-typeset mark::selection, .onlytype-command-typeset mark ::selection { background: var(--ot-ink); color: var(--ot-paper); -webkit-text-fill-color: var(--ot-paper); }
+  .onlytype-command-typeset :focus-visible { outline: var(--ot-stroke) solid var(--ot-accent); outline-offset: 4px; }
+  .onlytype-command-typeset mark { background: var(--ot-mark); color: var(--ot-on-mark); padding-inline: 0.12em; margin-inline: -0.12em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .onlytype-command-typeset :where(*) { scrollbar-width: thin; }
+  .onlytype-command-typeset :where([role="listbox"]):hover { scrollbar-color: var(--ot-pencil) transparent; }
+  @keyframes onlytype-command-typeset-arrive { from { opacity: 0; translate: 0 0.3em; } }
+  .onlytype-command-typeset-sr {
+    position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+  }
+
+  /* ── onlytype-command-typeset-kbd ── a key, drawn as the corners of its cap: the frame that doesn't close, as the statement button and the dialog
+     wear it, with room inside for the name. Pressing closes it: the corners run together into the whole cap, ink in, and the
+     key goes down a little. It sits on the text's baseline, so a key reads as a word in the sentence. */
+  .onlytype-command-typeset-kbd {
+    --c: var(--ot-rule-strong); --l: 0.36em;
+    display: inline-grid; place-items: center; box-sizing: border-box; min-width: 2em; height: 2em; padding-inline: 0.55em; white-space: nowrap;
+    font: 500 0.78em/1 var(--ot-voice); letter-spacing: 0.08em; font-variant-numeric: tabular-nums; color: var(--ot-ink); vertical-align: baseline;
+    direction: ltr; unicode-bidi: isolate; /* ⌘K reads ⌘K on a right-to-left page too */
+    background:
+      linear-gradient(var(--c), var(--c)) 0 0 / var(--l) var(--ot-hairline),
+      linear-gradient(var(--c), var(--c)) 0 0 / var(--ot-hairline) var(--l),
+      linear-gradient(var(--c), var(--c)) 100% 0 / var(--l) var(--ot-hairline),
+      linear-gradient(var(--c), var(--c)) 100% 0 / var(--ot-hairline) var(--l),
+      linear-gradient(var(--c), var(--c)) 0 100% / var(--l) var(--ot-hairline),
+      linear-gradient(var(--c), var(--c)) 0 100% / var(--ot-hairline) var(--l),
+      linear-gradient(var(--c), var(--c)) 100% 100% / var(--l) var(--ot-hairline),
+      linear-gradient(var(--c), var(--c)) 100% 100% / var(--ot-hairline) var(--l);
+    background-repeat: no-repeat;
+    transition: background-size var(--ot-moderato) var(--ot-exhale), translate var(--ot-moderato) var(--ot-spiccato);
+  }
+  .onlytype-command-typeset-kbd[data-pressed] { --c: var(--ot-ink); --l: 51%; translate: 0 0.08em; transition-duration: 60ms; }
+  /* typewriter: after the round keys of the machine Weingart's letter was typed on, and the dot calendar's discs. The key is a
+     ring; pressed, it inks into a disc with the letter reversed out of it in paper, goes down, and lands. */
+  .onlytype-command-typeset-kbd[data-variant="typewriter"] {
+    background: none; border: var(--ot-hairline) solid var(--ot-rule-strong); border-radius: 50%; min-width: 2em; height: 2em; padding-inline: 0.55em;
+    transition: background-color var(--ot-allegro) var(--ot-exhale), border-color var(--ot-allegro) var(--ot-exhale), color var(--ot-allegro) var(--ot-exhale), translate var(--ot-moderato) var(--ot-spiccato), scale var(--ot-moderato) var(--ot-spiccato);
+  }
+  .onlytype-command-typeset-kbd[data-variant="typewriter"][data-pressed] { background-color: var(--ot-ink); border-color: var(--ot-ink); color: var(--ot-paper); scale: 0.92; transition-duration: 60ms, 60ms, 60ms, var(--ot-moderato), var(--ot-moderato); }
+  /* chord: after the figured bass, where the notes to play with the bass are stacked small beside it. The key stands full size and
+     its modifiers are stacked small before it, in one cap: keys held together, read as one. */
+  .onlytype-command-typeset-kbd[data-variant="chord"] { grid-auto-flow: column; column-gap: 0.28em; height: auto; min-height: 2em; padding-block: 0.3em; }
+  .onlytype-command-typeset-kbd-mods { display: grid; justify-items: end; row-gap: 0.14em; font-size: 0.62em; letter-spacing: 0; color: var(--ot-graphite); transition: color var(--ot-allegro) var(--ot-exhale); }
+  .onlytype-command-typeset-kbd-key { font-size: 1.18em; }
+  .onlytype-command-typeset-kbd[data-variant="chord"][data-pressed] .onlytype-command-typeset-kbd-mods { color: var(--ot-ink); }
+  @media (forced-colors: active) {
+    .onlytype-command-typeset-kbd { forced-color-adjust: none; --c: CanvasText; color: CanvasText; }
+    .onlytype-command-typeset-kbd[data-variant="typewriter"] { border-color: CanvasText; }
+    .onlytype-command-typeset-kbd[data-variant="typewriter"][data-pressed] { background-color: CanvasText; color: Canvas; }
+    .onlytype-command-typeset-kbd-mods { color: CanvasText; }
+  }
+
+  /* ── onlytype-command-typeset-corners ── four corner marks: a frame that doesn't close.
+     Any element with position can wear them; the statement button and the dialog do. */
+  :is(.onlytype-command-typeset-corners, .onlytype-command-typeset-btn[data-variant="statement"], .onlytype-command-typeset-dialog)::after {
+    --l: var(--ot-corner, 8px);
+    --c: var(--ot-corner-colour, var(--ot-ink));
+    content: ""; position: absolute; inset: var(--ot-corner-inset, 0); pointer-events: none;
+    background:
+      linear-gradient(var(--c), var(--c)) 0 0 / var(--l) var(--ot-hairline),
+      linear-gradient(var(--c), var(--c)) 0 0 / var(--ot-hairline) var(--l),
+      linear-gradient(var(--c), var(--c)) 100% 0 / var(--l) var(--ot-hairline),
+      linear-gradient(var(--c), var(--c)) 100% 0 / var(--ot-hairline) var(--l),
+      linear-gradient(var(--c), var(--c)) 0 100% / var(--l) var(--ot-hairline),
+      linear-gradient(var(--c), var(--c)) 0 100% / var(--ot-hairline) var(--l),
+      linear-gradient(var(--c), var(--c)) 100% 100% / var(--l) var(--ot-hairline),
+      linear-gradient(var(--c), var(--c)) 100% 100% / var(--ot-hairline) var(--l);
+    background-repeat: no-repeat;
+  }
+  .onlytype-command-typeset-corners { position: relative; }
+}
+
+@layer components {
+  /* ── onlytype-command-typeset-command ── what you type is set as large as a headline.
+     cmdk marks the chosen row aria-selected; rows it filters out are removed, so a
+     row that comes back arrives again. The dialog is Radix's: an overlay like the
+     dialog's backdrop, and a frame that opens out from inside. */
+  .onlytype-command-typeset-command { display: grid; gap: var(--ot-space-4); }
+  .onlytype-command-typeset-command-input {
+    appearance: none; width: 100%; margin: 0; border: 0; border-radius: 0; outline: 0; padding: 0 0 0.12em;
+    background: linear-gradient(var(--ot-rule-strong), var(--ot-rule-strong)) no-repeat 0 100% / 100% var(--ot-hairline);
+    color: var(--ot-ink); font-family: var(--ot-expression); font-style: italic; font-weight: 400; text-overflow: ellipsis;
+    font-size: calc(var(--ot-f) * var(--ot-expression-scale)); line-height: 1.15;
+  }
+  .onlytype-command-typeset-command-input::placeholder { font-family: var(--ot-voice); font-style: normal; font-weight: 200; font-size: var(--ot-f); color: var(--ot-pencil); opacity: 1; }
+  .onlytype-command-typeset-command-input:focus-visible { background-image: linear-gradient(var(--ot-accent), var(--ot-accent)); background-size: 100% var(--ot-stroke); }
+  .onlytype-command-typeset-command-list { max-height: 22rem; overflow: auto; padding-inline-end: var(--ot-space-4); } /* the rows stop short of the scrollbar's rail */
+  .onlytype-command-typeset-command-group [cmdk-group-heading] { margin-block: var(--ot-space-4) var(--ot-space-1); margin-inline: 0; font-size: var(--ot-pp); line-height: var(--ot-pp-lh); color: var(--ot-pencil); }
+  .onlytype-command-typeset-command-separator { height: var(--ot-hairline); margin-block: var(--ot-space-3); background: var(--ot-rule); }
+  .onlytype-command-typeset-command-option {
+    display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-flow: column; grid-auto-columns: auto; align-items: baseline; column-gap: var(--ot-space-4);
+    --step: 8px; padding-block: 0.4em; border-block-end: var(--ot-hairline) solid var(--ot-rule); cursor: pointer; color: var(--ot-graphite);
+    animation: onlytype-command-typeset-arrive var(--ot-moderato) var(--ot-exhale) backwards; animation-delay: calc(min(sibling-index(), 9) * var(--ot-arpeggio));
+  }
+  .onlytype-command-typeset-command-option::after { content: "→" / ""; inline-size: 1.2em; justify-self: end; color: var(--ot-ink); opacity: 0; translate: calc(-1 * var(--step)) 0; transition: translate var(--ot-moderato) var(--ot-exhale), opacity var(--ot-allegro); }
+  :is([dir="rtl"], [dir="rtl"] *) .onlytype-command-typeset-command-option { --step: -8px; }
+  :is([dir="rtl"], [dir="rtl"] *) .onlytype-command-typeset-command-option::after { content: "←" / ""; }
+  .onlytype-command-typeset-command-option > * { transition: translate var(--ot-moderato) var(--ot-exhale), opacity var(--ot-allegro), color var(--ot-allegro); }
+  .onlytype-command-typeset-command-name { font-size: var(--ot-mp); line-height: var(--ot-mp-lh); }
+  .onlytype-command-typeset-command-hint { font-size: var(--ot-pp); color: var(--ot-pencil); }
+  .onlytype-command-typeset-command-option:hover, .onlytype-command-typeset-command-option[aria-selected="true"] { color: var(--ot-ink); }
+  .onlytype-command-typeset-command-option[aria-selected="true"] .onlytype-command-typeset-command-name { translate: var(--step) 0; }
+  .onlytype-command-typeset-command-option[aria-selected="true"]::after { opacity: 1; translate: 0 0; }
+  .onlytype-command-typeset-command-option[aria-disabled="true"] { cursor: not-allowed; opacity: 0.5; }
+  .onlytype-command-typeset-command-option mark { padding: 0; margin: 0; } /* part of a word: no overshoot, or it would crowd the letters either side */
+  .onlytype-command-typeset-command-empty { padding-block: var(--ot-space-4); font-size: var(--ot-mp); color: var(--ot-graphite); }
+
+  /* ── mesostic ── John Cage's mesostics, the printed concordance: every row is set on one vertical axis at the place
+     your words appear. The found letters stand on the axis in roman capitals, the rest of the name falls away either side,
+     and what you type sits on the same axis above them, so the query reads straight down through the results.
+     The axis is the middle of the rows less the arrow's column; the input's text starts there too. */
+  .onlytype-command-typeset-command[data-variant="mesostic"] { --axis-tail: var(--ot-space-6); }
+  .onlytype-command-typeset-command[data-variant="mesostic"] .onlytype-command-typeset-command-input { padding-inline-start: calc(50% - (var(--ot-space-4) + var(--axis-tail)) / 2); }
+  .onlytype-command-typeset-command[data-variant="mesostic"] :is([cmdk-group-heading], .onlytype-command-typeset-command-empty) { padding-inline-start: calc(50% - var(--axis-tail) / 2); }
+  .onlytype-command-typeset-command[data-variant="mesostic"] .onlytype-command-typeset-command-option { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) var(--axis-tail); grid-auto-flow: row; column-gap: 0; }
+  .onlytype-command-typeset-command[data-variant="mesostic"] .onlytype-command-typeset-command-name { display: contents; }
+  .onlytype-command-typeset-command[data-variant="mesostic"] .onlytype-command-typeset-command-before { grid-area: 1 / 1; justify-self: end; min-width: 0; max-width: 100%; overflow: hidden; white-space: pre; font-size: var(--ot-mp); line-height: var(--ot-mp-lh); }
+  .onlytype-command-typeset-command[data-variant="mesostic"] .onlytype-command-typeset-command-key { grid-area: 1 / 2; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: pre; font-size: var(--ot-mp); line-height: var(--ot-mp-lh); }
+  .onlytype-command-typeset-command[data-variant="mesostic"] .onlytype-command-typeset-command-option > :not(.onlytype-command-typeset-command-name) { grid-area: 1 / 1; justify-self: start; }
+  .onlytype-command-typeset-command[data-variant="mesostic"] .onlytype-command-typeset-command-option::after { grid-area: 1 / 3; }
+  .onlytype-command-typeset-command[data-variant="mesostic"] mark { background: none; color: inherit; margin: 0; }
+  .onlytype-command-typeset-command[data-variant="mesostic"] .onlytype-command-typeset-command-key > mark:first-child { color: var(--ot-ink); font-weight: 600; text-transform: uppercase; }
+  .onlytype-command-typeset-command[data-variant="mesostic"] .onlytype-command-typeset-command-option:is(:hover, [aria-selected="true"]) :is(.onlytype-command-typeset-command-before, .onlytype-command-typeset-command-key) { color: var(--ot-ink); }
+  @media (max-width: 40rem) {
+    .onlytype-command-typeset-command[data-variant="mesostic"] { --axis-tail: var(--ot-space-5); }
+    .onlytype-command-typeset-command[data-variant="mesostic"] .onlytype-command-typeset-command-option > :not(.onlytype-command-typeset-command-name) { grid-area: 2 / 2; }
+  }
+
+  /* ── index ── a book's index, run in: each group's name hangs in the margin as the headword, and its rows run on after it
+     as one paragraph, sub-entries parted by semicolons and closed with a full stop. A match is marked; the chosen entry is
+     underlined in ink. Rows that stop matching leave the sentence, which closes up. */
+  .onlytype-command-typeset-command[data-variant="index"] .onlytype-command-typeset-command-group { display: grid; grid-template-columns: minmax(0, 7rem) minmax(0, 1fr); column-gap: var(--ot-space-5); align-items: baseline; margin-block-start: var(--ot-space-4); }
+  .onlytype-command-typeset-command[data-variant="index"] .onlytype-command-typeset-command-group [cmdk-group-heading] { margin: 0; }
+  .onlytype-command-typeset-command[data-variant="index"] .onlytype-command-typeset-command-group [cmdk-group-items] { font-size: var(--ot-mp); line-height: var(--ot-mp-lh); }
+  .onlytype-command-typeset-command[data-variant="index"] .onlytype-command-typeset-command-option { display: inline; padding: 0; border: 0; animation-name: onlytype-command-typeset-command-fade; }
+  .onlytype-command-typeset-command[data-variant="index"] .onlytype-command-typeset-command-option > * { margin-inline-start: 0.3em; }
+  .onlytype-command-typeset-command[data-variant="index"] .onlytype-command-typeset-command-option > .onlytype-command-typeset-command-name { margin: 0; text-decoration: underline var(--ot-hairline) transparent; text-underline-offset: 0.2em; transition: text-decoration-color var(--ot-allegro), color var(--ot-allegro); }
+  .onlytype-command-typeset-command[data-variant="index"] .onlytype-command-typeset-command-option::after { content: ";\00a0" / ""; inline-size: auto; opacity: 1; translate: none; color: var(--ot-pencil); }
+  .onlytype-command-typeset-command[data-variant="index"] .onlytype-command-typeset-command-option:last-child::after { content: "." / ""; }
+  .onlytype-command-typeset-command[data-variant="index"] .onlytype-command-typeset-command-option:is(:hover, [aria-selected="true"]) > .onlytype-command-typeset-command-name { translate: none; text-decoration-color: currentColor; }
+  .onlytype-command-typeset-command[data-variant="index"] .onlytype-command-typeset-command-separator { display: none; }
+  @media (max-width: 40rem) {
+    .onlytype-command-typeset-command[data-variant="index"] .onlytype-command-typeset-command-group { grid-template-columns: minmax(0, 1fr); row-gap: var(--ot-space-1); }
+  }
+
+  /* The ⌘K dialog. */
+  .onlytype-command-typeset-command-overlay {
+    position: absolute; inset: 0; z-index: 50;
+    background: color-mix(in srgb, var(--ot-paper) 86%, transparent);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    animation: onlytype-command-typeset-command-fade var(--ot-andante);
+  }
+  .onlytype-command-typeset-command-overlay[data-state="closed"] { animation: onlytype-command-typeset-command-fade var(--ot-andante) reverse forwards; }
+  .onlytype-command-typeset-command-dialog {
+    position: absolute; z-index: 51; inset-inline: 0; inset-block-start: 2.5rem; margin-inline: auto;
+    width: min(44rem, calc(100% - 2 * var(--ot-space-5))); padding: var(--ot-space-7);
+    background: var(--ot-paper); color: var(--ot-graphite);
+    --ot-corner: 14px;
+    animation: onlytype-command-typeset-command-in var(--ot-andante) var(--ot-exhale);
+  }
+  .onlytype-command-typeset-command-dialog[data-state="closed"] { animation: onlytype-command-typeset-command-out var(--ot-allegro) var(--ot-breath) forwards; }
+  .onlytype-command-typeset-command-dialog[data-state="open"]::after { animation: onlytype-command-typeset-command-frame var(--ot-andante) var(--ot-exhale) 80ms backwards; }
+  .onlytype-command-typeset-command-dialog .onlytype-command-typeset-command-list { max-height: min(28rem, 15rem); }
+  @media (max-width: 40rem) {
+    .onlytype-command-typeset-command-dialog { padding: var(--ot-space-6) var(--ot-space-5); }
+    .onlytype-command-typeset-command-input { font-size: calc(var(--ot-mf) * var(--ot-expression-scale)); }
+    .onlytype-command-typeset-command-input::placeholder { font-size: var(--ot-mf); }
+  }
+  @keyframes onlytype-command-typeset-command-fade { from { opacity: 0; } }
+  @keyframes onlytype-command-typeset-command-in { from { opacity: 0; translate: 0 12px; } }
+  @keyframes onlytype-command-typeset-command-out { to { opacity: 0; } }
+  @keyframes onlytype-command-typeset-command-frame { from { opacity: 0; scale: 0.95; } }
+}
+
+/* scrollbar.css：只取 inner（含 x 轴）用到的部分，page / numeral / leaves 变体和分节刻度不用，删去 */
+@layer components {
+  /* ── onlytype-command-typeset-scrollbar ── a scrollbar as a ruler: a hairline and a thumb as long as the
+     view. Inside a scroller it is pinned to the edge by the scroller's own timeline;
+     data-axis="x" runs it along the bottom of a box that scrolls sideways;
+     data-variant="page" fixes it to the window and adds a mark at each section.
+     Pointing sketches; holding inks it in the accent. Script sets --view, --max,
+     data-idle (nothing to scroll) and data-ready. data-force pins a look for the docs:
+     the rail is drawn where --view and --p (0 to 1) put the thumb. */
+  .onlytype-command-typeset-scrollbar {
+    --view: 0.2; --max: 0px; --w: var(--ot-stroke); --line: 0.375rem; /* the hairline sits this far in from the edge */
+    position: absolute; z-index: 3; inset-block: 0; inset-inline-end: 0; width: 0.875rem;
+    display: none; touch-action: none; user-select: none;
+    /* The rail lives inside what scrolls, so it travels down as far as the content does, and stays put. */
+    animation: onlytype-command-typeset-scrollbar-pin linear both; animation-timeline: scroll(nearest);
+  }
+  /* The rail's host (the scroller around it) needs a position to pin to; the script says so when it has none (a class of yours can override this). */
+  [data-scrollbar-host="pin"] { position: relative; }
+  @keyframes onlytype-command-typeset-scrollbar-pin { to { translate: 0 var(--max); } }
+  @keyframes onlytype-command-typeset-scrollbar-pin-x { to { translate: calc(var(--max) * var(--dir, 1)) 0; } }
+  .onlytype-command-typeset-scrollbar[data-variant="page"] { --line: 0.5rem; position: fixed; z-index: 40; width: 1.5rem; animation: none; }
+  @supports (animation-timeline: scroll()) {
+    @media (pointer: fine) {
+      .onlytype-command-typeset-scrollbar[data-ready]:not([data-idle]) { display: block; }
+      [data-scrollbar-host] { scrollbar-width: none; }
+      [data-scrollbar-host]::-webkit-scrollbar { display: none; }
+    }
+  }
+  .onlytype-command-typeset-scrollbar::before {
+    content: ""; position: absolute; inset-block: 0; inset-inline-end: var(--line); width: var(--ot-hairline);
+    background: var(--ot-rule); transition: background-color var(--ot-allegro) var(--ot-exhale);
+  }
+  /* Sideways: the same rail along the bottom edge, travelling the other way in right-to-left. */
+  .onlytype-command-typeset-scrollbar[data-axis="x"] { inset-block: auto 0; inset-inline: 0; width: auto; height: 0.875rem; animation-name: onlytype-command-typeset-scrollbar-pin-x; animation-timeline: scroll(nearest inline); }
+  .onlytype-command-typeset-scrollbar[data-axis="x"]::before { inset-block: auto var(--line); inset-inline: 0; width: auto; height: var(--ot-hairline); }
+  .onlytype-command-typeset-scrollbar-thumb {
+    position: absolute; top: 0; inset-inline-end: var(--line); height: calc(var(--view) * 100%);
+    width: var(--w); margin-inline-end: calc((var(--ot-hairline) - var(--w)) / 2); /* centred on the hairline */
+    background: var(--ot-ink);
+    /* translate is a share of its own height: the rest of the rail is (1 / view − 1) thumbs long */
+    animation: onlytype-command-typeset-scrollbar-go linear both; animation-timeline: scroll(nearest);
+    transition: width var(--ot-allegro) var(--ot-spiccato), height var(--ot-allegro) var(--ot-spiccato), margin var(--ot-allegro) var(--ot-spiccato), background-color var(--ot-allegro) var(--ot-exhale);
+  }
+  .onlytype-command-typeset-scrollbar[data-axis="x"] .onlytype-command-typeset-scrollbar-thumb {
+    top: auto; bottom: var(--line); inset-inline: 0 auto; width: calc(var(--view) * 100%); height: var(--w);
+    margin: 0; margin-block-end: calc((var(--ot-hairline) - var(--w)) / 2);
+    animation-name: onlytype-command-typeset-scrollbar-go-x; animation-timeline: scroll(nearest inline);
+  }
+  .onlytype-command-typeset-scrollbar[data-variant="page"] .onlytype-command-typeset-scrollbar-thumb { animation-timeline: scroll(root); }
+  @keyframes onlytype-command-typeset-scrollbar-go { to { translate: 0 calc((1 / var(--view) - 1) * 100%); } }
+  @keyframes onlytype-command-typeset-scrollbar-go-x { to { translate: calc((1 / var(--view) - 1) * 100% * var(--dir, 1)) 0; } }
+  .onlytype-command-typeset-scrollbar[data-force] { display: block; animation: none; }
+  .onlytype-command-typeset-scrollbar[data-force] .onlytype-command-typeset-scrollbar-thumb { animation: none; translate: 0 calc(var(--p, 0) * (1 / var(--view) - 1) * 100%); }
+  .onlytype-command-typeset-scrollbar-mark {
+    position: absolute; top: calc(var(--at) * 100%); inset-inline: 0; height: 1rem; margin-top: -0.5rem; cursor: pointer;
+  }
+  .onlytype-command-typeset-scrollbar-mark::before {
+    content: ""; position: absolute; top: 50%; inset-inline-end: var(--line); width: 0.5rem; height: var(--ot-hairline);
+    background: var(--ot-rule-strong); transition: background-color var(--ot-allegro) var(--ot-exhale);
+  }
+  .onlytype-command-typeset-scrollbar-mark[data-now]::before { background: var(--ot-ink); }
+  .onlytype-command-typeset-scrollbar-mark::after {
+    content: attr(data-num); position: absolute; top: 50%; inset-inline-end: calc(100% + var(--ot-space-1));
+    translate: 0 -50%; padding-inline: 0.4em; white-space: nowrap; background: var(--ot-paper);
+    font-size: var(--ot-pp); line-height: 1; font-variant-numeric: tabular-nums; color: var(--ot-pencil);
+    opacity: 0; visibility: hidden;
+    transition: opacity var(--ot-allegro) var(--ot-exhale), visibility 0s var(--ot-allegro);
+  }
+  /* Sideways, a mark is a tick rising from the rail, its number above it. The number leans into the box as its mark
+     nears either end (by its share of the rail), so it is never cut off by the box's edge. */
+  .onlytype-command-typeset-scrollbar[data-axis="x"] .onlytype-command-typeset-scrollbar-mark { inset-block: 0; inset-inline: calc(var(--at) * 100%) auto; width: 1rem; height: auto; margin: 0; margin-inline-start: -0.5rem; }
+  .onlytype-command-typeset-scrollbar[data-axis="x"] .onlytype-command-typeset-scrollbar-mark::before { top: auto; bottom: var(--line); inset-inline: 50% auto; width: var(--ot-hairline); height: 0.5rem; }
+  .onlytype-command-typeset-scrollbar[data-axis="x"] .onlytype-command-typeset-scrollbar-mark::after { top: auto; bottom: 100%; inset-inline: 50% auto; translate: calc(var(--at) * -100% * var(--dir, 1)) 0; }
+  /* A box is short, so down its side a number leans into it as its mark nears the top or bottom (by its share of the
+     rail), the way the sideways ones do: the first is never cut off by the box's top edge. The page's rail is tall enough. */
+  .onlytype-command-typeset-scrollbar:not([data-variant="page"], [data-axis]) .onlytype-command-typeset-scrollbar-mark::after { translate: 0 calc(var(--at) * -100%); }
+  /* Pointing sketches: pointing at what scrolls darkens the rail; pointing at the rail thickens the thumb
+     and brings the page's numbers down the rail in turn. */
+  :hover > .onlytype-command-typeset-scrollbar::before, .onlytype-command-typeset-scrollbar:is(:hover, [data-dragging], [data-force~="hover"], [data-force~="active"])::before { background: var(--ot-rule-strong); }
+  .onlytype-command-typeset-scrollbar:is(:hover, [data-dragging], [data-force~="hover"], [data-force~="active"]) { --w: 4px; }
+  .onlytype-command-typeset-scrollbar:is(:hover, [data-force~="hover"], [data-force~="active"]) .onlytype-command-typeset-scrollbar-mark::after {
+    opacity: 1; visibility: visible; transition-delay: calc(var(--i, 0) * var(--ot-arpeggio)), 0s;
+  }
+  .onlytype-command-typeset-scrollbar-mark:hover::after { content: attr(data-num) "\2002" attr(data-name); color: var(--ot-ink); }
+  .onlytype-command-typeset-scrollbar-mark[data-num=""]:hover::after { content: attr(data-name); } /* a section without a numeral goes by its name */
+  .onlytype-command-typeset-scrollbar-mark:hover::before { background: var(--ot-ink); }
+  /* Holding inks it: the thumb is where you are, so it takes the one accent. */
+  .onlytype-command-typeset-scrollbar:is([data-dragging], [data-force~="active"]) .onlytype-command-typeset-scrollbar-thumb { background: var(--ot-accent); }
+  .onlytype-command-typeset-scrollbar[data-dragging] { cursor: grabbing; } /* pointer capture keeps it while the hand is down */
+
+}

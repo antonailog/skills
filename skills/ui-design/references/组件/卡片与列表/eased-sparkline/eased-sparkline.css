@@ -1,0 +1,93 @@
+/* Scoped Eased tokens for eased-sparkline only (--es-* prefix avoids collisions) */
+.eased-sparkline-root {
+  --es-neutral-hue: 80;
+  --es-neutral-0: oklch(100% 0 0);
+  --es-neutral-1: oklch(99.2% 0.002 var(--es-neutral-hue));
+  --es-neutral-2: oklch(98% 0.003 var(--es-neutral-hue));
+  --es-neutral-3: oklch(95.6% 0.004 var(--es-neutral-hue));
+  --es-neutral-4: oklch(93% 0.005 var(--es-neutral-hue));
+  --es-neutral-6: oklch(88% 0.006 var(--es-neutral-hue));
+  --es-neutral-8: oklch(78% 0.006 var(--es-neutral-hue));
+  --es-neutral-10: oklch(55% 0.009 var(--es-neutral-hue));
+  --es-neutral-11: oklch(46% 0.01 var(--es-neutral-hue));
+  --es-neutral-12: oklch(22% 0.012 var(--es-neutral-hue));
+  --es-brand-9: oklch(25% 0.012 70);
+
+  --es-bg: var(--es-neutral-0);
+  --es-surface: var(--es-neutral-0);
+  --es-surface-sunken: var(--es-neutral-2);
+  --es-surface-hover: var(--es-neutral-3);
+  --es-line-subtle: var(--es-neutral-4);
+  --es-line: var(--es-neutral-6);
+  --es-text: var(--es-neutral-12);
+  --es-text-secondary: var(--es-neutral-11);
+  --es-text-muted: var(--es-neutral-10);
+  --es-ring: oklch(from var(--es-brand-9) l c h / 0.45);
+  --es-warning: oklch(68% 0.17 70);
+
+  --es-chart-1: oklch(54% 0.16 250);
+  --es-chart-2: oklch(62% 0.17 155);
+  --es-chart-3: oklch(64% 0.17 40);
+  --es-chart-4: oklch(58% 0.16 300);
+  --es-chart-surface: var(--es-surface);
+
+  --es-shadow-tint: 20% 0.01 var(--es-neutral-hue);
+  --es-shadow-resting:
+    0 0 0 1px oklch(var(--es-shadow-tint) / 0.06),
+    0 1px 2px oklch(var(--es-shadow-tint) / 0.05);
+  --es-shadow-floating:
+    0 0 0 1px oklch(var(--es-shadow-tint) / 0.07),
+    0 2px 4px oklch(var(--es-shadow-tint) / 0.05),
+    0 8px 20px -6px oklch(var(--es-shadow-tint) / 0.12);
+}
+
+.dark .eased-sparkline-root {
+  --es-neutral-0: oklch(14.5% 0.006 var(--es-neutral-hue));
+  --es-neutral-1: oklch(17.8% 0.006 var(--es-neutral-hue));
+  --es-neutral-2: oklch(21.5% 0.006 var(--es-neutral-hue));
+  --es-neutral-3: oklch(25.5% 0.006 var(--es-neutral-hue));
+  --es-neutral-4: oklch(29.3% 0.006 var(--es-neutral-hue));
+  --es-neutral-6: oklch(36.5% 0.006 var(--es-neutral-hue));
+  --es-neutral-8: oklch(52.5% 0.006 var(--es-neutral-hue));
+  --es-neutral-10: oklch(62.5% 0.006 var(--es-neutral-hue));
+  --es-neutral-11: oklch(78% 0.005 var(--es-neutral-hue));
+  --es-neutral-12: oklch(95% 0.003 var(--es-neutral-hue));
+  --es-brand-11: oklch(86% 0.05 75);
+
+  --es-bg: var(--es-neutral-1);
+  --es-surface: var(--es-neutral-2);
+  --es-surface-sunken: var(--es-neutral-1);
+  --es-surface-hover: var(--es-neutral-4);
+  --es-line-subtle: var(--es-neutral-4);
+  --es-line: var(--es-neutral-6);
+  --es-text: var(--es-neutral-12);
+  --es-text-secondary: var(--es-neutral-11);
+  --es-text-muted: var(--es-neutral-10);
+  --es-ring: oklch(from var(--es-brand-11) l c h / 0.55);
+  --es-warning: oklch(78% 0.15 76);
+
+  --es-chart-1: oklch(72% 0.14 250);
+  --es-chart-2: oklch(74% 0.15 155);
+  --es-chart-3: oklch(76% 0.15 45);
+  --es-chart-4: oklch(74% 0.14 300);
+  --es-chart-surface: var(--es-surface);
+
+  --es-shadow-resting:
+    0 0 0 1px oklch(100% 0 0 / 0.08),
+    0 1px 2px oklch(0% 0 0 / 0.25);
+  --es-shadow-floating:
+    0 0 0 1px oklch(100% 0 0 / 0.1),
+    0 4px 12px oklch(0% 0 0 / 0.4);
+}
+
+.eased-sparkline-focus-ring {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  transition: box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.eased-sparkline-focus-ring:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--es-bg),
+    0 0 0 4px var(--es-ring);
+}

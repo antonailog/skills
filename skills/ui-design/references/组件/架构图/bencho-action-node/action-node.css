@@ -1,0 +1,198 @@
+@property --bencho-an-zoom {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+.bencho-an-scope {
+  --bencho-an-font-ui: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --bencho-an-bg: #ffffff;
+  --bencho-an-board: #ffffff;
+  --bencho-an-card: #f7f7f6;
+  --bencho-an-surface: #f7f7f6;
+  --bencho-an-surface-2: #f1f1f0;
+  --bencho-an-surface-3: #ecebe7;
+  --bencho-an-ink: #17181a;
+  --bencho-an-ink-rgb: 23, 24, 26;
+  --bencho-an-ink-2: #3c3b37;
+  --bencho-an-ink-3: #5c5b56;
+  --bencho-an-ink-4: #6f6e68;
+  --bencho-an-ink-5: #85847e;
+  --bencho-an-fill-slab: #ffffff;
+  --bencho-an-fill-on: #17181a;
+  --bencho-an-pane-edge: rgba(23, 24, 26, 0.1);
+  --bencho-an-wash: 0.06;
+  --bencho-an-pick: #0d99ff;
+}
+
+.dark .bencho-an-scope {
+  --bencho-an-bg: #000000;
+  --bencho-an-board: #1a1a1a;
+  --bencho-an-card: #0a0a0a;
+  --bencho-an-surface: #0f0f0f;
+  --bencho-an-surface-2: #181818;
+  --bencho-an-surface-3: #202020;
+  --bencho-an-ink: #ffffff;
+  --bencho-an-ink-rgb: 255, 255, 255;
+  --bencho-an-ink-2: #b4b4b4;
+  --bencho-an-ink-3: #9a9a9a;
+  --bencho-an-ink-4: #828282;
+  --bencho-an-ink-5: #6b6b6b;
+  --bencho-an-fill-slab: #262626;
+  --bencho-an-fill-on: #ffffff;
+  --bencho-an-pane-edge: rgba(255, 255, 255, 0.1);
+  --bencho-an-wash: 0.09;
+  --bencho-an-pick: #3aa9ff;
+}
+
+.bencho-an-stage {
+  background-color: var(--bencho-an-surface);
+  background-image: radial-gradient(
+    circle,
+    rgba(var(--bencho-an-ink-rgb), 0.1) 1px,
+    transparent 1px
+  );
+  background-size: 20px 20px;
+}
+
+.bencho-an-scope[data-stroke="on"] .bencho-an-card {
+  box-shadow: 0 0 0 1px var(--bencho-an-pane-edge);
+  border-radius: var(--bencho-an-r, 20px);
+}
+
+.bencho-an-scope[data-stroke="on"] .bencho-an-act {
+  box-shadow: 0 0 0 1px var(--bencho-an-pane-edge);
+}
+
+.bencho-an-nod {
+  position: relative;
+  width: max-content;
+  font-family: var(--bencho-an-font-ui);
+}
+
+.bencho-an-card {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: 272px;
+  padding: 20px;
+  border-radius: var(--bencho-an-r, 20px);
+  background: var(--bencho-an-fill-slab, var(--bencho-an-card));
+  color: var(--bencho-an-fill-on, var(--bencho-an-ink));
+  transition: translate 220ms cubic-bezier(0.24, 1.34, 0.38, 1);
+}
+
+.bencho-an-card[data-on] {
+  translate: 0 -1px;
+}
+
+.bencho-an-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bencho-an-mark {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--bencho-an-mark-r, 14px);
+  background: rgba(var(--bencho-an-ink-rgb), var(--bencho-an-wash));
+  color: var(--bencho-an-fill-on, var(--bencho-an-ink));
+}
+
+.bencho-an-name {
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.bencho-an-chain {
+  display: flex;
+  align-items: center;
+  margin-top: 16px;
+}
+
+.bencho-an-link {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--bencho-an-fill-on, #17181a) 12%, transparent);
+  box-shadow: 0 0 0 2px var(--bencho-an-fill-slab, var(--bencho-an-card));
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--bencho-an-ink-4);
+  letter-spacing: 0em;
+}
+
+.bencho-an-link img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bencho-an-link + .bencho-an-link {
+  margin-left: -6px;
+}
+
+.bencho-an-more {
+  margin-left: 8px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--bencho-an-ink-4);
+  letter-spacing: 0em;
+}
+
+.bencho-an-say {
+  margin: 13px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--bencho-an-ink-3);
+  letter-spacing: 0em;
+}
+
+.bencho-an-fan {
+  position: absolute;
+  z-index: 0;
+  width: 0;
+  height: 0;
+}
+
+.bencho-an-reach {
+  position: absolute;
+  pointer-events: none;
+}
+
+.bencho-an-reach[data-on] {
+  pointer-events: auto;
+}
+
+.bencho-an-act {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--bencho-an-fill-slab, var(--bencho-an-card));
+  color: var(--bencho-an-fill-on, var(--bencho-an-ink));
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  --bencho-an-zoom: 1;
+  scale: calc(var(--bencho-an-pop, 1) * var(--bencho-an-zoom, 1));
+  transition: --bencho-an-zoom 160ms cubic-bezier(0.24, 1.34, 0.38, 1);
+}
+
+.bencho-an-act:hover {
+  --bencho-an-zoom: 1.12;
+}
+
+.bencho-an-act:active {
+  --bencho-an-zoom: 0.96;
+}

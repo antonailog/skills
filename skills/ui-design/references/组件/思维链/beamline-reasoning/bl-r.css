@@ -1,0 +1,144 @@
+/* Beamline foundation（tokens / motion / base / utilities）和 prism 外观里 reasoning 用到的部分，
+   收窄到 .bl-r 作用域；keyframes 和工具类都加 bl-r 前缀。深色跟随 html.dark（light-dark 读 color-scheme） */
+.bl-r {
+  color-scheme: light;
+
+  /* prism 外观（presets/prism.css） */
+  --pui-hover: light-dark(oklch(0.945 0.002 270), oklch(0.215 0.002 270));
+  --pui-hover-2: light-dark(oklch(0.92 0.002 270), oklch(0.25 0.003 270));
+  --pui-line: light-dark(oklch(0.885 0.002 270), oklch(0.265 0.002 270));
+  --pui-ink: light-dark(oklch(0.17 0.003 270), oklch(0.965 0 0));
+  --pui-ink-2: light-dark(oklch(0.4 0.003 270), oklch(0.77 0.002 270));
+  --pui-ink-3: light-dark(oklch(0.49 0.003 270), oklch(0.63 0.003 270));
+  --pui-green: light-dark(oklch(0.5 0.15 152), oklch(0.72 0.15 152));
+  --pui-red: light-dark(oklch(0.54 0.2 25), oklch(0.68 0.19 22));
+  --pui-focus-ring: light-dark(oklch(0.5 0.004 270), oklch(0.97 0 0));
+  --pui-radius-chip: 5px;
+  --pui-radius-control: 8px;
+  --pui-tracking-body: -0.006em;
+  /* prism 的 Geist 字体没打包，退回系统无衬线 */
+  --pui-font-body: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --pui-font-numeric: var(--pui-font-body);
+
+  /* tokens.css */
+  --pui-up: oklch(0.47 0.15 152);
+  --pui-down: oklch(0.54 0.21 22);
+  --pui-icon-sm: 14px;
+  --pui-icon-md: 16px;
+  --pui-icon-lg: 20px;
+  --pui-text-2xs: 0.6875rem;
+  --pui-text-xs: 0.75rem;
+  --pui-text-sm: 0.8125rem;
+  --pui-leading-body: 1.45;
+  --pui-focus-width: 2px;
+
+  /* motion.css（scale = 1） */
+  --pui-motion-scale: 1;
+  --pui-motion-look: 1;
+  --pui-motion-in: 90ms;
+  --pui-motion-out: 180ms;
+  --pui-duration-fast: 120ms;
+  --pui-duration-standard: 200ms;
+  --pui-duration-considered: 360ms;
+  --pui-duration-morph: 280ms;
+  --pui-ease-default: cubic-bezier(0.42, 0, 0.58, 1);
+  --pui-ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --pui-fade-in: 90ms;
+  --pui-stagger-word: 30ms;
+  --pui-motion-travel: 1;
+
+  /* base.css 的 .pui 根 */
+  color: var(--pui-ink);
+  font-family: var(--pui-font-body);
+  line-height: var(--pui-leading-body);
+  letter-spacing: var(--pui-tracking-body);
+  -webkit-font-smoothing: antialiased;
+}
+.dark .bl-r {
+  color-scheme: dark;
+  --pui-up: oklch(0.74 0.16 155);
+  --pui-down: oklch(0.68 0.2 22);
+}
+.bl-r :focus-visible {
+  outline: var(--pui-focus-width) solid var(--pui-focus-ring);
+  outline-offset: 2px;
+  transition: none !important;
+}
+.bl-r .font-numeric,
+.bl-r .font-mono {
+  font-variant-numeric: tabular-nums;
+}
+
+/* utilities.css */
+@keyframes bl-r-enter-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes bl-r-enter-rise {
+  from {
+    opacity: 0;
+    transform: translateY(calc(4px * var(--pui-motion-travel, 1)));
+  }
+}
+@keyframes bl-r-shimmer {
+  from {
+    background-position: 150% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}
+.bl-r-enter-fade {
+  animation: bl-r-enter-fade var(--pui-fade-in) var(--pui-ease-default) both;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bl-r-enter-rise {
+    animation: bl-r-enter-rise var(--pui-fade-in) var(--pui-ease-default) both;
+  }
+}
+
+.bl-r-disclosure-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--pui-motion-out) var(--pui-ease-default),
+    visibility var(--pui-motion-out) var(--pui-ease-default);
+}
+.bl-r-disclosure-panel[data-open] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition-duration: var(--pui-motion-in);
+}
+.bl-r-disclosure-panel > * {
+  overflow: hidden;
+  min-block-size: 0;
+}
+
+.bl-r-enter-grow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr;
+  transition: grid-template-rows var(--pui-duration-morph) var(--pui-ease-default);
+}
+@starting-style {
+  .bl-r-enter-grow {
+    grid-template-rows: 0fr;
+  }
+}
+.bl-r-enter-grow > * {
+  min-inline-size: 0;
+  overflow: clip;
+  overflow-clip-margin: 8px;
+  min-block-size: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bl-r {
+    --pui-motion-in: 1ms;
+    --pui-motion-out: 1ms;
+    --pui-duration-morph: 1ms;
+    --pui-motion-travel: 0;
+  }
+}

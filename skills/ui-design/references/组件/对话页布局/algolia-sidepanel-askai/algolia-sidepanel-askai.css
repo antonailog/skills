@@ -1,0 +1,24 @@
+/* Algolia SiteSearch Sidepanel Ask AI shiny text animation (prefixed) */
+
+@keyframes algolia-sidepanel-askai-shiny {
+  0%, 90%, 100% {
+    background-position: calc(-100% - var(--asa-shiny-width, 100px)) 0;
+  }
+  30%, 60% {
+    background-position: calc(100% + var(--asa-shiny-width, 100px)) 0;
+  }
+}
+
+.algolia-sidepanel-askai-shiny {
+  --asa-shiny-width: 100px;
+  background-size: var(--asa-shiny-width) 100%;
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  animation: algolia-sidepanel-askai-shiny 2.4s cubic-bezier(0.6, 0.6, 0, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .algolia-sidepanel-askai-shiny {
+    animation: none;
+  }
+}

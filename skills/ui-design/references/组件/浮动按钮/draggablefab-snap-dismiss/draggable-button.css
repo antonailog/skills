@@ -1,0 +1,66 @@
+/* draggablefab-snap-dismiss 样式（带 id 前缀，并将 fixed 改为容器内 absolute） */
+.draggablefab-snap-dismiss-btn {
+  background-color: #00857a;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 14px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+  position: absolute;
+  white-space: nowrap;
+  display: flex;
+  gap: 6px;
+  user-select: none;
+  border-radius: 20px;
+  box-shadow: 0 2px 4px 0 #6f6f6f;
+  touch-action: none;
+  z-index: 10;
+  cursor: grab;
+}
+
+.draggablefab-snap-dismiss-btn:active {
+  cursor: grabbing;
+}
+
+.draggablefab-snap-dismiss-close {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  left: 50%;
+  border: 4px solid #e1e1e1;
+  border-radius: 50%;
+  background-color: #333;
+  opacity: 0.78;
+  transform: translateX(-50%);
+  user-select: none;
+  transition:
+    transform 0.35s ease,
+    bottom 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+  z-index: 8;
+  pointer-events: none;
+}
+
+.draggablefab-snap-dismiss-close-hovered {
+  background-color: #dc2626;
+  border-color: #fecaca;
+}
+
+.draggablefab-snap-dismiss-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.45;
+  z-index: 5;
+  pointer-events: none;
+  background: linear-gradient(transparent 30%, #000 95%);
+}
+
+.draggablefab-snap-dismiss-hidden {
+  display: none;
+}

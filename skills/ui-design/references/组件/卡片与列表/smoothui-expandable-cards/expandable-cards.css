@@ -1,0 +1,8 @@
+.smoothui-expandable-cards-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.smoothui-expandable-cards-scroll::-webkit-scrollbar {
+  display: none;
+}

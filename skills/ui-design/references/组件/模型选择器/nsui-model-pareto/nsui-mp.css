@@ -1,0 +1,8 @@
+/* 原作 registry 的 cssVars（--ns-muted / --ns-accent），改成带 id 前缀，只在 Demo 根上生效 */
+.nsui-mp-demo {
+  --nsui-mp-muted: #4d4d4d;
+  --nsui-mp-accent: #006bff;
+}
+.dark .nsui-mp-demo {
+  --nsui-mp-muted: #8f8f8f;
+}

@@ -1,0 +1,34 @@
+@keyframes magicui-marquee-3d-x {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100% - var(--gap)));
+  }
+}
+
+@keyframes magicui-marquee-3d-y {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(calc(-100% - var(--gap)));
+  }
+}
+
+.magicui-marquee-3d-track-x {
+  animation: magicui-marquee-3d-x var(--duration) infinite linear;
+}
+
+.magicui-marquee-3d-track-y {
+  animation: magicui-marquee-3d-y var(--duration) linear infinite;
+}
+
+.magicui-marquee-3d-reverse {
+  animation-direction: reverse;
+}
+
+.magicui-marquee-3d-pause:hover .magicui-marquee-3d-track-x,
+.magicui-marquee-3d-pause:hover .magicui-marquee-3d-track-y {
+  animation-play-state: paused;
+}

@@ -1,0 +1,42 @@
+@layer properties, theme, base, components, utilities;
+@layer components {
+  /* the words carry the band of light (clipped to the glyphs) while work runs; when it ends their ink fades back in
+     over the band, so they settle instead of snapping */
+  .root {
+    display: inline-block;
+    background-image: linear-gradient(
+      90deg,
+      var(--pui-ink-3) 0%,
+      var(--pui-ink-3) 40%,
+      var(--pui-ink) 50%,
+      var(--pui-ink-3) 60%,
+      var(--pui-ink-3) 100%
+    );
+    background-size: 250% 100%;
+    background-clip: text;
+    color: var(--pui-ink-2);
+    transition: color var(--pui-motion-out) var(--pui-ease-default);
+  }
+  .root[data-moving] {
+    color: transparent;
+    transition-duration: 0ms;
+  }
+  /* the time and the room it holds share one cell: the cell is as wide as the wider of the two, so the time showing,
+     or growing from 9s to 10s, moves nothing; at a minute and at ten the room widens, eased (it clips while it eases) */
+  .elapsed {
+    display: inline-grid;
+    overflow: clip;
+    color: var(--pui-ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+  .elapsed > [aria-hidden] {
+    grid-area: 1 / 1;
+    white-space: pre;
+  }
+  .room {
+    visibility: hidden;
+  }
+  .room::before {
+    content: attr(data-room);
+  }
+}

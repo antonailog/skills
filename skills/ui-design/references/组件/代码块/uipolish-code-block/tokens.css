@@ -1,0 +1,444 @@
+/* UI Polish tokens.css：选择器从 :root,[data-theme] 收窄到 .uipolish-code-block（Demo 根），不挂 :root；深色跟随 html.dark（color-scheme 切换，light-dark() 随之取值）；几条全局 :where 规则也收进作用域 */
+/*
+ * UI Polish foundation tokens. Components read these roles and nothing else;
+ * map them onto your own design system:
+ *
+ *   :root {
+ *     --ui-surface: var(--background);
+ *     --ui-foreground: var(--foreground);
+ *     --ui-radius: calc(var(--radius) / 3);
+ *   }
+ *
+ * Colors use light-dark() and follow `color-scheme`; force a theme with
+ * [data-theme="light" | "dark"] on any ancestor. Roles are redeclared on
+ * [data-theme] because light-dark() resolves where it is declared, not used.
+ */
+
+.uipolish-code-block {
+  color-scheme: light;
+
+  /* Space */
+  --ui-space-1: 4px;
+  --ui-space-2: 8px;
+  --ui-space-3: 12px;
+  --ui-space-4: 16px;
+  --ui-space-5: 24px;
+  --ui-space-6: 32px;
+  --ui-space-7: 48px;
+  --ui-space-8: 64px;
+
+  /* Spacing roles, on the scale above. Pick by the relationship between two
+     things, never by the component: the same relationship takes the same
+     token everywhere (foundation/rules/spacing.md §1).
+     The layout roles are fluid: they read the width of the nearest size
+     container (cqi; the viewport when there is none), so a block in a narrow
+     pane stays compact and the same block on a wide screen breathes, and
+     round to the 4px grid so nothing lands between pixels. */
+
+  /* Inside things: how far content sits in from its own edge. */
+  /* A badge, tag or count: half its 24px height, so the label starts
+     where the round end stops. */
+  --ui-pad-tag: var(--ui-space-3);
+  /* A 20px tag, and a tag inside a sentence. */
+  --ui-pad-tag-sm: var(--ui-space-2);
+  /* A row in a menu or a list in a panel, inline: never less than the row's
+     radius, so its text clears the curve. */
+  --ui-pad-row: var(--ui-space-3);
+  /* A menu's inset around its rows. The rows take the concentric radius,
+     panel − inset: 16 − 4 = 12, a rounded row, never a pill. */
+  --ui-inset-menu: var(--ui-space-1);
+  /* A card or panel: 16 in a phone-wide container, 24 from 560px. */
+  --ui-pad-card: round(clamp(12px, 4cqi - 2.4px, 20px), 4px);
+  /* A screen or page-level block: 24 narrow, 40 from 760px. */
+  --ui-pad-section: round(clamp(20px, 3cqi + 6px, 32px), 4px);
+
+  /* Between things. Each step is wider than the one inside it, so the
+     grouping reads before anything else does. */
+  /* Lines of one thing: a title and its description, a label and its value. */
+  --ui-gap-tight: var(--ui-space-1);
+  /* Side by side in a row: icon and label, tag and tag, button and button. */
+  --ui-gap-inline: var(--ui-space-2);
+  /* Items of one group: fields in a cluster, the rows of a card. */
+  --ui-gap-stack: var(--ui-space-3);
+  /* Groups inside a card or section, and a section's heading above its
+     content: 16 narrow, 24 from 760px. */
+  --ui-gap-group: round(clamp(12px, 2cqi + 4.8px, 20px), 4px);
+  /* Cards and panels in a layout, and a screen's title above its content:
+     16 narrow, 24 at 560px, 32 from 760px. */
+  --ui-gap-block: round(clamp(16px, 2cqi + 8.8px, 24px), 4px);
+  /* Sections of a screen or page: 48 narrow, 56 at 600px, 72 from 960px. */
+  --ui-gap-section: round(clamp(40px, 2cqi + 28px, 56px), 8px);
+
+  /* Radius: one knob, four steps. xs 4 for inline marks (inline code, a
+     check box, a focus ring); sm 8 for small marks (a tag, a key cap, a
+     cell); md 12 for fields and rows; lg 16 for boxes, panels, menus and
+     cards. Anything nested takes outer − gap. Controls (buttons, chips,
+     tabs, the selected row of a nav) share the fields' md: one edge for
+     everything you click or type in. Only things that are round by nature
+     (a switch's track and thumb, a slider's knob, a progress bar, an
+     avatar) are pills. Nothing else is allowed. */
+  --ui-radius: 4px;
+  --ui-radius-xs: var(--ui-radius);
+  --ui-radius-sm: calc(var(--ui-radius) * 2);
+  --ui-radius-md: calc(var(--ui-radius) * 3);
+  --ui-radius-lg: calc(var(--ui-radius) * 4);
+  --ui-radius-full: 9999px;
+  --ui-radius-control: var(--ui-radius-md);
+  /* Small (32px) buttons and chips: at sm the control radius reads as a pill. */
+  --ui-radius-control-sm: var(--ui-radius-sm);
+  --ui-radius-pill: var(--ui-radius-full);
+  /* Buttons are round: a pill with text, a circle with an icon alone.
+     A product that wants buttons to match its fields sets this to
+     var(--ui-radius-control). */
+  --ui-radius-button: var(--ui-radius-pill);
+
+  /* Control heights */
+  --ui-control-sm: 32px;
+  --ui-control-md: 40px;
+  --ui-control-lg: 48px;
+  /* A switch's thumb and a slider's knob are this much wider than tall. */
+  --ui-capsule: 1.375;
+  /* Icon-only buttons are this much wider than tall: square. */
+  --ui-icon-button: 1;
+
+  /* A product that wants pill controls sets, in its own theme:
+       --ui-radius-control: var(--ui-radius-pill);
+       --ui-radius-control-sm: var(--ui-radius-pill);
+       --ui-icon-button: var(--ui-capsule);
+     and every button, chip, tab, segment, row and icon button follows. */
+
+  /* Type */
+  --ui-font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --ui-font-display: var(--ui-font-sans);
+  --ui-font-mono: ui-monospace, "SF Mono", SFMono-Regular, "Cascadia Code", "Segoe UI Mono", "Roboto Mono", Menlo, Consolas, monospace;
+
+  --ui-text-sm: 12px;
+  --ui-text-md: 14px;
+  /* Titles: page and section headings, a screen's title, a big figure. */
+  --ui-text-2xl: 20px;
+  /* Three sizes and no more: display is the title size, kept as a name so
+     code that reads it still resolves. */
+  --ui-text-display: var(--ui-text-2xl);
+  --ui-leading-sm: 16px;
+  --ui-leading-md: 20px;
+  --ui-leading-2xl: 28px;
+  --ui-leading-display: var(--ui-leading-2xl);
+
+  --ui-leading-prose: 1.5;
+  --ui-measure: 65ch;
+
+  --ui-text-code: 0.875em;
+  /* Code set on its own (a code block, a command, a terminal, a diff, a
+     mono value in a field): a fixed size, not the inline 0.875em. Mono
+     faces run about a third wider per letter than the sans, so a theme
+     whose small text is 13px or more can set this a step down and keep
+     code from reading bigger than the text beside it. */
+  --ui-text-mono: 12px;
+
+  /* Under 16px, iOS zooms the page when a field is focused. */
+  --ui-text-touch: 16px;
+
+  /* Weights: regular for everything, and the title weight for the Title
+     style only. Medium and semibold are kept as names, so code that reads
+     them still resolves, and they read as regular: three styles, no more.
+     Two weights in all: 400 for text and 500 for titles. */
+  --ui-weight-regular: 400;
+  --ui-weight-title: 500;
+  --ui-weight-medium: var(--ui-weight-regular);
+  --ui-weight-semibold: var(--ui-weight-regular);
+
+  /* Tracking. None for body text: any letter-spacing turns optional ligatures off. */
+  /* Titles draw in a hair; body text is never tracked. */
+  --ui-tracking-heading: -0.01em;
+  --ui-tracking-title: -0.01em;
+  --ui-tracking-control: -0.01em;
+  --ui-tracking-caps: 0.06em;
+
+  /* Icon stroke: one tier per text weight, each the width of the text's
+     stem at its own size (see --ui-icon-stem). Icons beside regular text
+     take regular, icons in a title take title. The size of the icon
+     doesn't change its line. Medium follows --ui-weight-medium: labels
+     (buttons, tabs, menus) are regular, so their icons are too; a theme
+     that sets --ui-weight-medium to 500 sets --ui-icon-stroke-medium to
+     the title tier with it. --ui-icon-stroke-semibold is kept so older
+     code still resolves; don't use it in new code. */
+  --ui-icon-stroke-regular: 1.25;
+  --ui-icon-stroke-title: 1.5;
+  --ui-icon-stroke-medium: var(--ui-icon-stroke-regular);
+  --ui-icon-stroke-semibold: var(--ui-icon-stroke-medium);
+  /* Most text is regular, so icons are too unless their label is medium. */
+  --ui-icon-stroke: var(--ui-icon-stroke-regular);
+  /* What one unit of --ui-icon-stroke is on screen, from the text's own
+     size: a letter's stem is about 0.088em at 400 and 0.107em at 500, so
+     the regular tier (1.25) draws 0.088em and the title tier (1.5) 0.106em.
+     Icons draw at that width whatever their size (non-scaling strokes), so
+     an icon and its label share one line at every size. */
+  --ui-icon-stem: 0.0704em;
+
+  /* Icon sizes: an icon is sized by the text it sits with, so every chevron,
+     check or glyph in the same role is the same size. md beside 14-16px text
+     and in every control; sm beside 13px text (sm controls, meta lines,
+     notes); xs only for tiny badges and marks inside a node; lg for a glyph
+     standing alone in a tile. Nothing between. */
+  --ui-icon-xs: 12px;
+  --ui-icon-sm: 14px;
+  --ui-icon-md: 16px;
+  --ui-icon-lg: 20px;
+  /* Every chevron, whatever the text beside it: a chevron is a hint, so it
+     sits a step under the icons around it and is one size everywhere. */
+  --ui-icon-chevron: var(--ui-icon-sm);
+
+  /* Motion. Exits run one step shorter than their entrance. */
+  --ui-dur-press: 80ms;    /* going down on press */
+  --ui-dur-instant: 120ms; /* color feedback; small things leaving */
+  --ui-dur-fast: 160ms;    /* small things arriving; blocks leaving */
+  --ui-dur-base: 200ms;    /* blocks arriving; height closing; strokes drawing */
+  --ui-dur-panel: 280ms;   /* height opening */
+
+  /* Enter: popovers, menus, tooltips, toasts, rows arriving. Between quint- and expo-out. */
+  --ui-ease-enter: cubic-bezier(0.2, 1, 0.3, 1);
+
+  /* Exit: anything leaving. Accelerates out; pair with the shorter step. */
+  --ui-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  --ui-scale-press: 0.985;
+  /* Move: layout moves (tab indicator, toast stack). A spring sampled over --ui-dur-move,
+     a little underdamped (damping 0.72): it overshoots about 4% and settles. */
+  --ui-dur-move: 380ms;
+  --ui-ease-move: linear(0, 0.0197, 0.0712, 0.1442, 0.2303, 0.3231, 0.4171, 0.5086, 0.5948, 0.6739, 0.7446, 0.8066, 0.8597, 0.9043, 0.9409, 0.9702, 0.993, 1.0102, 1.0225, 1.0307, 1.0357, 1.038, 1.0383, 1.0371, 1.0348, 1.0318, 1.0284, 1.0248, 1.0212, 1.0177, 1.0145, 1.0116, 1.009, 1.0067, 1.0048, 1.0032, 1.0019, 1.0008, 1, 0.9994, 1);
+
+  /* Glide: the move without the give. For what is held by a track or a
+     count: a highlight inside its group, a sheet against an edge, a height,
+     a number counting to its value. Damping 0.9: it arrives early (95% of
+     the way at 40% of the time) and passes its mark by 0.15%, under a
+     pixel, so it lands once, with no long crawl into place. */
+  --ui-dur-glide: 320ms;
+  --ui-ease-glide: linear(0, 0.0269, 0.0928, 0.1802, 0.277, 0.3749, 0.4687, 0.555, 0.6324, 0.7001, 0.7583, 0.8075, 0.8485, 0.8823, 0.9097, 0.9317, 0.9491, 0.9628, 0.9734, 0.9815, 0.9875, 0.992, 0.9953, 0.9976, 0.9992, 1.0003, 1.0009, 1.0013, 1.0015, 1.0015, 1.0015, 1.0014, 1.0012, 1.0011, 1.0009, 1.0008, 1.0007, 1.0005, 1.0004, 1.0004, 1);
+
+  /* Snap: short hops, press release, chevrons. A stiffer spring sampled over
+     --ui-dur-snap (damping 0.8): about 1.5% past, then back. */
+  --ui-dur-snap: 240ms;
+  --ui-ease-snap: linear(0, 0.0284, 0.0988, 0.1935, 0.2993, 0.4069, 0.5099, 0.6045, 0.6883, 0.7607, 0.8215, 0.8714, 0.9114, 0.9427, 0.9666, 0.9842, 0.9968, 1.0053, 1.0107, 1.0137, 1.015, 1.0151, 1.0143, 1.013, 1.0115, 1.0099, 1.0083, 1.0067, 1.0054, 1.0042, 1.0032, 1.0023, 1);
+
+  /* Bounce: something landing in its place with a little life: a digit
+     rolling into a count, a knob dropping onto a stop. Damping 0.55: it
+     passes its mark by about 12% and settles, within the 380ms ceiling.
+     Overshoots, so never for anything that can hit its track's end. */
+  --ui-dur-bounce: 380ms;
+  --ui-ease-bounce: linear(0, 0.0142, 0.0531, 0.1113, 0.1838, 0.2661, 0.3543, 0.4449, 0.535, 0.6221, 0.7045, 0.7807, 0.8496, 0.9107, 0.9635, 1.0082, 1.0448, 1.0738, 1.0958, 1.1112, 1.1209, 1.1256, 1.126, 1.1229, 1.1169, 1.1088, 1.099, 1.0883, 1.077, 1.0655, 1.0543, 1.0435, 1.0334, 1.0241, 1.0158, 1.0085, 1.0022, 0.997, 0.9928, 0.9895, 0.987, 0.9854, 0.9844, 0.9841, 0.9842, 0.9847, 0.9856, 0.9867, 1);
+
+  /* Expand: grid-template-rows height opening, over --ui-dur-panel. */
+  --ui-ease-expand: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* Collapse: height closing, over --ui-dur-base. Eases in while the content
+     fades, then folds and stops without a tail. */
+  --ui-ease-collapse: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Color: in-place color and opacity feedback, over --ui-dur-instant. */
+  --ui-ease-color: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Draw: SVG strokes drawn with stroke-dashoffset, over --ui-dur-base. */
+  --ui-ease-draw: cubic-bezier(0.35, 0, 0.15, 1);
+
+  /* Pulse: `alternate` loops, --ui-dur-pulse per half cycle; sweeps run linear. */
+  --ui-ease-pulse: cubic-bezier(0.37, 0, 0.63, 1);
+  --ui-dur-pulse: 700ms;
+  --ui-dur-sweep: 2400ms;
+  /* Busy delay: work that ends sooner shows no busy state, so quick saves
+     don't flash a spinner or a dim. Matches use-delayed-busy.ts. */
+  --ui-delay-busy: 300ms;
+
+  /* Color. Text roles hold 4.5:1 on canvas and surface in both themes, and
+     no more than they need: the darkest text isn't black and the lightest
+     isn't white, so a page reads firm without glaring. */
+  --ui-canvas: light-dark(oklch(0.99 0 0), oklch(0.145 0 0));
+  --ui-surface: light-dark(oklch(1 0 0), oklch(0.19 0 0));
+  --ui-foreground: light-dark(oklch(0.21 0 0), oklch(0.93 0 0));
+  --ui-muted: light-dark(oklch(0.5 0 0), oklch(0.71 0 0));
+  --ui-subtle: light-dark(oklch(0.55 0 0), oklch(0.62 0 0));
+  /* Edges: two solid neutrals. --ui-border-strong is the outline of
+     anything you click or type in (a field, an outline button, an empty
+     checkbox, a track): clear enough to find. --ui-border is a step
+     lighter, for what only holds or divides (a card's or a list's frame,
+     a table's and a list's row rules, a code block): those separate by
+     the surface they sit on more than by a line, so their line stays
+     quiet. Solid, not a see-through tint: a tint came out darker over the
+     page than over a card, so the same token drew two lines.
+     --ui-border-subtle is --ui-border, kept so existing code resolves.
+     Only hover, focus and selected step darker, to --ui-field-focus.
+     Colored ones mix a hue at --ui-border-tint: the status edges below, or
+     a component's own hue (a phase, a brand) at the same strength. */
+  --ui-border-strong: light-dark(oklch(0.93 0 0), oklch(0.28 0 0));
+  /* An empty checkbox or radio: the same edge as a field or an outline
+     button, over the soft fill, so every outline on a form is one line. */
+  --ui-border-control: var(--ui-border-strong);
+  --ui-fill-control: var(--ui-fill-solid);
+  --ui-border: light-dark(oklch(0.955 0 0), oklch(0.245 0 0));
+  --ui-border-subtle: var(--ui-border);
+  /* Soft: a colored edge is a quiet line in its hue, never an outline
+     that competes with the fill or the text inside it. */
+  --ui-border-tint: 30%;
+  --ui-fill: color-mix(in oklch, var(--ui-foreground) 4.5%, transparent);
+  --ui-fill-strong: color-mix(in oklch, var(--ui-foreground) 8%, transparent);
+  /* The same two fills, opaque, for what must hide what's under it (a
+     sticky cell, an avatar, a shell around panels): never a third gray. */
+  --ui-fill-solid: color-mix(in oklch, var(--ui-foreground) 4.5%, var(--ui-surface));
+  --ui-fill-strong-solid: color-mix(in oklch, var(--ui-foreground) 8%, var(--ui-surface));
+  /* A field takes this fill while it has focus or its list is open; its
+     edge stays as it rests. In dark the soft fill moved too little to see,
+     so it takes the strong one, as tints need more there. */
+  --ui-field-focus-fill: light-dark(var(--ui-fill-solid), var(--ui-fill-strong-solid));
+  --ui-ink: var(--ui-foreground);
+  --ui-on-ink: light-dark(oklch(0.99 0 0), oklch(0.17 0 0));
+  /* Secondary text on ink (a shortcut in a tooltip): the muted step. */
+  --ui-on-ink-muted: color-mix(in oklch, var(--ui-on-ink) 60%, var(--ui-ink));
+  /* A control that's on (a ticked checkbox, a chosen radio, a switch, a
+     slider's range, the chosen day) fills with the one accent, so "on" is
+     the same vivid color everywhere and never reads as a disabled black. */
+  --ui-control-on: var(--ui-accent);
+  --ui-on-control-on: var(--ui-on-accent);
+  /* Vivid hues: red, blue, green and orange near the most saturated a
+     screen shows, tuned per theme; fills and icons hold 3:1, text 4.5:1. */
+  --ui-accent: light-dark(oklch(0.56 0.245 263), oklch(0.56 0.23 262));
+  --ui-on-accent: oklch(0.99 0 0);
+  --ui-success: light-dark(oklch(0.62 0.2 148), oklch(0.74 0.22 148));
+  /* Text on a success fill (a Merge button): ink, which reads on the vivid green in both themes. */
+  --ui-on-success: oklch(0.17 0 0);
+  --ui-warning: light-dark(oklch(0.66 0.2 48), oklch(0.8 0.18 65));
+  --ui-danger: light-dark(oklch(0.565 0.235 27), oklch(0.57 0.235 27));
+  --ui-on-danger: oklch(0.99 0 0);
+  --ui-accent-text: light-dark(oklch(0.5 0.25 264), oklch(0.78 0.15 258));
+  --ui-success-text: light-dark(oklch(0.5 0.16 148), oklch(0.82 0.2 150));
+  --ui-warning-text: light-dark(oklch(0.52 0.155 48), oklch(0.86 0.16 75));
+  --ui-danger-text: light-dark(oklch(0.49 0.215 27), oklch(0.76 0.18 22));
+  --ui-scrim: light-dark(oklch(0.2 0 0 / 0.2), oklch(0 0 0 / 0.5));
+  --ui-selection: color-mix(in oklch, var(--ui-accent) 24%, transparent);
+  --ui-border-accent: color-mix(in oklch, var(--ui-accent) var(--ui-border-tint), transparent);
+  --ui-border-success: color-mix(in oklch, var(--ui-success) var(--ui-border-tint), transparent);
+  --ui-border-warning: color-mix(in oklch, var(--ui-warning) var(--ui-border-tint), transparent);
+  --ui-border-danger: color-mix(in oklch, var(--ui-danger) var(--ui-border-tint), transparent);
+  /* Tints: the one fill behind status text (a badge, a tag, a changed
+     line). Stronger in dark, where a low-alpha hue disappears. */
+  --ui-accent-tint: light-dark(color-mix(in oklch, var(--ui-accent) 16%, transparent), color-mix(in oklch, var(--ui-accent) 26%, transparent));
+  --ui-success-tint: light-dark(color-mix(in oklch, var(--ui-success) 16%, transparent), color-mix(in oklch, var(--ui-success) 26%, transparent));
+  --ui-warning-tint: light-dark(color-mix(in oklch, var(--ui-warning) 16%, transparent), color-mix(in oklch, var(--ui-warning) 26%, transparent));
+  --ui-danger-tint: light-dark(color-mix(in oklch, var(--ui-danger) 16%, transparent), color-mix(in oklch, var(--ui-danger) 26%, transparent));
+
+  /* Focus: a line just inside the control's edge; fields darken their edge instead. */
+  --ui-ring-focus: 1px solid color-mix(in oklch, currentColor 45%, transparent);
+  --ui-ring-offset: -1px;
+  --ui-field-focus: color-mix(in oklch, var(--ui-foreground) 26%, var(--ui-border-strong));
+
+  /* Every edge and divider: one CSS pixel at a faint alpha, drawn as a
+     box-shadow (a ring, or an inset line on one side), never a `border`.
+     A half-pixel line drew crisp on straight sides but fuzzy and faint on
+     rounded corners; a full pixel at half the alpha carries the same ink
+     and draws the same on curves and straights. */
+  --ui-hairline: 1px;
+
+  /* Elevation, light mode only: three steps, each the edge plus a shadow in
+     the same ink, so the line and the shade read as one soft depth. Every
+     step is a tight contact layer under a wide, very faint ambient one; the
+     steps grow in reach, not in darkness at the edge.
+     Resting: cards and panels on the page. Raised: popovers, a featured
+     card, a hovered card. Floating: menus, dialogs, toasts.
+     Dark mode has no shadows at all: depth there comes from the surface
+     being lighter than the canvas, and from the edges. */
+  /* --ui-edge: a box's outline as a ring in place of a border, so it takes
+     no layout space. The quiet --ui-border, a step lighter than a field's
+     edge: the box is held by its surface, the controls in it by their
+     outline. Already part of the resting and
+     floating shadows; never stack it on one of them, two rings read as a
+     darker edge. Raised carries no ring: pair it with --ui-edge. */
+  --ui-edge: 0 0 0 var(--ui-hairline) var(--ui-border);
+  /* A track of choices (tabs, a segmented control): clear inside a hairline
+     edge, with one flat highlight under the chosen item, inset from every side.
+     Both components read these, so they always look like one family. */
+  --ui-track-edge: inset 0 0 0 var(--ui-hairline) var(--ui-border-strong);
+  --ui-track-inset: 4px;
+  --ui-track-pill: var(--ui-fill-strong);
+  /* The ambient layer barely drops (2px) and spreads wide, so the soft
+     shade wraps the whole card instead of pooling at its bottom edge. */
+  /* The edge, then only a wide soft spread that starts below it: nothing
+     darkens the line itself, so a card's edge is the same line as a
+     field's or a code block's, which carry no shadow. */
+  --ui-shadow-resting:
+    var(--ui-edge),
+    0 12px 32px -12px light-dark(oklch(0.21 0 0 / 0.09), transparent);
+  --ui-shadow-raised:
+    0 1px 2px light-dark(oklch(0.21 0 0 / 0.05), transparent),
+    0 4px 12px -4px light-dark(oklch(0.21 0 0 / 0.06), transparent),
+    0 16px 40px -12px light-dark(oklch(0.21 0 0 / 0.12), transparent);
+  /* Floating surfaces (toasts, menus, popovers, tooltips, the palette) are
+     light glass: the surface at 96% over a 12px blur of what's behind. */
+  --ui-surface-glass: color-mix(in oklch, var(--ui-surface) 96%, transparent);
+  --ui-glass-blur: 12px;
+  /* What floats over the page (menus, popovers, dialogs, toasts): lifted,
+     but soft. The deep layer is wide and faint, so a menu reads as above
+     the page without a dark pool under it. */
+  --ui-shadow-floating:
+    var(--ui-edge),
+    0 1px 2px light-dark(oklch(0.21 0 0 / 0.04), transparent),
+    0 8px 24px -8px light-dark(oklch(0.21 0 0 / 0.08), transparent),
+    0 24px 56px -24px light-dark(oklch(0.21 0 0 / 0.09), transparent);
+  /* Every button, filled or not: the resting shadow's soft spread at a
+     control's scale. It starts below the edge, so a button's bottom line
+     is the same line as its top, never a darker one. */
+  --ui-shadow-control: 0 3px 6px -4px light-dark(oklch(0.21 0 0 / 0.08), transparent);
+  /* A knob (a switch's thumb, a slider's): white on a pale track, it's
+     found by its lift, so it takes a firmer, closer shadow and a faint
+     dark rim than a button does. In dark it's a light gray on a dark
+     track and needs none. */
+  --ui-shadow-knob:
+    0 0 0 var(--ui-hairline) light-dark(oklch(0.21 0 0 / 0.08), transparent),
+    0 1px 2px light-dark(oklch(0.21 0 0 / 0.14), transparent),
+    0 2px 6px -1px light-dark(oklch(0.21 0 0 / 0.12), transparent);
+  /* A ring in the surface's color that cuts a dot or avatar out of what it
+     overlaps (a status dot on an avatar, a stack of faces). */
+  --ui-knockout: 2px;
+}
+
+/* Asked for less transparency (a system setting, also used on low-power
+   setups): floating panels go solid, with no blur behind them. */
+@media (prefers-reduced-transparency: reduce) {
+  .uipolish-code-block {
+    --ui-surface-glass: var(--ui-surface);
+    --ui-glass-blur: 0px;
+  }
+}
+
+.dark .uipolish-code-block { color-scheme: dark; }
+
+/* Code drops ligatures, so != and => stay two characters. */
+/* Base UI's portal wrapper takes no layout space. Popups portal into the
+   nearest themed element so they keep its tokens; inside a grid or flex
+   box the wrapper would otherwise be one more item and shift the layout
+   (a grid gained a row and its items jumped 8px as a menu opened). The
+   popups inside position themselves, so the wrapper needs no box. */
+.uipolish-code-block :where([data-base-ui-portal]) {
+  display: contents;
+}
+
+.uipolish-code-block :where(code, kbd, pre, samp) {
+  font-variant-ligatures: none;
+}
+
+/* A textarea wraps, so it never scrolls sideways: some browsers still show
+   a horizontal scrollbar for a long word or a trailing space. */
+.uipolish-code-block :where(textarea) {
+  overflow-x: hidden;
+  overflow-wrap: break-word;
+}
+
+/* iOS zooms the whole page into any text field under 16px when it takes
+   focus. Each field sets --ui-text-touch under (pointer: coarse), but an
+   iPad with a trackpad or keyboard reports a fine pointer, and a field a
+   component styles on its own can miss it. On iOS (the only engine with
+   -webkit-touch-callout), every typing field is at least 16px, whatever
+   its pointer or its own size. Important, because it must outrank each
+   field's own class; a larger size (an inline edit in a heading) stays. */
+@supports (-webkit-touch-callout: none) {
+  .uipolish-code-block :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="button"], [type="submit"], [type="reset"], [type="image"]), textarea, select, [contenteditable]:not([contenteditable="false"])) {
+    font-size: max(var(--ui-text-touch), 1em) !important;
+  }
+}

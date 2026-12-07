@@ -1,0 +1,10 @@
+/* 原作 registry 的 cssVars（--ns-muted / --ns-accent / --surface），改成带 id 前缀 */
+.nsui-rr-demo {
+  --nsui-rr-muted: #4d4d4d;
+  --nsui-rr-accent: #006bff;
+  --nsui-rr-surface: #fafafa;
+}
+.dark .nsui-rr-demo {
+  --nsui-rr-muted: #8f8f8f;
+  --nsui-rr-surface: #171717;
+}

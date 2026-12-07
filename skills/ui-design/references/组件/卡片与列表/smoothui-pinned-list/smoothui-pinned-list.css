@@ -1,0 +1,8 @@
+/* SmoothUI PinnedList 作用域品牌色（SmoothUI tokens.json 默认粉红品牌色），避免依赖全局 @theme */
+.smoothui-pinned-list-scope {
+  --smoothui-pinned-list-brand: oklch(0.72 0.2 352.53);
+}
+
+.dark .smoothui-pinned-list-scope {
+  --smoothui-pinned-list-brand: oklch(0.76 0.19 352.53);
+}

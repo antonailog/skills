@@ -1,0 +1,127 @@
+/* Scoped Eased tokens & press/layout rules for eased-like-button */
+.eased-like-button-scope {
+  --eased-like-button-neutral-hue: 80;
+  --eased-like-button-neutral-0: oklch(100% 0 0);
+  --eased-like-button-neutral-1: oklch(99.2% 0.002 var(--eased-like-button-neutral-hue));
+  --eased-like-button-neutral-2: oklch(98% 0.003 var(--eased-like-button-neutral-hue));
+  --eased-like-button-neutral-3: oklch(95.6% 0.004 var(--eased-like-button-neutral-hue));
+  --eased-like-button-neutral-4: oklch(93% 0.005 var(--eased-like-button-neutral-hue));
+  --eased-like-button-neutral-6: oklch(88% 0.006 var(--eased-like-button-neutral-hue));
+  --eased-like-button-neutral-10: oklch(55% 0.009 var(--eased-like-button-neutral-hue));
+  --eased-like-button-neutral-11: oklch(46% 0.01 var(--eased-like-button-neutral-hue));
+  --eased-like-button-neutral-12: oklch(22% 0.012 var(--eased-like-button-neutral-hue));
+
+  --eased-like-button-bg: var(--eased-like-button-neutral-0);
+  --eased-like-button-surface: var(--eased-like-button-neutral-0);
+  --eased-like-button-surface-sunken: var(--eased-like-button-neutral-2);
+  --eased-like-button-surface-hover: var(--eased-like-button-neutral-3);
+  --eased-like-button-surface-active: var(--eased-like-button-neutral-4);
+  --eased-like-button-line-subtle: var(--eased-like-button-neutral-4);
+  --eased-like-button-line: var(--eased-like-button-neutral-6);
+  --eased-like-button-text: var(--eased-like-button-neutral-12);
+  --eased-like-button-text-secondary: var(--eased-like-button-neutral-11);
+  --eased-like-button-text-muted: var(--eased-like-button-neutral-10);
+  --eased-like-button-warning: oklch(72% 0.17 78);
+  --eased-like-button-danger: oklch(56% 0.21 25);
+  --eased-like-button-danger-text: oklch(46% 0.19 25);
+  --eased-like-button-ring: oklch(25% 0.012 70 / 0.45);
+  --eased-like-button-shadow-resting:
+    0 0 0 1px oklch(20% 0.01 var(--eased-like-button-neutral-hue) / 0.06),
+    0 1px 2px oklch(20% 0.01 var(--eased-like-button-neutral-hue) / 0.05);
+
+  --eased-like-button-duration-instant: 100ms;
+  --eased-like-button-duration-focus: 180ms;
+  --eased-like-button-duration-spring-snappy: 350ms;
+  --eased-like-button-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --eased-like-button-spring-snappy: linear(
+    0, 0.0347, 0.1182, 0.2269, 0.3441, 0.4591, 0.5654, 0.6594, 0.7398, 0.8064,
+    0.8603, 0.9028, 0.9355, 0.96, 0.9778, 0.9902, 0.9986, 1.0039, 1.007, 1.0084,
+    1.0088, 1.0084, 1.0077, 1.0067, 1.0057, 1.0047, 1.0038, 1.0029, 1
+  );
+  --eased-like-button-press-scale: 0.97;
+}
+
+.dark .eased-like-button-scope {
+  --eased-like-button-neutral-0: oklch(14.5% 0.006 var(--eased-like-button-neutral-hue));
+  --eased-like-button-neutral-1: oklch(17.8% 0.006 var(--eased-like-button-neutral-hue));
+  --eased-like-button-neutral-2: oklch(21.5% 0.006 var(--eased-like-button-neutral-hue));
+  --eased-like-button-neutral-3: oklch(25.5% 0.006 var(--eased-like-button-neutral-hue));
+  --eased-like-button-neutral-4: oklch(29.3% 0.006 var(--eased-like-button-neutral-hue));
+  --eased-like-button-neutral-5: oklch(32.5% 0.006 var(--eased-like-button-neutral-hue));
+  --eased-like-button-neutral-6: oklch(36.5% 0.006 var(--eased-like-button-neutral-hue));
+  --eased-like-button-neutral-10: oklch(62.5% 0.006 var(--eased-like-button-neutral-hue));
+  --eased-like-button-neutral-11: oklch(78% 0.005 var(--eased-like-button-neutral-hue));
+  --eased-like-button-neutral-12: oklch(95% 0.003 var(--eased-like-button-neutral-hue));
+
+  --eased-like-button-bg: var(--eased-like-button-neutral-1);
+  --eased-like-button-surface: var(--eased-like-button-neutral-2);
+  --eased-like-button-surface-sunken: var(--eased-like-button-neutral-1);
+  --eased-like-button-surface-hover: var(--eased-like-button-neutral-4);
+  --eased-like-button-surface-active: var(--eased-like-button-neutral-5);
+  --eased-like-button-line-subtle: var(--eased-like-button-neutral-4);
+  --eased-like-button-line: var(--eased-like-button-neutral-6);
+  --eased-like-button-text: var(--eased-like-button-neutral-12);
+  --eased-like-button-text-secondary: var(--eased-like-button-neutral-11);
+  --eased-like-button-text-muted: var(--eased-like-button-neutral-10);
+  --eased-like-button-warning: oklch(80% 0.15 80);
+  --eased-like-button-danger: oklch(70% 0.19 25);
+  --eased-like-button-danger-text: oklch(79% 0.15 25);
+  --eased-like-button-ring: oklch(86% 0.05 75 / 0.55);
+  --eased-like-button-shadow-resting:
+    0 0 0 1px oklch(100% 0 0 / 0.08),
+    0 1px 2px oklch(0% 0 0 / 0.2);
+}
+
+.eased-like-button-btn {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  transition:
+    color 150ms var(--eased-like-button-ease-standard),
+    background-color 150ms var(--eased-like-button-ease-standard),
+    border-color 150ms var(--eased-like-button-ease-standard),
+    opacity 150ms var(--eased-like-button-ease-standard),
+    scale var(--eased-like-button-duration-spring-snappy) var(--eased-like-button-spring-snappy),
+    box-shadow var(--eased-like-button-duration-focus) var(--eased-like-button-ease-standard);
+}
+
+.eased-like-button-btn:active {
+  background-color: var(--eased-like-button-surface-active);
+  scale: var(--eased-like-button-press-scale);
+  transition-duration: var(--eased-like-button-duration-instant);
+  transition-timing-function: var(--eased-like-button-ease-standard);
+}
+
+.eased-like-button-btn:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--eased-like-button-bg),
+    0 0 0 4px var(--eased-like-button-ring);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .eased-like-button-btn:hover {
+    background-color: var(--eased-like-button-surface-hover);
+  }
+  .eased-like-button-btn:not([data-liked]):hover {
+    color: var(--eased-like-button-text);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eased-like-button-scope {
+    --eased-like-button-duration-focus: 0ms;
+  }
+  .eased-like-button-btn:active {
+    scale: none;
+  }
+}
+
+.eased-like-button-row-grid {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) var(--col, 3.5rem);
+}
+
+.eased-like-button-row-grid-row {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+}

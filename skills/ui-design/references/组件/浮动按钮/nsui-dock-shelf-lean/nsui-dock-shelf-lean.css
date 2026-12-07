@@ -1,0 +1,12 @@
+/* nsui-dock-shelf-lean 局部主题变量（加 id 前缀避免冲突） */
+.nsui-dock-shelf-lean-scope {
+  --nsui-dock-shelf-lean-muted: #4d4d4d;
+  --nsui-dock-shelf-lean-accent: #006bff;
+  --nsui-dock-shelf-lean-surface: #fafafa;
+}
+
+.dark .nsui-dock-shelf-lean-scope {
+  --nsui-dock-shelf-lean-muted: #8f8f8f;
+  --nsui-dock-shelf-lean-accent: #006bff;
+  --nsui-dock-shelf-lean-surface: #171717;
+}

@@ -1,0 +1,31 @@
+@keyframes twfirst-expand-map-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  75%,
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+.twfirst-expand-map-live-ping {
+  animation: twfirst-expand-map-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes twfirst-expand-map-breathe {
+  0%,
+  100% {
+    transform: scale(0.92);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.16);
+    opacity: 0.72;
+  }
+}
+
+.twfirst-expand-map-glow {
+  animation: twfirst-expand-map-breathe 2.6s ease-in-out infinite;
+}

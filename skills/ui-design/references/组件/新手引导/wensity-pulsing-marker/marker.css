@@ -1,0 +1,19 @@
+/* Wensity Marker 语义色与字号 token（作用域限制在 wensity-pulsing-marker 容器内，不污染全局） */
+.wensity-pulsing-marker-scope {
+  --wpm-text-hint: 0.6875rem;
+  --wpm-control-solid: #24292d;
+  --wpm-control-solid-foreground: #ffffff;
+  --wpm-destructive: #dc2626;
+  --wpm-success: #047857;
+  --wpm-warning: #b45309;
+  --wpm-info: #0369a1;
+}
+
+.dark .wensity-pulsing-marker-scope {
+  --wpm-control-solid: #f5f3ee;
+  --wpm-control-solid-foreground: #151719;
+  --wpm-destructive: #e11d2e;
+  --wpm-success: #34d399;
+  --wpm-warning: #fbbf24;
+  --wpm-info: #38bdf8;
+}

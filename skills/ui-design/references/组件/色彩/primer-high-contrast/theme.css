@@ -1,0 +1,110 @@
+/*
+ * Scoped tokens for primer-high-contrast (never modifies global :root / .dark)
+ * Source: GitHub Primer Primitives (@primer/primitives light-high-contrast & dark-high-contrast)
+ */
+
+.pal-primer-high-contrast-light {
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #010409;
+  --card: #ffffff;
+  --card-foreground: #010409;
+  --popover: #ffffff;
+  --popover-foreground: #010409;
+  --primary: #0349b4;
+  --primary-foreground: #ffffff;
+  --secondary: #e6eaef;
+  --secondary-foreground: #010409;
+  --muted: #eff2f5;
+  --muted-foreground: #454c54;
+  --accent: #dff7ff;
+  --accent-foreground: #023b95;
+  --destructive: #a0111f;
+  --destructive-foreground: #ffffff;
+  --border: #454c54;
+  --input: #25292e;
+  --ring: #0349b4;
+  --success: #055d20;
+  --success-foreground: #ffffff;
+  --success-subtle: #d2fedb;
+  --success-subtle-foreground: #024c1a;
+  --warning: #744500;
+  --warning-foreground: #ffffff;
+  --warning-subtle: #fcf7be;
+  --warning-subtle-foreground: #593300;
+  --error: #a0111f;
+  --error-foreground: #ffffff;
+  --error-subtle: #fff0ee;
+  --error-subtle-foreground: #86061d;
+  --info: #0349b4;
+  --info-foreground: #ffffff;
+  --info-subtle: #dff7ff;
+  --info-subtle-foreground: #023b95;
+  --sidebar: #eff2f5;
+  --sidebar-foreground: #010409;
+  --sidebar-primary: #0349b4;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #d7dee6;
+  --sidebar-accent-foreground: #010409;
+  --sidebar-border: #454c54;
+  --sidebar-ring: #0349b4;
+  --chart-1: #0349b4;
+  --chart-2: #055d20;
+  --chart-3: #744500;
+  --chart-4: #a0111f;
+  --chart-5: #622cbc;
+  --radius: 0.375rem;
+}
+
+.pal-primer-high-contrast-dark {
+  color-scheme: dark;
+  --background: #010409;
+  --foreground: #ffffff;
+  --card: #0a0c10;
+  --card-foreground: #ffffff;
+  --popover: #151b23;
+  --popover-foreground: #ffffff;
+  --primary: #74b9ff;
+  --primary-foreground: #010409;
+  --secondary: #151b23;
+  --secondary-foreground: #ffffff;
+  --muted: #151b23;
+  --muted-foreground: #d0d7de;
+  --accent: #132a4a;
+  --accent-foreground: #b8dcff;
+  --destructive: #ff9492;
+  --destructive-foreground: #010409;
+  --border: #b7bdc8;
+  --input: #d0d7de;
+  --ring: #74b9ff;
+  --success: #2bd853;
+  --success-foreground: #010409;
+  --success-subtle: #0c2e16;
+  --success-subtle-foreground: #8df5a6;
+  --warning: #f0b72f;
+  --warning-foreground: #010409;
+  --warning-subtle: #332200;
+  --warning-subtle-foreground: #fae17d;
+  --error: #ff9492;
+  --error-foreground: #010409;
+  --error-subtle: #3d0f14;
+  --error-subtle-foreground: #ffd1cf;
+  --info: #74b9ff;
+  --info-foreground: #010409;
+  --info-subtle: #0e2645;
+  --info-subtle-foreground: #cae4ff;
+  --sidebar: #0a0c10;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #74b9ff;
+  --sidebar-primary-foreground: #010409;
+  --sidebar-accent: #212833;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #b7bdc8;
+  --sidebar-ring: #74b9ff;
+  --chart-1: #74b9ff;
+  --chart-2: #2bd853;
+  --chart-3: #f0b72f;
+  --chart-4: #ff9492;
+  --chart-5: #dbb7ff;
+  --radius: 0.375rem;
+}

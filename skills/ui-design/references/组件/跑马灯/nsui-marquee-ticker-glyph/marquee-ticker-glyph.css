@@ -1,0 +1,8 @@
+.nsui-marquee-ticker-glyph-root {
+  --nsui-marquee-ticker-glyph-accent: #006bff;
+}
+
+.nsui-marquee-ticker-glyph-focus:focus-visible {
+  outline: 2px solid var(--nsui-marquee-ticker-glyph-accent);
+  outline-offset: 2px;
+}

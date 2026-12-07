@@ -1,0 +1,203 @@
+/* Scoped styles for tiptap-notion-template */
+.tnt-root {
+  --tnt-bg: #ffffff;
+  --tnt-fg: #18181b;
+  --tnt-muted: #71717a;
+  --tnt-subtle: #f4f4f5;
+  --tnt-border: rgba(24, 24, 27, 0.08);
+  --tnt-code-bg: #f6f6f7;
+  --tnt-code-border: rgba(24, 24, 27, 0.08);
+  --tnt-accent: #6246ea;
+  --tnt-sel: rgba(98, 70, 234, 0.16);
+  background: var(--tnt-bg);
+  color: var(--tnt-fg);
+}
+
+.dark .tnt-root:not(.tnt-force-light),
+.tnt-root.tnt-force-dark {
+  --tnt-bg: #0e0e11;
+  --tnt-fg: #f4f4f5;
+  --tnt-muted: #a1a1aa;
+  --tnt-subtle: #1c1c21;
+  --tnt-border: rgba(255, 255, 255, 0.09);
+  --tnt-code-bg: #16161a;
+  --tnt-code-border: rgba(255, 255, 255, 0.09);
+  --tnt-accent: #8b74ff;
+  --tnt-sel: rgba(139, 116, 255, 0.25);
+}
+
+.tnt-editor .ProseMirror {
+  outline: none;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--tnt-fg);
+}
+
+.tnt-editor .ProseMirror ::selection {
+  background: var(--tnt-sel);
+}
+
+.tnt-editor .ProseMirror > * + * {
+  margin-top: 0.75rem;
+}
+
+.tnt-editor .ProseMirror h1 {
+  font-size: 1.85rem;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin-top: 0;
+  margin-bottom: 1.1rem;
+}
+
+.tnt-editor .ProseMirror h2 {
+  font-size: 1.35rem;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-top: 1.9rem;
+  margin-bottom: 0.65rem;
+}
+
+.tnt-editor .ProseMirror h3 {
+  font-size: 1.1rem;
+  line-height: 1.4;
+  font-weight: 600;
+  margin-top: 1.4rem;
+  margin-bottom: 0.45rem;
+}
+
+.tnt-editor .ProseMirror p {
+  margin: 0.55rem 0;
+}
+
+.tnt-editor .ProseMirror blockquote {
+  border-left: 3.5px solid var(--tnt-fg);
+  padding: 0.15rem 0 0.15rem 1.05rem;
+  margin: 1.15rem 0;
+  color: var(--tnt-fg);
+}
+
+.tnt-editor .ProseMirror blockquote p {
+  margin: 0.25rem 0;
+}
+
+.tnt-editor .ProseMirror pre {
+  background: var(--tnt-code-bg);
+  border: 1px solid var(--tnt-code-border);
+  border-radius: 0.6rem;
+  padding: 1rem 1.15rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.75;
+  overflow-x: auto;
+  margin: 1.1rem 0;
+}
+
+.tnt-editor .ProseMirror pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: inherit;
+}
+
+.tnt-editor .ProseMirror code {
+  background: var(--tnt-code-bg);
+  border: 1px solid var(--tnt-code-border);
+  border-radius: 0.35rem;
+  padding: 0.1rem 0.35rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.84em;
+}
+
+.tnt-editor .ProseMirror hr {
+  border: none;
+  border-top: 1px solid var(--tnt-border);
+  margin: 1.8rem 0;
+}
+
+.tnt-editor .ProseMirror ul {
+  list-style-type: disc;
+  padding-left: 1.35rem;
+  margin: 0.7rem 0;
+}
+
+.tnt-editor .ProseMirror ol {
+  list-style-type: decimal;
+  padding-left: 1.35rem;
+  margin: 0.7rem 0;
+}
+
+.tnt-editor .ProseMirror li {
+  margin: 0.3rem 0;
+}
+
+.tnt-editor .ProseMirror li p {
+  margin: 0.15rem 0;
+}
+
+.tnt-editor .ProseMirror a {
+  color: var(--tnt-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.tnt-editor .ProseMirror mark {
+  border-radius: 0.2rem;
+  padding: 0.05rem 0.2rem;
+}
+
+.tnt-editor .ProseMirror table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1.1rem 0;
+  font-size: 13.5px;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  border: 1px solid var(--tnt-border);
+}
+
+.tnt-editor .ProseMirror th,
+.tnt-editor .ProseMirror td {
+  border: 1px solid var(--tnt-border);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.tnt-editor .ProseMirror th {
+  background: var(--tnt-subtle);
+  font-weight: 600;
+  color: var(--tnt-muted);
+  font-size: 12.5px;
+}
+
+.tnt-editor .ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: var(--tnt-muted);
+  pointer-events: none;
+  height: 0;
+}
+
+/* Custom mention pill */
+.tnt-mention {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 0.35rem;
+  padding: 0.05rem 0.4rem;
+  font-size: 0.9em;
+  font-weight: 500;
+  background: rgba(98, 70, 234, 0.12);
+  color: var(--tnt-accent);
+}
+
+/* Placeholder visual hero card */
+.tnt-placeholder-banner {
+  background:
+    radial-gradient(circle at 86% 24%, rgba(34, 184, 207, 0.72) 0%, transparent 45%),
+    radial-gradient(circle at 72% 76%, rgba(217, 70, 145, 0.65) 0%, transparent 48%),
+    radial-gradient(circle at 20% 80%, rgba(16, 16, 20, 0.98) 0%, transparent 60%),
+    linear-gradient(125deg, #0b0b0f 0%, #15141c 48%, #221629 100%);
+}

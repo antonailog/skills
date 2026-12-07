@@ -1,0 +1,13 @@
+/* Scoped overrides to contain sonner's undoToast inside the demo card */
+.sureui-file-manager-trash-stage [data-sonner-toaster] {
+  position: absolute !important;
+  z-index: 30 !important;
+  --width: min(356px, calc(100% - 24px));
+}
+
+@media (max-width: 600px) {
+  .sureui-file-manager-trash-stage [data-sonner-toaster] {
+    position: absolute !important;
+    width: auto !important;
+  }
+}

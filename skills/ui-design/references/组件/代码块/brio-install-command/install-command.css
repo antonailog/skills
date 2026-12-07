@@ -1,0 +1,119 @@
+/* Brio UI install-command 的样式（原作内联在组件里），类名加了 brio-install-command- 前缀 */
+.brio-install-command-root {
+  --_ink: var(--install-command-ink, var(--ui-ink, #17140f));
+  --_radius: var(--install-command-radius, calc(var(--ui-radius, 16px) * 0.875));
+  --_radius-sm: var(--ui-radius-sm, 8px);
+  --_surface: var(--install-command-surface, var(--ui-surface, #fbf8f1));
+  --_accent: var(--install-command-accent, var(--ui-accent, #d4452b));
+  --_font: var(--install-command-font, var(--ui-font-mono, ui-monospace, 'SF Mono', Menlo, Consolas, monospace));
+  --_line: color-mix(in oklab, var(--_ink) 13%, transparent);
+  --_muted: color-mix(in oklab, var(--_ink) 62%, transparent);
+  position: relative;
+  width: 100%;
+  border: 1px solid var(--_line);
+  border-radius: var(--_radius);
+  background: var(--_surface);
+  color: var(--_ink);
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+.brio-install-command-sr {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+.brio-install-command-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 5px 5px 5px 6px;
+  background: color-mix(in oklab, var(--_ink) 3.5%, var(--_surface));
+  border-bottom: 1px solid var(--_line);
+}
+/* narrow blocks: the tab row scrolls instead of pushing the copy button off the card */
+.brio-install-command-tabs { position: relative; display: flex; gap: 2px; min-width: 0; padding-inline: 1px; overflow-x: auto; scrollbar-width: none; }
+/* (the 1px each side: a fractional row width otherwise cuts the end tabs' pill ring by a hair) */
+.brio-install-command-tabs::-webkit-scrollbar { display: none; }
+.brio-install-command-pill {
+  position: absolute; top: 0; left: 0; height: 100%; border-radius: var(--_radius-sm);
+  background: var(--_surface);
+  /* the ring is drawn inside the pill: the tab row scrolls sideways, so it clips anything outside */
+  box-shadow: inset 0 0 0 1px var(--_line), 0 1px 2px light-dark(rgb(0 0 0 / 0.08), rgb(0 0 0 / 0.03));
+}
+.brio-install-command-root .brio-install-command-tab {
+  position: relative; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; margin: 0; border: 0; border-radius: var(--_radius-sm);
+  background: none; cursor: pointer;
+  font-family: var(--_font); font-size: 12.5px; font-weight: 500; line-height: 1;
+  color: var(--_muted); transition: color 150ms ease;
+}
+.brio-install-command-root .brio-install-command-tab:hover, .brio-install-command-root .brio-install-command-tab[aria-selected="true"] { color: var(--_ink); }
+.brio-install-command-root .brio-install-command-tab[data-icon-only] { width: 30px; padding: 0; justify-content: center; }
+.brio-install-command-root .brio-install-command-tab[data-icon-only] .brio-install-command-logo { width: 14px; height: 14px; }
+.brio-install-command-logo { width: 12px; height: 12px; flex: none; fill: currentColor; opacity: 0.8; }
+.brio-install-command-tab[aria-selected="true"] .brio-install-command-logo { opacity: 1; }
+.brio-install-command-tab:focus-visible, .brio-install-command-copy:focus-visible { outline: 2px solid var(--_accent); outline-offset: 1px; }
+
+/* takes the free space between the tabs and the button, so the copy label can measure it */
+.brio-install-command-copy-wrap { position: relative; flex: 1 0 28px; min-width: 28px; display: flex; justify-content: flex-end; }
+.brio-install-command-copy-label {
+  position: absolute; right: 30px; top: 50%; margin-top: -9px;
+  /* the free space, or at least ~10 characters (may cover the last tab); longer ends in "…" */
+  max-width: max(100% - 30px, 10ch); overflow: hidden; text-overflow: ellipsis;
+  font-size: 12.5px; line-height: 18px; color: var(--_ink); white-space: nowrap; pointer-events: none;
+  /* on narrow blocks it can sit over the last tab: cover it cleanly instead of overlapping text */
+  padding-left: 8px; background: color-mix(in oklab, var(--_ink) 3.5%, var(--_surface));
+}
+.brio-install-command-root .brio-install-command-copy {
+  position: relative; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; margin: 0;
+  border: 0; border-radius: var(--_radius-sm); background: none; cursor: pointer; color: var(--_muted);
+  transition: color 150ms ease, background-color 150ms ease;
+}
+.brio-install-command-root .brio-install-command-copy:hover { color: var(--_ink); background: color-mix(in oklab, var(--_ink) 6%, transparent); }
+.brio-install-command-root .brio-install-command-copy[data-copied] { color: var(--_ink); }
+.brio-install-command-copy-label[data-failed] { color: var(--install-command-danger, var(--ui-danger, #b42318)); }
+/* touch: 44px tabs and copy button */
+@media (pointer: coarse) {
+  .brio-install-command-root :is(.brio-install-command-tab, .brio-install-command-copy) { height: 44px; }
+  .brio-install-command-root .brio-install-command-copy { width: 44px; }
+  .brio-install-command-copy-wrap { flex-basis: 44px; min-width: 44px; }
+  .brio-install-command-copy-label { right: 46px; }
+}
+.brio-install-command-copy-icon, .brio-install-command-copy-check, .brio-install-command-copy-check-draw { grid-area: 1 / 1; display: grid; place-items: center; }
+.brio-install-command-copy-icon svg, .brio-install-command-copy-check svg { fill: none; }
+.brio-install-command-sr-cmd { user-select: none; -webkit-user-select: none; }
+
+.brio-install-command-panel {
+  /* top, not baseline: a multi-line command's baseline is its last line, the prompt belongs on the first */
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 14px 16px; outline: none;
+  font-family: var(--_font); font-size: 13.5px; line-height: 20px;
+}
+.brio-install-command-panel:focus-visible { box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--_accent) 55%, transparent); }
+/* one line, never more than 40% of the row: a long shell prompt ends in "…" (full text on hover) */
+.brio-install-command-prompt {
+  flex: 0 1 auto; min-width: 0; max-width: 40%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  color: color-mix(in oklab, var(--_ink) 64%, transparent); user-select: none; -webkit-user-select: none;
+}
+/* a shell command reads left to right on an RTL page too: each letter is its own inline-block, which bidi would reorder */
+.brio-install-command-line {
+  position: relative; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; direction: ltr; unicode-bidi: isolate;
+}
+.brio-install-command-line::-webkit-scrollbar { display: none; }
+/* a long command scrolls sideways: show a thin scrollbar while hovered or focused so it's discoverable */
+.brio-install-command-line[data-overflow]:hover, .brio-install-command-panel:focus-visible .brio-install-command-line[data-overflow] { scrollbar-width: thin; }
+.brio-install-command-line[data-overflow]:hover::-webkit-scrollbar, .brio-install-command-panel:focus-visible .brio-install-command-line[data-overflow]::-webkit-scrollbar { display: block; height: 4px; }
+.brio-install-command-line[data-overflow] { mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
+.brio-install-command-root .brio-install-command-code {
+  /* inline, not flex: flex children serialise with newlines when selected */
+  position: relative; display: inline-block; white-space: pre; padding: 0; margin: 0;
+  background: none; border: 0; font: inherit; color: inherit;
+  user-select: all; -webkit-user-select: all;
+}
+.brio-install-command-tok { position: relative; display: inline-block; vertical-align: top; overflow: hidden; }
+.brio-install-command-ch { display: inline-block; vertical-align: top; white-space: pre; }
+.brio-install-command-sweep {
+  position: absolute; inset: -1px -5px; border-radius: calc(var(--_radius-sm) * 0.625); pointer-events: none;
+  transform-origin: 0 50%;
+  background: color-mix(in oklab, var(--_accent) 16%, transparent);
+}
+/* touch: 44px targets (WCAG AAA) where they fit; visual sizes on mouse and trackpad are unchanged */
+@media (pointer: coarse) {
+  .brio-install-command-root .brio-install-command-tab { min-inline-size: 44px; }
+}

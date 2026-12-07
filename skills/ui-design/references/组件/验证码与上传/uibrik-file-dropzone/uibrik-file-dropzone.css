@@ -1,0 +1,13 @@
+@keyframes uibrik-file-dropzone-pulse {
+  0%,
+  100% {
+    opacity: 0.75;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.uibrik-file-dropzone-wake-dash {
+  animation: uibrik-file-dropzone-pulse 1.4s ease-in-out infinite;
+}

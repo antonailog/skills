@@ -1,0 +1,23 @@
+.chatbot-kit-chat-layout-dot {
+  animation: chatbot-kit-chat-layout-bounce 1.2s infinite ease-in-out;
+}
+
+@keyframes chatbot-kit-chat-layout-bounce {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  40% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chatbot-kit-chat-layout-dot {
+    animation: none;
+    opacity: 0.7;
+  }
+}

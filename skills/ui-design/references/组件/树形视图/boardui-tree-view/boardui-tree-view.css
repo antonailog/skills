@@ -1,0 +1,49 @@
+/* BoardUI Tree View tokens scoped to .boardui-tree-view-scope */
+.boardui-tree-view-scope {
+  --btv-border-button-default: #e4e4e7;
+  --btv-bg-primary-default: #ffffff;
+  --btv-dropdown-item-hover: #f4f4f5;
+  --btv-text-primary: #18181b;
+  --btv-text-tertiary: #71717a;
+  --btv-text-placeholder: #a1a1aa;
+  --btv-icon-primary: #18181b;
+  --btv-icon-secondary: #52525b;
+  --btv-icon-tertiary: #71717a;
+  --btv-icon-quaternary: #d4d4d8;
+  --btv-focus-ring: #3b82f6;
+  --btv-accent-700: #2563eb;
+  --btv-chart-5-active: #9333ea;
+  --btv-chart-1-active: #059669;
+}
+
+.dark .boardui-tree-view-scope {
+  --btv-border-button-default: rgba(255, 255, 255, 0.12);
+  --btv-bg-primary-default: #18181b;
+  --btv-dropdown-item-hover: rgba(255, 255, 255, 0.08);
+  --btv-text-primary: #f4f4f5;
+  --btv-text-tertiary: #a1a1aa;
+  --btv-text-placeholder: #52525b;
+  --btv-icon-primary: #f4f4f5;
+  --btv-icon-secondary: #a1a1aa;
+  --btv-icon-tertiary: #71717a;
+  --btv-icon-quaternary: #3f3f46;
+  --btv-focus-ring: #60a5fa;
+  --btv-accent-700: #60a5fa;
+  --btv-chart-5-active: #c084fc;
+  --btv-chart-1-active: #34d399;
+}
+
+.btv-text-body {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.btv-text-body-2 {
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+}
+
+.btv-text-caption-1 {
+  font-size: 0.75rem;
+  line-height: 1rem;
+}

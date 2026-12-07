@@ -1,0 +1,37 @@
+/* reui-etl-dag-monitor scoped styles */
+.reui-etl-dag-root .react-flow__attribution {
+  display: none;
+}
+
+.reui-etl-dag-root .react-flow__edge-path {
+  stroke: #d4d4d8;
+  stroke-width: 1.5;
+}
+
+.dark .reui-etl-dag-root .react-flow__edge-path {
+  stroke: #3f3f46;
+}
+
+.reui-etl-dag-root .react-flow__edge.reui-etl-edge-dashed .react-flow__edge-path {
+  stroke-dasharray: 3 4;
+  stroke: #a1a1aa;
+}
+
+.reui-etl-dag-root .react-flow__edge.reui-etl-edge-running .react-flow__edge-path {
+  stroke: #10b981;
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+  animation: reui-etl-flow 0.6s linear infinite;
+}
+
+@keyframes reui-etl-flow {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reui-etl-dag-root .react-flow__edge.reui-etl-edge-running .react-flow__edge-path {
+    animation: none;
+  }
+}

@@ -1,0 +1,17 @@
+.nsui-coverflow-caustic-root {
+  --nsui-cc-bg: #f6f6f7;
+  --nsui-cc-surface: #ffffff;
+  --nsui-cc-fg: #141416;
+  --nsui-cc-muted: #6b6b73;
+  --nsui-cc-border: #dcdce0;
+  --nsui-cc-accent: #141416;
+}
+
+.dark .nsui-coverflow-caustic-root {
+  --nsui-cc-bg: #0c0c0e;
+  --nsui-cc-surface: #17171a;
+  --nsui-cc-fg: #ededed;
+  --nsui-cc-muted: #8f8f96;
+  --nsui-cc-border: #2e2e34;
+  --nsui-cc-accent: #ededed;
+}

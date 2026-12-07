@@ -1,0 +1,23 @@
+.minidev-back-to-top-scope {
+  --minidev-back-to-top-bg: #ffffff;
+  --minidev-back-to-top-raised: #ffffff;
+  --minidev-back-to-top-sunken: #f4f4f5;
+  --minidev-back-to-top-border: #e4e4e7;
+  --minidev-back-to-top-fg: #09090b;
+  --minidev-back-to-top-fg-muted: #52525b;
+  --minidev-back-to-top-accent: #2563eb;
+  --minidev-back-to-top-shadow-overlay: 0 16px 40px -12px rgb(0 0 0 / 0.18), 0 4px 12px -2px rgb(0 0 0 / 0.08);
+  --minidev-back-to-top-ease-hairline: cubic-bezier(0.22, 1, 0.36, 1);
+  --minidev-back-to-top-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+}
+
+.dark .minidev-back-to-top-scope {
+  --minidev-back-to-top-bg: #09090b;
+  --minidev-back-to-top-raised: #18181b;
+  --minidev-back-to-top-sunken: #27272a;
+  --minidev-back-to-top-border: rgb(255 255 255 / 0.12);
+  --minidev-back-to-top-fg: #fafafa;
+  --minidev-back-to-top-fg-muted: #a1a1aa;
+  --minidev-back-to-top-accent: #3b82f6;
+  --minidev-back-to-top-shadow-overlay: 0 18px 44px -10px rgb(0 0 0 / 0.65), 0 4px 12px -2px rgb(0 0 0 / 0.45);
+}

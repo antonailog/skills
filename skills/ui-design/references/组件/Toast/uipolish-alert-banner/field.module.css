@@ -1,0 +1,81 @@
+@layer components {
+  .inset {
+    --ui-icon-stroke: var(--ui-icon-stroke-regular);
+    position: relative;
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: var(--ui-control-sm);
+    height: var(--ui-control-sm);
+    padding: 0;
+    border: 0;
+    border-radius: calc(var(--ui-radius-md) - var(--shell-inset, 4px));
+    background: none;
+    color: var(--ui-muted);
+    cursor: pointer;
+    user-select: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      color var(--ui-dur-instant) var(--ui-ease-color),
+      opacity var(--ui-dur-instant) var(--ui-ease-color);
+  }
+
+  .inset::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    transition:
+      background-color var(--ui-dur-instant) var(--ui-ease-color),
+      scale var(--ui-dur-snap) var(--ui-ease-snap);
+  }
+
+  .inset > * {
+    position: relative;
+  }
+
+  @media (hover: hover) {
+    .inset:hover:not(:disabled, [aria-disabled]) {
+      color: var(--ui-foreground);
+    }
+    .inset:hover:not(:disabled, [aria-disabled])::before {
+      background: var(--ui-fill);
+    }
+  }
+
+  .inset:active:not(:disabled, [aria-disabled]) {
+    color: var(--ui-foreground);
+  }
+
+  .inset:active:not(:disabled, [aria-disabled])::before {
+    background: var(--ui-fill-strong);
+    scale: var(--ui-scale-press);
+    transition-duration: var(--ui-dur-press);
+  }
+
+  .inset:focus-visible {
+    outline: var(--ui-ring-focus);
+    outline-offset: var(--ui-ring-offset);
+    color: var(--ui-foreground);
+  }
+
+  .inset:disabled,
+  .inset[aria-disabled] {
+    cursor: default;
+  }
+
+  @media (pointer: coarse) {
+    .inset::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .inset:active:not(:disabled, [aria-disabled])::before {
+      scale: none;
+    }
+  }
+}

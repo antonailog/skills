@@ -1,0 +1,21 @@
+@keyframes beamline-system-page-pulse {
+  0%,
+  100% {
+    opacity: 0.82;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+.beamline-system-page-glow-pulse {
+  animation: beamline-system-page-pulse 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .beamline-system-page-glow-pulse {
+    animation: none;
+  }
+}

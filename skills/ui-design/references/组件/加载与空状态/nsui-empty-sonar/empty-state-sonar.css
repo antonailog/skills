@@ -1,0 +1,79 @@
+.nsui-empty-sonar-ring {
+  transform-box: fill-box;
+}
+
+.nsui-empty-sonar-pinging {
+  animation: nsui-empty-sonar-ping var(--nsui-empty-sonar-period, 7000ms) cubic-bezier(0.32, 0.72, 0.35, 1) infinite;
+}
+
+@keyframes nsui-empty-sonar-ping {
+  0% {
+    r: 3;
+    stroke-opacity: 0.85;
+  }
+  70% {
+    stroke-opacity: 0.18;
+  }
+  100% {
+    r: 47;
+    stroke-opacity: 0;
+  }
+}
+
+.nsui-empty-sonar-row {
+  position: relative;
+}
+
+.nsui-empty-sonar-skel {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  background: var(--border);
+  transform: scaleX(0);
+  transform-origin: 50% 50%;
+  opacity: 0;
+}
+
+.nsui-empty-sonar-row-in .nsui-empty-sonar-skel {
+  animation: nsui-empty-sonar-row-in 420ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes nsui-empty-sonar-row-in {
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+.nsui-empty-sonar-loaded .nsui-empty-sonar-skel {
+  opacity: 0;
+  transition: opacity 240ms ease-out;
+}
+
+.nsui-empty-sonar-content {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 240ms ease-out;
+}
+
+.nsui-empty-sonar-loaded .nsui-empty-sonar-content {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nsui-empty-sonar-pinging {
+    animation: none;
+  }
+  .nsui-empty-sonar-row-in .nsui-empty-sonar-skel {
+    animation: none;
+  }
+  .nsui-empty-sonar-content,
+  .nsui-empty-sonar-loaded .nsui-empty-sonar-skel {
+    transition: none;
+  }
+}

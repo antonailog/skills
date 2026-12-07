@@ -1,0 +1,11 @@
+/* pastaui-styles.json 的 card-shadow 变量，加 id 前缀；组件里写成 shadow-(--pasta-model-picker-card-shadow) */
+:root {
+  --pasta-model-picker-card-outline: lch(0 0 0 / 8.8%);
+  --pasta-model-picker-card-shadow: 0 0 0 0.5px var(--pasta-model-picker-card-outline), 0 3px 6px -2px lch(0 0 0 / 2%),
+    0 1px 1px 0 lch(0 0 0 / 4%);
+}
+.dark {
+  --pasta-model-picker-card-outline: lch(100 0 0 / 8.8%);
+  --pasta-model-picker-card-shadow: 0 0 0 0.5px var(--pasta-model-picker-card-outline), 0 3px 6px -2px lch(0 0 0 / 2%),
+    0 1px 1px 0 lch(0 0 0 / 4%);
+}

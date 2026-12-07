@@ -1,0 +1,20 @@
+/* Magic UI · View Transition Mask (scoped to mini-app stage so host page never flickers) */
+
+:root[data-magicui-vt-mask="active"]::view-transition-old(root),
+:root[data-magicui-vt-mask="active"]::view-transition-new(root) {
+  animation: none;
+}
+
+:root[data-magicui-vt-mask="active"]::view-transition-group(magicui-vt-mask-stage) {
+  animation-duration: var(--magicui-vt-mask-duration, 450ms);
+}
+
+:root[data-magicui-vt-mask="active"]::view-transition-old(magicui-vt-mask-stage),
+:root[data-magicui-vt-mask="active"]::view-transition-new(magicui-vt-mask-stage) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+:root[data-magicui-vt-mask="active"]::view-transition-new(magicui-vt-mask-stage) {
+  clip-path: var(--magicui-vt-mask-clip-from);
+}

@@ -1,0 +1,25 @@
+/* HextaUI Skeleton 的作用域变量与 keyframes，避免与全局或其它候选的 shimmer 冲突 */
+.hxsd-scope {
+  --hxsd-ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
+  --hxsd-animate-shimmer: hextaui-skeleton-delayed-shimmer 1.6s ease-in-out infinite;
+  --hxsd-animate-skeleton-pulse: hextaui-skeleton-delayed-pulse 2s ease-in-out infinite;
+}
+
+@keyframes hextaui-skeleton-delayed-shimmer {
+  from {
+    translate: calc(-100% * var(--hxsd-skeleton-dir, 1)) 0;
+  }
+  to {
+    translate: calc(100% * var(--hxsd-skeleton-dir, 1)) 0;
+  }
+}
+
+@keyframes hextaui-skeleton-delayed-pulse {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}

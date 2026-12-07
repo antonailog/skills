@@ -1,0 +1,234 @@
+/* cmdk 官网 Vercel 主题（website/styles/cmdk/vercel.scss + globals.scss 的颜色变量），SCSS 拍平成 CSS；
+   根类 .vercel 改为 .cmdk-vercel-pages，变量统一加 --cmdk-vercel-pages- 前缀，深色跟随 html.dark */
+.cmdk-vercel-pages {
+  /* 官网没设 line-height（normal），页面的 Tailwind 预设是 1.5，这里还原 */
+  line-height: normal;
+  --cmdk-vercel-pages-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  --cmdk-vercel-pages-app-bg: var(--cmdk-vercel-pages-gray1);
+  --cmdk-vercel-pages-cmdk-shadow: 0 16px 70px rgb(0 0 0 / 20%);
+  --cmdk-vercel-pages-lowContrast: #ffffff;
+  --cmdk-vercel-pages-highContrast: #000000;
+  --cmdk-vercel-pages-gray1: hsl(0, 0%, 99%);
+  --cmdk-vercel-pages-gray2: hsl(0, 0%, 97.3%);
+  --cmdk-vercel-pages-gray3: hsl(0, 0%, 95.1%);
+  --cmdk-vercel-pages-gray4: hsl(0, 0%, 93%);
+  --cmdk-vercel-pages-gray5: hsl(0, 0%, 90.9%);
+  --cmdk-vercel-pages-gray6: hsl(0, 0%, 88.7%);
+  --cmdk-vercel-pages-gray7: hsl(0, 0%, 85.8%);
+  --cmdk-vercel-pages-gray8: hsl(0, 0%, 78%);
+  --cmdk-vercel-pages-gray9: hsl(0, 0%, 56.1%);
+  --cmdk-vercel-pages-gray10: hsl(0, 0%, 52.3%);
+  --cmdk-vercel-pages-gray11: hsl(0, 0%, 43.5%);
+  --cmdk-vercel-pages-gray12: hsl(0, 0%, 9%);
+  --cmdk-vercel-pages-grayA1: hsla(0, 0%, 0%, 0.012);
+  --cmdk-vercel-pages-grayA2: hsla(0, 0%, 0%, 0.027);
+  --cmdk-vercel-pages-grayA3: hsla(0, 0%, 0%, 0.047);
+  --cmdk-vercel-pages-grayA4: hsla(0, 0%, 0%, 0.071);
+  --cmdk-vercel-pages-grayA5: hsla(0, 0%, 0%, 0.09);
+  --cmdk-vercel-pages-grayA6: hsla(0, 0%, 0%, 0.114);
+  --cmdk-vercel-pages-grayA7: hsla(0, 0%, 0%, 0.141);
+  --cmdk-vercel-pages-grayA8: hsla(0, 0%, 0%, 0.22);
+  --cmdk-vercel-pages-grayA9: hsla(0, 0%, 0%, 0.439);
+  --cmdk-vercel-pages-grayA10: hsla(0, 0%, 0%, 0.478);
+  --cmdk-vercel-pages-grayA11: hsla(0, 0%, 0%, 0.565);
+  --cmdk-vercel-pages-grayA12: hsla(0, 0%, 0%, 0.91);
+  --cmdk-vercel-pages-blue1: hsl(206, 100%, 99.2%);
+  --cmdk-vercel-pages-blue2: hsl(210, 100%, 98%);
+  --cmdk-vercel-pages-blue3: hsl(209, 100%, 96.5%);
+  --cmdk-vercel-pages-blue4: hsl(210, 98.8%, 94%);
+  --cmdk-vercel-pages-blue5: hsl(209, 95%, 90.1%);
+  --cmdk-vercel-pages-blue6: hsl(209, 81.2%, 84.5%);
+  --cmdk-vercel-pages-blue7: hsl(208, 77.5%, 76.9%);
+  --cmdk-vercel-pages-blue8: hsl(206, 81.9%, 65.3%);
+  --cmdk-vercel-pages-blue9: hsl(206, 100%, 50%);
+  --cmdk-vercel-pages-blue10: hsl(208, 100%, 47.3%);
+  --cmdk-vercel-pages-blue11: hsl(211, 100%, 43.2%);
+  --cmdk-vercel-pages-blue12: hsl(211, 100%, 15%);
+}
+
+.dark .cmdk-vercel-pages {
+  --cmdk-vercel-pages-app-bg: var(--cmdk-vercel-pages-gray1);
+  --cmdk-vercel-pages-lowContrast: #000000;
+  --cmdk-vercel-pages-highContrast: #ffffff;
+  --cmdk-vercel-pages-gray1: hsl(0, 0%, 8.5%);
+  --cmdk-vercel-pages-gray2: hsl(0, 0%, 11%);
+  --cmdk-vercel-pages-gray3: hsl(0, 0%, 13.6%);
+  --cmdk-vercel-pages-gray4: hsl(0, 0%, 15.8%);
+  --cmdk-vercel-pages-gray5: hsl(0, 0%, 17.9%);
+  --cmdk-vercel-pages-gray6: hsl(0, 0%, 20.5%);
+  --cmdk-vercel-pages-gray7: hsl(0, 0%, 24.3%);
+  --cmdk-vercel-pages-gray8: hsl(0, 0%, 31.2%);
+  --cmdk-vercel-pages-gray9: hsl(0, 0%, 43.9%);
+  --cmdk-vercel-pages-gray10: hsl(0, 0%, 49.4%);
+  --cmdk-vercel-pages-gray11: hsl(0, 0%, 62.8%);
+  --cmdk-vercel-pages-gray12: hsl(0, 0%, 93%);
+  --cmdk-vercel-pages-grayA1: hsla(0, 0%, 100%, 0);
+  --cmdk-vercel-pages-grayA2: hsla(0, 0%, 100%, 0.026);
+  --cmdk-vercel-pages-grayA3: hsla(0, 0%, 100%, 0.056);
+  --cmdk-vercel-pages-grayA4: hsla(0, 0%, 100%, 0.077);
+  --cmdk-vercel-pages-grayA5: hsla(0, 0%, 100%, 0.103);
+  --cmdk-vercel-pages-grayA6: hsla(0, 0%, 100%, 0.129);
+  --cmdk-vercel-pages-grayA7: hsla(0, 0%, 100%, 0.172);
+  --cmdk-vercel-pages-grayA8: hsla(0, 0%, 100%, 0.249);
+  --cmdk-vercel-pages-grayA9: hsla(0, 0%, 100%, 0.386);
+  --cmdk-vercel-pages-grayA10: hsla(0, 0%, 100%, 0.446);
+  --cmdk-vercel-pages-grayA11: hsla(0, 0%, 100%, 0.592);
+  --cmdk-vercel-pages-grayA12: hsla(0, 0%, 100%, 0.923);
+  --cmdk-vercel-pages-blue1: hsl(212, 35%, 9.2%);
+  --cmdk-vercel-pages-blue2: hsl(216, 50%, 11.8%);
+  --cmdk-vercel-pages-blue3: hsl(214, 59.4%, 15.3%);
+  --cmdk-vercel-pages-blue4: hsl(214, 65.8%, 17.9%);
+  --cmdk-vercel-pages-blue5: hsl(213, 71.2%, 20.2%);
+  --cmdk-vercel-pages-blue6: hsl(212, 77.4%, 23.1%);
+  --cmdk-vercel-pages-blue7: hsl(211, 85.1%, 27.4%);
+  --cmdk-vercel-pages-blue8: hsl(211, 89.7%, 34.1%);
+  --cmdk-vercel-pages-blue9: hsl(206, 100%, 50%);
+  --cmdk-vercel-pages-blue10: hsl(209, 100%, 60.6%);
+  --cmdk-vercel-pages-blue11: hsl(210, 100%, 66.1%);
+  --cmdk-vercel-pages-blue12: hsl(206, 98%, 95.8%);
+}
+
+.cmdk-vercel-pages [cmdk-root] {
+  max-width: 640px;
+  width: 100%;
+  padding: 8px;
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  font-family: var(--cmdk-vercel-pages-font-sans);
+  border: 1px solid var(--cmdk-vercel-pages-gray6);
+  box-shadow: var(--cmdk-vercel-pages-cmdk-shadow);
+  transition: transform 100ms ease;
+  outline: none;
+}
+.dark .cmdk-vercel-pages [cmdk-root] {
+  background: rgba(22, 22, 22, 0.7);
+}
+
+.cmdk-vercel-pages [cmdk-input] {
+  font-family: var(--cmdk-vercel-pages-font-sans);
+  border: none;
+  width: 100%;
+  font-size: 17px;
+  padding: 8px 8px 16px 8px;
+  outline: none;
+  background: var(--cmdk-vercel-pages-bg);
+  color: var(--cmdk-vercel-pages-gray12);
+  border-bottom: 1px solid var(--cmdk-vercel-pages-gray6);
+  margin-bottom: 16px;
+  border-radius: 0;
+}
+.cmdk-vercel-pages [cmdk-input]::placeholder {
+  color: var(--cmdk-vercel-pages-gray9);
+}
+
+.cmdk-vercel-pages [cmdk-vercel-badge] {
+  height: 20px;
+  background: var(--cmdk-vercel-pages-grayA3);
+  display: inline-flex;
+  align-items: center;
+  padding: 0 8px;
+  font-size: 12px;
+  color: var(--cmdk-vercel-pages-grayA11);
+  border-radius: 4px;
+  margin: 4px 0 4px 4px;
+  user-select: none;
+  text-transform: capitalize;
+  font-weight: 500;
+}
+
+.cmdk-vercel-pages [cmdk-item] {
+  content-visibility: auto;
+  cursor: pointer;
+  height: 48px;
+  border-radius: 8px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px;
+  color: var(--cmdk-vercel-pages-gray11);
+  user-select: none;
+  will-change: background, color;
+  transition: all 150ms ease;
+  transition-property: none;
+}
+.cmdk-vercel-pages [cmdk-item][data-selected='true'] {
+  background: var(--cmdk-vercel-pages-grayA3);
+  color: var(--cmdk-vercel-pages-gray12);
+}
+.cmdk-vercel-pages [cmdk-item][data-disabled='true'] {
+  color: var(--cmdk-vercel-pages-gray8);
+  cursor: not-allowed;
+}
+.cmdk-vercel-pages [cmdk-item]:active {
+  transition-property: background;
+  background: var(--cmdk-vercel-pages-gray4);
+}
+.cmdk-vercel-pages [cmdk-item] + [cmdk-item] {
+  margin-top: 4px;
+}
+.cmdk-vercel-pages [cmdk-item] svg {
+  width: 18px;
+  height: 18px;
+}
+
+.cmdk-vercel-pages [cmdk-list] {
+  height: min(330px, calc(var(--cmdk-list-height)));
+  max-height: 400px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  transition: 100ms ease;
+  transition-property: height;
+}
+
+.cmdk-vercel-pages [cmdk-vercel-shortcuts] {
+  display: flex;
+  margin-left: auto;
+  gap: 8px;
+}
+.cmdk-vercel-pages [cmdk-vercel-shortcuts] kbd {
+  font-family: var(--cmdk-vercel-pages-font-sans);
+  font-size: 12px;
+  min-width: 20px;
+  padding: 4px;
+  height: 20px;
+  border-radius: 4px;
+  color: var(--cmdk-vercel-pages-gray11);
+  background: var(--cmdk-vercel-pages-gray4);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-transform: uppercase;
+}
+
+.cmdk-vercel-pages [cmdk-separator] {
+  height: 1px;
+  width: 100%;
+  background: var(--cmdk-vercel-pages-gray5);
+  margin: 4px 0;
+}
+
+.cmdk-vercel-pages *:not([hidden]) + [cmdk-group] {
+  margin-top: 8px;
+}
+
+.cmdk-vercel-pages [cmdk-group-heading] {
+  user-select: none;
+  font-size: 12px;
+  color: var(--cmdk-vercel-pages-gray11);
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.cmdk-vercel-pages [cmdk-empty] {
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  white-space: pre-wrap;
+  color: var(--cmdk-vercel-pages-gray11);
+}

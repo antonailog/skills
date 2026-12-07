@@ -1,0 +1,67 @@
+.bencho-3d-carousel {
+  position: relative;
+  font-family: var(--bencho-3d-carousel-font-ui);
+}
+
+.bencho-3d-carousel-track {
+  position: absolute;
+  inset: 0;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.bencho-3d-carousel-track[data-held="true"] {
+  cursor: grabbing;
+}
+
+.bencho-3d-carousel-track:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--bencho-3d-carousel-bg),
+    0 0 0 4px rgba(var(--bencho-3d-carousel-ink-rgb), 0.4);
+}
+
+.bencho-3d-carousel-slot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform-origin: center;
+}
+
+.bencho-3d-carousel-float {
+  width: 100%;
+  height: 100%;
+  perspective: 760px;
+  animation: bencho-3d-carousel-bob 5s ease-in-out infinite;
+}
+
+.bencho-3d-carousel-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+}
+
+.bencho-3d-carousel-sheen {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bencho-3d-carousel-float {
+    animation: none;
+  }
+}
+
+@keyframes bencho-3d-carousel-bob {
+  0%,
+  100% {
+    transform: translateY(calc(var(--lift, 4px) * -1)) rotate(calc(var(--sway, 1deg) * -1));
+  }
+  50% {
+    transform: translateY(var(--lift, 4px)) rotate(var(--sway, 1deg));
+  }
+}

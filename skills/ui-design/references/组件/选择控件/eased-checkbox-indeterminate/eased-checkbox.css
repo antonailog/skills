@@ -1,0 +1,128 @@
+/* Eased tokens scoped to eased-checkbox-indeterminate (no global collisions) */
+.eased-checkbox-indeterminate-scope {
+  --eased-cb-neutral-hue: 80;
+  --eased-cb-neutral-0: oklch(100% 0 0);
+  --eased-cb-neutral-2: oklch(98% 0.003 var(--eased-cb-neutral-hue));
+  --eased-cb-neutral-3: oklch(95.6% 0.004 var(--eased-cb-neutral-hue));
+  --eased-cb-neutral-4: oklch(93% 0.005 var(--eased-cb-neutral-hue));
+  --eased-cb-neutral-6: oklch(88% 0.006 var(--eased-cb-neutral-hue));
+  --eased-cb-neutral-8: oklch(78% 0.006 var(--eased-cb-neutral-hue));
+  --eased-cb-neutral-10: oklch(55% 0.009 var(--eased-cb-neutral-hue));
+  --eased-cb-neutral-12: oklch(22% 0.012 var(--eased-cb-neutral-hue));
+
+  --eased-cb-bg: var(--eased-cb-neutral-0);
+  --eased-cb-surface: var(--eased-cb-neutral-0);
+  --eased-cb-surface-sunken: var(--eased-cb-neutral-2);
+  --eased-cb-line-subtle: var(--eased-cb-neutral-4);
+  --eased-cb-line: var(--eased-cb-neutral-6);
+  --eased-cb-line-strong: var(--eased-cb-neutral-8);
+  --eased-cb-text: var(--eased-cb-neutral-12);
+  --eased-cb-text-muted: var(--eased-cb-neutral-10);
+  --eased-cb-text-disabled: var(--eased-cb-neutral-8);
+  --eased-cb-brand: oklch(25% 0.012 70);
+  --eased-cb-text-on-brand: oklch(97% 0.02 85);
+  --eased-cb-ring: oklch(from var(--eased-cb-brand) l c h / 0.45);
+
+  --eased-cb-shadow-tint: 20% 0.01 var(--eased-cb-neutral-hue);
+  --eased-cb-shadow-ring: 0 0 0 1px oklch(var(--eased-cb-shadow-tint) / 0.06);
+  --eased-cb-shadow-resting:
+    var(--eased-cb-shadow-ring),
+    0 1px 2px oklch(var(--eased-cb-shadow-tint) / 0.05);
+
+  --eased-cb-radius-panel: 16px;
+  --eased-cb-radius-control-xs: 6px;
+  --eased-cb-radius-control-2xs: 4px;
+
+  --eased-cb-duration-instant: 100ms;
+  --eased-cb-duration-focus: 180ms;
+  --eased-cb-duration-spring-snappy: 350ms;
+  --eased-cb-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --eased-cb-spring-snappy: linear(
+    0, 0.0347, 0.1182, 0.2269, 0.3441, 0.4591, 0.5654, 0.6594, 0.7398, 0.8064,
+    0.8603, 0.9028, 0.9355, 0.96, 0.9778, 0.9902, 0.9986, 1.0039, 1.007, 1.0084,
+    1.0088, 1.0084, 1.0077, 1.0067, 1.0057, 1.0047, 1.0038, 1.0029, 1
+  );
+  --eased-cb-pad: 16px;
+}
+
+.dark .eased-checkbox-indeterminate-scope {
+  --eased-cb-neutral-1: oklch(17.8% 0.006 var(--eased-cb-neutral-hue));
+  --eased-cb-neutral-2: oklch(21.5% 0.006 var(--eased-cb-neutral-hue));
+  --eased-cb-neutral-4: oklch(29.3% 0.006 var(--eased-cb-neutral-hue));
+  --eased-cb-neutral-6: oklch(36.5% 0.006 var(--eased-cb-neutral-hue));
+  --eased-cb-neutral-8: oklch(52.5% 0.006 var(--eased-cb-neutral-hue));
+  --eased-cb-neutral-10: oklch(62.5% 0.006 var(--eased-cb-neutral-hue));
+  --eased-cb-neutral-12: oklch(95% 0.003 var(--eased-cb-neutral-hue));
+
+  --eased-cb-bg: var(--eased-cb-neutral-1);
+  --eased-cb-surface: var(--eased-cb-neutral-2);
+  --eased-cb-surface-sunken: var(--eased-cb-neutral-1);
+  --eased-cb-line-subtle: var(--eased-cb-neutral-4);
+  --eased-cb-line: var(--eased-cb-neutral-6);
+  --eased-cb-line-strong: var(--eased-cb-neutral-8);
+  --eased-cb-text: var(--eased-cb-neutral-12);
+  --eased-cb-text-muted: var(--eased-cb-neutral-10);
+  --eased-cb-text-disabled: var(--eased-cb-neutral-8);
+  --eased-cb-brand: oklch(93% 0.03 85);
+  --eased-cb-text-on-brand: oklch(20% 0.02 70);
+  --eased-cb-ring: oklch(86% 0.05 75 / 0.55);
+
+  --eased-cb-shadow-ring: 0 0 0 1px oklch(100% 0 0 / 0.08);
+  --eased-cb-shadow-resting:
+    var(--eased-cb-shadow-ring),
+    0 1px 2px oklch(0% 0 0 / 0.2);
+}
+
+.eased-checkbox-indeterminate-focus-ring {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  transition: box-shadow var(--eased-cb-duration-focus) var(--eased-cb-ease-standard);
+}
+
+.eased-checkbox-indeterminate-focus-ring:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--eased-cb-bg),
+    0 0 0 4px var(--eased-cb-ring);
+}
+
+.eased-checkbox-indeterminate-box {
+  transition:
+    background-color 150ms var(--eased-cb-ease-standard),
+    border-color 150ms var(--eased-cb-ease-standard),
+    scale var(--eased-cb-duration-spring-snappy) var(--eased-cb-spring-snappy);
+}
+
+.eased-checkbox-indeterminate-root:active:not([data-disabled]):not([data-readonly])
+  .eased-checkbox-indeterminate-box {
+  scale: 0.9;
+  transition-duration: var(--eased-cb-duration-instant);
+  transition-timing-function: var(--eased-cb-ease-standard);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .eased-checkbox-indeterminate-root:hover:not([data-disabled])
+    .eased-checkbox-indeterminate-box-off {
+    border-color: var(--eased-cb-text-muted);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eased-checkbox-indeterminate-scope {
+    --eased-cb-duration-focus: 0ms;
+  }
+  .eased-checkbox-indeterminate-root:active .eased-checkbox-indeterminate-box {
+    scale: none;
+  }
+}
+
+.eased-checkbox-indeterminate-text-ui {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  letter-spacing: -0.006em;
+}
+
+.eased-checkbox-indeterminate-text-ui-sm {
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  letter-spacing: -0.003em;
+}

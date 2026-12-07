@@ -1,0 +1,8 @@
+.nsui-truncation-word-count-scope {
+  --nsui-truncation-word-count-muted: #4d4d4d;
+  --nsui-truncation-word-count-accent: #006bff;
+}
+
+.dark .nsui-truncation-word-count-scope {
+  --nsui-truncation-word-count-muted: #8f8f8f;
+}

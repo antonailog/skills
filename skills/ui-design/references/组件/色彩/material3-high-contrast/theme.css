@@ -1,0 +1,110 @@
+/*
+ * Scoped tokens for material3-high-contrast (never modifies global :root / .dark)
+ * Source: Google Material 3 (material-web tonal palette + M3 High Contrast contrastLevel = 1.0)
+ */
+
+.pal-material3-high-contrast-light {
+  color-scheme: light;
+  --background: #fef7ff;
+  --foreground: #000000;
+  --card: #ffffff;
+  --card-foreground: #000000;
+  --popover: #ffffff;
+  --popover-foreground: #000000;
+  --primary: #2b165e;
+  --primary-foreground: #ffffff;
+  --secondary: #e8def8;
+  --secondary-foreground: #160d29;
+  --muted: #ece6f0;
+  --muted-foreground: #322f37;
+  --accent: #ffd8e4;
+  --accent-foreground: #2c0d19;
+  --destructive: #601410;
+  --destructive-foreground: #ffffff;
+  --border: #49454f;
+  --input: #322f37;
+  --ring: #2b165e;
+  --success: #0d4f28;
+  --success-foreground: #ffffff;
+  --success-subtle: #dcf5e5;
+  --success-subtle-foreground: #07361a;
+  --warning: #663a00;
+  --warning-foreground: #ffffff;
+  --warning-subtle: #fff0cc;
+  --warning-subtle-foreground: #472700;
+  --error: #601410;
+  --error-foreground: #ffffff;
+  --error-subtle: #fceeee;
+  --error-subtle-foreground: #410e0b;
+  --info: #133d7a;
+  --info-foreground: #ffffff;
+  --info-subtle: #e3eeff;
+  --info-subtle-foreground: #0a2752;
+  --sidebar: #f3edf7;
+  --sidebar-foreground: #000000;
+  --sidebar-primary: #2b165e;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #eaddff;
+  --sidebar-accent-foreground: #21005d;
+  --sidebar-border: #49454f;
+  --sidebar-ring: #2b165e;
+  --chart-1: #2b165e;
+  --chart-2: #492532;
+  --chart-3: #133d7a;
+  --chart-4: #0d4f28;
+  --chart-5: #601410;
+  --radius: 0.75rem;
+}
+
+.pal-material3-high-contrast-dark {
+  color-scheme: dark;
+  --background: #0f0d13;
+  --foreground: #ffffff;
+  --card: #1d1b20;
+  --card-foreground: #ffffff;
+  --popover: #211f26;
+  --popover-foreground: #ffffff;
+  --primary: #f6edff;
+  --primary-foreground: #21005d;
+  --secondary: #322f35;
+  --secondary-foreground: #ffffff;
+  --muted: #211f26;
+  --muted-foreground: #e6e0e9;
+  --accent: #492532;
+  --accent-foreground: #ffd8e4;
+  --destructive: #f9dedc;
+  --destructive-foreground: #410e0b;
+  --border: #cac4d0;
+  --input: #e6e0e9;
+  --ring: #f6edff;
+  --success: #c4f5d4;
+  --success-foreground: #052e16;
+  --success-subtle: #113620;
+  --success-subtle-foreground: #e0fce9;
+  --warning: #ffe3a3;
+  --warning-foreground: #361e00;
+  --warning-subtle: #3d2605;
+  --warning-subtle-foreground: #fff0cc;
+  --error: #f9dedc;
+  --error-foreground: #410e0b;
+  --error-subtle: #601410;
+  --error-subtle-foreground: #fffbf9;
+  --info: #d6e6ff;
+  --info-foreground: #08244d;
+  --info-subtle: #122b52;
+  --info-subtle-foreground: #eef5ff;
+  --sidebar: #141218;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #f6edff;
+  --sidebar-primary-foreground: #21005d;
+  --sidebar-accent: #322f35;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #cac4d0;
+  --sidebar-ring: #f6edff;
+  --chart-1: #f6edff;
+  --chart-2: #ffd8e4;
+  --chart-3: #d6e6ff;
+  --chart-4: #c4f5d4;
+  --chart-5: #f9dedc;
+  --radius: 0.75rem;
+}

@@ -1,0 +1,4 @@
+/* 原作 WAVE_CSS，加 id 前缀 */
+@keyframes kokonut-agent-task-steps-wave { 50% { opacity: 0.3; } }
+.kokonut-agent-task-steps-wave { animation: kokonut-agent-task-steps-wave 1.6s ease-in-out infinite both; }
+@media (prefers-reduced-motion: reduce) { .kokonut-agent-task-steps-wave { animation: none; } }

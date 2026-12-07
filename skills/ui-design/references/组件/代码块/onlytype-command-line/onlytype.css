@@ -1,0 +1,436 @@
+/* 0nlyType（https://thedirectors.agency/ui/docs/command-line/ ，MIT；字体 Archivo / Bodoni Moda 为 SIL OFL 1.1，见源码 FONT-NOTICES.md）
+   移植：registry:base 的 tokens.css、base.css 里命令行用到的部分，button.css 的 quiet，source.css 的 Copy，radio-group.css、command-line.css 合在这里。
+   - tokens 从 :root 收窄到 Demo 根 .onlytype-command-line，深色（原作 data-mode="nocturne"）跟 html.dark；body 排版和元素 reset 也只作用在 Demo 根里
+   - 类名、CSS 变量、keyframes、@property 的 ot- 前缀一律换成 onlytype-command-line-；字体族名也加前缀（见 fonts.css）
+   - base.css 那条很长的 reading grade 选择器只留命令行用到的三项 */
+
+.onlytype-command-line {
+  color-scheme: light;
+  interpolate-size: allow-keywords;
+
+  /* Colour: one note. Ink on paper, one accent for "where you are". */
+  --onlytype-command-line-paper: #f2f3f0;
+  --onlytype-command-line-ink: #000;
+  --onlytype-command-line-graphite: #4a4b50;
+  --onlytype-command-line-pencil: #6b6c71;
+  --onlytype-command-line-rule: color-mix(in srgb, var(--onlytype-command-line-ink) 14%, transparent);
+  --onlytype-command-line-rule-strong: color-mix(in srgb, var(--onlytype-command-line-ink) 42%, transparent);
+  --onlytype-command-line-accent: #2b2bee;
+  --onlytype-command-line-signal: #c8102e;
+  --onlytype-command-line-mark: #ffe45a;
+  --onlytype-command-line-on-mark: #000;
+
+  /* Type: the voice (ours) and the expression (yours). */
+  --onlytype-command-line-voice: "onlytype-command-line Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --onlytype-command-line-expression: "onlytype-command-line Bodoni Moda", "Bodoni 72", Didot, Georgia, serif;
+  --onlytype-command-line-expression-scale: 1.15; /* matches Bodoni's x-height to Archivo's */
+  /* Reading grade: the same italic, cut for a line of text. Display keeps its own scale and optical sizing. */
+  --onlytype-command-line-expression-text-opsz: 6;
+  --onlytype-command-line-expression-text-variation: "opsz" var(--onlytype-command-line-expression-text-opsz);
+  --onlytype-command-line-expression-text-weight: 500;
+  --onlytype-command-line-expression-text-tracking: 0.012em;
+  --onlytype-command-line-expression-text-scale: 1.18;
+
+  /* Dynamics: text steps by a fourth, headings by a fifth. */
+  --onlytype-command-line-pp: 0.8125rem;   --onlytype-command-line-pp-lh: 1.45;  --onlytype-command-line-pp-tr: 0.01em;
+  --onlytype-command-line-p: 1.0625rem;    --onlytype-command-line-p-lh: 1.6;    --onlytype-command-line-p-tr: 0em;
+  --onlytype-command-line-mp: 1.375rem;    --onlytype-command-line-mp-lh: 1.45;  --onlytype-command-line-mp-tr: -0.005em;
+  --onlytype-command-line-mf: 2rem;        --onlytype-command-line-mf-lh: 1.15;  --onlytype-command-line-mf-tr: -0.015em;
+  --onlytype-command-line-f: 3rem;         --onlytype-command-line-f-lh: 1.05;   --onlytype-command-line-f-tr: -0.025em;
+  --onlytype-command-line-ff: 4.5rem;      --onlytype-command-line-ff-lh: 0.95;  --onlytype-command-line-ff-tr: -0.035em;
+  --onlytype-command-line-fff: clamp(4rem, 11vw, 10rem);       --onlytype-command-line-fff-lh: 0.9;  --onlytype-command-line-fff-tr: -0.045em;
+  --onlytype-command-line-ffff: clamp(4rem, 17.5vw, 17rem);  --onlytype-command-line-ffff-lh: 0.82; --onlytype-command-line-ffff-tr: -0.055em;
+  --onlytype-command-line-measure: 62ch;
+
+  /* Space: perfect fifths from 8. */
+  --onlytype-command-line-space-1: 0.25rem;   /*   4 */
+  --onlytype-command-line-space-2: 0.5rem;    /*   8 */
+  --onlytype-command-line-space-3: 0.75rem;   /*  12 */
+  --onlytype-command-line-space-4: 1.125rem;  /*  18 */
+  --onlytype-command-line-space-5: 1.6875rem; /*  27 */
+  --onlytype-command-line-space-6: 2.5rem;    /*  40 */
+  --onlytype-command-line-space-7: 3.75rem;   /*  60 */
+  --onlytype-command-line-space-8: 5.625rem;  /*  90 */
+  --onlytype-command-line-space-9: 8.4375rem; /* 135 */
+  --onlytype-command-line-space-10: 12.5rem;  /* 200 */
+
+  /* Line and shape. */
+  --onlytype-command-line-hairline: 1px;
+  --onlytype-command-line-stroke: 1.5px;
+  --onlytype-command-line-dot: 7px;
+  --onlytype-command-line-gutter: 24px;
+  --onlytype-command-line-margin: clamp(20px, 5vw, 80px);
+
+  /* Tempo. */
+  --onlytype-command-line-allegro: 160ms;   /* hover, press */
+  --onlytype-command-line-moderato: 320ms;  /* a state changes */
+  --onlytype-command-line-andante: 640ms;   /* panels, toast, dialog */
+  --onlytype-command-line-adagio: 1400ms;   /* the overture, once */
+  --onlytype-command-line-exhale: cubic-bezier(0.16, 1, 0.3, 1);   /* arriving */
+  --onlytype-command-line-breath: cubic-bezier(0.65, 0, 0.35, 1);  /* moving between states */
+  --onlytype-command-line-spiccato: cubic-bezier(0.34, 1.5, 0.5, 1); /* landing: a bounced bow, one small rebound */
+  --onlytype-command-line-arpeggio: 36ms;                           /* the step between things arriving in turn */
+}
+.dark .onlytype-command-line {
+  color-scheme: dark;
+  --onlytype-command-line-paper: #10111c;
+  --onlytype-command-line-ink: #e9eaec;
+  --onlytype-command-line-graphite: #b4b5bc;
+  --onlytype-command-line-pencil: #83848c;
+  --onlytype-command-line-accent: #8c8cff;
+  --onlytype-command-line-signal: #ff6b7f;
+}
+@media (prefers-reduced-motion: reduce) {
+  .onlytype-command-line {
+    --onlytype-command-line-allegro: 1ms;
+    --onlytype-command-line-moderato: 1ms;
+    --onlytype-command-line-andante: 1ms;
+    --onlytype-command-line-adagio: 1ms;
+    --onlytype-command-line-arpeggio: 0ms;
+  }
+}
+
+@layer base {
+  .onlytype-command-line {
+    background: var(--onlytype-command-line-paper);
+    color: var(--onlytype-command-line-graphite);
+    font-family: var(--onlytype-command-line-voice);
+    font-size: var(--onlytype-command-line-p);
+    line-height: var(--onlytype-command-line-p-lh);
+    font-kerning: normal;
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color var(--onlytype-command-line-andante) var(--onlytype-command-line-breath), color var(--onlytype-command-line-andante) var(--onlytype-command-line-breath);
+  }
+  .onlytype-command-line :where(h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote) { margin: 0; }
+  .onlytype-command-line :where(input, textarea, select, button) { font: inherit; color: inherit; letter-spacing: inherit; }
+  .onlytype-command-line :where(input, textarea) { caret-color: var(--onlytype-command-line-accent); }
+  .onlytype-command-line ::selection { background: var(--onlytype-command-line-mark); color: var(--onlytype-command-line-on-mark); -webkit-text-fill-color: var(--onlytype-command-line-on-mark); text-shadow: none; }
+  .onlytype-command-line :focus-visible, .onlytype-command-line [data-force~="focus"] { outline: var(--onlytype-command-line-stroke) solid var(--onlytype-command-line-accent); outline-offset: 4px; }
+  .onlytype-command-line :where(img, svg) { display: block; max-width: 100%; }
+
+  .onlytype-command-line-label { font-size: var(--onlytype-command-line-pp); line-height: var(--onlytype-command-line-pp-lh); letter-spacing: var(--onlytype-command-line-pp-tr); font-weight: 500; color: var(--onlytype-command-line-graphite); }
+  .onlytype-command-line-sr {
+    position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+  }
+}
+
+@layer components {
+  :is(.onlytype-command-line-command-line-blank, .onlytype-command-line-choice:not([data-variant="sforzando"]) .onlytype-command-line-choice-yours, .onlytype-command-line-command-line-yours) {
+    --onlytype-command-line-reading: var(--onlytype-command-line-expression-text-scale);
+    --onlytype-command-line-expression-scale: var(--onlytype-command-line-reading);
+    font-weight: max(var(--onlytype-command-line-reading-weight, 400), var(--onlytype-command-line-expression-text-weight));
+    font-optical-sizing: none;
+    font-variation-settings: var(--onlytype-command-line-expression-text-variation);
+    letter-spacing: var(--onlytype-command-line-expression-text-tracking);
+  }
+}
+
+@layer components {
+  /* ── onlytype-command-line-btn ── one family (statement, bracket, quiet), four heroes (overture, crescendo, stave, ink) and two measures (space, repeat).
+     Every variant shares one box: the same line-height and vertical padding, so they stand on one
+     baseline at one height. Nothing ever changes the box: what swells or draws does so inside it. */
+  .onlytype-command-line-btn {
+    --py: 0.7em; --dir: 1;
+    --w: 500; --w-on: 500; --s: 100%; --s-on: 100%; /* the label's weight and width at rest and pointed at */
+    appearance: none; border: 0; background: none; margin: 0; padding: var(--py) 0.25em;
+    position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0.4em;
+    font-family: var(--onlytype-command-line-voice); font-size: var(--onlytype-command-line-p); font-weight: 500; line-height: 1.2; letter-spacing: 0.005em; white-space: nowrap;
+    color: var(--onlytype-command-line-ink); text-decoration: none; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .onlytype-command-line-btn:is([dir="rtl"], [dir="rtl"] *) { --dir: -1; }
+  .onlytype-command-line-btn[data-size="l"] { font-size: var(--onlytype-command-line-mp); }
+  .onlytype-command-line-btn:is(:disabled, [aria-disabled="true"]) { color: var(--onlytype-command-line-pencil); cursor: not-allowed; }
+  .onlytype-command-line-btn[aria-busy="true"] { cursor: progress; }
+
+  /* The label reserves the width of its widest state: an invisible copy at the hover weight shares its cell. */
+  .onlytype-command-line-btn-label { display: inline-grid; justify-items: var(--align, center); }
+  .onlytype-command-line-btn-label > span, .onlytype-command-line-btn-label::after { grid-area: 1 / 1; }
+  .onlytype-command-line-btn-label > span { position: relative; font-weight: var(--w); font-stretch: var(--s); transition: font-weight var(--onlytype-command-line-moderato) var(--onlytype-command-line-exhale), font-stretch var(--onlytype-command-line-moderato) var(--onlytype-command-line-exhale); }
+  .onlytype-command-line-btn-label::after { content: attr(data-text) / ""; visibility: hidden; height: 0; font-weight: var(--w-on); font-stretch: var(--s-on); }
+  .onlytype-command-line-btn:is(:hover, [data-force~="hover"]):not(:disabled, [aria-disabled="true"], [aria-busy="true"]) > .onlytype-command-line-btn-label > span { font-weight: var(--w-on); font-stretch: var(--s-on); }
+
+  /* The line is two strokes, so every change is a transition and can turn back from wherever it is: the hairline
+     (::before) leaves to the inline end, then the stroke (::after) draws from the inline start. Leaving rewinds them:
+     the stroke goes back to the start and the hairline returns behind it. */
+  .onlytype-command-line-btn[data-variant="quiet"] {
+    /* The line stands just under the words, inside the shared box: half the box, half the 1.2 line, then 0.14em. Measured
+       from the middle, it stays under the words when the box is taller (a key cap beside the label, a 44px touch target). */
+    --at: calc(50% + 0.74em); padding-inline: 0.1em;
+    transition: translate var(--onlytype-command-line-allegro) var(--onlytype-command-line-exhale);
+  }
+  .onlytype-command-line-btn[data-variant="quiet"]::before, .onlytype-command-line-btn[data-variant="quiet"]::after {
+    content: ""; position: absolute; inset-inline: 0; top: var(--at); pointer-events: none; background: currentColor;
+  }
+  .onlytype-command-line-btn[data-variant="quiet"]::before {
+    height: var(--onlytype-command-line-hairline); transform-origin: calc(50% + 50% * var(--dir)) 0;
+    transition: scale var(--onlytype-command-line-moderato) var(--onlytype-command-line-breath);
+  }
+  .onlytype-command-line-btn[data-variant="quiet"]::after {
+    height: var(--onlytype-command-line-stroke); scale: 0 1; transform-origin: calc(50% - 50% * var(--dir)) 0;
+    transition: scale var(--onlytype-command-line-allegro) var(--onlytype-command-line-breath);
+  }
+  .onlytype-command-line-btn[data-variant="quiet"]:is(:hover, [data-force~="hover"]):not(:disabled, [aria-disabled="true"])::before { scale: 0 1; }
+  .onlytype-command-line-btn[data-variant="quiet"]:is(:hover, [data-force~="hover"]):not(:disabled, [aria-disabled="true"])::after {
+    scale: 1 1; transition-duration: var(--onlytype-command-line-moderato); transition-delay: var(--onlytype-command-line-moderato);
+  }
+  .onlytype-command-line-btn[data-variant="quiet"]:is(:active, [data-force~="press"]):not(:disabled, [aria-disabled="true"]) { translate: 0 1px; }
+  @media (forced-colors: active) {
+    .onlytype-command-line-btn[data-variant="quiet"]::before, .onlytype-command-line-btn[data-variant="quiet"]::after { forced-color-adjust: none; background: ButtonText; }
+  }
+}
+
+@layer components {
+  /* source.css 里 Copy 按钮的几条 */
+  .onlytype-command-line-source-copy { margin-inline-start: auto; }
+  .onlytype-command-line-source-copy-word { display: inline-grid; justify-items: end; }
+  .onlytype-command-line-source-copy-word > * { grid-area: 1 / 1; }
+  .onlytype-command-line-source-copy-word > [aria-hidden] { visibility: hidden; }
+    .onlytype-command-line-source-copy { margin-inline-start: 0; }
+    .onlytype-command-line-source-copy-word { justify-items: start; }
+}
+
+@layer components {
+  /* ── onlytype-command-line-choice ── radio: the chosen word turns italic, because it's yours now.
+     legato: one accent dot glides beneath it along a slur; pointing sketches the slur in pencil.
+     glissando: the italic itself slides through the words between, and an accent full stop lands after the word. */
+  @property --onlytype-command-line-choice-a { syntax: "<length>"; inherits: true; initial-value: -100000px; }
+  @property --onlytype-command-line-choice-b { syntax: "<length>"; inherits: true; initial-value: -100000px; }
+  @property --onlytype-command-line-choice-f { syntax: "<length>"; inherits: true; initial-value: 0px; }
+  @property --onlytype-command-line-choice-drop { syntax: "<length>"; inherits: true; initial-value: 0px; }
+  @property --onlytype-command-line-choice-nudge { syntax: "<length>"; inherits: true; initial-value: 0px; }
+  .onlytype-command-line-choice {
+    /* Where the dot and the hover ring sit: this far below the word (or before it, in a column). Script reads these too.
+       In ems, so small words (the command line's runners) keep their dot as close as large ones: 14.5px at the mp step. */
+    --onlytype-command-line-choice-drop: 0.66em;
+    --onlytype-command-line-choice-nudge: 0px;
+    --onlytype-command-line-choice-x: 0px; --onlytype-command-line-choice-y: 0px;
+    position: relative; border: 0; margin: 0; padding: 0 0 calc(var(--onlytype-command-line-choice-drop) + var(--onlytype-command-line-dot) / 2); min-inline-size: 0;
+    display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--onlytype-command-line-space-6); row-gap: var(--onlytype-command-line-space-5);
+    font-size: var(--onlytype-command-line-mp); line-height: var(--onlytype-command-line-mp-lh);
+  }
+  .onlytype-command-line-choice > legend { padding: 0; margin-bottom: var(--onlytype-command-line-space-3); }
+  .onlytype-command-line-choice > label { --onlytype-command-line-choice-s: 0px; --onlytype-command-line-choice-w: 0px; --onlytype-command-line-choice-r: 0px; position: relative; display: inline-grid; align-items: baseline; cursor: pointer; color: var(--onlytype-command-line-graphite); -webkit-tap-highlight-color: transparent; }
+  .onlytype-command-line-choice > label > input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
+  .onlytype-command-line-choice > label > span { grid-area: 1 / 1; justify-self: start; transition: opacity var(--onlytype-command-line-moderato) var(--onlytype-command-line-breath), translate var(--onlytype-command-line-moderato) var(--onlytype-command-line-exhale), color var(--onlytype-command-line-allegro); }
+  .onlytype-command-line-choice-yours { font-family: var(--onlytype-command-line-expression); font-style: italic; font-size: calc(var(--onlytype-command-line-expression-scale) * 1em); line-height: 1; color: var(--onlytype-command-line-ink); user-select: none; }
+
+  /* The italic cross-fades in and the roman lifts away; once one word is chosen, the others step back to pencil.
+     The face that leaves goes quickly and the one that arrives takes its time, so the two are never printed over each other. */
+  .onlytype-command-line-choice > label > .onlytype-command-line-choice-yours { opacity: 0; translate: 0 0.12em; transition-duration: var(--onlytype-command-line-allegro); }
+  .onlytype-command-line-choice > label:has(input:checked) > .onlytype-command-line-choice-word { opacity: 0; translate: 0 -0.12em; transition-duration: var(--onlytype-command-line-allegro); }
+  .onlytype-command-line-choice > label:has(input:checked) > .onlytype-command-line-choice-yours { opacity: 1; translate: 0 0; transition-duration: var(--onlytype-command-line-moderato); transition-delay: calc(var(--onlytype-command-line-arpeggio) * 2); }
+  .onlytype-command-line-choice:has(input:checked) > label > .onlytype-command-line-choice-word { color: var(--onlytype-command-line-pencil); }
+  .onlytype-command-line-choice > label:is(:hover, [data-force~="hover"]):not(:has(input:disabled)) > .onlytype-command-line-choice-word { color: var(--onlytype-command-line-ink); }
+  .onlytype-command-line-choice > label:has(input:focus-visible),
+  .onlytype-command-line-choice > label[data-force~="focus"] { outline: var(--onlytype-command-line-stroke) solid var(--onlytype-command-line-accent); outline-offset: 6px; }
+  .onlytype-command-line-choice > label:has(input:disabled) { color: var(--onlytype-command-line-pencil); opacity: 0.55; cursor: not-allowed; }
+
+  /* legato: pointing shows a pencil ring where the dot would land, a beat after the pencil slur sets off toward it. */
+  .onlytype-command-line-choice[data-variant="legato"] > label::before {
+    content: ""; position: absolute; inset-inline-start: 50%; top: calc(100% + var(--onlytype-command-line-choice-drop));
+    width: var(--onlytype-command-line-dot); height: var(--onlytype-command-line-dot); margin-block-start: calc(var(--onlytype-command-line-dot) / -2); margin-inline-start: calc(var(--onlytype-command-line-dot) / -2); box-sizing: border-box;
+    border: var(--onlytype-command-line-hairline) solid var(--onlytype-command-line-rule-strong); border-radius: 50%; scale: 0; pointer-events: none;
+    transition: scale var(--onlytype-command-line-allegro) var(--onlytype-command-line-exhale);
+  }
+  .onlytype-command-line-choice[data-variant="legato"] > label:is(:hover, [data-force~="hover"]):not(:has(input:checked, input:disabled))::before { scale: 1; transition: scale var(--onlytype-command-line-moderato) var(--onlytype-command-line-spiccato) calc(var(--onlytype-command-line-arpeggio) * 3); }
+  .onlytype-command-line-choice-dot {
+    position: absolute; left: 0; top: 0; width: var(--onlytype-command-line-dot); height: var(--onlytype-command-line-dot); margin: calc(var(--onlytype-command-line-dot) / -2) 0 0 calc(var(--onlytype-command-line-dot) / -2);
+    border-radius: 50%; background: var(--onlytype-command-line-accent); pointer-events: none;
+    translate: var(--onlytype-command-line-choice-x) var(--onlytype-command-line-choice-y);
+    transition: opacity var(--onlytype-command-line-allegro);
+  }
+  .onlytype-command-line-choice:is(:not([data-ready]), :not(:has(input:checked))) > .onlytype-command-line-choice-dot { opacity: 0; }
+  .onlytype-command-line-choice-slur { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .onlytype-command-line-choice-slur > path { fill: none; stroke: var(--onlytype-command-line-rule-strong); stroke-width: var(--onlytype-command-line-hairline); stroke-dasharray: 1; stroke-dashoffset: 1; }
+
+  /* A column: the dot hangs in the margin before the word, level with its x-height, and the slur bows out into it. */
+  .onlytype-command-line-choice[data-orientation="vertical"] { flex-direction: column; align-items: flex-start; row-gap: var(--onlytype-command-line-space-2); }
+  .onlytype-command-line-choice[data-orientation="vertical"][data-variant="legato"] {
+    --onlytype-command-line-choice-drop: var(--onlytype-command-line-space-4); --onlytype-command-line-choice-nudge: 0.08em;
+    padding-block-end: 0; padding-inline-start: calc(var(--onlytype-command-line-space-4) + var(--onlytype-command-line-dot));
+  }
+  .onlytype-command-line-choice[data-orientation="vertical"][data-variant="legato"] > legend { margin-inline-start: calc(-1 * (var(--onlytype-command-line-space-4) + var(--onlytype-command-line-dot))); }
+  .onlytype-command-line-choice[data-orientation="vertical"][data-variant="legato"] > label::before { inset-inline-start: calc(-1 * var(--onlytype-command-line-choice-drop)); top: calc(50% + var(--onlytype-command-line-choice-nudge)); }
+
+  /* glissando: the italic shows only inside a lens (--onlytype-command-line-choice-a to -b, along the line of words, soft at both ends
+     by --onlytype-command-line-choice-f); the roman shows everywhere else. Choosing moves the lens leading edge first, so the italic
+     runs through every word between like a glissando through the keys, then gathers itself into the chosen word. */
+  .onlytype-command-line-choice[data-variant="glissando"] {
+    --onlytype-command-line-choice-a: -100000px; --onlytype-command-line-choice-b: -100000px; --onlytype-command-line-choice-f: 0.2em; --onlytype-command-line-choice-to: to right;
+    --onlytype-command-line-choice-far: 0; --onlytype-command-line-choice-t: calc(var(--onlytype-command-line-moderato) + var(--onlytype-command-line-choice-far) * (var(--onlytype-command-line-andante) - var(--onlytype-command-line-moderato)));
+    padding-block-end: 0;
+  }
+  .onlytype-command-line-choice[data-variant="glissando"]:is([dir="rtl"], [dir="rtl"] *) { --onlytype-command-line-choice-to: to left; }
+  .onlytype-command-line-choice[data-variant="glissando"][data-ready] { transition: --onlytype-command-line-choice-a var(--onlytype-command-line-choice-t) var(--onlytype-command-line-breath) calc(var(--onlytype-command-line-choice-t) * 0.3), --onlytype-command-line-choice-b var(--onlytype-command-line-choice-t) var(--onlytype-command-line-breath); }
+  .onlytype-command-line-choice[data-variant="glissando"][data-ready][data-heading="start"] { transition-delay: 0s, calc(var(--onlytype-command-line-choice-t) * 0.3); }
+  .onlytype-command-line-choice[data-variant="glissando"][data-ready][data-still] { transition: none; }
+  .onlytype-command-line-choice[data-variant="glissando"][data-ready] > label > span { opacity: 1; translate: none; transition: color var(--onlytype-command-line-allegro); }
+  .onlytype-command-line-choice[data-variant="glissando"][data-ready] > label > .onlytype-command-line-choice-word {
+    mask-image: linear-gradient(var(--onlytype-command-line-choice-to), #000 calc(var(--onlytype-command-line-choice-a) - var(--onlytype-command-line-choice-s) - var(--onlytype-command-line-choice-f)), transparent calc(var(--onlytype-command-line-choice-a) - var(--onlytype-command-line-choice-s)), transparent calc(var(--onlytype-command-line-choice-b) - var(--onlytype-command-line-choice-s)), #000 calc(var(--onlytype-command-line-choice-b) - var(--onlytype-command-line-choice-s) + var(--onlytype-command-line-choice-f)));
+  }
+  .onlytype-command-line-choice[data-variant="glissando"][data-ready] > label > .onlytype-command-line-choice-yours {
+    mask-image: linear-gradient(var(--onlytype-command-line-choice-to), transparent calc(var(--onlytype-command-line-choice-a) - var(--onlytype-command-line-choice-s) - var(--onlytype-command-line-choice-f)), #000 calc(var(--onlytype-command-line-choice-a) - var(--onlytype-command-line-choice-s)), #000 calc(var(--onlytype-command-line-choice-b) - var(--onlytype-command-line-choice-s)), transparent calc(var(--onlytype-command-line-choice-b) - var(--onlytype-command-line-choice-s) + var(--onlytype-command-line-choice-f)));
+  }
+  /* The full stop sits on the baseline after the word. Its room is always kept (after the wider of roman and
+     italic), so nothing moves its neighbours; pointing sketches it as a pencil ring there, and choosing lifts
+     the ring, lets the italic arrive, then lands the accent stop just after the italic's last letter. */
+  .onlytype-command-line-choice[data-variant="glissando"] > label::before {
+    content: ""; grid-area: 1 / 1; justify-self: start; align-self: baseline;
+    width: max(0.22em, 5px); height: max(0.22em, 5px); margin-inline-start: calc(max(var(--onlytype-command-line-choice-w), var(--onlytype-command-line-choice-r)) + 0.16em); box-sizing: border-box;
+    border: var(--onlytype-command-line-hairline) solid var(--onlytype-command-line-rule-strong); border-radius: 50%; scale: 0;
+    transition: scale var(--onlytype-command-line-allegro) var(--onlytype-command-line-exhale);
+  }
+  .onlytype-command-line-choice[data-variant="glissando"] > label:is(:hover, [data-force~="hover"]):not(:has(input:checked, input:disabled))::before { scale: 1; transition: scale var(--onlytype-command-line-moderato) var(--onlytype-command-line-spiccato); }
+  .onlytype-command-line-choice[data-variant="glissando"] > label:has(input:checked)::before {
+    --onlytype-command-line-choice-in: calc(var(--onlytype-command-line-choice-w) - max(var(--onlytype-command-line-choice-w), var(--onlytype-command-line-choice-r)));
+    scale: 1; translate: var(--onlytype-command-line-choice-in) 0; background: var(--onlytype-command-line-accent); border-color: var(--onlytype-command-line-accent);
+  }
+  .onlytype-command-line-choice[data-variant="glissando"] > label:has(input:checked):is([dir="rtl"], [dir="rtl"] *)::before { translate: calc(-1 * var(--onlytype-command-line-choice-in)) 0; }
+  .onlytype-command-line-choice[data-variant="glissando"][data-moved] > label:has(input:checked)::before { animation: onlytype-command-line-choice-land var(--onlytype-command-line-moderato) var(--onlytype-command-line-spiccato) calc(var(--onlytype-command-line-choice-t) * 0.8) backwards; }
+  @keyframes onlytype-command-line-choice-land { from { scale: 0; } }
+
+  /* ballot: the cross a hand sets in the box after a name on a ballot paper, in the accent, in a margin every word
+     keeps after it (so nothing moves, and the words still line up under the legend). Two strokes, as large as a
+     capital and never quite square: the pen writes the short one, lifts and writes the longer one past it (one path,
+     one dash). Pointing sketches it in pencil; leaving, the
+     pen runs on and it passes through. Choosing inks the sketch where it is, or writes it; the old cross runs on off
+     the page. Script runs the dash; the stylesheet holds where it rests. */
+  .onlytype-command-line-choice[data-variant="ballot"] { column-gap: var(--onlytype-command-line-space-6); }
+  .onlytype-command-line-choice[data-variant="ballot"] > label { padding-inline-end: 1.2em; }
+  .onlytype-command-line-choice-ballot {
+    position: absolute; inset-inline-end: 0; top: 50%; width: 0.78em; height: 0.78em; translate: 0 -50%;
+    overflow: visible; pointer-events: none;
+  }
+  .onlytype-command-line-choice-ballot:is([dir="rtl"], [dir="rtl"] *) { scale: -1 1; } /* the short stroke still comes first, from the inline start */
+  .onlytype-command-line-choice-ballot > path {
+    fill: none; stroke: var(--onlytype-command-line-rule-strong); stroke-width: calc(var(--onlytype-command-line-stroke) * 1.35); stroke-linecap: round;
+    stroke-dasharray: 1 2; stroke-dashoffset: 1;
+    transition: stroke 0s linear var(--onlytype-command-line-moderato); /* a cross that leaves keeps its ink until it has passed through */
+  }
+  .onlytype-command-line-choice > label:has(input:checked) > .onlytype-command-line-choice-ballot > path { stroke: var(--onlytype-command-line-accent); stroke-dashoffset: 0; transition: stroke var(--onlytype-command-line-allegro); }
+  .onlytype-command-line-choice > label[data-force~="hover"]:not(:has(input:checked)) > .onlytype-command-line-choice-ballot > path { stroke-dashoffset: 0; }
+
+  /* sforzando: the poster's scale contrast. The words stand in a column, set heavy and narrow in the voice, packed
+     close; the chosen one's roman steps out and its italic, in the accent, swells to 1.75 times from its baseline, so it
+     runs up under the word above the way "has" crosses "It" and "design." crosses "to be". Nothing reflows: the swell is
+     a scale. It lands with spiccato, the sudden accent the mark is named for; the one it leaves falls back at once. */
+  .onlytype-command-line-choice[data-variant="sforzando"] {
+    flex-direction: column; align-items: flex-start; row-gap: 0; padding-block: 0.55em 0.1em;
+    font-size: var(--onlytype-command-line-mf); line-height: 1.02;
+  }
+  .onlytype-command-line-choice[data-variant="sforzando"] > label > .onlytype-command-line-choice-word { font-weight: 780; font-stretch: 72%; letter-spacing: -0.015em; }
+  .onlytype-command-line-choice[data-variant="sforzando"]:has(input:checked) > label > .onlytype-command-line-choice-word { color: var(--onlytype-command-line-graphite); }
+  .onlytype-command-line-choice[data-variant="sforzando"] > label:is(:hover, [data-force~="hover"]):not(:has(input:disabled)) > .onlytype-command-line-choice-word { color: var(--onlytype-command-line-ink); }
+  /* The swell runs under the word above, so that word still reads; focus rings the swell, not the box it left. */
+  .onlytype-command-line-choice[data-variant="sforzando"] > label:not(:has(input:checked)) { z-index: 1; }
+  .onlytype-command-line-choice[data-variant="sforzando"] > label:has(input:checked):is(:has(input:focus-visible), [data-force~="focus"]) { outline: 0; }
+  .onlytype-command-line-choice[data-variant="sforzando"] > label:has(input:checked):is(:has(input:focus-visible), [data-force~="focus"]) > .onlytype-command-line-choice-yours {
+    outline: calc(var(--onlytype-command-line-stroke) / 1.75) solid var(--onlytype-command-line-accent); outline-offset: 0.06em;
+  }
+  .onlytype-command-line-choice[data-variant="sforzando"] > label > .onlytype-command-line-choice-yours { color: var(--onlytype-command-line-accent); transform-origin: 0 80%; }
+  .onlytype-command-line-choice[data-variant="sforzando"] > label > .onlytype-command-line-choice-yours:is([dir="rtl"], [dir="rtl"] *) { transform-origin: 100% 80%; }
+  .onlytype-command-line-choice[data-variant="sforzando"] > label:has(input:checked) > .onlytype-command-line-choice-yours {
+    scale: 1.75; translate: calc(-0.08em * var(--onlytype-command-line-choice-dir, 1)) 0;
+    transition: opacity var(--onlytype-command-line-allegro), scale var(--onlytype-command-line-moderato) var(--onlytype-command-line-spiccato), translate var(--onlytype-command-line-moderato) var(--onlytype-command-line-spiccato);
+  }
+  .onlytype-command-line-choice[data-variant="sforzando"]:is([dir="rtl"], [dir="rtl"] *) { --onlytype-command-line-choice-dir: -1; }
+
+  @media (forced-colors: active) {
+    .onlytype-command-line-choice > label:is(:has(input:focus-visible), [data-force~="focus"]) { outline-color: Highlight; }
+    .onlytype-command-line-choice > label:is(:has(input:focus-visible), [data-force~="focus"]) > .onlytype-command-line-choice-yours { outline-color: Highlight; }
+    .onlytype-command-line-choice-ballot > path { stroke: CanvasText; }
+    .onlytype-command-line-choice > label:has(input:checked) > .onlytype-command-line-choice-ballot > path { stroke: Highlight; }
+    .onlytype-command-line-choice-dot, .onlytype-command-line-choice-slur, .onlytype-command-line-choice-ballot, .onlytype-command-line-choice > label::before { forced-color-adjust: none; }
+    .onlytype-command-line-choice-dot { background: Highlight; }
+    .onlytype-command-line-choice-slur > path { stroke: CanvasText; }
+    .onlytype-command-line-choice > label::before { border-color: CanvasText; }
+    .onlytype-command-line-choice[data-variant="glissando"] > label:has(input:checked)::before { background: Highlight; border-color: Highlight; }
+  }
+}
+
+@layer components {
+  /* ── onlytype-command-line-command-line ── one line to type, on a baseline like a field already filled in.
+     The runner and the address recede to pencil; the part that's yours is italic.
+     Copying draws the baseline in the accent, left to right. */
+  .onlytype-command-line-command-line { margin: 0; min-width: 0; }
+  .onlytype-command-line-command-line-runners.onlytype-command-line-choice {
+    font-size: var(--onlytype-command-line-pp); line-height: var(--onlytype-command-line-pp-lh); column-gap: var(--onlytype-command-line-space-4);
+    padding-block-end: var(--onlytype-command-line-space-3); margin-block-end: var(--onlytype-command-line-space-3);
+  }
+  .onlytype-command-line-command-line-row {
+    position: relative; display: flex; align-items: baseline; gap: var(--onlytype-command-line-space-5);
+    padding-block-end: var(--onlytype-command-line-space-3);
+    background: linear-gradient(var(--onlytype-command-line-rule-strong), var(--onlytype-command-line-rule-strong)) no-repeat 0 100% / 100% var(--onlytype-command-line-hairline);
+  }
+  .onlytype-command-line-command-line-row::after {
+    content: ""; position: absolute; inset-inline: 0; inset-block-end: 0; block-size: var(--onlytype-command-line-stroke);
+    background: var(--onlytype-command-line-accent); transform-origin: 0 0; scale: 0 1; opacity: 0; pointer-events: none;
+  }
+  .onlytype-command-line-command-line-row:is([dir="rtl"], [dir="rtl"] *)::after { transform-origin: 100% 0; }
+  /* The row is never remounted (that would drop Copy's own "Copied" and its focus), so each copy flips between two identical
+     keyframes to start the line again. */
+  .onlytype-command-line-command-line-row[data-copied="a"]::after { animation: onlytype-command-line-command-line-draw var(--onlytype-command-line-adagio) var(--onlytype-command-line-exhale) both; }
+  .onlytype-command-line-command-line-row[data-copied="b"]::after { animation: onlytype-command-line-command-line-draw-again var(--onlytype-command-line-adagio) var(--onlytype-command-line-exhale) both; }
+  @keyframes onlytype-command-line-command-line-draw {
+    0%   { opacity: 1; scale: 0 1; }
+    45%  { opacity: 1; scale: 1 1; }
+    100% { opacity: 0; scale: 1 1; }
+  }
+  @keyframes onlytype-command-line-command-line-draw-again {
+    0%   { opacity: 1; scale: 0 1; }
+    45%  { opacity: 1; scale: 1 1; }
+    100% { opacity: 0; scale: 1 1; }
+  }
+  .onlytype-command-line-command-line-text {
+    flex: 1; min-width: 0; padding-inline-start: 1.5em; text-indent: -1.5em; overflow-wrap: break-word;
+    font-family: var(--onlytype-command-line-voice); font-size: var(--onlytype-command-line-mp); line-height: var(--onlytype-command-line-mp-lh); letter-spacing: var(--onlytype-command-line-mp-tr);
+    font-stretch: 94%; color: var(--onlytype-command-line-ink);
+  }
+  .onlytype-command-line-command-line-quiet { color: var(--onlytype-command-line-pencil); }
+  /* The name and its ".json" move to a new line whole; a name wider than the line itself breaks after a hyphen. */
+  .onlytype-command-line-command-line-whole { display: inline-block; max-inline-size: 100%; text-indent: 0; }
+  .onlytype-command-line-command-line-yours {
+    font-family: var(--onlytype-command-line-expression); font-style: italic; font-weight: 400; font-stretch: 100%;
+    font-size: calc(var(--onlytype-command-line-expression-scale) * 1em); line-height: 1; color: var(--onlytype-command-line-ink);
+  }
+  .onlytype-command-line-command-line-row > .onlytype-command-line-source-copy { flex: none; margin: 0; font-size: var(--onlytype-command-line-pp); }
+
+  /* parsed: the interlinear gloss (a linguist's word-by-word gloss; the dictionary entry of "the uncreative",
+     the part of speech set small under the word). Each glossed word stands over a short rule, its gloss hung
+     beneath in small type; the words keep one baseline and the line teaches itself. Pointing at a word inks
+     its rule and its gloss. */
+  .onlytype-command-line-command-line[data-variant="parsed"] .onlytype-command-line-command-line-text { line-height: calc(var(--onlytype-command-line-mp-lh) + 0.2); }
+  .onlytype-command-line-command-line-word { display: inline-flex; flex-direction: column; max-inline-size: 100%; vertical-align: baseline; text-indent: 0; }
+  .onlytype-command-line-command-line-said { align-self: flex-start; padding-block-end: 0.1em; border-block-end: var(--onlytype-command-line-hairline) solid var(--onlytype-command-line-rule-strong); transition: border-color var(--onlytype-command-line-allegro); }
+  .onlytype-command-line-command-line-gloss {
+    padding-block: var(--onlytype-command-line-space-1) var(--onlytype-command-line-space-2); padding-inline-end: var(--onlytype-command-line-space-4); font-family: var(--onlytype-command-line-voice); font-stretch: 100%;
+    font-size: var(--onlytype-command-line-pp); line-height: var(--onlytype-command-line-pp-lh); letter-spacing: var(--onlytype-command-line-pp-tr); color: var(--onlytype-command-line-pencil);
+    white-space: nowrap; transition: color var(--onlytype-command-line-allegro);
+  }
+  .onlytype-command-line-command-line-word:hover > .onlytype-command-line-command-line-said, .onlytype-command-line-command-line[data-force~="hover"] .onlytype-command-line-command-line-word:first-child > .onlytype-command-line-command-line-said { border-block-end-color: var(--onlytype-command-line-ink); }
+  .onlytype-command-line-command-line-word:hover > .onlytype-command-line-command-line-gloss, .onlytype-command-line-command-line[data-force~="hover"] .onlytype-command-line-command-line-word:first-child > .onlytype-command-line-command-line-gloss { color: var(--onlytype-command-line-ink); }
+
+  /* synopsis: a manual page's synopsis, where the words you replace are set in italic. Here that part is a
+     blank you write in, in your italic; it grows with what you write, and Copy copies your line. Focus draws
+     the accent under your part only. */
+  .onlytype-command-line-command-line-blank {
+    appearance: none; margin: 0; padding: 0 0.05em; border: 0; border-radius: 0; background: none; outline: 0;
+    field-sizing: content; min-inline-size: 2ch;
+    font-family: var(--onlytype-command-line-expression); font-style: italic; font-weight: 400; font-stretch: 100%;
+    font-size: calc(var(--onlytype-command-line-expression-scale) * 1em); line-height: 1; letter-spacing: 0; color: var(--onlytype-command-line-ink);
+    box-shadow: inset 0 calc(-1 * var(--onlytype-command-line-hairline)) 0 var(--onlytype-command-line-ink);
+    transition: box-shadow var(--onlytype-command-line-allegro);
+  }
+  .onlytype-command-line-command-line[data-force~="focus"] { outline: none; }
+  .onlytype-command-line-command-line-blank::placeholder { color: var(--onlytype-command-line-pencil); opacity: 1; }
+  .onlytype-command-line-command-line-blank:focus-visible, .onlytype-command-line-command-line[data-force~="focus"] .onlytype-command-line-command-line-blank { box-shadow: inset 0 calc(-1 * var(--onlytype-command-line-stroke)) 0 var(--onlytype-command-line-accent); }
+
+  @media (forced-colors: active) {
+    .onlytype-command-line-command-line-blank:focus-visible { outline: 2px solid Highlight; }
+    .onlytype-command-line-command-line-said { border-block-end-color: CanvasText; }
+  }
+}

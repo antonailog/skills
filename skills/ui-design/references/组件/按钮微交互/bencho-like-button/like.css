@@ -1,0 +1,197 @@
+/* 原作 Like.css + bencho-tokens.css 里用到的变量。类名和 keyframes 加 bencho- 前缀（.lk → .bencho-lk）；
+   token 挂在 Demo 的 .bencho-lk-root 上，按 bencho.dev 的 Fill 控件分 data-fill="Light" / "Dark" 两套 */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap");
+
+.bencho-lk-root {
+  --bencho-font-ui: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --bencho-signal: #2231dd;
+  --bencho-slab-dark: #0e0f11;
+}
+.dark .bencho-lk-root { --bencho-slab-dark: #262626; }
+.bencho-lk-root[data-fill="Light"] {
+  --bencho-fill-slab: #ffffff;
+  --bencho-fill-on: #17181a;
+  --bencho-ink: #17181a;
+  --bencho-card: #f7f7f6;
+  --bencho-pane-edge: rgba(23, 24, 26, 0.08);
+}
+.bencho-lk-root[data-fill="Dark"] {
+  --bencho-fill-slab: var(--bencho-slab-dark);
+  --bencho-fill-on: #ffffff;
+  --bencho-ink: #ffffff;
+  --bencho-card: #0a0a0a;
+  --bencho-pane-edge: rgba(255, 255, 255, 0.08);
+}
+
+/* ══ Like ═════════════════════════════════════════════════ */
+/* a fixed frame: the pill grows by a digit at 9,999 and the
+   block must not rescale on the wall when it does */
+.bencho-lk-frame {
+  width: 240px;
+  height: 130px;
+  display: grid;
+  place-items: center;}
+
+.bencho-lk {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 20px 0 16px;
+  border: 0;
+  border-radius: var(--r);
+  background: var(--bencho-fill-slab, var(--bencho-card));
+  color: var(--bencho-fill-on, var(--bencho-ink));
+  font: inherit;
+  font-family: var(--bencho-font-ui);
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: scale 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  letter-spacing: -0.01em;}
+
+[data-stroke="On"] .bencho-lk { box-shadow: inset 0 0 0 1px var(--bencho-pane-edge); }
+
+.bencho-lk:active { scale: 0.96; }
+
+.bencho-lk:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--bencho-fill-slab, #fff), 0 0 0 4px var(--bencho-signal, #2231dd);}
+
+.bencho-lk-heart {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;}
+
+.bencho-lk-glyph { position: relative; z-index: 1; display: grid; }
+
+/* the heart is gone while the bloom happens, then springs in
+   from nothing, red, past its size and back */
+.bencho-lk-glyph[data-on] {
+  color: var(--bencho-lk-on);
+  /* the default landing: squeeze, swell past its size, settle */
+  animation: bencho-lk-pop 520ms cubic-bezier(0.3, 1.5, 0.4, 1) both;}
+
+.bencho-lk[data-fx="Bloom"] .bencho-lk-glyph[data-on] {
+  animation: bencho-lk-heart 760ms cubic-bezier(0.3, 1.6, 0.4, 1) both;}
+
+.bencho-lk-burst {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  pointer-events: none;}
+
+/* the bloom: a full disc that grows, then hollows out from the
+   middle into a ring and thins to nothing — a border as wide as
+   the radius is a disc, and a border going to 0 is the hole */
+.bencho-lk-bloom {
+  position: absolute;
+  left: -18px;
+  top: -18px;
+  width: 34px;
+  height: 34px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 17px solid #cc8ef5;
+  animation: bencho-lk-bloom 560ms cubic-bezier(0.25, 0.8, 0.35, 1) both;}
+
+.bencho-lk[data-color="Ink"] .bencho-lk-bloom { border-color: var(--bencho-lk-on); animation-name: bencho-lk-bloom-ink; }
+
+/* seven spokes, each a pair of dots, thrown as the ring opens */
+.bencho-lk-spoke {
+  position: absolute;
+  left: 0;
+  top: 0;
+  rotate: var(--a);}
+
+.bencho-lk-spoke i {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  border-radius: 50%;
+  background: var(--c);
+  animation: bencho-lk-dot 620ms cubic-bezier(0.2, 0.8, 0.3, 1) 200ms both;}
+
+/* the pair sits either side of the spoke, one a little behind */
+.bencho-lk-spoke i:first-child { --side: -4px; --far: 0px; }
+
+.bencho-lk-spoke i:last-child { --side: 4px; --far: -5px; width: 4px; height: 4px; margin: -2px 0 0 -2px; }
+
+/* ── Firework: up and out, then they fall ────── */
+.bencho-lk-fw {
+  position: absolute;
+  left: 0;
+  top: 0;
+  animation: bencho-lk-fw-x 1000ms cubic-bezier(0.2, 0.7, 0.4, 1) var(--d) both;}
+
+.bencho-lk-fw i {
+  position: absolute;
+  left: -2px;
+  top: -2px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  animation: bencho-lk-fw-y 1000ms linear var(--d) both;}
+
+/* the count: one wheel per digit, each its own window */
+.bencho-lk-count {
+  display: flex;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;}
+
+.bencho-lk-wheel {
+  position: relative;
+  display: inline-block;
+  height: 1.25em;
+  overflow: hidden;}
+
+.bencho-lk-digit {
+  display: block;
+  line-height: 1.25em;}
+
+.bencho-lk-comma { line-height: 1.25em; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bencho-lk-glyph[data-on], .bencho-lk-bloom, .bencho-lk-spoke i, .bencho-lk-fw, .bencho-lk-fw i { animation: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bencho-lk-burst { display: none; }
+}
+
+@keyframes bencho-lk-pop {
+  0% { scale: 0.6; }
+  45% { scale: 1.28; }
+  100% { scale: 1; }}
+
+@keyframes bencho-lk-heart {
+  0%, 28% { scale: 0; }
+  62% { scale: 1.25; }
+  100% { scale: 1; }}
+
+@keyframes bencho-lk-bloom {
+  0% { scale: 0.15; border-width: 17px; border-color: #e5484d; }
+  40% { scale: 1; border-width: 17px; border-color: #cc8ef5; }
+  75% { border-width: 2px; opacity: 1; }
+  100% { scale: 1.12; border-width: 0; opacity: 0; border-color: #cc8ef5; }}
+
+@keyframes bencho-lk-bloom-ink {
+  0% { scale: 0.15; border-width: 17px; }
+  40% { scale: 1; border-width: 17px; }
+  75% { border-width: 2px; opacity: 1; }
+  100% { scale: 1.12; border-width: 0; opacity: 0; }}
+
+@keyframes bencho-lk-dot {
+  0% { translate: 12px var(--side); scale: 1; opacity: 0; }
+  12% { opacity: 1; }
+  100% { translate: calc(18px + var(--fly) * 14px + var(--far)) calc(var(--side) * 1.6); scale: 0; opacity: 1; }}
+
+@keyframes bencho-lk-fw-x { from { translate: 0 0; } to { translate: var(--x) 0; } }
+
+@keyframes bencho-lk-fw-y {
+  0% { translate: 0 0; opacity: 1; animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); }
+  45% { translate: 0 var(--y); opacity: 1; animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.5); }
+  100% { translate: 0 calc(var(--y) + 30px); opacity: 0; }}

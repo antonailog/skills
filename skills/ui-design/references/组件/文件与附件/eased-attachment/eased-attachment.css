@@ -1,0 +1,102 @@
+/* Scoped Eased tokens & utilities for eased-attachment */
+.eased-attachment-root {
+  --eased-neutral-hue: 80;
+  --eased-bg: oklch(100% 0 0);
+  --eased-surface: oklch(100% 0 0);
+  --eased-surface-raised: oklch(100% 0 0);
+  --eased-surface-sunken: oklch(97.5% 0.003 var(--eased-neutral-hue));
+  --eased-surface-hover: oklch(95.6% 0.004 var(--eased-neutral-hue));
+  --eased-line-subtle: oklch(93% 0.005 var(--eased-neutral-hue));
+  --eased-line: oklch(88% 0.006 var(--eased-neutral-hue));
+  --eased-line-strong: oklch(76% 0.006 var(--eased-neutral-hue));
+  --eased-text: oklch(22% 0.012 var(--eased-neutral-hue));
+  --eased-text-secondary: oklch(46% 0.01 var(--eased-neutral-hue));
+  --eased-text-muted: oklch(55% 0.009 var(--eased-neutral-hue));
+  --eased-brand: oklch(54% 0.17 255);
+  --eased-danger: oklch(56% 0.21 25);
+  --eased-danger-subtle: oklch(95.5% 0.03 25);
+  --eased-danger-text: oklch(46% 0.19 25);
+  --eased-shadow-resting: 0 0 0 1px oklch(20% 0.01 var(--eased-neutral-hue) / 0.06),
+    0 1px 2px oklch(20% 0.01 var(--eased-neutral-hue) / 0.05);
+  --eased-radius-control: 10px;
+  --eased-radius-control-2xs: 6px;
+  --eased-radius-pill: 9999px;
+  --eased-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --eased-spring-snappy: cubic-bezier(0.22, 1.12, 0.36, 1);
+  --eased-duration-instant: 100ms;
+  --eased-duration-focus: 150ms;
+  --eased-duration-spring-snappy: 240ms;
+  --eased-press-scale: 0.97;
+  --eased-press-scale-icon: 0.96;
+  --eased-press-scale-wide: 0.985;
+}
+
+.dark .eased-attachment-root {
+  --eased-bg: oklch(17.8% 0.006 var(--eased-neutral-hue));
+  --eased-surface: oklch(21.5% 0.006 var(--eased-neutral-hue));
+  --eased-surface-raised: oklch(26% 0.006 var(--eased-neutral-hue));
+  --eased-surface-sunken: oklch(17.8% 0.006 var(--eased-neutral-hue));
+  --eased-surface-hover: oklch(29.3% 0.006 var(--eased-neutral-hue));
+  --eased-line-subtle: oklch(29.3% 0.006 var(--eased-neutral-hue));
+  --eased-line: oklch(36.5% 0.006 var(--eased-neutral-hue));
+  --eased-line-strong: oklch(52.5% 0.006 var(--eased-neutral-hue));
+  --eased-text: oklch(95% 0.003 var(--eased-neutral-hue));
+  --eased-text-secondary: oklch(78% 0.005 var(--eased-neutral-hue));
+  --eased-text-muted: oklch(62.5% 0.006 var(--eased-neutral-hue));
+  --eased-brand: oklch(68% 0.16 255);
+  --eased-danger: oklch(70% 0.19 25);
+  --eased-danger-subtle: oklch(26% 0.06 25);
+  --eased-danger-text: oklch(79% 0.15 25);
+  --eased-shadow-resting: 0 0 0 1px oklch(100% 0 0 / 0.08),
+    0 1px 2px oklch(0% 0 0 / 0.24);
+}
+
+.eased-attachment-image-ring::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px oklch(20% 0.01 80 / 0.09);
+  pointer-events: none;
+}
+
+.dark .eased-attachment-image-ring::after {
+  box-shadow: inset 0 0 0 1px oklch(100% 0 0 / 0.12);
+}
+
+.eased-attachment-hit-area::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+}
+
+.eased-attachment-focus-ring:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--eased-surface), 0 0 0 4px var(--eased-brand);
+}
+
+@media (pointer: fine) {
+  .eased-attachment-remove-btn {
+    opacity: 0;
+  }
+  .eased-attachment-chip:hover .eased-attachment-remove-btn,
+  .eased-attachment-chip:focus-within .eased-attachment-remove-btn,
+  .eased-attachment-remove-btn:focus-visible {
+    opacity: 1;
+  }
+}
+
+@media (hover: hover) {
+  .eased-attachment-hover-text:hover {
+    color: var(--eased-text);
+  }
+  .eased-attachment-hover-dec:hover {
+    text-decoration-color: var(--eased-text);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eased-attachment-spin {
+    animation: none !important;
+  }
+}

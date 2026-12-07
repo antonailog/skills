@@ -1,0 +1,14 @@
+.ssych-ticker-tape-scope {
+  --ssych-ticker-tape-up: #1a9e6a;
+  --ssych-ticker-tape-down: #d0433f;
+}
+
+.dark .ssych-ticker-tape-scope,
+.ssych-ticker-tape-dark {
+  --ssych-ticker-tape-up: #34c28a;
+  --ssych-ticker-tape-down: #e06a6a;
+  --foreground: #ffffff;
+  --muted-foreground: #868f97;
+  --border: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}

@@ -1,0 +1,167 @@
+/* Viewer.js scoped classic toolbar & navbar styles */
+.viewerjs-toolbar-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: rgba(0, 0, 0, 0.92);
+  color: #ffffff;
+  user-select: none;
+  touch-action: none;
+  outline: none;
+}
+
+.viewerjs-toolbar-backdrop-modal {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background-color: rgba(0, 0, 0, 0.82);
+  animation: viewerjs-toolbar-fade 200ms ease;
+}
+
+.viewerjs-toolbar-corner-btn {
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.52);
+  cursor: pointer;
+  border: 0;
+  z-index: 15;
+  transition: background-color 150ms ease;
+}
+
+.viewerjs-toolbar-corner-btn:hover {
+  background-color: rgba(0, 0, 0, 0.85);
+}
+
+.viewerjs-toolbar-corner-icon {
+  position: absolute;
+  bottom: 14px;
+  left: 16px;
+  color: #ffffff;
+}
+
+.viewerjs-toolbar-footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+.viewerjs-toolbar-title {
+  margin: 0 12px 6px;
+  max-width: 90%;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #cccccc;
+  opacity: 0.85;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.viewerjs-toolbar-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-bottom: 6px;
+  pointer-events: auto;
+}
+
+.viewerjs-toolbar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 0;
+  background-color: rgba(0, 0, 0, 0.55);
+  color: rgba(255, 255, 255, 0.9);
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, transform 120ms ease;
+}
+
+.viewerjs-toolbar-btn:hover {
+  background-color: rgba(0, 0, 0, 0.88);
+  color: #ffffff;
+}
+
+.viewerjs-toolbar-btn-large {
+  width: 32px;
+  height: 32px;
+  margin: 0 2px;
+}
+
+.viewerjs-toolbar-btn-active {
+  background-color: rgba(37, 99, 235, 0.85);
+  color: #ffffff;
+}
+
+.viewerjs-toolbar-navbar {
+  width: 100%;
+  height: 50px;
+  background-color: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 0 10px;
+  pointer-events: auto;
+}
+
+.viewerjs-toolbar-thumb {
+  width: 36px;
+  height: 50px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+  cursor: pointer;
+  opacity: 0.48;
+  transition: opacity 150ms ease;
+}
+
+.viewerjs-toolbar-thumb:hover {
+  opacity: 0.78;
+}
+
+.viewerjs-toolbar-thumb-active {
+  opacity: 1;
+  outline: 2px solid #ffffff;
+  outline-offset: -2px;
+}
+
+.viewerjs-toolbar-tooltip {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 20;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background-color: rgba(0, 0, 0, 0.72);
+  color: #ffffff;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  transition: opacity 220ms ease;
+}
+
+@keyframes viewerjs-toolbar-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

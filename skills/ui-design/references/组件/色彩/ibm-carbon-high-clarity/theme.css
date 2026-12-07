@@ -1,0 +1,110 @@
+/*
+ * Scoped tokens for ibm-carbon-high-clarity (never modifies global :root / .dark)
+ * Source: IBM Carbon Design System (@carbon/themes v11.86.0 white & g100)
+ */
+
+.pal-ibm-carbon-high-clarity-light {
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #161616;
+  --card: #f4f4f4;
+  --card-foreground: #161616;
+  --popover: #ffffff;
+  --popover-foreground: #161616;
+  --primary: #0043ce;
+  --primary-foreground: #ffffff;
+  --secondary: #393939;
+  --secondary-foreground: #ffffff;
+  --muted: #f4f4f4;
+  --muted-foreground: #525252;
+  --accent: #edf5ff;
+  --accent-foreground: #002d9c;
+  --destructive: #a2191f;
+  --destructive-foreground: #ffffff;
+  --border: #8d8d8d;
+  --input: #525252;
+  --ring: #0043ce;
+  --success: #0e6027;
+  --success-foreground: #ffffff;
+  --success-subtle: #defbe6;
+  --success-subtle-foreground: #044317;
+  --warning: #684e00;
+  --warning-foreground: #ffffff;
+  --warning-subtle: #fcf4d6;
+  --warning-subtle-foreground: #483700;
+  --error: #a2191f;
+  --error-foreground: #ffffff;
+  --error-subtle: #fff1f1;
+  --error-subtle-foreground: #750e13;
+  --info: #0043ce;
+  --info-foreground: #ffffff;
+  --info-subtle: #edf5ff;
+  --info-subtle-foreground: #002d9c;
+  --sidebar: #f4f4f4;
+  --sidebar-foreground: #161616;
+  --sidebar-primary: #0043ce;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e0e0e0;
+  --sidebar-accent-foreground: #161616;
+  --sidebar-border: #8d8d8d;
+  --sidebar-ring: #0043ce;
+  --chart-1: #0043ce;
+  --chart-2: #6929c4;
+  --chart-3: #007d79;
+  --chart-4: #8e6a00;
+  --chart-5: #a2191f;
+  --radius: 0rem;
+}
+
+.pal-ibm-carbon-high-clarity-dark {
+  color-scheme: dark;
+  --background: #161616;
+  --foreground: #f4f4f4;
+  --card: #262626;
+  --card-foreground: #f4f4f4;
+  --popover: #262626;
+  --popover-foreground: #f4f4f4;
+  --primary: #78a9ff;
+  --primary-foreground: #161616;
+  --secondary: #393939;
+  --secondary-foreground: #f4f4f4;
+  --muted: #262626;
+  --muted-foreground: #c6c6c6;
+  --accent: #002d9c;
+  --accent-foreground: #d0e2ff;
+  --destructive: #ff8389;
+  --destructive-foreground: #161616;
+  --border: #6f6f6f;
+  --input: #8d8d8d;
+  --ring: #ffffff;
+  --success: #42be65;
+  --success-foreground: #161616;
+  --success-subtle: #072e14;
+  --success-subtle-foreground: #a7f0ba;
+  --warning: #f1c21b;
+  --warning-foreground: #161616;
+  --warning-subtle: #302400;
+  --warning-subtle-foreground: #fddc69;
+  --error: #ff8389;
+  --error-foreground: #161616;
+  --error-subtle: #3b0a0e;
+  --error-subtle-foreground: #ffd7d9;
+  --info: #78a9ff;
+  --info-foreground: #161616;
+  --info-subtle: #001d6c;
+  --info-subtle-foreground: #d0e2ff;
+  --sidebar: #161616;
+  --sidebar-foreground: #f4f4f4;
+  --sidebar-primary: #78a9ff;
+  --sidebar-primary-foreground: #161616;
+  --sidebar-accent: #353535;
+  --sidebar-accent-foreground: #f4f4f4;
+  --sidebar-border: #525252;
+  --sidebar-ring: #ffffff;
+  --chart-1: #78a9ff;
+  --chart-2: #be95ff;
+  --chart-3: #3ddbd9;
+  --chart-4: #f1c21b;
+  --chart-5: #ff8389;
+  --radius: 0rem;
+}

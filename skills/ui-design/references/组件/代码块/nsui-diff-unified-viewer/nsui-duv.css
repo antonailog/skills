@@ -1,0 +1,12 @@
+/* 原作 registry 的 cssVars（--ns-muted / --ns-accent / --surface），改成 nsui-duv 前缀，挂在组件根和 Demo 外壳上 */
+.nsui-duv,
+.nsui-duv-demo {
+  --nsui-duv-muted: #4d4d4d;
+  --nsui-duv-accent: #006bff;
+  --nsui-duv-surface: #fafafa;
+}
+.dark .nsui-duv,
+.dark .nsui-duv-demo {
+  --nsui-duv-muted: #8f8f8f;
+  --nsui-duv-surface: #171717;
+}

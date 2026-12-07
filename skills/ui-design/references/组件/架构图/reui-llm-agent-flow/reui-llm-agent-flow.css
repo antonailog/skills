@@ -1,0 +1,41 @@
+/* reui-llm-agent-flow scoped styles */
+.reui-agent-flow-root .react-flow__attribution {
+  display: none;
+}
+
+.reui-agent-flow-root .react-flow__edge-path {
+  stroke: #d4d4d8;
+  stroke-width: 1.5;
+}
+
+.dark .reui-agent-flow-root .react-flow__edge-path {
+  stroke: #3f3f46;
+}
+
+.reui-agent-flow-root .react-flow__edge.reui-agent-edge-running .react-flow__edge-path {
+  stroke: #18181b;
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+  animation: reui-agent-dash 0.55s linear infinite;
+}
+
+.dark .reui-agent-flow-root .react-flow__edge.reui-agent-edge-running .react-flow__edge-path {
+  stroke: #f4f4f5;
+}
+
+.reui-agent-flow-root .react-flow__edge.reui-agent-edge-active .react-flow__edge-path {
+  stroke: #71717a;
+  stroke-width: 1.75;
+}
+
+@keyframes reui-agent-dash {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reui-agent-flow-root .react-flow__edge.reui-agent-edge-running .react-flow__edge-path {
+    animation: none;
+  }
+}

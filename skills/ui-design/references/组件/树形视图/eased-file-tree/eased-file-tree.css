@@ -1,0 +1,121 @@
+/* Eased Tree tokens & scoped utilities (from eased.dev/r/eased-tokens.json, MIT)
+ * Scoped to .eased-file-tree-scope; all variables and classes use the --eft- / .eft- prefix.
+ */
+.eased-file-tree-scope {
+  --eft-neutral-hue: 80;
+  --eft-neutral-0: oklch(100% 0 0);
+  --eft-neutral-1: oklch(99.2% 0.002 var(--eft-neutral-hue));
+  --eft-neutral-2: oklch(98% 0.003 var(--eft-neutral-hue));
+  --eft-neutral-3: oklch(95.6% 0.004 var(--eft-neutral-hue));
+  --eft-neutral-4: oklch(93% 0.005 var(--eft-neutral-hue));
+  --eft-neutral-5: oklch(90.5% 0.005 var(--eft-neutral-hue));
+  --eft-neutral-6: oklch(88% 0.006 var(--eft-neutral-hue));
+  --eft-neutral-8: oklch(78% 0.006 var(--eft-neutral-hue));
+  --eft-neutral-9: oklch(62.5% 0.008 var(--eft-neutral-hue));
+  --eft-neutral-10: oklch(55% 0.009 var(--eft-neutral-hue));
+  --eft-neutral-11: oklch(46% 0.01 var(--eft-neutral-hue));
+  --eft-neutral-12: oklch(22% 0.012 var(--eft-neutral-hue));
+
+  --eft-brand-9: oklch(25% 0.012 70);
+  --eft-brand-11: oklch(42% 0.035 70);
+
+  --eft-bg: var(--eft-neutral-0);
+  --eft-surface: var(--eft-neutral-0);
+  --eft-surface-sunken: var(--eft-neutral-2);
+  --eft-surface-hover: var(--eft-neutral-3);
+  --eft-surface-active: var(--eft-neutral-4);
+  --eft-line-subtle: var(--eft-neutral-4);
+  --eft-line: var(--eft-neutral-6);
+  --eft-line-strong: var(--eft-neutral-8);
+  --eft-text: var(--eft-neutral-12);
+  --eft-text-secondary: var(--eft-neutral-11);
+  --eft-text-muted: var(--eft-neutral-10);
+  --eft-text-disabled: var(--eft-neutral-8);
+
+  --eft-ring: oklch(from var(--eft-brand-9) l c h / 0.45);
+
+  --eft-radius-panel: 16px;
+  --eft-radius-control-sm: 8px;
+
+  --eft-duration-focus: 180ms;
+  --eft-duration-spring-smooth: 400ms;
+  --eft-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --eft-spring-smooth: linear(
+    0, 0.025, 0.0889, 0.1753, 0.2735, 0.3752, 0.4744, 0.5672, 0.6512,
+    0.7253, 0.7891, 0.8428, 0.8872, 0.9233, 0.9522, 0.9748, 0.9923,
+    1.0054, 1.015, 1.0217, 1.0261, 1.0287, 1.0298, 1.0297, 1.0288,
+    1.0273, 1.0253, 1.023, 1.0205, 1.018, 1.0155, 1.0131, 1.0108,
+    1.0087, 1.0068, 1.0051, 1.0036, 1.0023, 1.0012, 1.0003, 1
+  );
+}
+
+.dark .eased-file-tree-scope {
+  --eft-neutral-0: oklch(14.5% 0.006 var(--eft-neutral-hue));
+  --eft-neutral-1: oklch(17.8% 0.006 var(--eft-neutral-hue));
+  --eft-neutral-2: oklch(21.5% 0.006 var(--eft-neutral-hue));
+  --eft-neutral-3: oklch(25.5% 0.006 var(--eft-neutral-hue));
+  --eft-neutral-4: oklch(29.3% 0.006 var(--eft-neutral-hue));
+  --eft-neutral-5: oklch(32.5% 0.006 var(--eft-neutral-hue));
+  --eft-neutral-6: oklch(36.5% 0.006 var(--eft-neutral-hue));
+  --eft-neutral-8: oklch(52.5% 0.006 var(--eft-neutral-hue));
+  --eft-neutral-9: oklch(58% 0.006 var(--eft-neutral-hue));
+  --eft-neutral-10: oklch(62.5% 0.006 var(--eft-neutral-hue));
+  --eft-neutral-11: oklch(78% 0.005 var(--eft-neutral-hue));
+  --eft-neutral-12: oklch(95% 0.003 var(--eft-neutral-hue));
+
+  --eft-brand-9: oklch(93% 0.03 85);
+  --eft-brand-11: oklch(86% 0.05 75);
+
+  --eft-bg: var(--eft-neutral-1);
+  --eft-surface: var(--eft-neutral-2);
+  --eft-surface-sunken: var(--eft-neutral-1);
+  --eft-surface-hover: var(--eft-neutral-4);
+  --eft-surface-active: var(--eft-neutral-5);
+  --eft-line-subtle: var(--eft-neutral-4);
+  --eft-line: var(--eft-neutral-6);
+  --eft-line-strong: var(--eft-neutral-8);
+  --eft-text: var(--eft-neutral-12);
+  --eft-text-secondary: var(--eft-neutral-11);
+  --eft-text-muted: var(--eft-neutral-10);
+  --eft-text-disabled: var(--eft-neutral-8);
+
+  --eft-ring: oklch(from var(--eft-brand-11) l c h / 0.55);
+}
+
+.eft-text-ui {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  letter-spacing: -0.006em;
+}
+
+.eft-text-ui-xs {
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
+.eft-row {
+  transition:
+    background-color 150ms var(--eft-ease-standard),
+    box-shadow var(--eft-duration-focus) var(--eft-ease-standard);
+}
+
+li:focus-visible > .eft-row {
+  box-shadow: inset 0 0 0 2px var(--eft-ring);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .eft-row-interactive:hover {
+    background-color: var(--eft-surface-hover);
+    color: var(--eft-text);
+  }
+}
+
+.eft-chevron {
+  transition: rotate var(--eft-duration-spring-smooth) var(--eft-spring-smooth);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eft-chevron {
+    transition: none;
+  }
+}

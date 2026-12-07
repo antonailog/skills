@@ -1,0 +1,114 @@
+@layer properties, theme, base, components, utilities;
+@layer components {
+  /* An empty state answers to its room (data-room, read from its own width once per change: it is often centred in a
+     panel, where a size container would have no width of its own). Its air, icon ring and actions step with that room;
+     a caller's own padding or width classes still win (they sit in the utilities layer above this one). It arrives with
+     a short fade, as it usually replaces a list that just emptied. */
+  .root {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    animation: beamline-dv-arrive var(--pui-beamline-dv-fade-in) var(--pui-ease-default) both;
+  }
+  @keyframes beamline-dv-arrive {
+    from {
+      opacity: 0;
+    }
+  }
+  .root[data-size="md"] {
+    gap: var(--pui-space-3);
+    padding: var(--pui-space-10) var(--pui-space-6);
+  }
+  .root[data-size="sm"] {
+    gap: var(--pui-space-2);
+    padding: var(--pui-space-6) var(--pui-space-4);
+  }
+  /* a big room (a whole page or panel body) gets more air above and below */
+  .root[data-size="md"][data-room="wide"] {
+    padding-block: var(--pui-space-16);
+  }
+  /* a narrow room (a sidebar, a phone column, a small tile): less air, the dashed ring folds away, and the actions
+     stack full width so each is an easy target */
+  .root[data-room="narrow"] {
+    gap: var(--pui-space-2);
+    padding: var(--pui-space-5) var(--pui-space-3);
+  }
+  .root[data-room="narrow"] .ring {
+    display: none;
+  }
+  .root[data-room="narrow"] > .actions {
+    flex-direction: column;
+    justify-self: stretch;
+  }
+  .root[data-room="narrow"] > .actions > * {
+    width: 100%;
+  }
+
+  /* layout row: a strip for a list body or a table section — icon, words and actions in one line from 32rem, the
+     stack below it */
+  .root[data-row] {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    justify-items: start;
+    column-gap: var(--pui-space-4);
+    text-align: start;
+  }
+  .root[data-row] > .icon {
+    margin: 0 var(--pui-space-2);
+  }
+  .root[data-row] > .actions {
+    margin-top: 0;
+    justify-content: flex-end;
+  }
+
+  .icon {
+    position: relative;
+    display: grid;
+    place-items: center;
+    border-radius: var(--pui-radius-panel);
+    color: var(--pui-ink-2);
+  }
+  .root[data-size="md"] > .icon {
+    width: var(--pui-space-12);
+    height: var(--pui-space-12);
+    margin-bottom: var(--pui-space-1);
+  }
+  .root[data-size="sm"] > .icon {
+    width: calc(var(--pui-space-1) * 9);
+    height: calc(var(--pui-space-1) * 9);
+  }
+  .icon > svg {
+    width: var(--pui-icon-lg);
+    height: var(--pui-icon-lg);
+  }
+  .root[data-size="sm"] > .icon > svg {
+    width: var(--pui-icon-md);
+    height: var(--pui-icon-md);
+  }
+  /* the dashed ring around the icon says "a place waiting to be filled"; it firms up while the next step is pointed at
+     or focused, tying the picture to the action */
+  .ring {
+    position: absolute;
+    inset: calc(var(--pui-space-2) * -1);
+    border: 1px dashed var(--pui-line);
+    border-radius: var(--pui-radius-surface);
+    transition: border-color var(--pui-motion-out) var(--pui-ease-default);
+  }
+  .root:has(> .actions :is(:hover, :focus-visible)) .ring {
+    border-color: var(--pui-line-strong);
+    transition-duration: 0ms;
+  }
+  .body {
+    display: grid;
+    gap: var(--pui-space-1);
+    max-width: 44ch;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--pui-space-2);
+    margin-top: var(--pui-space-1);
+  }
+}

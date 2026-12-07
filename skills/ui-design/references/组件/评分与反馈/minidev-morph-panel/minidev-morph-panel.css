@@ -1,0 +1,51 @@
+.minidev-morph-panel-root {
+  --minidev-mp-raised: #ffffff;
+  --minidev-mp-sunken: #f4f4f5;
+  --minidev-mp-fg: #18181b;
+  --minidev-mp-fg-muted: #52525b;
+  --minidev-mp-fg-subtle: #71717a;
+  --minidev-mp-border: rgba(24, 24, 27, 0.12);
+  --minidev-mp-ink: #18181b;
+  --minidev-mp-ink-hover: #27272a;
+  --minidev-mp-on-ink: #ffffff;
+  --minidev-mp-success: #16a34a;
+  --minidev-mp-on-accent: #ffffff;
+  --minidev-mp-accent: #2563eb;
+  --minidev-mp-shadow-key: 0 1px 2px rgba(0, 0, 0, 0.06), 0 0 0 1px rgba(0, 0, 0, 0.04);
+  --minidev-mp-shadow-overlay: 0 14px 36px -6px rgba(0, 0, 0, 0.14), 0 4px 12px -2px rgba(0, 0, 0, 0.06);
+  --minidev-mp-shadow-ink: 0 1px 2px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --minidev-mp-ease-hairline: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dark .minidev-morph-panel-root {
+  --minidev-mp-raised: #1c1c1f;
+  --minidev-mp-sunken: #141417;
+  --minidev-mp-fg: #fafafa;
+  --minidev-mp-fg-muted: #a1a1aa;
+  --minidev-mp-fg-subtle: #71717a;
+  --minidev-mp-border: rgba(255, 255, 255, 0.12);
+  --minidev-mp-ink: #fafafa;
+  --minidev-mp-ink-hover: #e4e4e7;
+  --minidev-mp-on-ink: #18181b;
+  --minidev-mp-success: #22c55e;
+  --minidev-mp-on-accent: #ffffff;
+  --minidev-mp-accent: #3b82f6;
+  --minidev-mp-shadow-key: 0 1px 3px rgba(0, 0, 0, 0.45);
+  --minidev-mp-shadow-overlay: 0 18px 42px -6px rgba(0, 0, 0, 0.65), 0 4px 14px -2px rgba(0, 0, 0, 0.4);
+  --minidev-mp-shadow-ink: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+@keyframes minidev-morph-panel-pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.72);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.minidev-mp-pop-in {
+  animation: minidev-morph-panel-pop-in 320ms var(--minidev-mp-ease-hairline) both;
+}

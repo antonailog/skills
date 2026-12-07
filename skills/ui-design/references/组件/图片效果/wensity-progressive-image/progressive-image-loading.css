@@ -1,0 +1,9 @@
+/* wensity-progressive-image scoped shimmer keyframe */
+@keyframes wensity-progressive-image-sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}

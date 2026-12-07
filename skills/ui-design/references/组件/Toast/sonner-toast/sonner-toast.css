@@ -1,0 +1,13 @@
+/* Scoped overrides to contain sonner's Toaster inside the candidate demo frame */
+.sonner-toast-stage [data-sonner-toaster] {
+  position: absolute !important;
+  z-index: 20 !important;
+  --width: min(356px, calc(100% - 32px));
+}
+
+@media (max-width: 600px) {
+  .sonner-toast-stage [data-sonner-toaster] {
+    position: absolute !important;
+    width: auto !important;
+  }
+}

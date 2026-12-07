@@ -1,0 +1,33 @@
+/* Beamline Model Picker local helpers (prefixed to avoid global collisions) */
+.beamline-mp-hatched {
+  background-image: repeating-linear-gradient(
+    -55deg,
+    currentColor 0px,
+    currentColor 1.5px,
+    transparent 1.5px,
+    transparent 4.5px
+  );
+}
+
+.beamline-mp-search-wrap {
+  position: relative;
+}
+
+.beamline-mp-search-wrap:focus-within::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: -1px;
+  height: 1.5px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(245, 158, 11, 0.75) 28%,
+    rgba(244, 63, 94, 0.75) 55%,
+    rgba(139, 92, 246, 0.7) 80%,
+    transparent 100%
+  );
+  pointer-events: none;
+}

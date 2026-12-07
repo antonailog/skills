@@ -1,0 +1,57 @@
+/* Scoped BoardUI Data Table styles (prefixed to avoid global collisions) */
+.boardui-data-table-bui-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+  font-size: 0.875rem;
+}
+
+.boardui-data-table-bui-table thead tr {
+  border-bottom: 1px solid var(--border);
+  background-color: color-mix(in srgb, var(--muted) 45%, transparent);
+}
+
+.boardui-data-table-bui-table th {
+  height: 40px;
+  padding: 0 12px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--muted-foreground);
+  white-space: nowrap;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+  outline: none;
+}
+
+.boardui-data-table-bui-table th:focus-visible,
+.boardui-data-table-bui-table tr:focus-visible,
+.boardui-data-table-bui-table td:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+
+.boardui-data-table-bui-table td {
+  height: 56px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.boardui-data-table-bui-table.boardui-data-table-bui-table-sm td {
+  height: 44px;
+}
+
+.boardui-data-table-bui-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.boardui-data-table-bui-table tbody tr {
+  transition: background-color 140ms ease;
+}
+
+.boardui-data-table-bui-table tbody tr:hover {
+  background-color: color-mix(in srgb, var(--muted) 40%, transparent);
+}

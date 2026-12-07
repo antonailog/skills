@@ -1,0 +1,44 @@
+/* HextaUI Badge 作用域主题变量（避免依赖全局 @theme，前缀 hxb-） */
+.hextaui-badge-scope {
+  --hxb-focus-ring: color-mix(in oklab, var(--foreground) 40%, transparent);
+  --hxb-ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
+  --hxb-hairline: 1px;
+  --hxb-success: oklch(0.527 0.154 150);
+  --hxb-success-foreground: oklch(0.985 0 0);
+  --hxb-info: oklch(0.546 0.215 262);
+  --hxb-info-foreground: oklch(0.985 0 0);
+  --hxb-warning: oklch(0.555 0.163 49);
+  --hxb-warning-foreground: oklch(0.985 0 0);
+  --hxb-destructive-foreground: oklch(0.985 0 0);
+}
+
+.dark .hextaui-badge-scope {
+  --hxb-success: oklch(0.792 0.209 151.7);
+  --hxb-success-foreground: oklch(0.205 0 0);
+  --hxb-info: oklch(0.707 0.165 254.6);
+  --hxb-info-foreground: oklch(0.205 0 0);
+  --hxb-warning: oklch(0.828 0.189 84.4);
+  --hxb-warning-foreground: oklch(0.205 0 0);
+  --hxb-destructive-foreground: oklch(0.985 0 0);
+}
+
+@media (min-resolution: 1.5dppx) {
+  .hextaui-badge-scope {
+    --hxb-hairline: calc(1px / 1.5);
+  }
+}
+@media (min-resolution: 2dppx) {
+  .hextaui-badge-scope {
+    --hxb-hairline: 0.5px;
+  }
+}
+@media (min-resolution: 3dppx) {
+  .hextaui-badge-scope {
+    --hxb-hairline: calc(1px / 3);
+  }
+}
+@media (min-resolution: 4dppx) {
+  .hextaui-badge-scope {
+    --hxb-hairline: 0.25px;
+  }
+}

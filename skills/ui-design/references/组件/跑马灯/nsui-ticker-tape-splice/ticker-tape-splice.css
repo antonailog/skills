@@ -1,0 +1,50 @@
+.nsui-ticker-tape-splice-root {
+  --nsui-ticker-tape-splice-muted: #4d4d4d;
+  --nsui-ticker-tape-splice-accent: #006bff;
+  --nsui-ticker-tape-splice-success: #2d7a2d;
+  --nsui-ticker-tape-splice-error: #ea001d;
+}
+
+.dark .nsui-ticker-tape-splice-root {
+  --nsui-ticker-tape-splice-muted: #8f8f8f;
+  --nsui-ticker-tape-splice-accent: #006bff;
+  --nsui-ticker-tape-splice-success: #47a447;
+  --nsui-ticker-tape-splice-error: #ff6369;
+}
+
+.nsui-ticker-tape-splice-strip {
+  will-change: transform;
+}
+
+.nsui-ticker-tape-splice-spliced {
+  position: relative;
+}
+
+.nsui-ticker-tape-splice-spliced::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--nsui-ticker-tape-splice-accent);
+}
+
+.nsui-ticker-tape-splice-chip {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nsui-ticker-tape-splice-chip {
+    animation: nsui-ticker-tape-splice-fade-in 260ms ease-out;
+  }
+}
+
+@keyframes nsui-ticker-tape-splice-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,82 @@
+/* 原作文档页的预览样式（previews/preview.module.css、previews/<组件>.module.css）和站点舞台 .stage、body 排版 */
+.root {
+  color: var(--ui-foreground);
+  font: var(--ui-weight-regular) var(--ui-text-md) / var(--ui-leading-md) var(--ui-font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-wrap: pretty;
+}
+
+.stage {
+  padding: var(--ui-pad-section);
+  border-radius: var(--ui-radius-lg);
+  background: var(--ui-fill);
+  container-type: inline-size;
+}
+
+.stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ui-space-7);
+}
+
+.group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ui-space-3);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ui-space-3);
+}
+
+.heading {
+  margin: 0;
+  font-size: var(--ui-text-2xl);
+  font-weight: var(--ui-weight-medium);
+  line-height: var(--ui-leading-2xl);
+}
+
+.label {
+  margin: 0;
+  color: var(--ui-muted);
+  font-family: var(--ui-font-sans);
+  font-size: var(--ui-text-sm);
+  font-weight: var(--ui-weight-regular);
+  line-height: var(--ui-leading-sm);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ui-space-3);
+}
+
+.prompt {
+  margin: 0;
+  font-size: var(--ui-text-md);
+}
+
+.reserve {
+  position: relative;
+  display: grid;
+  align-items: start;
+}
+
+.reserve > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.ghost {
+  visibility: hidden;
+}
+
+.live[data-streaming] {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}

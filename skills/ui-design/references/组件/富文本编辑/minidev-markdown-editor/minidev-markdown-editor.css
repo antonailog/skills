@@ -1,0 +1,36 @@
+/* Scoped semantic tokens for minidev-markdown-editor (light + dark) */
+.minidev-markdown-editor-root {
+  --minidev-bg: #fafafa;
+  --minidev-surface: #ffffff;
+  --minidev-sunken: #f4f4f5;
+  --minidev-raised: #ffffff;
+  --minidev-fg: #18181b;
+  --minidev-fg-muted: #52525b;
+  --minidev-fg-subtle: #71717a;
+  --minidev-border: #e4e4e7;
+  --minidev-border-strong: #d4d4d8;
+  --minidev-accent: #2563eb;
+  --minidev-accent-soft: rgb(37 99 235 / 0.12);
+  --minidev-accent-fg: #1d4ed8;
+  --minidev-accent-line: rgb(37 99 235 / 0.35);
+  --minidev-shadow-raised: 0 1px 2px rgb(0 0 0 / 0.05), 0 1px 1px rgb(0 0 0 / 0.03);
+  --minidev-shadow-key: 0 1px 0 rgb(0 0 0 / 0.08);
+}
+
+.dark .minidev-markdown-editor-root {
+  --minidev-bg: #141417;
+  --minidev-surface: #18181b;
+  --minidev-sunken: #232329;
+  --minidev-raised: #27272e;
+  --minidev-fg: #f4f4f5;
+  --minidev-fg-muted: #a1a1aa;
+  --minidev-fg-subtle: #71717a;
+  --minidev-border: rgb(255 255 255 / 0.1);
+  --minidev-border-strong: rgb(255 255 255 / 0.18);
+  --minidev-accent: #60a5fa;
+  --minidev-accent-soft: rgb(96 165 250 / 0.16);
+  --minidev-accent-fg: #93c5fd;
+  --minidev-accent-line: rgb(96 165 250 / 0.45);
+  --minidev-shadow-raised: 0 1px 2px rgb(0 0 0 / 0.35), inset 0 1px 0 rgb(255 255 255 / 0.05);
+  --minidev-shadow-key: 0 1px 0 rgb(0 0 0 / 0.45);
+}

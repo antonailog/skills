@@ -1,0 +1,62 @@
+/* Wensity GenerativeSkeletonMesh & ShimmeringSkeletonWrapper 的作用域 tokens 与带前缀 keyframes */
+.wgs-scope {
+  --wgs-surface-muted: rgba(24, 24, 27, 0.08);
+}
+
+.dark .wgs-scope {
+  --wgs-surface-muted: rgba(255, 255, 255, 0.08);
+}
+
+@keyframes wensity-generative-skeleton-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes wensity-generative-skeleton-driftA {
+  0% {
+    transform: translate3d(-12%, -8%, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(14%, 10%, 0) scale(1.15);
+  }
+}
+
+@keyframes wensity-generative-skeleton-driftB {
+  0% {
+    transform: translate3d(14%, 10%, 0) scale(1.1);
+  }
+  100% {
+    transform: translate3d(-14%, -8%, 0) scale(0.95);
+  }
+}
+
+@keyframes wensity-generative-skeleton-sweep {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+  }
+  100% {
+    transform: translate3d(360%, 0, 0);
+  }
+}
+
+@keyframes wensity-generative-skeleton-shimmer-bg {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wensity-generative-skeleton-motion {
+    animation: none !important;
+  }
+  .wensity-generative-skeleton-band {
+    opacity: 0;
+  }
+}

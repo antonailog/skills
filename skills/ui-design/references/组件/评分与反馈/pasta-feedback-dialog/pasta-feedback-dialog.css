@@ -1,0 +1,20 @@
+/* Pasta UI card shadow tokens (scoped to pasta-feedback-dialog) */
+.pasta-feedback-dialog-root {
+  --pasta-feedback-dialog-card-outline: lch(0 0 0 / 8.8%);
+  --pasta-feedback-dialog-card-shadow:
+    0 0 0 0.5px var(--pasta-feedback-dialog-card-outline),
+    0 3px 6px -2px lch(0 0 0 / 2%),
+    0 1px 1px 0 lch(0 0 0 / 4%);
+}
+
+.dark .pasta-feedback-dialog-root {
+  --pasta-feedback-dialog-card-outline: lch(100 0 0 / 8.8%);
+  --pasta-feedback-dialog-card-shadow:
+    0 0 0 0.5px var(--pasta-feedback-dialog-card-outline),
+    0 4px 12px -2px rgb(0 0 0 / 35%),
+    0 1px 1px 0 rgb(0 0 0 / 45%);
+}
+
+.pasta-feedback-dialog-shadow-card {
+  box-shadow: var(--pasta-feedback-dialog-card-shadow);
+}

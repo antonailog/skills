@@ -1,0 +1,40 @@
+import { useSyncExternalStore } from "react";
+
+export const snappy = { type: "spring", stiffness: 520, damping: 38 } as const;
+export const smooth = { type: "spring", visualDuration: 0.4, bounce: 0 } as const;
+export const bouncy = { type: "spring", stiffness: 400, damping: 26 } as const;
+
+export const ease = {
+  enter: [0.16, 1, 0.3, 1],
+  standard: [0.22, 1, 0.36, 1],
+  exit: [0.7, 0, 0.84, 0],
+  inOut: [0.65, 0, 0.35, 1],
+} as const;
+
+export const duration = {
+  instant: 0.1,
+  fast: 0.15,
+  standard: 0.2,
+  slow: 0.3,
+  sheet: 0.5,
+  fallback: 0.4,
+} as const;
+
+export const exitFast = { duration: duration.instant, ease: ease.exit } as const;
+export const reducedFade = { duration: duration.instant } as const;
+export const instant = { duration: 0 } as const;
+
+const REDUCE = "(prefers-reduced-motion: reduce)";
+const subscribeReduced = (onChange: () => void) => {
+  const mq = window.matchMedia(REDUCE);
+  mq.addEventListener("change", onChange);
+  return () => mq.removeEventListener("change", onChange);
+};
+
+export function useSafeReducedMotion() {
+  return useSyncExternalStore(
+    subscribeReduced,
+    () => window.matchMedia(REDUCE).matches,
+    () => false,
+  );
+}

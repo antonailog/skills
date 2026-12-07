@@ -1,0 +1,48 @@
+@keyframes shadcnspace-marquee-testimonials-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100% - var(--shadcnspace-marquee-testimonials-gap, 1rem)));
+  }
+}
+
+@keyframes shadcnspace-marquee-testimonials-marquee-vertical {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(calc(-100% - var(--shadcnspace-marquee-testimonials-gap, 1rem)));
+  }
+}
+
+.shadcnspace-marquee-testimonials-root {
+  --shadcnspace-marquee-testimonials-duration: 40s;
+  --shadcnspace-marquee-testimonials-gap: 1rem;
+  gap: var(--shadcnspace-marquee-testimonials-gap);
+}
+
+.shadcnspace-marquee-testimonials-track {
+  gap: var(--shadcnspace-marquee-testimonials-gap);
+}
+
+.shadcnspace-marquee-testimonials-animate {
+  animation: shadcnspace-marquee-testimonials-marquee
+    var(--shadcnspace-marquee-testimonials-duration) linear infinite;
+}
+
+.shadcnspace-marquee-testimonials-animate-vertical {
+  animation: shadcnspace-marquee-testimonials-marquee-vertical
+    var(--shadcnspace-marquee-testimonials-duration) linear infinite;
+}
+
+.shadcnspace-marquee-testimonials-reverse {
+  animation-direction: reverse;
+}
+
+.shadcnspace-marquee-testimonials-pause-on-hover:hover
+  .shadcnspace-marquee-testimonials-animate,
+.shadcnspace-marquee-testimonials-pause-on-hover:hover
+  .shadcnspace-marquee-testimonials-animate-vertical {
+  animation-play-state: paused;
+}

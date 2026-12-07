@@ -1,0 +1,57 @@
+/*
+ * shadcn/tailwind.css 里的 shimmer 工具类（shadcn-ui/ui packages/shadcn/src/tailwind.css，MIT），从 @utility 展开成普通 CSS。
+ * 只作用在「status=running 的 TraceLine 里的 TraceTitle」上，对应原来的 data-[status=running]:*:data-[slot=trace-title]:shimmer。
+ * 注册的自定义属性和 keyframes 都加 shadcn-trace-tool 前缀；@variant dark 改成 .dark 祖先选择器。数值原样。
+ */
+@property --shadcn-trace-tool-shimmer-angle {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 20deg;
+}
+
+@keyframes shadcn-trace-tool-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+.shadcn-trace-tool-line[data-status="running"] > [data-slot="trace-title"] {
+  --_spread: var(--shimmer-spread, calc(3ch + 40px));
+  --_base: currentColor;
+  --_highlight: var(--shimmer-color, oklch(from currentColor l c h / calc(alpha * 0.2)));
+
+  background-image: linear-gradient(
+    calc(90deg + var(--shadcn-trace-tool-shimmer-angle)),
+    var(--_base) calc(50% - var(--_spread)),
+    color-mix(in oklch, var(--_highlight), var(--_base) 50%) calc(50% - var(--_spread) * 0.5),
+    var(--_highlight) 50%,
+    color-mix(in oklch, var(--_highlight), var(--_base) 50%) calc(50% + var(--_spread) * 0.5),
+    var(--_base) calc(50% + var(--_spread))
+  );
+  background-repeat: no-repeat;
+  background-size: calc(200% + var(--_spread) * 2) 100%;
+  background-position: 0 0;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shadcn-trace-tool-shimmer var(--shimmer-duration, 2s) linear infinite;
+}
+
+.dark .shadcn-trace-tool-line[data-status="running"] > [data-slot="trace-title"] {
+  --_highlight: var(--shimmer-color, oklch(from currentColor max(0.8, calc(l + 0.4)) c h / calc(alpha + 0.4)));
+}
+
+[dir="rtl"] .shadcn-trace-tool-line[data-status="running"] > [data-slot="trace-title"] {
+  animation-direction: reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shadcn-trace-tool-line[data-status="running"] > [data-slot="trace-title"] {
+    animation: none;
+    background-image: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}

@@ -1,0 +1,11 @@
+/* 原作写在组件里的 <style>，挪到这里并加 id 前缀 */
+.smoothui-task-list-draw-draw { stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .smoothui-task-list-draw-draw {
+    animation: smoothui-task-list-draw-draw 200ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+}
+@keyframes smoothui-task-list-draw-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}

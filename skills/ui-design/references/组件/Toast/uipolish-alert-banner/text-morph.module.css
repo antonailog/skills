@@ -1,0 +1,79 @@
+.label {
+  composes: srOnly from "./text.module.css";
+}
+
+@property --uipolish-alert-banner-morph-fade {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@layer components {
+  .root {
+    position: relative;
+    display: inline-flex;
+    white-space: pre;
+  }
+
+  .digits,
+  .glyph[data-digit] {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .row {
+    --morph-to: right;
+    position: relative;
+    display: inline-flex;
+    padding-block: 0.3em;
+    margin-block: -0.3em;
+    box-sizing: content-box;
+  }
+
+  :is([dir="rtl"]) .row {
+    --morph-to: left;
+  }
+
+  .row[data-morphing] {
+    padding-inline-end: var(--uipolish-alert-banner-morph-fade);
+    margin-inline-end: calc(-1 * var(--uipolish-alert-banner-morph-fade));
+    mask-image: linear-gradient(
+      to var(--morph-to),
+      #000 calc(100% - var(--uipolish-alert-banner-morph-fade)),
+      transparent
+    );
+  }
+
+  .row[data-morphing][data-rolling] {
+    mask-image:
+      linear-gradient(
+        to var(--morph-to),
+        #000 calc(100% - var(--uipolish-alert-banner-morph-fade)),
+        transparent
+      ),
+      linear-gradient(
+        transparent,
+        #000 0.3em,
+        #000 calc(100% - 0.3em),
+        transparent
+      );
+    mask-composite: intersect;
+  }
+
+  .glyph {
+    display: inline-block;
+    padding-block: 0.3em;
+    margin-block: -0.3em;
+  }
+
+  .ghosts {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .ghost {
+    position: absolute;
+    top: 0;
+    padding-block: 0.3em;
+  }
+}

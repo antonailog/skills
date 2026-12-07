@@ -1,0 +1,113 @@
+/* BoardUI globals.css 的 Agent Thinking 段 + ai-chat-text-shimmer 关键帧，类名和 keyframes 改成 id 前缀。
+ * BoardUI 的语义色（styles/theme.css）在这里按原值落地：text-primary / secondary / tertiary 取 Tailwind v4 neutral 950 / 500 / 400，
+ * 深色 primary → neutral-50、tertiary → neutral-600（secondary 不变）；accent 是 blue-500。 */
+.boardui-agent-thinking-scope {
+  --color-text-primary: oklch(0.145 0 0);
+  --color-text-secondary: oklch(0.556 0 0);
+  --color-text-tertiary: oklch(0.708 0 0);
+  --color-blue-500: oklch(0.623 0.214 259.815);
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+.dark .boardui-agent-thinking-scope {
+  --color-text-primary: oklch(0.985 0 0);
+  --color-text-tertiary: oklch(0.439 0 0);
+}
+.boardui-agent-thinking-mono {
+  font-family: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+@keyframes boardui-agent-thinking-text-shimmer {
+  from {
+    background-position: 200% center;
+  }
+
+  to {
+    background-position: -100% center;
+  }
+}
+
+/* The label reuses the ai-chat-text-shimmer travel; its base/highlight both
+ * derive from the tone the component sets via --bui-agent-thinking-tone. */
+.boardui-agent-thinking-label {
+  color: transparent;
+  background-image: linear-gradient(
+    100deg,
+    color-mix(in oklab, var(--bui-agent-thinking-tone) 55%, transparent) 30%,
+    var(--bui-agent-thinking-tone) 50%,
+    color-mix(in oklab, var(--bui-agent-thinking-tone) 55%, transparent) 70%
+  );
+  background-position: 200% center;
+  background-size: 300% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  animation: boardui-agent-thinking-text-shimmer 2.6s linear infinite;
+  will-change: background-position;
+}
+
+/* Star sparkle: scale + fade in, settle, and vanish; per-star duration and
+ * stagger come in via inline animation-duration/-delay. */
+@keyframes boardui-agent-thinking-star {
+  0%,
+  100% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  60% {
+    transform: scale(0.8);
+    opacity: 0.9;
+  }
+}
+
+.boardui-agent-thinking-star {
+  transform: scale(0);
+  animation-name: boardui-agent-thinking-star;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+/* Infinity comet: the dash segment laps the normalized (pathLength=100)
+ * figure-eight once per animation-duration. */
+@keyframes boardui-agent-thinking-dash {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+.boardui-agent-thinking-comet {
+  animation-name: boardui-agent-thinking-dash;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boardui-agent-thinking-label {
+    color: var(--bui-agent-thinking-tone);
+    background-image: none;
+    animation: none;
+  }
+
+  /* Stars rest visible instead of frozen at scale(0). */
+  .boardui-agent-thinking-star {
+    animation: none;
+    transform: none;
+    opacity: 0.7;
+  }
+
+  .boardui-agent-thinking-comet {
+    animation: none;
+  }
+}
+
+/* Star glyphs read a touch heavier than the dot grids on light backgrounds;
+ * soften only them (not the label) there. Dark mode keeps the full tone. */
+.boardui-agent-thinking-stars {
+  color: color-mix(in oklab, currentColor 75%, transparent);
+}
+
+.dark .boardui-agent-thinking-stars {
+  color: inherit;
+}

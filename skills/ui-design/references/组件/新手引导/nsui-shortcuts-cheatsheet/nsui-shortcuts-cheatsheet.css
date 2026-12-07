@@ -1,0 +1,189 @@
+/* Scoped styles for nsui-shortcuts-cheatsheet (QuickKey) */
+
+.nsui-shortcuts-cheatsheet-root {
+  --nsui-shortcuts-cheatsheet-muted: #4d4d4d;
+  --nsui-shortcuts-cheatsheet-accent: #006bff;
+  --nsui-shortcuts-cheatsheet-surface: #fafafa;
+}
+
+.dark .nsui-shortcuts-cheatsheet-root {
+  --nsui-shortcuts-cheatsheet-muted: #8f8f8f;
+  --nsui-shortcuts-cheatsheet-accent: #3b82f6;
+  --nsui-shortcuts-cheatsheet-surface: #171717;
+}
+
+.nsui-shortcuts-cheatsheet-panel {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--nsui-shortcuts-cheatsheet-surface);
+  color: var(--foreground);
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.22);
+  outline: none;
+  animation: nsui-shortcuts-cheatsheet-panel-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.dark .nsui-shortcuts-cheatsheet-panel {
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.55);
+}
+
+.nsui-shortcuts-cheatsheet-panel:focus-visible {
+  box-shadow:
+    0 24px 60px -20px rgba(0, 0, 0, 0.22),
+    0 0 0 2px color-mix(in oklab, var(--nsui-shortcuts-cheatsheet-accent) 45%, transparent);
+}
+
+.nsui-shortcuts-cheatsheet-scrim {
+  background: color-mix(in oklab, var(--background) 72%, transparent);
+  backdrop-filter: blur(2px);
+  animation: nsui-shortcuts-cheatsheet-scrim-in 120ms linear both;
+}
+
+@keyframes nsui-shortcuts-cheatsheet-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes nsui-shortcuts-cheatsheet-scrim-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.nsui-shortcuts-cheatsheet-muted {
+  color: var(--nsui-shortcuts-cheatsheet-muted);
+}
+
+.nsui-shortcuts-cheatsheet-row {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 5px 8px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 140ms ease-out,
+    border-color 140ms ease-out;
+}
+
+.nsui-shortcuts-cheatsheet-row:hover {
+  background: color-mix(in oklab, var(--foreground) 6%, transparent);
+  border-color: var(--border);
+}
+
+.nsui-shortcuts-cheatsheet-row:active,
+.nsui-shortcuts-cheatsheet-row[data-active] {
+  background: color-mix(in oklab, var(--nsui-shortcuts-cheatsheet-accent) 10%, transparent);
+  border-color: color-mix(in oklab, var(--nsui-shortcuts-cheatsheet-accent) 40%, var(--border));
+}
+
+.nsui-shortcuts-cheatsheet-row:focus-visible {
+  outline: 2px solid var(--nsui-shortcuts-cheatsheet-accent);
+  outline-offset: 2px;
+}
+
+.nsui-shortcuts-cheatsheet-then {
+  font-size: 11px;
+  color: var(--nsui-shortcuts-cheatsheet-muted);
+  padding: 0 2px;
+}
+
+.nsui-shortcuts-cheatsheet-cap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 7px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--background);
+  box-shadow: 0 2px 0 var(--border);
+  color: var(--foreground);
+  font: 500 12px/1 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  white-space: nowrap;
+  transition:
+    transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 200ms ease-out,
+    border-color 200ms ease-out,
+    color 200ms ease-out;
+}
+
+.nsui-shortcuts-cheatsheet-cap[data-pressed] {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 var(--border);
+  border-color: var(--nsui-shortcuts-cheatsheet-accent);
+  background: color-mix(
+    in oklab,
+    var(--nsui-shortcuts-cheatsheet-accent) 14%,
+    var(--nsui-shortcuts-cheatsheet-surface)
+  );
+  color: var(--nsui-shortcuts-cheatsheet-accent);
+  transition:
+    transform 60ms linear,
+    box-shadow 60ms linear,
+    background-color 60ms linear,
+    border-color 60ms linear,
+    color 60ms linear;
+}
+
+.nsui-shortcuts-cheatsheet-close {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 12px;
+  padding: 4px 12px;
+  cursor: pointer;
+  transition:
+    background-color 140ms ease-out,
+    border-color 140ms ease-out;
+}
+
+.nsui-shortcuts-cheatsheet-close:hover {
+  border-color: var(--nsui-shortcuts-cheatsheet-accent);
+  background: color-mix(in oklab, var(--nsui-shortcuts-cheatsheet-accent) 10%, var(--background));
+}
+
+.nsui-shortcuts-cheatsheet-close:focus-visible {
+  outline: 2px solid var(--nsui-shortcuts-cheatsheet-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nsui-shortcuts-cheatsheet-panel {
+    animation-duration: 1ms;
+    animation-timing-function: linear;
+  }
+  @keyframes nsui-shortcuts-cheatsheet-panel-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  .nsui-shortcuts-cheatsheet-cap,
+  .nsui-shortcuts-cheatsheet-cap[data-pressed] {
+    transform: none;
+    box-shadow: 0 2px 0 var(--border);
+    transition:
+      background-color 200ms ease-out,
+      border-color 200ms ease-out,
+      color 200ms ease-out;
+  }
+}

@@ -1,0 +1,40 @@
+/* shadcn/tailwind.css 的 shimmer 工具类：TraceLine[status=running] 的标题流光。改成带 id 前缀的普通选择器 */
+@keyframes shadcn-reasoning-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
+}
+
+.shadcn-reasoning [data-slot="trace-line"][data-status="running"] > [data-slot="trace-title"] {
+  --shadcn-reasoning-spread: calc(3ch + 40px);
+  --shadcn-reasoning-base: currentColor;
+  --shadcn-reasoning-highlight: oklch(from currentColor l c h / calc(alpha * 0.2));
+  background-image: linear-gradient(
+    calc(90deg + 20deg),
+    var(--shadcn-reasoning-base) calc(50% - var(--shadcn-reasoning-spread)),
+    color-mix(in oklch, var(--shadcn-reasoning-highlight), var(--shadcn-reasoning-base) 50%)
+      calc(50% - var(--shadcn-reasoning-spread) * 0.5),
+    var(--shadcn-reasoning-highlight) 50%,
+    color-mix(in oklch, var(--shadcn-reasoning-highlight), var(--shadcn-reasoning-base) 50%)
+      calc(50% + var(--shadcn-reasoning-spread) * 0.5),
+    var(--shadcn-reasoning-base) calc(50% + var(--shadcn-reasoning-spread))
+  );
+  background-repeat: no-repeat;
+  background-size: calc(200% + var(--shadcn-reasoning-spread) * 2) 100%;
+  background-position: 0 0;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shadcn-reasoning-shimmer 2s linear infinite;
+}
+
+.dark .shadcn-reasoning [data-slot="trace-line"][data-status="running"] > [data-slot="trace-title"] {
+  --shadcn-reasoning-highlight: oklch(from currentColor max(0.8, calc(l + 0.4)) c h / calc(alpha + 0.4));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shadcn-reasoning [data-slot="trace-line"][data-status="running"] > [data-slot="trace-title"] {
+    animation: none;
+    background-image: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}

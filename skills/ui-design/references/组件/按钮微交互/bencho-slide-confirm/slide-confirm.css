@@ -1,0 +1,100 @@
+/* 原作 SlideConfirm.css + bencho-tokens.css 里用到的几个变量。
+   类名加 bencho-sc- 前缀；token 不挂 :root，挂在 Demo 的 .bencho-sc-root 上，
+   按 bencho.dev 的 Fill 控件分 data-fill="Light" / "Dark" 两套（Dark 的底色在浅色页面是 #0e0f11、深色页面是 #262626，同原站 --slab-dark） */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap");
+
+.bencho-sc-root {
+  --bencho-font-ui: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --bencho-signal: #2231dd;
+  --bencho-slab-dark: #0e0f11;
+}
+.dark .bencho-sc-root { --bencho-slab-dark: #262626; }
+.bencho-sc-root[data-fill="Light"] {
+  --bencho-fill-slab: #ffffff;
+  --bencho-fill-on: #17181a;
+  --bencho-ink: #17181a;
+  --bencho-card: #f7f7f6;
+  --bencho-pane-edge: rgba(23, 24, 26, 0.08);
+}
+.bencho-sc-root[data-fill="Dark"] {
+  --bencho-fill-slab: var(--bencho-slab-dark);
+  --bencho-fill-on: #ffffff;
+  --bencho-ink: #ffffff;
+  --bencho-card: #0a0a0a;
+  --bencho-pane-edge: rgba(255, 255, 255, 0.08);
+}
+
+/* ══ Slide to confirm ══ */
+.bencho-sc {
+  box-sizing: border-box;
+  font-family: var(--bencho-font-ui);
+  color: var(--bencho-fill-on, var(--bencho-ink));}
+
+.bencho-sc-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  background: var(--bencho-fill-slab, var(--bencho-card));
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;}
+
+[data-stroke="On"] .bencho-sc-track {
+  box-shadow: inset 0 0 0 1px var(--bencho-pane-edge);}
+
+.bencho-sc-wash {
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  bottom: 4px;
+  background: var(--bencho-fill-on, var(--bencho-ink));
+  z-index: 1;
+  pointer-events: none;}
+
+.bencho-sc-say {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: color-mix(in srgb, var(--bencho-fill-on, #17181a) 52%, var(--bencho-fill-slab, #ffffff));
+  pointer-events: none;
+  white-space: nowrap;}
+
+.bencho-sc-grip {
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  background: var(--bencho-fill-on, var(--bencho-ink));
+  color: var(--bencho-fill-slab, var(--bencho-card));
+  cursor: grab;
+  pointer-events: auto;
+  transform-origin: 0% 50%;
+  transition: none;
+  z-index: 2;}
+
+.bencho-sc-track[data-held] .bencho-sc-grip { cursor: grabbing; }
+
+.bencho-sc-arrow,
+.bencho-sc-done {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  pointer-events: none;}
+
+@media (prefers-reduced-motion: reduce) {
+  .bencho-sc-done { transition-duration: 160ms; }
+}

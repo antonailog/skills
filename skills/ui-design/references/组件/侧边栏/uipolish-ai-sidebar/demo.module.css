@@ -1,0 +1,174 @@
+/* 原作 src/previews/sidebar.module.css；.frame 的 680px 高改成填满 Demo 的迷你应用框，
+   keyframes 加 uip-ais 前缀，composes 指向本目录 ui/text */
+
+/* A small Acme window, as in Chat app: the sidebar on the canvas, the page
+   on the surface one step up. The change of surface is the edge between them. */
+.frame {
+  position: relative;
+  display: flex;
+  height: 100%;
+  margin-inline: auto;
+  overflow: hidden;
+  background: var(--ui-canvas);
+  font-family: var(--ui-font-sans);
+  transition: width var(--ui-dur-panel) var(--ui-ease-expand);
+}
+
+/* 窄屏演示：手机 / 平板宽的一块，两侧用一条细线和外面的框分开 */
+.frame[data-narrow] {
+  box-shadow: var(--ui-edge);
+}
+
+.main {
+  display: grid;
+  flex: 1;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-width: 0;
+  background: var(--ui-surface);
+  color: var(--ui-foreground);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-space-2);
+  height: var(--ui-control-lg);
+  padding-inline: var(--ui-space-2);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding-inline: var(--ui-space-1);
+  color: var(--ui-foreground);
+  font-size: var(--ui-text-md);
+  font-weight: var(--ui-weight-semibold);
+  letter-spacing: var(--ui-tracking-heading);
+  line-height: 1;
+}
+
+.brand > svg {
+  flex-shrink: 0;
+  width: 0.85em;
+  height: 0.85em;
+}
+
+.page {
+  display: grid;
+  align-content: start;
+  gap: var(--ui-space-2);
+  min-width: 0;
+  padding: var(--ui-space-4) var(--ui-space-5) var(--ui-space-5);
+}
+
+.page[data-moved] {
+  animation: uip-ais-page-in var(--ui-dur-base) var(--ui-ease-enter);
+}
+
+@keyframes uip-ais-page-in {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+  }
+}
+
+.title {
+  composes: wrap from "./ui/text/text.module.css";
+  max-width: 32ch;
+  margin: 0;
+  font-size: var(--ui-text-2xl);
+  font-weight: var(--ui-weight-title);
+  line-height: var(--ui-leading-2xl);
+  letter-spacing: var(--ui-tracking-heading);
+  text-wrap: balance;
+}
+
+.note {
+  margin: 0;
+  color: var(--ui-muted);
+  font-size: var(--ui-text-sm);
+  line-height: var(--ui-leading-md);
+}
+
+.rows {
+  display: grid;
+  margin: var(--ui-space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--ui-space-1) var(--ui-space-4);
+  padding-block: var(--ui-space-3);
+  box-shadow: inset 0 var(--ui-hairline) 0 var(--ui-border);
+  font-size: var(--ui-text-md);
+  line-height: var(--ui-leading-md);
+}
+
+.rowName {
+  composes: wrap from "./ui/text/text.module.css";
+  font-weight: var(--ui-weight-medium);
+}
+
+.rowMeta {
+  composes: wrap from "./ui/text/text.module.css";
+  color: var(--ui-muted);
+}
+
+.glyph {
+  width: var(--ui-icon-md);
+  height: var(--ui-icon-md);
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--ui-icon-stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.srOnly {
+  composes: srOnly from "./ui/text/text.module.css";
+}
+
+/* 原作 avatar.module.css 里 24px、只有首字母的那部分 */
+.avatar {
+  display: inline-grid;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  overflow: hidden;
+  border-radius: var(--ui-radius-full);
+  background: var(--ui-fill-strong-solid);
+  color: var(--ui-foreground);
+  user-select: none;
+}
+
+.avatar text {
+  fill: currentColor;
+  font-family: var(--ui-font-sans);
+  font-weight: var(--ui-weight-medium);
+}
+
+/* 框下面那行说明（原作有），用 tokens 的字号和颜色 */
+.foot {
+  margin: 0;
+  color: var(--ui-muted);
+  font-family: var(--ui-font-sans);
+  font-size: var(--ui-text-sm);
+  line-height: var(--ui-leading-md);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page[data-moved] {
+    animation-name: uip-ais-page-fade;
+  }
+  @keyframes uip-ais-page-fade {
+    from {
+      opacity: 0;
+    }
+  }
+}

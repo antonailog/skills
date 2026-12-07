@@ -1,0 +1,16 @@
+/* ns-ui stat-row-baseline-spark 主题变量（限定在 .nsui-srbs-scope 内，所有类名与自定义变量加 nsui-srbs- 前缀） */
+.nsui-srbs-scope {
+  --nsui-srbs-muted: #4d4d4d;
+  --nsui-srbs-muted-10: color-mix(in srgb, #4d4d4d 10%, transparent);
+  --nsui-srbs-muted-80: color-mix(in srgb, #4d4d4d 80%, transparent);
+  --nsui-srbs-accent: #006bff;
+  --nsui-srbs-surface: #fafafa;
+}
+
+.dark .nsui-srbs-scope {
+  --nsui-srbs-muted: #8f8f8f;
+  --nsui-srbs-muted-10: color-mix(in srgb, #8f8f8f 10%, transparent);
+  --nsui-srbs-muted-80: color-mix(in srgb, #8f8f8f 80%, transparent);
+  --nsui-srbs-accent: #006bff;
+  --nsui-srbs-surface: #171717;
+}

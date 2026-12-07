@@ -1,0 +1,42 @@
+@keyframes localmode-image-enhancer-scan-sweep {
+  0% {
+    top: 0%;
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    transform: translateY(0%);
+    opacity: 0;
+  }
+}
+
+@keyframes localmode-image-enhancer-scan-grid {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 0 24px;
+  }
+}
+
+.localmode-image-enhancer-scan-grid {
+  animation: localmode-image-enhancer-scan-grid 1.5s linear infinite;
+}
+
+.localmode-image-enhancer-scan-sweep {
+  animation: localmode-image-enhancer-scan-sweep 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .localmode-image-enhancer-scan-grid,
+  .localmode-image-enhancer-scan-sweep {
+    animation: none;
+  }
+}

@@ -1,0 +1,38 @@
+.sshc-root {
+  --sshc-brand: oklch(0.72 0.2 352.53);
+  --sshc-brand-secondary: oklch(0.66 0.21 354.31);
+  --sshc-brand-ink: oklch(0.54 0.2 352.53);
+  --sshc-on-brand: #fff;
+  --sshc-smooth-900: oklch(0.47 0 0);
+  --sshc-amber: oklch(0.77 0.16 75);
+  --sshc-amber-fg: oklch(0.16 0 0);
+  --sshc-amber-hover: oklch(0.71 0.17 70);
+  --sshc-amber-ink: oklch(0.5 0.12 75);
+  --sshc-blue: oklch(0.56 0.2 256);
+  --sshc-blue-fg: #fff;
+  --sshc-blue-hover: oklch(0.5 0.2 256);
+  --sshc-blue-ink: oklch(0.5 0.2 256);
+  --sshc-green: oklch(0.7 0.17 152);
+  --sshc-green-fg: oklch(0.16 0 0);
+  --sshc-green-hover: oklch(0.64 0.18 152);
+  --sshc-green-ink: oklch(0.5 0.14 152);
+  --sshc-destructive-fg: #fff;
+  --sshc-destructive-ink: oklch(0.5 0.2 27);
+  --sshc-destructive-hover: color-mix(in oklab, var(--destructive) 85%, black);
+}
+
+.dark .sshc-root {
+  --sshc-brand-ink: oklch(0.72 0.2 352.53);
+  --sshc-smooth-900: oklch(0.74 0 0);
+  --sshc-amber: oklch(0.8 0.15 75);
+  --sshc-amber-fg: oklch(0.2 0 0);
+  --sshc-amber-hover: oklch(0.85 0.14 72);
+  --sshc-amber-ink: oklch(0.8 0.15 75);
+  --sshc-blue-ink: oklch(0.7 0.15 256);
+  --sshc-green: oklch(0.73 0.16 152);
+  --sshc-green-fg: oklch(0.2 0 0);
+  --sshc-green-hover: oklch(0.79 0.15 152);
+  --sshc-green-ink: oklch(0.73 0.16 152);
+  --sshc-destructive-fg: oklch(0.2 0 0);
+  --sshc-destructive-ink: oklch(0.704 0.191 22.216);
+}

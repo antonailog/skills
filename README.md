@@ -6,7 +6,7 @@
 
 知识整理、写作发布、写 Skill 和 prompt，以及写代码和做设计时用的 Skill，由 [@antonailog](https://github.com/antonailog) 构建与维护。开发流程的整套 Skill 在 [forge-skills](https://github.com/antonailog/forge-skills)。
 
-![Skills](https://img.shields.io/badge/skills-22-blue)
+![Skills](https://img.shields.io/badge/skills-23-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Platform](https://img.shields.io/badge/Claude%20Code-compatible-8A2BE2)
 
@@ -36,10 +36,10 @@
 
 ### AI 设计
 
-把一张照片或一个想法做成网页上会看向鼠标的 3D 头像。
+和你一起把界面设计好，每一步看着真东西挑；也能把一张照片做成网页上会看向鼠标的 3D 头像。
 
 <table>
-<tr><td width="50%" valign="top"><a href="skills/avatar-look/"><img src="skills/avatar-look/examples/orange-cat/shots/card.jpg" alt="avatar-look：做一个看向鼠标的 3D 头像"></a><br><a href="skills/avatar-look/"><b>avatar-look</b></a> · 做一个看向鼠标的 3D 头像<br><sub>想给网站做个会动的头像，常见做法是找人建 3D 模型或写一堆动画代码，成本高还容易做得僵硬。这个 Skill 从一张照片或一句想法出发：先生成 3D 风格的头像图，再给你一段提示词去即梦生成「头绕一圈」的视频，拿回来自动处理成按角度排好的帧，产出一个能嵌进任何网页的组件，鼠标移到哪头就转向哪，最后自动验收转得顺不顺。最后给出一个会看向访客鼠标、放进网页就能用的 3D 头像。</sub><br><sub><a href="skills/avatar-look/examples/orange-cat/">看这个例子 →</a></sub></td><td width="50%"></td></tr>
+<tr><td width="50%" valign="top"><a href="skills/avatar-look/"><img src="skills/avatar-look/examples/orange-cat/shots/card.jpg" alt="avatar-look：做一个看向鼠标的 3D 头像"></a><br><a href="skills/avatar-look/"><b>avatar-look</b></a> · 做一个看向鼠标的 3D 头像<br><sub>想给网站做个会动的头像，常见做法是找人建 3D 模型或写一堆动画代码，成本高还容易做得僵硬。这个 Skill 从一张照片或一句想法出发：先生成 3D 风格的头像图，再给你一段提示词去即梦生成「头绕一圈」的视频，拿回来自动处理成按角度排好的帧，产出一个能嵌进任何网页的组件，鼠标移到哪头就转向哪，最后自动验收转得顺不顺。最后给出一个会看向访客鼠标、放进网页就能用的 3D 头像。</sub><br><sub><a href="skills/avatar-look/examples/orange-cat/">看这个例子 →</a></sub></td><td width="50%" valign="top"><a href="skills/ui-design/"><img src="skills/ui-design/examples/update-poster/shots/card.jpg" alt="ui-design：设计界面，每一步看着真东西挑"></a><br><a href="skills/ui-design/"><b>ui-design</b></a> · 设计界面，每一步看着真东西挑<br><sub>让 AI 做界面，出来的多半是一看就是 AI 做的平均样子；用文字问你要什么，你又常常说不出来，看到成品才知道哪里不对，只好一轮轮返工。这个 Skill 先把目的、讲哪几件事、谁主谁次写准请你确认，再在排法、风格、组件三步各出两三个候选，做成能点选的页面让你看着真东西挑，候选从做得好的真实页面和随 Skill 带的一千多个组件里来。做出来以后交给一个没参与制作的审查者做盲测，做工上的问题直接改，要你拿主意的整理成一页交给你；你说了「以后都这样」的要求，记成项目偏好，下次开工先套上。最后给出一个能直接打开的 HTML 成品，和一份记着每个决定和你原话的 brief。</sub><br><sub><a href="skills/ui-design/examples/update-poster/">看这个例子 →</a></sub></td></tr>
 </table>
 
 ### 知识整理
@@ -96,6 +96,7 @@
 <tr><td width="50%" valign="top"><a href="skills/image-prompt/"><img src="docs/diagrams/image-prompt.jpg" alt="image-prompt 结构图"></a><br><a href="skills/image-prompt/"><b>image-prompt</b></a> · 把出图需求写成生图 prompt</td><td width="50%" valign="top"><a href="skills/research-with-gpt/"><img src="docs/diagrams/research-with-gpt.jpg" alt="research-with-gpt 结构图"></a><br><a href="skills/research-with-gpt/"><b>research-with-gpt</b></a> · 拆好 Deep Research 的题，在官网跑完收回</td></tr>
 <tr><td width="50%" valign="top"><a href="skills/study-guide/"><img src="docs/diagrams/study-guide.jpg" alt="study-guide 结构图"></a><br><a href="skills/study-guide/"><b>study-guide</b></a> · 没读过的材料写成一篇能学的指南</td><td width="50%" valign="top"><a href="skills/agent-context-trace/"><img src="docs/diagrams/agent-context-trace.jpg" alt="agent-context-trace 结构图"></a><br><a href="skills/agent-context-trace/"><b>agent-context-trace</b></a> · 看清一次运行读了什么、先后做了什么</td></tr>
 <tr><td width="50%" valign="top"><a href="skills/html-deck/"><img src="docs/diagrams/html-deck.jpg" alt="html-deck 结构图"></a><br><a href="skills/html-deck/"><b>html-deck</b></a> · 能上台、能在页面上改的 HTML 演示稿</td><td width="50%" valign="top"><a href="skills/disk-cleanup/"><img src="docs/diagrams/disk-cleanup.jpg" alt="disk-cleanup 结构图"></a><br><a href="skills/disk-cleanup/"><b>disk-cleanup</b></a> · Mac 磁盘清一轮：看清占用，点选确认再删</td></tr>
+<tr><td width="50%" valign="top"><a href="skills/ui-design/"><img src="docs/diagrams/ui-design.jpg" alt="ui-design 结构图"></a><br><a href="skills/ui-design/"><b>ui-design</b></a> · 和你一起设计界面，每步看着真东西挑</td><td width="50%"></td></tr>
 </table>
 
 ## 已归档
@@ -181,6 +182,7 @@ skills/
 │   ├── research-with-gpt/
 │   ├── skill-build/
 │   ├── study-guide/
+│   ├── ui-design/
 │   ├── wechat-publisher/
 │   └── xhs-note/
 ├── archive/         # 已归档、暂不维护的 skill（不随 install.sh 安装）
@@ -196,3 +198,5 @@ skills/
 ## 许可
 
 [MIT](./LICENSE) © 2026 yike-gunshi
+
+例外：`skills/ui-design/references/组件/` 里照开源项目移植的组件，各按原作的许可（MIT、Apache-2.0、BSD、ISC、MPL-2.0、OFL 等），来源和许可证原文见 [许可证/](skills/ui-design/references/组件/许可证/README.md)。

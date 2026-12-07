@@ -1,0 +1,33 @@
+/* Cult UI Cobe Globe scoped chart tokens (prefixed with ccg-) */
+
+.ccg-root {
+  --ccg-chart-2: #0d9488;
+  --ccg-chart-3: #2563eb;
+  --ccg-chart-4: #6366f1;
+}
+
+.dark .ccg-root,
+.ccg-root.ccg-force-dark {
+  --ccg-chart-2: #2dd4bf;
+  --ccg-chart-3: #60a5fa;
+  --ccg-chart-4: #a78bfa;
+}
+
+@keyframes ccg-orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ccg-orbit-spin {
+  animation: ccg-orbit-spin 180s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ccg-orbit-spin {
+    animation: none;
+  }
+}

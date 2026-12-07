@@ -1,0 +1,75 @@
+.smoothui-pricing-toggle-root {
+  --smoothui-pricing-toggle-brand: oklch(0.72 0.2 352.53);
+  --smoothui-pricing-toggle-brand-secondary: oklch(0.66 0.21 354.31);
+  --smoothui-pricing-toggle-on-brand: #ffffff;
+  --smoothui-pricing-toggle-featured-bg: oklch(0.978 0.008 352.53);
+  --smoothui-pricing-toggle-featured-border: oklch(0.72 0.2 352.53 / 0.35);
+}
+
+.dark .smoothui-pricing-toggle-root {
+  --smoothui-pricing-toggle-brand: oklch(0.72 0.2 352.53);
+  --smoothui-pricing-toggle-brand-secondary: oklch(0.64 0.21 354.31);
+  --smoothui-pricing-toggle-on-brand: #ffffff;
+  --smoothui-pricing-toggle-featured-bg: oklch(0.22 0.015 352.53);
+  --smoothui-pricing-toggle-featured-border: oklch(0.72 0.2 352.53 / 0.4);
+}
+
+@keyframes smoothui-pricing-toggle-slide-out-up {
+  from {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+}
+
+@keyframes smoothui-pricing-toggle-slide-in-up {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+}
+
+@keyframes smoothui-pricing-toggle-slide-out-down {
+  from {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes smoothui-pricing-toggle-slide-in-down {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+}
+
+.smoothui-pricing-toggle-slide-out-up {
+  animation: smoothui-pricing-toggle-slide-out-up 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.smoothui-pricing-toggle-slide-in-up {
+  animation: smoothui-pricing-toggle-slide-in-up 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.smoothui-pricing-toggle-slide-out-down {
+  animation: smoothui-pricing-toggle-slide-out-down 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.smoothui-pricing-toggle-slide-in-down {
+  animation: smoothui-pricing-toggle-slide-in-down 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}

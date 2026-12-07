@@ -1,0 +1,109 @@
+/* Scoped Bencho tokens & Palette styles (prefixed with bencho-palette- to avoid global collisions) */
+.bencho-palette-scope {
+  --bencho-palette-font-ui: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --bencho-palette-card: #f7f7f6;
+  --bencho-palette-ink-rgb: 23, 24, 26;
+  --bencho-palette-ink-2: #3c3b37;
+  --bencho-palette-fill-slab: #ffffff;
+  --bencho-palette-fill-on: #17181a;
+  --bencho-palette-fill-on-rgb: 23, 24, 26;
+  --bencho-palette-pane-edge: rgba(23, 24, 26, 0.1);
+}
+
+.dark .bencho-palette-scope {
+  --bencho-palette-card: #0a0a0a;
+  --bencho-palette-ink-rgb: 255, 255, 255;
+  --bencho-palette-ink-2: #b4b4b4;
+  --bencho-palette-fill-slab: #262626;
+  --bencho-palette-fill-on: #ffffff;
+  --bencho-palette-fill-on-rgb: 255, 255, 255;
+  --bencho-palette-pane-edge: rgba(255, 255, 255, 0.1);
+}
+
+.bencho-palette-liq-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.bencho-palette-pal {
+  font-family: var(--bencho-palette-font-ui);
+  display: flex;
+  align-items: stretch;
+}
+
+.bencho-palette-slab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bencho-palette-fill-slab, var(--bencho-palette-card));
+}
+
+.bencho-palette-scope[data-stroke="on"] .bencho-palette-slab {
+  box-shadow: 0 0 0 1px var(--bencho-palette-pane-edge);
+}
+
+.bencho-palette-tool {
+  flex: none;
+  transition: scale 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bencho-palette-tool:has(.bencho-palette-go:active) {
+  scale: 0.96;
+}
+
+.bencho-palette-bar {
+  position: relative;
+  flex: none;
+}
+
+.bencho-palette-blobs {
+  position: absolute;
+  inset: 0;
+}
+
+.bencho-palette-seg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+}
+
+.bencho-palette-go {
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: var(--bencho-palette-fill-on, var(--bencho-palette-ink-2));
+  cursor: pointer;
+  transition: color 160ms ease;
+}
+
+.bencho-palette-go:hover {
+  color: color-mix(
+    in srgb,
+    var(--bencho-palette-fill-on, var(--bencho-palette-ink-2)) 55%,
+    var(--bencho-palette-fill-slab, var(--bencho-palette-card))
+  );
+}
+
+.bencho-palette-go:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--bencho-palette-fill-slab, var(--bencho-palette-card)),
+    0 0 0 4px rgba(var(--bencho-palette-fill-on-rgb, var(--bencho-palette-ink-rgb)), 0.45);
+}
+
+.bencho-palette-go svg {
+  transition: rotate 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bencho-palette-go,
+  .bencho-palette-go svg,
+  .bencho-palette-tool {
+    transition-duration: 160ms;
+  }
+}

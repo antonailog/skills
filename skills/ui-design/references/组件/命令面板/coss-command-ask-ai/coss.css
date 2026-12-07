@@ -1,0 +1,51 @@
+/* coss ui skeleton 的 --animate-skeleton（skeleton 2s -1s infinite linear），keyframes 加了 id 前缀 */
+.coss-command-ask-ai-skeleton {
+  animation: coss-command-ask-ai-skeleton 2s -1s infinite linear;
+}
+@keyframes coss-command-ask-ai-skeleton {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* coss 的 colors-neutral 主题（https://coss.com/ui/r/colors-neutral.json），只挂在本 Demo 根节点上；深色跟 html.dark */
+.coss-command-ask-ai-root {
+  --accent: rgb(0 0 0 / 4%);
+  --accent-foreground: oklch(26.9% 0 0);
+  --background: #fff;
+  --border: rgb(0 0 0 / 8%);
+  --card: #fff;
+  --card-foreground: oklch(26.9% 0 0);
+  --destructive: oklch(63.7% 0.237 25.331);
+  --foreground: oklch(26.9% 0 0);
+  --input: rgb(0 0 0 / 10%);
+  --muted: rgb(0 0 0 / 4%);
+  --muted-foreground: color-mix(in srgb, oklch(55.6% 0 0) 90%, #000);
+  --popover: #fff;
+  --popover-foreground: oklch(26.9% 0 0);
+  --primary: oklch(26.9% 0 0);
+  --primary-foreground: oklch(98.5% 0 0);
+  --ring: oklch(70.8% 0 0);
+  --secondary: rgb(0 0 0 / 4%);
+  --secondary-foreground: oklch(26.9% 0 0);
+}
+.dark .coss-command-ask-ai-root {
+  --accent: rgb(255 255 255 / 4%);
+  --accent-foreground: oklch(97% 0 0);
+  --background: color-mix(in srgb, oklch(14.5% 0 0) 95%, #fff);
+  --border: rgb(255 255 255 / 6%);
+  --card: color-mix(in srgb, var(--background) 98%, #fff);
+  --card-foreground: oklch(97% 0 0);
+  --destructive: color-mix(in srgb, oklch(63.7% 0.237 25.331) 90%, #fff);
+  --foreground: oklch(97% 0 0);
+  --input: rgb(255 255 255 / 8%);
+  --muted: rgb(255 255 255 / 4%);
+  --muted-foreground: color-mix(in srgb, oklch(55.6% 0 0) 90%, #fff);
+  --popover: color-mix(in srgb, var(--background) 98%, #fff);
+  --popover-foreground: oklch(97% 0 0);
+  --primary: oklch(97% 0 0);
+  --primary-foreground: oklch(26.9% 0 0);
+  --ring: oklch(55.6% 0 0);
+  --secondary: rgb(255 255 255 / 4%);
+  --secondary-foreground: oklch(97% 0 0);
+}

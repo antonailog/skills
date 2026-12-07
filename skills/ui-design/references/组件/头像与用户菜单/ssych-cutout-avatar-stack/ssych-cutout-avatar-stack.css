@@ -1,0 +1,18 @@
+/* ssych ui Avatar Stack scoped chart color tokens */
+.ssych-cutout-avatar-stack-scope {
+  --chart-1: #e26f04;
+  --chart-2: #2f9e70;
+  --chart-3: #a85f3b;
+  --chart-4: #9a9d00;
+  --chart-5: #9c5ba6;
+  --chart-amber: #b8862f;
+}
+
+.dark .ssych-cutout-avatar-stack-scope {
+  --chart-1: #fe821e;
+  --chart-2: #4dbe95;
+  --chart-3: #c27c58;
+  --chart-4: #e9ec89;
+  --chart-5: #c88fcf;
+  --chart-amber: #e8b45a;
+}

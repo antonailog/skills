@@ -1,0 +1,26 @@
+/* Scoped animation for diceui-circular-progress */
+
+.dcp-scope {
+  --dcp-animate-spin-around: dcp-spin-around 0.8s linear infinite;
+}
+
+.dcp-scope .dcp-indeterminate-range {
+  transform-box: view-box;
+  transform-origin: center;
+  animation: var(--dcp-animate-spin-around);
+}
+
+@keyframes dcp-spin-around {
+  0% {
+    transform: rotate(-90deg);
+  }
+  100% {
+    transform: rotate(270deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dcp-scope .dcp-indeterminate-range {
+    animation: none;
+  }
+}

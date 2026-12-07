@@ -1,0 +1,20 @@
+/* Scoped gradient ring spinner for designali-ai-gen */
+@keyframes designali-ai-gen-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.designali-ai-gen-spinner {
+  border-radius: 9999px;
+  background: conic-gradient(
+    from 0deg,
+    rgba(217, 70, 239, 0) 0deg,
+    rgba(217, 70, 239, 0.25) 75deg,
+    #d946ef 210deg,
+    #9333ea 360deg
+  );
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+  animation: designali-ai-gen-spin 0.95s linear infinite;
+}

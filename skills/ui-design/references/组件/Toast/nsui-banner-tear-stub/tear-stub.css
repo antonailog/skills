@@ -1,0 +1,54 @@
+.nsui-banner-tear-stub-scope {
+  --nsui-banner-tear-stub-muted: #4d4d4d;
+  --nsui-banner-tear-stub-accent: #006bff;
+  --nsui-banner-tear-stub-surface: #fafafa;
+}
+
+.dark .nsui-banner-tear-stub-scope {
+  --nsui-banner-tear-stub-muted: #8f8f8f;
+  --nsui-banner-tear-stub-surface: #171717;
+}
+
+.nsui-banner-tear-stub-perf {
+  background: var(--border);
+  -webkit-mask-image: repeating-linear-gradient(
+    to bottom,
+    black 0 5px,
+    transparent 5px 8px
+  );
+  mask-image: repeating-linear-gradient(
+    to bottom,
+    black 0 5px,
+    transparent 5px 8px
+  );
+}
+
+.nsui-banner-tear-stub-label {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  max-height: 60px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.nsui-banner-tear-stub-panel {
+  transition:
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateX(0) rotate(0deg);
+  opacity: 1;
+}
+
+.nsui-banner-tear-stub-panel[data-torn] {
+  transform: translateX(24px) rotate(1deg);
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nsui-banner-tear-stub-panel {
+    transition: opacity 160ms linear;
+  }
+  .nsui-banner-tear-stub-panel[data-torn] {
+    transform: none;
+  }
+}

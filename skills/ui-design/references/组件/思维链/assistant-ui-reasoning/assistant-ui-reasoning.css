@@ -1,0 +1,112 @@
+/* tw-shimmer@0.4.14 的 shimmer 工具类（默认参数），改成带前缀的普通类。
+ * 原作两条路径都保留：支持 -webkit-mask-clip:text 的浏览器（Chrome/Safari）用 ::before 白色光带平移；
+ * 其他浏览器用渐变 + background-clip:text。原作的 17 个渐变色标、Firefox 专用时长没搬，色标减到 9 个 */
+
+@keyframes assistant-ui-reasoning-shimmer-bg {
+  from {
+    background-position: 100% 0;
+  }
+}
+
+@keyframes assistant-ui-reasoning-shimmer-translate {
+  to {
+    translate: var(--aurs-travel) 0;
+  }
+}
+
+.assistant-ui-reasoning-shimmer {
+  --aurs-track-height: 200px;
+  --aurs-angle: 15deg;
+  --aurs-speed: 200;
+  --aurs-spread: calc(4ch + 80px);
+  --aurs-gradient-width: calc(var(--aurs-spread) + var(--aurs-track-height) * tan(var(--aurs-angle)));
+  --aurs-active-distance: calc(200px + var(--aurs-gradient-width));
+  --aurs-duration: calc(var(--aurs-active-distance) / var(--aurs-speed) / 1px * 1000);
+  --aurs-repeat-delay: calc(20000 / var(--aurs-speed));
+  --aurs-repeat-delay-px: calc(var(--aurs-repeat-delay) * var(--aurs-active-distance) / var(--aurs-duration));
+  --aurs-bg-width: calc(200% + var(--aurs-gradient-width) + var(--aurs-repeat-delay-px));
+  --aurs-travel: calc(100% + var(--aurs-gradient-width) + var(--aurs-repeat-delay-px));
+  --aurs-position: calc((100% - var(--aurs-gradient-width) - var(--aurs-repeat-delay-px)) / 2 + var(--aurs-gradient-width) / 2 + var(--aurs-repeat-delay-px));
+  --aurs-bg: currentColor;
+  --aurs-overlay: white;
+  --aurs-fg: oklch(from currentColor l c h / calc(alpha * 0.2));
+
+  background: linear-gradient(
+      calc(90deg + var(--aurs-angle)),
+      var(--aurs-bg) calc(var(--aurs-position) - var(--aurs-spread) * 0.5),
+      color-mix(in oklch, var(--aurs-fg), var(--aurs-bg) 83%) calc(var(--aurs-position) - var(--aurs-spread) * 0.37),
+      color-mix(in oklch, var(--aurs-fg), var(--aurs-bg) 50%) calc(var(--aurs-position) - var(--aurs-spread) * 0.25),
+      color-mix(in oklch, var(--aurs-fg), var(--aurs-bg) 17%) calc(var(--aurs-position) - var(--aurs-spread) * 0.12),
+      var(--aurs-fg) var(--aurs-position),
+      color-mix(in oklch, var(--aurs-fg), var(--aurs-bg) 17%) calc(var(--aurs-position) + var(--aurs-spread) * 0.12),
+      color-mix(in oklch, var(--aurs-fg), var(--aurs-bg) 50%) calc(var(--aurs-position) + var(--aurs-spread) * 0.25),
+      color-mix(in oklch, var(--aurs-fg), var(--aurs-bg) 83%) calc(var(--aurs-position) + var(--aurs-spread) * 0.37),
+      var(--aurs-bg) calc(var(--aurs-position) + var(--aurs-spread) * 0.5)
+    )
+    0 0 / var(--aurs-bg-width) 100% no-repeat;
+  animation: assistant-ui-reasoning-shimmer-bg 1s linear 0s infinite backwards;
+  animation-duration: calc((var(--aurs-duration) + var(--aurs-repeat-delay)) * 1ms);
+}
+
+.dark .assistant-ui-reasoning-shimmer {
+  --aurs-fg: oklch(from currentColor max(0.8, calc(l + 0.4)) c h / calc(alpha + 0.4));
+}
+
+@supports (background-clip: text) and (color: oklch(from red l c h)) {
+  .assistant-ui-reasoning-shimmer {
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+@supports not ((background-clip: text) and (color: oklch(from red l c h))) {
+  .assistant-ui-reasoning-shimmer {
+    background: none;
+    animation: none;
+  }
+}
+
+@supports (-webkit-mask-clip: text) {
+  .assistant-ui-reasoning-shimmer {
+    position: relative;
+    animation: none;
+    background: linear-gradient(transparent, transparent);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: currentColor;
+    -webkit-mask-image: linear-gradient(#000, #000);
+    -webkit-mask-clip: text;
+  }
+
+  .assistant-ui-reasoning-shimmer::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    left: calc(-1 * var(--aurs-gradient-width));
+    width: 100%;
+    pointer-events: none;
+    background: linear-gradient(
+        calc(90deg + var(--aurs-angle)),
+        transparent calc(50% - var(--aurs-spread) * 0.5),
+        color-mix(in oklch, var(--aurs-overlay), transparent 83%) calc(50% - var(--aurs-spread) * 0.37),
+        color-mix(in oklch, var(--aurs-overlay), transparent 50%) calc(50% - var(--aurs-spread) * 0.25),
+        color-mix(in oklch, var(--aurs-overlay), transparent 17%) calc(50% - var(--aurs-spread) * 0.12),
+        var(--aurs-overlay) 50%,
+        color-mix(in oklch, var(--aurs-overlay), transparent 17%) calc(50% + var(--aurs-spread) * 0.12),
+        color-mix(in oklch, var(--aurs-overlay), transparent 50%) calc(50% + var(--aurs-spread) * 0.25),
+        color-mix(in oklch, var(--aurs-overlay), transparent 83%) calc(50% + var(--aurs-spread) * 0.37),
+        transparent calc(50% + var(--aurs-spread) * 0.5)
+      )
+      0 0 / var(--aurs-gradient-width) 100% no-repeat;
+    will-change: translate;
+    animation: assistant-ui-reasoning-shimmer-translate calc((var(--aurs-duration) + var(--aurs-repeat-delay)) * 1ms) linear infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .assistant-ui-reasoning-shimmer,
+  .assistant-ui-reasoning-shimmer::before {
+    animation-play-state: paused;
+  }
+}

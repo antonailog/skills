@@ -1,0 +1,64 @@
+.srOnly {
+  composes: srOnly from "./text.module.css";
+}
+
+.root {
+  --kbd-line: var(--ui-leading-md);
+  --kbd-height: calc(var(--kbd-line) - 2px);
+  --kbd-pad: 5px;
+
+  display: inline-grid;
+  justify-items: var(--kbd-align, center);
+  align-items: center;
+  font: inherit;
+  white-space: nowrap;
+}
+
+.root[data-variant="caps"] {
+  height: var(--kbd-line);
+  vertical-align: top;
+}
+
+.root[data-size="sm"] {
+  --kbd-line: var(--ui-leading-sm);
+  --kbd-pad: 4px;
+}
+
+.spelling {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  min-width: 0;
+}
+
+.keys {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.key {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-width: var(--kbd-height);
+  height: var(--kbd-height);
+  padding-inline: var(--kbd-pad);
+  border-radius: var(--ui-radius-xs);
+  box-shadow: inset 0 0 0 var(--ui-hairline) color-mix(in oklch, currentColor 22%, transparent);
+  font-family: var(--ui-font-sans);
+  font-size: var(--ui-text-sm);
+  font-weight: var(--ui-weight-regular);
+  font-style: normal;
+  line-height: 1;
+  --ui-icon-stroke: var(--ui-icon-stroke-medium);
+}
+
+.root[data-variant="plain"] .keys {
+  gap: 0;
+}
+
+@media (forced-colors: active) {
+  .key {
+    border: 1px solid CanvasText;
+  }
+}

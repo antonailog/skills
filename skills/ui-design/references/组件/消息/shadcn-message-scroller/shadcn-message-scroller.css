@@ -1,0 +1,53 @@
+/* 取自 shadcn 包的 tailwind.css（packages/shadcn/src/tailwind.css，MIT）里 Viewport 用到的 scroll-fade-b 和 scrollbar 工具类。
+   类名、keyframes、@property 都加了 shadcn-message-scroller 前缀 */
+
+@property --shadcn-message-scroller-fade-b {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes shadcn-message-scroller-fade-reveal-b {
+  from { --shadcn-message-scroller-fade-b: min(12%, 2.5rem); }
+  to { --shadcn-message-scroller-fade-b: 0px; }
+}
+
+/* scroll-fade-b：底下还有内容时，底边渐隐 */
+.shadcn-message-scroller-fade-b {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0,
+    #000 calc(100% - var(--shadcn-message-scroller-fade-b, 0px)),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0,
+    #000 calc(100% - var(--shadcn-message-scroller-fade-b, 0px)),
+    transparent 100%
+  );
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+@supports (animation-timeline: scroll()) {
+  .shadcn-message-scroller-fade-b {
+    animation: shadcn-message-scroller-fade-reveal-b 1ms ease-in-out;
+    animation-timeline: scroll(self y);
+    animation-range: calc(100% - 6rem) 100%;
+    animation-fill-mode: both;
+  }
+}
+@supports not (animation-timeline: scroll()) {
+  .shadcn-message-scroller-fade-b {
+    --shadcn-message-scroller-fade-b: min(12%, 2.5rem);
+  }
+}
+
+/* scrollbar-thin + scrollbar-gutter-stable；程序滚动时（data-autoscrolling）滚动条透明 */
+.shadcn-message-scroller-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-gutter: stable;
+}
+.shadcn-message-scroller-scrollbar[data-autoscrolling] {
+  scrollbar-color: transparent transparent;
+}

@@ -1,0 +1,110 @@
+/*
+ * Scoped tokens for tweakcn-sage-garden (never modifies global :root / .dark)
+ * Source: TweakCN (jnsahaj/tweakcn sage-garden preset, calibrated to WCAG AA 4.5:1)
+ */
+
+.pal-tweakcn-sage-garden-light {
+  color-scheme: light;
+  --background: #f8f7f4;
+  --foreground: #1a1f2e;
+  --card: #ffffff;
+  --card-foreground: #1a1f2e;
+  --popover: #ffffff;
+  --popover-foreground: #1a1f2e;
+  --primary: #506858;
+  --primary-foreground: #ffffff;
+  --secondary: #e4e8de;
+  --secondary-foreground: #1a1f2e;
+  --muted: #eceae4;
+  --muted-foreground: #59606d;
+  --accent: #dce4dc;
+  --accent-foreground: #1f2e24;
+  --destructive: #b83632;
+  --destructive-foreground: #ffffff;
+  --border: #e2dfd8;
+  --input: #cfcbc2;
+  --ring: #506858;
+  --success: #3b6b4c;
+  --success-foreground: #ffffff;
+  --success-subtle: #e6f2ea;
+  --success-subtle-foreground: #244731;
+  --warning: #915b19;
+  --warning-foreground: #ffffff;
+  --warning-subtle: #f7efe0;
+  --warning-subtle-foreground: #633c0d;
+  --error: #b83632;
+  --error-foreground: #ffffff;
+  --error-subtle: #fae9e8;
+  --error-subtle-foreground: #872320;
+  --info: #3e647d;
+  --info-foreground: #ffffff;
+  --info-subtle: #e7f0f5;
+  --info-subtle-foreground: #274457;
+  --sidebar: #f4f3ef;
+  --sidebar-foreground: #1a1f2e;
+  --sidebar-primary: #506858;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e8e6e1;
+  --sidebar-accent-foreground: #1a1f2e;
+  --sidebar-border: #e2dfd8;
+  --sidebar-ring: #506858;
+  --chart-1: #506858;
+  --chart-2: #7c9082;
+  --chart-3: #99a684;
+  --chart-4: #687b8a;
+  --chart-5: #b87a5e;
+  --radius: 0.375rem;
+}
+
+.pal-tweakcn-sage-garden-dark {
+  color-scheme: dark;
+  --background: #0f1110;
+  --foreground: #f2f3f0;
+  --card: #171a18;
+  --card-foreground: #f2f3f0;
+  --popover: #1c201d;
+  --popover-foreground: #f2f3f0;
+  --primary: #8fa696;
+  --primary-foreground: #0c120e;
+  --secondary: #232824;
+  --secondary-foreground: #f2f3f0;
+  --muted: #1d211e;
+  --muted-foreground: #a0a8a2;
+  --accent: #29342c;
+  --accent-foreground: #d8e6dc;
+  --destructive: #f07571;
+  --destructive-foreground: #1c0a09;
+  --border: #2c322d;
+  --input: #3d463f;
+  --ring: #8fa696;
+  --success: #7ec296;
+  --success-foreground: #0b1a10;
+  --success-subtle: #192b20;
+  --success-subtle-foreground: #bae3c8;
+  --warning: #dfb16a;
+  --warning-foreground: #1f1608;
+  --warning-subtle: #2e2414;
+  --warning-subtle-foreground: #f2d6a6;
+  --error: #f07571;
+  --error-foreground: #1f0b0a;
+  --error-subtle: #331a19;
+  --error-subtle-foreground: #f8b8b6;
+  --info: #7db0cc;
+  --info-foreground: #0c1920;
+  --info-subtle: #182832;
+  --info-subtle-foreground: #b8daec;
+  --sidebar: #141715;
+  --sidebar-foreground: #e4e7e4;
+  --sidebar-primary: #8fa696;
+  --sidebar-primary-foreground: #0c120e;
+  --sidebar-accent: #232824;
+  --sidebar-accent-foreground: #f2f3f0;
+  --sidebar-border: #2c322d;
+  --sidebar-ring: #8fa696;
+  --chart-1: #8fa696;
+  --chart-2: #a6b58f;
+  --chart-3: #7db0cc;
+  --chart-4: #dfb16a;
+  --chart-5: #f07571;
+  --radius: 0.375rem;
+}

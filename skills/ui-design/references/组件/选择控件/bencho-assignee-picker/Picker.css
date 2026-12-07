@@ -1,0 +1,181 @@
+/* Bencho Assignees Picker — prefixed with bencho-assignee-picker- */
+.bencho-assignee-picker-pik {
+  position: relative;
+  box-sizing: border-box;
+  font-family: var(--bencho-font-ui);
+  color: var(--bencho-fill-on, var(--bencho-ink));
+}
+
+.bencho-assignee-picker-pill {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  height: 44px;
+  padding: 0 12px 0 8px;
+  border: 0;
+  background: var(--bencho-fill-slab, var(--bencho-card));
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  letter-spacing: -0.01em;
+}
+
+.bencho-assignee-picker-scope[data-stroke="on"] .bencho-assignee-picker-pill {
+  box-shadow: 0 0 0 1px var(--bencho-pane-edge);
+}
+
+.bencho-assignee-picker-pill:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(var(--bencho-fill-on-rgb, var(--bencho-ink-rgb)), 0.45);
+}
+
+.bencho-assignee-picker-rail {
+  position: relative;
+  flex: none;
+  height: 28px;
+  transition: width 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bencho-assignee-picker-face {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  overflow: hidden;
+  box-shadow: 0 0 0 2px var(--bencho-fill-slab, var(--bencho-card));
+}
+
+.bencho-assignee-picker-face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.bencho-assignee-picker-say {
+  margin-left: -6px;
+  color: var(--bencho-fill-on, var(--bencho-ink));
+}
+
+.bencho-assignee-picker-chev {
+  flex: none;
+  margin-left: -2px;
+  color: color-mix(in srgb, var(--bencho-fill-on, #17181a) 32%, var(--bencho-fill-slab, #ffffff));
+  transition: rotate 220ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms ease;
+}
+
+.bencho-assignee-picker-pill:hover .bencho-assignee-picker-chev {
+  color: color-mix(in srgb, var(--bencho-fill-on, #17181a) 72%, var(--bencho-fill-slab, #ffffff));
+}
+
+.bencho-assignee-picker-pill[aria-expanded="true"] .bencho-assignee-picker-chev {
+  rotate: 180deg;
+}
+
+.bencho-assignee-picker-card {
+  position: absolute;
+  top: 54px;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  box-sizing: border-box;
+  padding: 8px;
+  background: var(--bencho-fill-slab, var(--bencho-card));
+  transform-origin: 0 0;
+}
+
+.bencho-assignee-picker-scope[data-stroke="on"] .bencho-assignee-picker-card {
+  box-shadow: 0 0 0 1px var(--bencho-pane-edge);
+}
+
+.bencho-assignee-picker-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 48px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--bencho-assignee-picker-row-r, 14px);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 160ms ease;
+}
+
+.bencho-assignee-picker-row:hover {
+  background: color-mix(in srgb, var(--bencho-fill-on, #17181a) 6%, transparent);
+}
+
+.bencho-assignee-picker-row:focus-visible {
+  outline: none;
+  background: color-mix(in srgb, var(--bencho-fill-on, #17181a) 6%, transparent);
+}
+
+.bencho-assignee-picker-av {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  object-fit: cover;
+  display: block;
+}
+
+.bencho-assignee-picker-who {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.bencho-assignee-picker-name {
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: 0em;
+}
+
+.bencho-assignee-picker-role {
+  font-size: 11px;
+  color: color-mix(in srgb, var(--bencho-fill-on, #17181a) 52%, var(--bencho-fill-slab, #ffffff));
+  letter-spacing: 0em;
+}
+
+.bencho-assignee-picker-mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1.5px rgba(var(--bencho-fill-on-rgb, var(--bencho-ink-rgb)), 0.22);
+  transition: background 160ms ease, box-shadow 160ms ease;
+}
+
+.bencho-assignee-picker-row[data-on] .bencho-assignee-picker-mark {
+  background: var(--bencho-fill-on, var(--bencho-ink));
+  box-shadow: inset 0 0 0 1.5px var(--bencho-fill-on, var(--bencho-ink));
+}
+
+.bencho-assignee-picker-tick {
+  display: grid;
+  place-items: center;
+  color: var(--bencho-fill-slab, var(--bencho-card));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bencho-assignee-picker-rail,
+  .bencho-assignee-picker-chev {
+    transition-duration: 160ms;
+  }
+}

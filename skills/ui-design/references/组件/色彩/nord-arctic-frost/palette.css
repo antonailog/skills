@@ -1,0 +1,113 @@
+/* Nord · 极地冷灰与冰霜青蓝（作用域隔离，不污染全局 :root/.dark） */
+
+.nord-arctic-frost-light {
+  --background: #eceff4;
+  --foreground: #2e3440;
+  --card: #f7f9fc;
+  --card-foreground: #2e3440;
+  --popover: #ffffff;
+  --popover-foreground: #2e3440;
+  --primary: #43638a;
+  --primary-foreground: #ffffff;
+  --secondary: #e5e9f0;
+  --secondary-foreground: #2e3440;
+  --muted: #e5e9f0;
+  --muted-foreground: #4c566a;
+  --accent: #d8e4ef;
+  --accent-foreground: #2e3440;
+  --destructive: #a63d47;
+  --destructive-foreground: #ffffff;
+  --border: #d8dee9;
+  --input: #c5cedc;
+  --ring: #5e81ac;
+  --success: #4d6e3a;
+  --success-foreground: #ffffff;
+  --success-subtle: #e6efe0;
+  --success-subtle-foreground: #344d26;
+  --warning: #8a5a18;
+  --warning-foreground: #ffffff;
+  --warning-subtle: #f8f0dc;
+  --warning-subtle-foreground: #633f0d;
+  --error: #a63d47;
+  --error-foreground: #ffffff;
+  --error-subtle: #f6e4e6;
+  --error-subtle-foreground: #7d2931;
+  --info: #3c6882;
+  --info-foreground: #ffffff;
+  --info-subtle: #e2eef5;
+  --info-subtle-foreground: #27475a;
+  --sidebar: #e5e9f0;
+  --sidebar-foreground: #2e3440;
+  --sidebar-primary: #43638a;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #d8dee9;
+  --sidebar-accent-foreground: #2e3440;
+  --sidebar-border: #cfd6e4;
+  --sidebar-ring: #5e81ac;
+  --chart-1: #5e81ac;
+  --chart-2: #4f8a96;
+  --chart-3: #6c8c58;
+  --chart-4: #b8873d;
+  --chart-5: #a64d56;
+  --radius: 0.375rem;
+  color-scheme: light;
+}
+
+.nord-arctic-frost-dark {
+  --background: #2e3440;
+  --foreground: #eceff4;
+  --card: #3b4252;
+  --card-foreground: #eceff4;
+  --popover: #3b4252;
+  --popover-foreground: #eceff4;
+  --primary: #88c0d0;
+  --primary-foreground: #1e242e;
+  --secondary: #434c5e;
+  --secondary-foreground: #eceff4;
+  --muted: #3b4252;
+  --muted-foreground: #b8c2d1;
+  --accent: #434c5e;
+  --accent-foreground: #eceff4;
+  --destructive: #d97b84;
+  --destructive-foreground: #211012;
+  --border: #4c566a;
+  --input: #5a667d;
+  --ring: #88c0d0;
+  --success: #a3be8c;
+  --success-foreground: #1c2416;
+  --success-subtle: #343f35;
+  --success-subtle-foreground: #c8deb5;
+  --warning: #ebcb8b;
+  --warning-foreground: #261e0d;
+  --warning-subtle: #433d32;
+  --warning-subtle-foreground: #f4dfa8;
+  --error: #d97b84;
+  --error-foreground: #241013;
+  --error-subtle: #463139;
+  --error-subtle-foreground: #f0b4ba;
+  --info: #81a1c1;
+  --info-foreground: #17202b;
+  --info-subtle: #333f50;
+  --info-subtle-foreground: #bfd5eb;
+  --sidebar: #272c36;
+  --sidebar-foreground: #e5e9f0;
+  --sidebar-primary: #88c0d0;
+  --sidebar-primary-foreground: #1e242e;
+  --sidebar-accent: #3b4252;
+  --sidebar-accent-foreground: #eceff4;
+  --sidebar-border: #434c5e;
+  --sidebar-ring: #88c0d0;
+  --chart-1: #88c0d0;
+  --chart-2: #81a1c1;
+  --chart-3: #a3be8c;
+  --chart-4: #ebcb8b;
+  --chart-5: #d08770;
+  --radius: 0.375rem;
+  color-scheme: dark;
+}
+
+.nord-arctic-frost-input:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring);
+  border-color: var(--ring);
+}

@@ -1,0 +1,41 @@
+@keyframes beamline-image-studio-btn-glow {
+  0%, 100% {
+    box-shadow: 0 2px 12px rgba(96, 165, 250, 0.25), inset 0 -2px 0 rgba(56, 189, 248, 0.55);
+  }
+  50% {
+    box-shadow: 0 4px 18px rgba(56, 189, 248, 0.45), inset 0 -2px 0 rgba(125, 211, 252, 0.85);
+  }
+}
+
+.beamline-image-studio-generating-btn {
+  animation: beamline-image-studio-btn-glow 1.8s ease-in-out infinite;
+}
+
+@keyframes beamline-image-studio-upscale-sweep {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.beamline-image-studio-upscale-bar {
+  animation: beamline-image-studio-upscale-sweep 1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.beamline-image-studio-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+}
+.beamline-image-studio-scroll::-webkit-scrollbar {
+  height: 5px;
+  width: 5px;
+}
+.beamline-image-studio-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.beamline-image-studio-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+}

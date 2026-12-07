@@ -1,0 +1,15 @@
+.smoothui-emoji-reaction-scope {
+  --smoothui-emoji-reaction-brand: oklch(0.72 0.2 352.53);
+}
+
+.smoothui-emoji-reaction-burst-ring {
+  border-color: color-mix(
+    in oklch,
+    var(--smoothui-emoji-reaction-brand) 50%,
+    transparent
+  );
+}
+
+.smoothui-emoji-reaction-burst-dot {
+  background-color: var(--smoothui-emoji-reaction-brand);
+}

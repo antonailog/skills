@@ -1,0 +1,13 @@
+/* Scoped styles for Pasta UI ResearchReport (shadow-card token from pastaui-styles) */
+.pasta-research-reader-shadow {
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 6%),
+    0 1px 2px -1px rgb(0 0 0 / 6%),
+    0 4px 12px 0 rgb(0 0 0 / 5%);
+}
+
+.dark .pasta-research-reader-shadow {
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 10%),
+    0 2px 8px 0 rgb(0 0 0 / 45%);
+}

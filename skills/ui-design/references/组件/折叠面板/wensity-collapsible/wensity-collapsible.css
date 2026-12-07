@@ -1,0 +1,98 @@
+.wensity-collapsible-scope {
+  --wensity-collapsible-bg: var(--background);
+  --wensity-collapsible-fg: var(--foreground);
+  --wensity-collapsible-muted-fg: var(--muted-foreground);
+  --wensity-collapsible-surface-elevated: #ffffff;
+  --wensity-collapsible-surface-hover: color-mix(in srgb, var(--foreground) 4%, transparent);
+  --wensity-collapsible-surface-selected: color-mix(in srgb, var(--foreground) 6%, transparent);
+  --wensity-collapsible-border-subtle: color-mix(in srgb, var(--border) 60%, transparent);
+  --wensity-collapsible-ring: color-mix(in srgb, var(--foreground) 45%, transparent);
+  --wensity-collapsible-radius: 0.75rem;
+  --wensity-collapsible-radius-control-sm: min(calc(var(--wensity-collapsible-radius) * 0.8), 12px);
+  --wensity-collapsible-radius-surface: calc(var(--wensity-collapsible-radius) * 1.4);
+  --wensity-collapsible-edge: rgba(10, 10, 10, 0.1);
+  --wensity-collapsible-shadow-raised:
+    0 1px 1px -0.5px rgba(10, 10, 10, 0.08),
+    0 2px 6px -2px rgba(10, 10, 10, 0.08);
+  --wensity-collapsible-motion-fast: 80ms;
+  --wensity-collapsible-motion-moderate: 160ms;
+  --wensity-collapsible-motion-moderate-exit: 120ms;
+  --wensity-collapsible-ease: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.dark .wensity-collapsible-scope {
+  --wensity-collapsible-surface-elevated: #0f0f10;
+  --wensity-collapsible-surface-hover: color-mix(in srgb, var(--foreground) 5%, transparent);
+  --wensity-collapsible-surface-selected: color-mix(in srgb, var(--foreground) 8%, transparent);
+  --wensity-collapsible-border-subtle: color-mix(in srgb, var(--border) 60%, transparent);
+  --wensity-collapsible-ring: color-mix(in srgb, var(--foreground) 45%, transparent);
+  --wensity-collapsible-edge: rgba(255, 255, 255, 0.09);
+  --wensity-collapsible-shadow-raised:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.05),
+    0 1px 2px -1px rgba(0, 0, 0, 0.6),
+    0 2px 6px -2px rgba(0, 0, 0, 0.5);
+}
+
+.wensity-collapsible-scope [data-wensity-collapsible-surface="panel"] {
+  border: 1px solid var(--wensity-collapsible-edge);
+  background-color: var(--wensity-collapsible-surface-elevated);
+  box-shadow: var(--wensity-collapsible-shadow-raised);
+}
+
+.wensity-collapsible-trigger {
+  transition-property: color, background-color;
+  transition-duration: var(--wensity-collapsible-motion-fast);
+  transition-timing-function: var(--wensity-collapsible-ease);
+}
+
+.wensity-collapsible-chevron {
+  transition-property: transform;
+  transition-duration: var(--wensity-collapsible-motion-moderate);
+  transition-timing-function: var(--wensity-collapsible-ease);
+}
+
+.wensity-collapsible-panel {
+  height: var(--collapsible-panel-height);
+  overflow: hidden;
+  transition-property: height, opacity;
+  transition-duration: var(--wensity-collapsible-motion-moderate);
+  transition-timing-function: var(--wensity-collapsible-ease);
+}
+
+.wensity-collapsible-panel[data-starting-style],
+.wensity-collapsible-panel[data-ending-style] {
+  height: 0;
+  opacity: 0;
+}
+
+.wensity-collapsible-panel[data-ending-style] {
+  transition-duration: var(--wensity-collapsible-motion-moderate-exit);
+}
+
+.wensity-collapsible-preview-panel {
+  position: relative;
+  transition-property: height;
+  transition-duration: var(--wensity-collapsible-motion-moderate);
+  transition-timing-function: var(--wensity-collapsible-ease);
+}
+
+.wensity-collapsible-fade {
+  transition-property: opacity;
+  transition-duration: var(--wensity-collapsible-motion-fast);
+  transition-timing-function: var(--wensity-collapsible-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wensity-collapsible-trigger,
+  .wensity-collapsible-chevron,
+  .wensity-collapsible-panel,
+  .wensity-collapsible-preview-panel,
+  .wensity-collapsible-fade {
+    transition: none !important;
+  }
+
+  .wensity-collapsible-panel[data-starting-style],
+  .wensity-collapsible-panel[data-ending-style] {
+    opacity: 1;
+  }
+}

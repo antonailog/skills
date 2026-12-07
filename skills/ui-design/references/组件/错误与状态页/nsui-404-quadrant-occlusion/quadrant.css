@@ -1,0 +1,7 @@
+.nsui-404-quadrant-occlusion-root {
+  --nsui-quadrant-muted: #4d4d4d;
+}
+
+.dark .nsui-404-quadrant-occlusion-root {
+  --nsui-quadrant-muted: #8f8f8f;
+}

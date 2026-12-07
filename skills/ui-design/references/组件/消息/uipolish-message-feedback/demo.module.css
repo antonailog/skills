@@ -1,0 +1,77 @@
+/* 原作文档页的预览样式（preview.module.css、previews/response-actions.module.css、site.module.css 的 .stage）和站点 body 排版 */
+.root {
+  color: var(--ui-foreground);
+  font: var(--ui-weight-regular) var(--ui-text-md) / var(--ui-leading-md) var(--ui-font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-wrap: pretty;
+}
+
+.stage {
+  padding: var(--ui-pad-section);
+  border-radius: var(--ui-radius-lg);
+  background: var(--ui-fill);
+  container-type: inline-size;
+}
+
+@media (max-width: 640px) {
+  .stage {
+    padding: var(--ui-pad-section) var(--ui-space-4);
+  }
+}
+
+.stack {
+  gap: var(--ui-space-7);
+  grid-template-columns: minmax(0, 1fr);
+  display: grid;
+}
+
+.group {
+  gap: var(--ui-space-3);
+  grid-template-columns: minmax(0, 1fr);
+  display: grid;
+}
+
+.heading {
+  margin: 0;
+  font-size: var(--ui-text-2xl);
+  font-weight: var(--ui-weight-medium);
+  line-height: var(--ui-leading-2xl);
+  text-wrap: balance;
+}
+
+.note {
+  color: var(--ui-muted);
+  font-size: var(--ui-text-sm);
+  margin: 0;
+}
+
+.thread {
+  gap: var(--ui-space-5);
+  display: grid;
+}
+
+.reply {
+  gap: var(--ui-space-4);
+  display: grid;
+}
+
+.text {
+  font-size: var(--ui-text-md);
+  line-height: var(--ui-leading-prose);
+  margin: 0;
+}
+
+.user {
+  max-width: 80%;
+  padding: var(--ui-space-3) var(--ui-space-4);
+  border-radius: var(--ui-radius-lg);
+  background: var(--ui-fill);
+  font-size: var(--ui-text-md);
+  line-height: var(--ui-leading-md);
+  justify-self: end;
+  margin: 0;
+}
+
+.logLabel {
+  color: var(--ui-subtle);
+}

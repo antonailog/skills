@@ -1,0 +1,12 @@
+@keyframes magicui-typing-animation-blink-cursor {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.magicui-typing-animation-blink-cursor {
+  animation: magicui-typing-animation-blink-cursor 1.2s step-end infinite;
+}

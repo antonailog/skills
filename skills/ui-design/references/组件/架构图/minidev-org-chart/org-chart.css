@@ -1,0 +1,47 @@
+.minidev-org-scope {
+  --minidev-org-bg: #f8f9fb;
+  --minidev-org-surface: #ffffff;
+  --minidev-org-raised: #ffffff;
+  --minidev-org-sunken: #f1f3f6;
+  --minidev-org-fg: #111827;
+  --minidev-org-fg-muted: #64748b;
+  --minidev-org-fg-subtle: #94a3b8;
+  --minidev-org-border: #e2e8f0;
+  --minidev-org-border-strong: #cbd5e1;
+  --minidev-org-accent: #6366f1;
+  --minidev-org-accent-soft: rgba(99, 102, 241, 0.12);
+  --minidev-org-accent-fg: #4f46e5;
+  --minidev-org-accent-line: #6366f1;
+  --minidev-org-info: #0ea5e9;
+  --minidev-org-info-soft: rgba(14, 165, 233, 0.12);
+  --minidev-org-success: #10b981;
+  --minidev-org-success-soft: rgba(16, 185, 129, 0.12);
+  --minidev-org-warning: #f59e0b;
+  --minidev-org-warning-soft: rgba(245, 158, 11, 0.14);
+  --minidev-org-shadow-raised: 0 1px 2px rgba(15, 23, 42, 0.05), 0 4px 12px -4px rgba(15, 23, 42, 0.06);
+  --minidev-org-shadow-key: 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+.dark .minidev-org-scope {
+  --minidev-org-bg: #0c0d10;
+  --minidev-org-surface: #121318;
+  --minidev-org-raised: #181a20;
+  --minidev-org-sunken: #23262f;
+  --minidev-org-fg: #f3f4f6;
+  --minidev-org-fg-muted: #94a3b8;
+  --minidev-org-fg-subtle: #64748b;
+  --minidev-org-border: #262934;
+  --minidev-org-border-strong: #3b4052;
+  --minidev-org-accent: #818cf8;
+  --minidev-org-accent-soft: rgba(129, 140, 248, 0.18);
+  --minidev-org-accent-fg: #a5b4fc;
+  --minidev-org-accent-line: #818cf8;
+  --minidev-org-info: #38bdf8;
+  --minidev-org-info-soft: rgba(56, 189, 248, 0.16);
+  --minidev-org-success: #34d399;
+  --minidev-org-success-soft: rgba(52, 211, 153, 0.16);
+  --minidev-org-warning: #fbbf24;
+  --minidev-org-warning-soft: rgba(251, 191, 36, 0.18);
+  --minidev-org-shadow-raised: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 20px -8px rgba(0, 0, 0, 0.5);
+  --minidev-org-shadow-key: 0 1px 3px rgba(0, 0, 0, 0.45);
+}

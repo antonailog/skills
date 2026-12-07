@@ -1,0 +1,325 @@
+/* 0nlyType 的基础样式（registry:base 的 tokens.css、base.css）里消息用到的部分，加 avatar / badge(onlytype-message-tag) / spinner(dots) / button(quiet) 的相关段落和 message.css。
+   移植：类名、keyframes、@property 一律把 ot- 前缀换成 onlytype-message-；tokens 从 :root 收窄到 Demo 根 .onlytype-message，
+   深色（原作 data-mode="nocturne"）跟 html.dark；元素级的 reset 也只作用在 Demo 根里。 */
+
+.onlytype-message {
+  color-scheme: light;
+  interpolate-size: allow-keywords;
+
+  /* Colour: one note. Ink on paper, one accent for "where you are". */
+  --ot-paper: #f2f3f0;
+  --ot-ink: #000;
+  --ot-graphite: #4a4b50;
+  --ot-pencil: #6b6c71;
+  --ot-rule: color-mix(in srgb, var(--ot-ink) 14%, transparent);
+  --ot-rule-strong: color-mix(in srgb, var(--ot-ink) 42%, transparent);
+  --ot-accent: #2b2bee;
+  --ot-signal: #c8102e;
+  --ot-mark: #ffe45a;
+  --ot-on-mark: #000;
+
+  /* Type: the voice (ours) and the expression (yours). */
+  --ot-voice: "onlytype-message Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ot-expression: "onlytype-message Bodoni Moda", "Bodoni 72", Didot, Georgia, serif;
+  --ot-expression-scale: 1.15; /* matches Bodoni's x-height to Archivo's */
+  /* Reading grade: the same italic, cut for a line of text. Display keeps its own scale and optical sizing. */
+  --ot-expression-text-opsz: 6;
+  --ot-expression-text-variation: "opsz" var(--ot-expression-text-opsz);
+  --ot-expression-text-weight: 500;
+  --ot-expression-text-tracking: 0.012em;
+  --ot-expression-text-scale: 1.18;
+
+  /* Dynamics: text steps by a fourth, headings by a fifth. */
+  --ot-pp: 0.8125rem;   --ot-pp-lh: 1.45;  --ot-pp-tr: 0.01em;
+  --ot-p: 1.0625rem;    --ot-p-lh: 1.6;    --ot-p-tr: 0em;
+  --ot-mp: 1.375rem;    --ot-mp-lh: 1.45;  --ot-mp-tr: -0.005em;
+  --ot-mf: 2rem;        --ot-mf-lh: 1.15;  --ot-mf-tr: -0.015em;
+  --ot-f: 3rem;         --ot-f-lh: 1.05;   --ot-f-tr: -0.025em;
+  --ot-ff: 4.5rem;      --ot-ff-lh: 0.95;  --ot-ff-tr: -0.035em;
+  --ot-fff: clamp(4rem, 11vw, 10rem);       --ot-fff-lh: 0.9;  --ot-fff-tr: -0.045em;
+  --ot-ffff: clamp(4rem, 17.5vw, 17rem);  --ot-ffff-lh: 0.82; --ot-ffff-tr: -0.055em;
+  --ot-measure: 62ch;
+
+  /* Space: perfect fifths from 8. */
+  --ot-space-1: 0.25rem;   /*   4 */
+  --ot-space-2: 0.5rem;    /*   8 */
+  --ot-space-3: 0.75rem;   /*  12 */
+  --ot-space-4: 1.125rem;  /*  18 */
+  --ot-space-5: 1.6875rem; /*  27 */
+  --ot-space-6: 2.5rem;    /*  40 */
+  --ot-space-7: 3.75rem;   /*  60 */
+  --ot-space-8: 5.625rem;  /*  90 */
+  --ot-space-9: 8.4375rem; /* 135 */
+  --ot-space-10: 12.5rem;  /* 200 */
+
+  /* Line and shape. */
+  --ot-hairline: 1px;
+  --ot-stroke: 1.5px;
+  --ot-dot: 7px;
+  --ot-gutter: 24px;
+  --ot-margin: clamp(20px, 5vw, 80px);
+
+  /* Tempo. */
+  --ot-allegro: 160ms;   /* hover, press */
+  --ot-moderato: 320ms;  /* a state changes */
+  --ot-andante: 640ms;   /* panels, toast, dialog */
+  --ot-adagio: 1400ms;   /* the overture, once */
+  --ot-exhale: cubic-bezier(0.16, 1, 0.3, 1);   /* arriving */
+  --ot-breath: cubic-bezier(0.65, 0, 0.35, 1);  /* moving between states */
+  --ot-spiccato: cubic-bezier(0.34, 1.5, 0.5, 1); /* landing: a bounced bow, one small rebound */
+  --ot-arpeggio: 36ms;                           /* the step between things arriving in turn */
+}
+.dark .onlytype-message {
+  color-scheme: dark;
+  --ot-paper: #10111c;
+  --ot-ink: #e9eaec;
+  --ot-graphite: #b4b5bc;
+  --ot-pencil: #83848c;
+  --ot-accent: #8c8cff;
+  --ot-signal: #ff6b7f;
+}
+@media (prefers-reduced-motion: reduce) {
+  .onlytype-message {
+    --ot-allegro: 1ms;
+    --ot-moderato: 1ms;
+    --ot-andante: 1ms;
+    --ot-adagio: 1ms;
+    --ot-arpeggio: 0ms;
+  }
+}
+
+@layer base {
+  /* 原作 body 上的排版，放到 Demo 根 */
+  .onlytype-message {
+    background: var(--ot-paper);
+    color: var(--ot-graphite);
+    font-family: var(--ot-voice);
+    font-size: var(--ot-p);
+    line-height: var(--ot-p-lh);
+    font-kerning: normal;
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color var(--ot-andante) var(--ot-breath), color var(--ot-andante) var(--ot-breath);
+  }
+  .onlytype-message :where(h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote) { margin: 0; }
+  .onlytype-message :where(input, textarea, select, button) { font: inherit; color: inherit; letter-spacing: inherit; }
+  .onlytype-message ::selection { background: var(--ot-mark); color: var(--ot-on-mark); -webkit-text-fill-color: var(--ot-on-mark); text-shadow: none; }
+  .onlytype-message :focus-visible { outline: var(--ot-stroke) solid var(--ot-accent); outline-offset: 4px; }
+  .onlytype-message :where(img, svg) { display: block; max-width: 100%; }
+  @keyframes onlytype-message-arrive { from { opacity: 0; translate: 0 0.3em; } }
+
+  /* Type roles. Ours are roman (the voice); yours are italic (the expression). */
+  .onlytype-message-yours {
+    font-family: var(--ot-expression);
+    font-style: italic;
+    font-weight: 400;
+    font-size: calc(var(--ot-expression-scale) * 1em);
+    line-height: 1;
+    letter-spacing: 0;
+  }
+  .onlytype-message-sr {
+    position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+  }
+
+}
+
+@layer components {
+  /* reading grade（base.css 里那条长选择器只留消息用到的三项） */
+  :is(.onlytype-message-reactions > .onlytype-message-tag[aria-pressed="true"] > :first-child, .onlytype-message-msg[data-from="you"] .onlytype-message-msg-body,
+    .onlytype-message-avatar:not([data-count], [data-size="l"], [data-variant="fit"], [data-variant="monogram"])) {
+    --ot-reading: var(--ot-expression-text-scale);
+    --ot-expression-scale: var(--ot-reading);
+    font-weight: max(var(--ot-reading-weight, 400), var(--ot-expression-text-weight));
+    font-optical-sizing: none;
+    font-variation-settings: var(--ot-expression-text-variation);
+    letter-spacing: var(--ot-expression-text-tracking);
+  }
+
+  /* ── onlytype-message-avatar ── a person: a ring and their initial, in italic */
+  .onlytype-message-avatar {
+    --s: 2.75rem; position: relative; flex: none; display: inline-grid; place-items: center; width: var(--s); height: var(--s); border-radius: 50%;
+    background: var(--ot-paper); box-shadow: inset 0 0 0 var(--ot-hairline) var(--ot-rule-strong);
+    font-family: var(--ot-expression); font-style: italic; font-weight: 400; font-size: calc(var(--s) * 0.46); line-height: 1; color: var(--ot-ink);
+  }
+  .onlytype-message-avatar[data-size="s"] { --s: 1.75rem; }
+  .onlytype-message-avatar[data-size="l"] { --s: 5rem; }
+  .onlytype-message-avatar > img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; filter: grayscale(1); }
+  .onlytype-message-avatar[data-here]::after { content: ""; position: absolute; inset-inline-end: 4%; bottom: 4%; width: max(7px, calc(var(--s) * 0.14)); aspect-ratio: 1; border-radius: 50%; background: var(--ot-accent); box-shadow: 0 0 0 2px var(--ot-paper); }
+  .onlytype-message-avatar[data-count] { font-family: var(--ot-voice); font-style: normal; font-size: calc(var(--s) * 0.3); color: var(--ot-graphite); direction: ltr; unicode-bidi: isolate; }
+  .onlytype-message-avatars { display: inline-flex; }
+  .onlytype-message-avatars > .onlytype-message-avatar + .onlytype-message-avatar { margin-inline-start: calc(var(--s) * -0.28); transition: margin var(--ot-moderato) var(--ot-spiccato); }
+
+  /* ── onlytype-message-tag ── the one rounded shape. The word is set as Weingart set his callouts: small, a little heavy and narrow, so it holds as type. */
+  .onlytype-message-tag {
+    display: inline-flex; align-items: baseline; gap: 0.45em;
+    margin: 0; border: 0; padding: 0.22em 0.8em 0.26em; border-radius: 999px;
+    background: none; box-shadow: inset 0 0 0 var(--ot-hairline) var(--ot-rule-strong);
+    font-family: var(--ot-voice); font-size: var(--ot-pp); line-height: 1.3; font-weight: 500; font-stretch: 92%; letter-spacing: 0.01em;
+    color: var(--ot-ink); white-space: nowrap;
+  }
+  button.onlytype-message-tag { cursor: pointer; transition: box-shadow var(--ot-allegro), color var(--ot-allegro); }
+  button.onlytype-message-tag[data-removable]::after { content: "×" / ""; opacity: 0.5; transition: opacity var(--ot-allegro); }
+  button.onlytype-message-tag:is(:hover, [data-force~="hover"]) { color: var(--ot-ink); box-shadow: inset 0 0 0 var(--ot-hairline) var(--ot-ink); }
+  button.onlytype-message-tag:is(:hover, [data-force~="hover"])::after { opacity: 1; }
+
+  .onlytype-message-dots { position: relative; display: inline-block; white-space: nowrap; }
+  .onlytype-message-dots[data-size="l"] { font-size: var(--ot-f); line-height: var(--ot-f-lh); }
+  .onlytype-message-dots-art { position: relative; display: inline-block; vertical-align: baseline; inline-size: 1em; block-size: 0.7em; }
+  .onlytype-message-dots-art > i { position: absolute; font-style: normal; }
+
+  /* Dots: three periods on the baseline, each lifting as it brightens, in turn. Still, they trail off. */
+  .onlytype-message-dots[data-variant="dots"] .onlytype-message-dots-art { inline-size: 0.94em; }
+  .onlytype-message-dots[data-variant="dots"] i { inset-block-end: 0; inline-size: 0.18em; block-size: 0.18em; border-radius: 50%; background: currentColor; animation: onlytype-message-dots-lift calc(var(--ot-andante) * 2.5) var(--ot-breath) infinite both; }
+  .onlytype-message-dots[data-variant="dots"] i:nth-child(1) { inset-inline-start: 0.04em; }
+  .onlytype-message-dots[data-variant="dots"] i:nth-child(2) { inset-inline-start: 0.38em; opacity: 0.55; animation-delay: var(--ot-allegro); }
+  .onlytype-message-dots[data-variant="dots"] i:nth-child(3) { inset-inline-start: 0.72em; opacity: 0.25; animation-delay: calc(var(--ot-allegro) * 2); }
+  @keyframes onlytype-message-dots-lift { 0%, 100% { opacity: 0.22; translate: 0 0; } 40% { opacity: 1; translate: 0 -0.2em; } }
+
+  /* Reduced motion: the periods stop and the whole mark breathes in ink instead, dimming and returning, so it still reads as busy. */
+  @media (prefers-reduced-motion: reduce) {
+    .onlytype-message-dots[data-variant] .onlytype-message-dots-art::before, .onlytype-message-dots[data-variant] .onlytype-message-dots-art :is(i, span), .onlytype-message-dots[data-variant] .onlytype-message-dots-art i::before { animation: none; }
+    .onlytype-message-dots-art { animation: onlytype-message-dots-dim 2800ms var(--ot-breath) infinite alternate both; }
+  }
+  .onlytype-message-dots[data-variant][data-force~="reduced"] .onlytype-message-dots-art::before, .onlytype-message-dots[data-variant][data-force~="reduced"] .onlytype-message-dots-art :is(i, span), .onlytype-message-dots[data-variant][data-force~="reduced"] .onlytype-message-dots-art i::before { animation: none; }
+  .onlytype-message-dots[data-force~="reduced"] .onlytype-message-dots-art { animation: onlytype-message-dots-dim 2800ms var(--ot-breath) infinite alternate both; }
+  @keyframes onlytype-message-dots-dim { from { opacity: 1; } to { opacity: 0.5; } }
+
+  .onlytype-message-btn {
+    --py: 0.7em; --dir: 1;
+    --w: 500; --w-on: 500; --s: 100%; --s-on: 100%; /* the label's weight and width at rest and pointed at */
+    appearance: none; border: 0; background: none; margin: 0; padding: var(--py) 0.25em;
+    position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0.4em;
+    font-family: var(--ot-voice); font-size: var(--ot-p); font-weight: 500; line-height: 1.2; letter-spacing: 0.005em; white-space: nowrap;
+    color: var(--ot-ink); text-decoration: none; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .onlytype-message-btn:is([dir="rtl"], [dir="rtl"] *) { --dir: -1; }
+  .onlytype-message-btn[data-size="l"] { font-size: var(--ot-mp); }
+  .onlytype-message-btn:is(:disabled, [aria-disabled="true"]) { color: var(--ot-pencil); cursor: not-allowed; }
+  .onlytype-message-btn[aria-busy="true"] { cursor: progress; }
+
+  /* The label reserves the width of its widest state: an invisible copy at the hover weight shares its cell. */
+  .onlytype-message-btn-label { display: inline-grid; justify-items: var(--align, center); }
+  .onlytype-message-btn-label > span, .onlytype-message-btn-label::after { grid-area: 1 / 1; }
+  .onlytype-message-btn-label > span { position: relative; font-weight: var(--w); font-stretch: var(--s); transition: font-weight var(--ot-moderato) var(--ot-exhale), font-stretch var(--ot-moderato) var(--ot-exhale); }
+  .onlytype-message-btn-label::after { content: attr(data-text) / ""; visibility: hidden; height: 0; font-weight: var(--w-on); font-stretch: var(--s-on); }
+  .onlytype-message-btn:is(:hover, [data-force~="hover"]):not(:disabled, [aria-disabled="true"], [aria-busy="true"]) > .onlytype-message-btn-label > span { font-weight: var(--w-on); font-stretch: var(--s-on); }
+  /* The line is two strokes, so every change is a transition and can turn back from wherever it is: the hairline
+     (::before) leaves to the inline end, then the stroke (::after) draws from the inline start. Leaving rewinds them:
+     the stroke goes back to the start and the hairline returns behind it. */
+  .onlytype-message-btn[data-variant="quiet"] {
+    /* The line stands just under the words, inside the shared box: half the box, half the 1.2 line, then 0.14em. Measured
+       from the middle, it stays under the words when the box is taller (a key cap beside the label, a 44px touch target). */
+    --at: calc(50% + 0.74em); padding-inline: 0.1em;
+    transition: translate var(--ot-allegro) var(--ot-exhale);
+  }
+  .onlytype-message-btn[data-variant="quiet"]::before, .onlytype-message-btn[data-variant="quiet"]::after {
+    content: ""; position: absolute; inset-inline: 0; top: var(--at); pointer-events: none; background: currentColor;
+  }
+  .onlytype-message-btn[data-variant="quiet"]::before {
+    height: var(--ot-hairline); transform-origin: calc(50% + 50% * var(--dir)) 0;
+    transition: scale var(--ot-moderato) var(--ot-breath);
+  }
+  .onlytype-message-btn[data-variant="quiet"]::after {
+    height: var(--ot-stroke); scale: 0 1; transform-origin: calc(50% - 50% * var(--dir)) 0;
+    transition: scale var(--ot-allegro) var(--ot-breath);
+  }
+  .onlytype-message-btn[data-variant="quiet"]:is(:hover, [data-force~="hover"]):not(:disabled, [aria-disabled="true"])::before { scale: 0 1; }
+  .onlytype-message-btn[data-variant="quiet"]:is(:hover, [data-force~="hover"]):not(:disabled, [aria-disabled="true"])::after {
+    scale: 1 1; transition-duration: var(--ot-moderato); transition-delay: var(--ot-moderato);
+  }
+  .onlytype-message-btn[data-variant="quiet"]:is(:active, [data-force~="press"]):not(:disabled, [aria-disabled="true"]) { translate: 0 1px; }
+
+  /* ── onlytype-message-msg ── a message: what they wrote is roman, what you wrote is italic */
+  .onlytype-message-msg {
+    display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "face head" "face body" ". foot";
+    column-gap: var(--ot-space-5); row-gap: var(--ot-space-1); max-width: 34rem;
+  }
+  .onlytype-message-msg > .onlytype-message-avatar { --s: 2.25rem; grid-area: face; align-self: start; }
+  .onlytype-message-msg-head { display: flex; align-items: baseline; gap: var(--ot-space-3); font-size: var(--ot-pp); line-height: var(--ot-pp-lh); color: var(--ot-pencil); }
+  .onlytype-message-msg-head > b { font-weight: 500; color: var(--ot-ink); }
+  .onlytype-message-msg-body { color: var(--ot-ink); }
+  .onlytype-message-msg-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ot-space-2); margin-top: var(--ot-space-2); font-size: var(--ot-pp); color: var(--ot-pencil); }
+  /* Placed by name only inside a message: elsewhere (the docs' states) they are plain blocks. */
+  .onlytype-message-msg > .onlytype-message-msg-head { grid-area: head; }
+  .onlytype-message-msg > .onlytype-message-msg-body { grid-area: body; }
+  .onlytype-message-msg > .onlytype-message-msg-foot { grid-area: foot; }
+  .onlytype-message-msg[data-from="you"] { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "head face" "body face" "foot ."; margin-inline-start: auto; text-align: end; }
+  .onlytype-message-msg[data-from="you"] :is(.onlytype-message-msg-head, .onlytype-message-msg-foot) { justify-content: flex-end; }
+  .onlytype-message-msg[data-from="you"] .onlytype-message-msg-body { font-family: var(--ot-expression); font-style: italic; font-size: calc(var(--ot-expression-scale) * 1em); line-height: 1.4; }
+  .onlytype-message-msg[data-arriving] .onlytype-message-msg-body { animation: onlytype-message-message-write var(--ot-andante) var(--ot-exhale) backwards; }
+  @keyframes onlytype-message-message-write { from { clip-path: inset(0 100% 0 0); } }
+  /* The words write in from the inline start, so from the right on a right-to-left page. */
+  :is([dir="rtl"], [dir="rtl"] *) .onlytype-message-msg[data-arriving] .onlytype-message-msg-body { animation-name: onlytype-message-message-write-rtl; }
+  @keyframes onlytype-message-message-write-rtl { from { clip-path: inset(0 0 0 100%); } }
+  /* Yours: the time comes first, then the name, next to the avatar. */
+  .onlytype-message-msg[data-from="you"] .onlytype-message-msg-head > time { order: -1; }
+  /* Sent is a ring; read, it fills to a dot, like the switch's full stop. */
+  .onlytype-message-msg-status { display: inline-block; width: 6px; height: 6px; border-radius: 50%; box-shadow: inset 0 0 0 var(--ot-hairline) currentColor; transition: box-shadow var(--ot-andante) var(--ot-exhale); }
+  .onlytype-message-msg-status[data-read] { box-shadow: inset 0 0 0 4px currentColor; }
+
+  /* ── onlytype-message-bubble ── the speech balloon is gone; only its tail is left */
+  .onlytype-message-bubble { position: relative; padding-inline-start: 1.1em; }
+  .onlytype-message-bubble::before { content: ""; position: absolute; inset-inline-start: 0.65em; top: 0.4em; width: var(--ot-hairline); height: 0.8em; background: var(--ot-ink); rotate: 38deg; transform-origin: 50% 0; }
+  .onlytype-message-bubble[data-align="end"] { padding-inline: 0 1.1em; }
+  .onlytype-message-bubble[data-align="end"]::before { inset-inline: auto 0.65em; rotate: -38deg; }
+  /* In a message the tail hangs in the gutter beside the avatar, so the words share the name's edge. */
+  .onlytype-message-msg-body > .onlytype-message-bubble:not([data-variant="ink"]) { margin-inline-start: -1.1em; }
+  .onlytype-message-msg-body > .onlytype-message-bubble[data-align="end"]:not([data-variant="ink"]) { margin-inline: 0 -1.1em; }
+  :is([dir="rtl"], [dir="rtl"] *) .onlytype-message-bubble::before { rotate: -38deg; }
+  :is([dir="rtl"], [dir="rtl"] *) .onlytype-message-bubble[data-align="end"]::before { rotate: 38deg; }
+  .onlytype-message-bubble[data-variant="ink"] { padding: 0.55em 0.95em 0.6em; background: var(--ot-ink); color: var(--ot-paper); }
+  .onlytype-message-bubble[data-variant="ink"]::before { inset-inline-start: 0.9em; top: 100%; height: 0.7em; }
+  .onlytype-message-bubble[data-variant="mark"] > p { display: inline; padding: 0 0.12em; background: var(--ot-mark); color: var(--ot-on-mark); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  /* Selected inside the highlighter, the words reverse, as they do in a mark: yellow on yellow would lose them. */
+  .onlytype-message-bubble[data-variant="mark"] > p ::selection, .onlytype-message-bubble[data-variant="mark"] > p::selection { background: var(--ot-ink); color: var(--ot-paper); }
+  /* typing: the other side is writing. Only the tail and three periods where the words will be, sketched in pencil
+     until the message inks them in. Shown only while they write (data-writing); otherwise a silent, empty status (.onlytype-message-sr). */
+  .onlytype-message-typing[data-writing] { color: var(--ot-pencil); animation: onlytype-message-arrive var(--ot-moderato) var(--ot-exhale) backwards; }
+  .onlytype-message-typing::before { background: currentColor; }
+  /* A message that holds a silent typing status folds away with it (as .onlytype-message-sr does), so it can stay mounted, face and all. */
+  .onlytype-message-msg:has(> .onlytype-message-msg-body > .onlytype-message-typing:not([data-writing])) { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .onlytype-message-reactions { display: flex; flex-wrap: wrap; gap: var(--ot-space-2); }
+  .onlytype-message-reactions > .onlytype-message-tag[aria-pressed="true"] { color: var(--ot-ink); box-shadow: inset 0 0 0 var(--ot-hairline) var(--ot-ink); }
+  .onlytype-message-reactions > .onlytype-message-tag[aria-pressed="true"] > :first-child { font-family: var(--ot-expression); font-style: italic; font-size: calc(var(--ot-expression-scale) * 1em); line-height: 1; }
+  .onlytype-message-reaction-count { display: inline-block; color: var(--ot-pencil); font-variant-numeric: tabular-nums; }
+
+  /* ── script ── a play text: the name in caps in the margin, the words in the column, one column for everyone.
+     Who is speaking shows only in the type: theirs roman, yours italic. The time is a stage direction, in parentheses. */
+  .onlytype-message-msg[data-variant="script"], .onlytype-message-msg[data-variant="script"][data-from="you"] {
+    grid-template-columns: 8.5rem minmax(0, 1fr); grid-template-areas: "head body" ". foot"; align-items: baseline;
+    max-width: 40rem; margin-inline-start: 0; text-align: start;
+  }
+  .onlytype-message-msg:is([data-variant="script"], [data-variant="quote"]) > .onlytype-message-avatar { display: none; }
+  .onlytype-message-msg[data-variant="script"] > .onlytype-message-msg-head { flex-direction: column; align-items: flex-end; justify-content: flex-start; gap: 0; text-align: end; }
+  .onlytype-message-msg[data-variant="script"] .onlytype-message-msg-head > b { font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; }
+  .onlytype-message-msg[data-variant="script"] .onlytype-message-msg-head > b::after { content: "." / ""; }
+  .onlytype-message-msg[data-variant="script"] .onlytype-message-msg-head > time { order: 0; font-variant-numeric: tabular-nums; }
+  .onlytype-message-msg[data-variant="script"] .onlytype-message-msg-head > time::before { content: "(" / ""; }
+  .onlytype-message-msg[data-variant="script"] .onlytype-message-msg-head > time::after { content: ")" / ""; }
+  .onlytype-message-msg[data-variant="script"] > .onlytype-message-msg-foot { justify-content: flex-start; }
+  /* Script and quote have no balloon at all: the tail goes, and the words keep the column's edge. */
+  .onlytype-message-msg:is([data-variant="script"], [data-variant="quote"]) .onlytype-message-bubble::before { display: none; }
+  .onlytype-message-msg:is([data-variant="script"], [data-variant="quote"]) .onlytype-message-msg-body > .onlytype-message-bubble { margin-inline: 0; }
+  .onlytype-message-msg:is([data-variant="script"], [data-variant="quote"]) .onlytype-message-msg-body > .onlytype-message-bubble:not([data-variant="ink"]) { padding-inline: 0; }
+  @media (max-width: 30rem) {
+    .onlytype-message-msg[data-variant="script"], .onlytype-message-msg[data-variant="script"][data-from="you"] { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "body" "foot"; }
+    .onlytype-message-msg[data-variant="script"] > .onlytype-message-msg-head { flex-direction: row; align-items: baseline; gap: var(--ot-space-3); }
+  }
+
+  /* ── quote ── the typographer's speech balloon: a large italic quotation mark where the face was.
+     Theirs opens at the top of the start; yours closes at the foot of the end, so each exchange is framed from both sides. */
+  .onlytype-message-msg[data-variant="quote"]::before {
+    content: "\201C" / ""; grid-area: face; align-self: start; margin-block-start: -0.08em;
+    font: italic 400 var(--ot-ff) / 0.8 var(--ot-expression); color: var(--ot-pencil);
+  }
+  .onlytype-message-msg[data-variant="quote"][data-from="you"]::before { content: "\201D" / ""; align-self: end; margin-block: 0 -0.42em; }
+  :is([dir="rtl"], [dir="rtl"] *) .onlytype-message-msg[data-variant="quote"]::before { scale: -1 1; }
+  .onlytype-message-msg[data-variant="quote"][data-arriving]::before { animation: onlytype-message-message-quote var(--ot-moderato) var(--ot-spiccato) backwards; }
+  @keyframes onlytype-message-message-quote { from { opacity: 0; translate: 0 -0.12em; } }
+  @media (forced-colors: active) {
+    .onlytype-message-msg[data-variant="quote"]::before { color: GrayText; }
+  }
+}

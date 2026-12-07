@@ -1,0 +1,364 @@
+/* 0nlyType Collapsible（https://thedirectors.agency/ui/docs/collapsible/ ，MIT）
+   类名、keyframes 与自定义属性均加 onlytype-list-collapsible- 前缀并收窄到局部容器作用域，深色跟随 html.dark */
+
+.onlytype-list-collapsible-scope {
+  color-scheme: light;
+  interpolate-size: allow-keywords;
+
+  --onlytype-list-collapsible-paper: #f2f3f0;
+  --onlytype-list-collapsible-ink: #000000;
+  --onlytype-list-collapsible-graphite: #4a4b50;
+  --onlytype-list-collapsible-pencil: #6b6c71;
+  --onlytype-list-collapsible-rule: color-mix(in srgb, var(--onlytype-list-collapsible-ink) 14%, transparent);
+  --onlytype-list-collapsible-rule-strong: color-mix(in srgb, var(--onlytype-list-collapsible-ink) 42%, transparent);
+
+  --onlytype-list-collapsible-voice: ui-sans-serif, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --onlytype-list-collapsible-pp: 0.8125rem;
+  --onlytype-list-collapsible-pp-lh: 1.45;
+  --onlytype-list-collapsible-pp-tr: 0.01em;
+  --onlytype-list-collapsible-p: 1.0625rem;
+  --onlytype-list-collapsible-p-lh: 1.6;
+
+  --onlytype-list-collapsible-space-1: 0.25rem;
+  --onlytype-list-collapsible-space-2: 0.5rem;
+  --onlytype-list-collapsible-space-5: 1.6875rem;
+
+  --onlytype-list-collapsible-hairline: 1px;
+  --onlytype-list-collapsible-stroke: 1.5px;
+
+  --onlytype-list-collapsible-allegro: 160ms;
+  --onlytype-list-collapsible-moderato: 320ms;
+  --onlytype-list-collapsible-andante: 640ms;
+  --onlytype-list-collapsible-exhale: cubic-bezier(0.16, 1, 0.3, 1);
+  --onlytype-list-collapsible-breath: cubic-bezier(0.65, 0, 0.35, 1);
+  --onlytype-list-collapsible-arpeggio: 36ms;
+
+  background: var(--onlytype-list-collapsible-paper);
+  color: var(--onlytype-list-collapsible-graphite);
+  font-family: var(--onlytype-list-collapsible-voice);
+  font-size: var(--onlytype-list-collapsible-p);
+  line-height: var(--onlytype-list-collapsible-p-lh);
+  font-kerning: normal;
+  -webkit-font-smoothing: antialiased;
+}
+
+.dark .onlytype-list-collapsible-scope {
+  color-scheme: dark;
+  --onlytype-list-collapsible-paper: #10111c;
+  --onlytype-list-collapsible-ink: #e9eaec;
+  --onlytype-list-collapsible-graphite: #b4b5bc;
+  --onlytype-list-collapsible-pencil: #83848c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .onlytype-list-collapsible-scope {
+    --onlytype-list-collapsible-allegro: 1ms;
+    --onlytype-list-collapsible-moderato: 1ms;
+    --onlytype-list-collapsible-andante: 1ms;
+    --onlytype-list-collapsible-arpeggio: 0ms;
+  }
+}
+
+@keyframes onlytype-list-collapsible-arrive {
+  from {
+    opacity: 0;
+    translate: 0 0.3em;
+  }
+}
+
+@keyframes onlytype-list-collapsible-sotto {
+  from {
+    font-size: var(--onlytype-list-collapsible-pp);
+    line-height: var(--onlytype-list-collapsible-pp-lh);
+    padding-block: 0;
+    color: var(--onlytype-list-collapsible-pencil);
+    border-block-end-color: transparent;
+  }
+}
+
+/* ── quiet button primitive used by tail summary ── */
+.onlytype-list-collapsible-btn {
+  --py: 0.7em;
+  --dir: 1;
+  appearance: none;
+  border: 0;
+  background: none;
+  margin: 0;
+  padding: var(--py) 0.25em;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  font-family: var(--onlytype-list-collapsible-voice);
+  font-size: var(--onlytype-list-collapsible-p);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+  color: var(--onlytype-list-collapsible-ink);
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.onlytype-list-collapsible-btn:is([dir="rtl"], [dir="rtl"] *) {
+  --dir: -1;
+}
+
+.onlytype-list-collapsible-btn[data-variant="quiet"] {
+  --at: calc(50% + 0.74em);
+  padding-inline: 0.1em;
+  transition: translate var(--onlytype-list-collapsible-allegro) var(--onlytype-list-collapsible-exhale);
+}
+
+.onlytype-list-collapsible-btn[data-variant="quiet"]::before,
+.onlytype-list-collapsible-btn[data-variant="quiet"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: var(--at);
+  pointer-events: none;
+  background: currentColor;
+}
+
+.onlytype-list-collapsible-btn[data-variant="quiet"]::before {
+  height: var(--onlytype-list-collapsible-hairline);
+  transform-origin: calc(50% + 50% * var(--dir)) 0;
+  transition: scale var(--onlytype-list-collapsible-moderato) var(--onlytype-list-collapsible-breath);
+}
+
+.onlytype-list-collapsible-btn[data-variant="quiet"]::after {
+  height: var(--onlytype-list-collapsible-stroke);
+  scale: 0 1;
+  transform-origin: calc(50% - 50% * var(--dir)) 0;
+  transition: scale var(--onlytype-list-collapsible-allegro) var(--onlytype-list-collapsible-breath);
+}
+
+.onlytype-list-collapsible-btn[data-variant="quiet"]:hover::before {
+  scale: 0 1;
+}
+
+.onlytype-list-collapsible-btn[data-variant="quiet"]:hover::after {
+  scale: 1 1;
+  transition-duration: var(--onlytype-list-collapsible-moderato);
+  transition-delay: var(--onlytype-list-collapsible-moderato);
+}
+
+.onlytype-list-collapsible-btn[data-variant="quiet"]:active {
+  translate: 0 1px;
+}
+
+/* ── collapsible list ── */
+.onlytype-list-collapsible-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.onlytype-list-collapsible-list > li {
+  padding-block: 0.45em;
+  border-block-end: var(--onlytype-list-collapsible-hairline) solid var(--onlytype-list-collapsible-rule);
+}
+
+.onlytype-list-collapsible-root > summary {
+  list-style: none;
+}
+
+.onlytype-list-collapsible-root > summary::-webkit-details-marker {
+  display: none;
+}
+
+.onlytype-list-collapsible-root > summary > :last-child,
+.onlytype-list-collapsible-root[open] > summary > :first-child {
+  display: none;
+}
+
+.onlytype-list-collapsible-root[open] > summary > :last-child {
+  display: inline;
+}
+
+.onlytype-list-collapsible-root::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition:
+    block-size var(--onlytype-list-collapsible-andante) var(--onlytype-list-collapsible-exhale),
+    content-visibility var(--onlytype-list-collapsible-andante) allow-discrete;
+}
+
+.onlytype-list-collapsible-root[open]::details-content {
+  block-size: auto;
+}
+
+.onlytype-list-collapsible-root[open] .onlytype-list-collapsible-list > li {
+  animation: onlytype-list-collapsible-arrive var(--onlytype-list-collapsible-moderato)
+    var(--onlytype-list-collapsible-exhale) backwards;
+  animation-delay: calc(sibling-index() * 2 * var(--onlytype-list-collapsible-arpeggio));
+}
+
+/* Tail (default) */
+.onlytype-list-collapsible-root:not([data-variant]) > summary {
+  margin-block-start: var(--onlytype-list-collapsible-space-1);
+  margin-inline-start: -0.1em;
+  font-size: var(--onlytype-list-collapsible-pp);
+  letter-spacing: var(--onlytype-list-collapsible-pp-tr);
+}
+
+.onlytype-list-collapsible-root:not([data-variant])[open] > summary {
+  margin-block-end: var(--onlytype-list-collapsible-space-2);
+}
+
+/* Cue shared by catchword and sotto */
+.onlytype-list-collapsible-cue {
+  --dir: 1;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--onlytype-list-collapsible-space-5);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  font-size: var(--onlytype-list-collapsible-pp);
+  line-height: var(--onlytype-list-collapsible-pp-lh);
+  letter-spacing: var(--onlytype-list-collapsible-pp-tr);
+  color: var(--onlytype-list-collapsible-pencil);
+}
+
+.onlytype-list-collapsible-cue:is([dir="rtl"], [dir="rtl"] *) {
+  --dir: -1;
+}
+
+.onlytype-list-collapsible-root[open] > .onlytype-list-collapsible-cue > :last-child {
+  display: inline;
+  white-space: nowrap;
+}
+
+/* Catchword */
+.onlytype-list-collapsible-root[data-variant="catchword"] > summary {
+  container-type: inline-size;
+  padding-block: 0.45em;
+  border-block-end: var(--onlytype-list-collapsible-hairline) solid transparent;
+  transition:
+    font-size var(--onlytype-list-collapsible-andante) var(--onlytype-list-collapsible-exhale),
+    color var(--onlytype-list-collapsible-moderato),
+    border-color var(--onlytype-list-collapsible-andante);
+}
+
+.onlytype-list-collapsible-root[data-variant="catchword"] > summary > :first-child {
+  display: inline-block;
+  translate: calc((100cqi - 100%) * var(--dir)) 0;
+  text-decoration: underline var(--onlytype-list-collapsible-hairline) transparent;
+  text-underline-offset: 0.3em;
+  transition:
+    translate var(--onlytype-list-collapsible-andante) var(--onlytype-list-collapsible-exhale),
+    text-decoration-color var(--onlytype-list-collapsible-allegro);
+}
+
+.onlytype-list-collapsible-root[data-variant="catchword"]:not([open]) > summary:hover {
+  color: var(--onlytype-list-collapsible-ink);
+}
+
+.onlytype-list-collapsible-root[data-variant="catchword"]:not([open]) > summary:hover > :first-child {
+  text-decoration-color: var(--onlytype-list-collapsible-rule-strong);
+}
+
+.onlytype-list-collapsible-root[data-variant="catchword"][open] > summary {
+  font-size: var(--onlytype-list-collapsible-p);
+  line-height: 1.6;
+  letter-spacing: 0;
+  color: var(--onlytype-list-collapsible-graphite);
+  border-block-end-color: var(--onlytype-list-collapsible-rule);
+}
+
+.onlytype-list-collapsible-root[data-variant="catchword"][open] > summary > :first-child {
+  display: inline-block;
+  translate: 0 0;
+}
+
+.onlytype-list-collapsible-root[data-variant="catchword"][open] > summary > :last-child:not([data-echo]) {
+  font-size: var(--onlytype-list-collapsible-pp);
+  color: var(--onlytype-list-collapsible-pencil);
+}
+
+.onlytype-list-collapsible-root[data-variant="catchword"][open] > summary > [data-echo] {
+  display: none;
+}
+
+.onlytype-list-collapsible-root[data-variant="catchword"][open] > summary:hover > :last-child {
+  color: var(--onlytype-list-collapsible-ink);
+}
+
+.onlytype-list-collapsible-root[data-variant="catchword"][open] .onlytype-list-collapsible-list > li {
+  animation-delay: calc(
+    var(--onlytype-list-collapsible-moderato) + sibling-index() * 2 * var(--onlytype-list-collapsible-arpeggio)
+  );
+}
+
+/* Sotto voce */
+.onlytype-list-collapsible-root[data-variant="sotto"] {
+  display: grid;
+}
+
+.onlytype-list-collapsible-root[data-variant="sotto"]::details-content {
+  grid-area: 1 / 1;
+  content-visibility: visible;
+  block-size: auto;
+  transition: none;
+}
+
+.onlytype-list-collapsible-root[data-variant="sotto"] > summary {
+  grid-area: 1 / 1;
+  position: relative;
+  z-index: 1;
+}
+
+.onlytype-list-collapsible-root[data-variant="sotto"]:not([open]) > summary > span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.onlytype-list-collapsible-root[data-variant="sotto"]:not([open]) .onlytype-list-collapsible-list {
+  padding-block: 0.7em;
+  font-size: var(--onlytype-list-collapsible-pp);
+  line-height: var(--onlytype-list-collapsible-pp-lh);
+  text-wrap: pretty;
+}
+
+.onlytype-list-collapsible-root[data-variant="sotto"]:not([open]) .onlytype-list-collapsible-list > li {
+  display: inline;
+  padding: 0;
+  border: 0;
+  font-size: var(--onlytype-list-collapsible-pp);
+  line-height: var(--onlytype-list-collapsible-pp-lh);
+  letter-spacing: var(--onlytype-list-collapsible-pp-tr);
+  color: var(--onlytype-list-collapsible-pencil);
+  transition: color var(--onlytype-list-collapsible-allegro);
+}
+
+.onlytype-list-collapsible-root[data-variant="sotto"]:not([open]) .onlytype-list-collapsible-list > li:not(:last-child)::after {
+  content: ", ";
+}
+
+.onlytype-list-collapsible-root[data-variant="sotto"]:not([open]):has(> summary:hover) .onlytype-list-collapsible-list > li {
+  color: var(--onlytype-list-collapsible-ink);
+}
+
+.onlytype-list-collapsible-root[data-variant="sotto"][open] > summary {
+  grid-area: 2 / 1;
+  margin-block-start: var(--onlytype-list-collapsible-space-1);
+  padding-block: 0.7em;
+  justify-content: flex-start;
+}
+
+.onlytype-list-collapsible-root[data-variant="sotto"][open] > summary:hover {
+  color: var(--onlytype-list-collapsible-ink);
+}
+
+.onlytype-list-collapsible-root[data-variant="sotto"][open] .onlytype-list-collapsible-list > li {
+  animation: onlytype-list-collapsible-sotto var(--onlytype-list-collapsible-andante)
+    var(--onlytype-list-collapsible-exhale) backwards;
+  animation-delay: calc((sibling-index() - 1) * 2 * var(--onlytype-list-collapsible-arpeggio));
+}

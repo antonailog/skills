@@ -1,0 +1,257 @@
+/* ---------- Group ---------- */
+
+.group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: flex-start;
+  gap: var(--ui-gap-inline);
+  min-width: 0;
+}
+
+.group[data-sizing="grow"] {
+  overflow: clip;
+  overflow-clip-margin: var(--ui-space-1);
+}
+
+.group:focus {
+  outline: none;
+}
+
+/* ---------- Shared ---------- */
+
+.chip,
+.removable {
+  --chip-font: var(--ui-weight-medium) var(--ui-text-md) / 1 var(--ui-font-sans);
+  --ui-icon-stroke: var(--ui-icon-stroke-medium);
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-height: var(--ui-control-sm);
+  border-radius: var(--ui-radius-control-sm);
+  isolation: isolate;
+  font: var(--chip-font);
+  line-height: 1.3;
+}
+
+/* ---------- Toggle chip ---------- */
+
+.chip {
+  --chip-bg: var(--ui-surface);
+  --chip-bg-hover: var(--ui-fill-solid);
+  --chip-bg-press: var(--ui-fill-strong-solid);
+  --chip-edge: var(--ui-border-strong);
+  --chip-edge-hover: var(--ui-field-focus);
+  --chip-mark: var(--ui-muted);
+
+  gap: 6px;
+  padding-inline: var(--ui-pad-tag) calc(var(--ui-control-sm) / 2);
+  margin: 0;
+  border: 0;
+  background: none;
+  color: var(--ui-foreground);
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--ui-dur-instant) var(--ui-ease-color);
+}
+
+.chip[aria-pressed="true"] {
+  --chip-bg: var(--ui-fill-strong-solid);
+  --chip-bg-hover: color-mix(in oklch, var(--ui-foreground) 11%, var(--ui-surface));
+  --chip-bg-press: color-mix(in oklch, var(--ui-foreground) 14%, var(--ui-surface));
+  --chip-edge: var(--ui-field-focus);
+  --chip-edge-hover: var(--ui-field-focus);
+  --chip-mark: var(--ui-foreground);
+  color: var(--ui-foreground);
+}
+
+.chip::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--chip-bg);
+  box-shadow: inset 0 0 0 var(--ui-hairline) var(--chip-edge);
+  transition:
+    background-color var(--ui-dur-instant) var(--ui-ease-color),
+    box-shadow var(--ui-dur-instant) var(--ui-ease-color);
+}
+
+.mark {
+  color: var(--chip-mark);
+  transition: color var(--ui-dur-instant) var(--ui-ease-color);
+}
+
+/* Plus to check: each bar (pathLength 1) rotates about where it meets its
+   check leg and its dash trims to that leg. */
+.short,
+.long {
+  transform-box: view-box;
+  stroke-dasharray: 1 3;
+  stroke-dashoffset: 0;
+  transition:
+    rotate var(--ui-dur-move) var(--ui-ease-move),
+    stroke-dasharray var(--ui-dur-move) var(--ui-ease-move),
+    stroke-dashoffset var(--ui-dur-move) var(--ui-ease-move);
+}
+
+.short {
+  transform-origin: 3.5px 8px;
+}
+
+.long {
+  transform-origin: 8px 9.83px;
+}
+
+.chip[aria-pressed="true"] .short {
+  rotate: 45deg;
+  stroke-dasharray: 0.4465 3;
+  stroke-dashoffset: -0.0636;
+}
+
+.chip[aria-pressed="true"] .long {
+  rotate: 41.35deg;
+  stroke-dasharray: 0.8763 3;
+  stroke-dashoffset: -0.1083;
+}
+
+@media (hover: hover) {
+  .chip:hover:not(:disabled)::before {
+    background: var(--chip-bg-hover);
+    box-shadow: inset 0 0 0 var(--ui-hairline) var(--chip-edge-hover);
+  }
+  .chip:hover:not(:disabled) .mark {
+    color: currentColor;
+  }
+}
+
+.chip:active:not(:disabled)::before {
+  background: var(--chip-bg-press);
+  transition-duration: var(--ui-dur-press);
+}
+
+.chip:focus-visible {
+  outline: var(--ui-ring-focus);
+  outline-offset: var(--ui-ring-offset);
+}
+
+.chip:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+@media (pointer: coarse) {
+  .chip::after {
+    content: "";
+    position: absolute;
+    inset: calc((var(--ui-control-sm) - var(--ui-control-md)) / 2) 0;
+  }
+}
+
+/* ---------- Removable chip ---------- */
+
+.removable {
+  --chip-inset: 4px;
+  --chip-remove: calc(var(--ui-control-sm) - var(--chip-inset) * 2);
+  gap: 2px;
+  padding-inline: calc(var(--ui-control-sm) / 2) var(--chip-inset);
+  background: var(--ui-fill-strong);
+  color: var(--ui-foreground);
+  transition: opacity var(--ui-dur-fast) var(--ui-ease-enter);
+}
+
+.removable[data-leaving] {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--ui-dur-instant) var(--ui-ease-exit);
+}
+
+@starting-style {
+  .group[data-ready] .removable {
+    opacity: 0;
+  }
+}
+
+.remove {
+  position: relative;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: var(--chip-remove);
+  height: var(--chip-remove);
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: var(--ui-radius-control);
+  background: none;
+  color: var(--ui-muted);
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--ui-dur-instant) var(--ui-ease-color);
+}
+
+.remove::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  transition: background-color var(--ui-dur-instant) var(--ui-ease-color);
+}
+
+@media (hover: hover) {
+  .remove:hover:not([aria-disabled]) {
+    color: var(--ui-foreground);
+  }
+}
+
+.remove:active:not([aria-disabled]) {
+  color: var(--ui-foreground);
+}
+
+.remove:active:not([aria-disabled])::before {
+  background: color-mix(in oklch, var(--ui-foreground) 13%, transparent);
+  transition-duration: var(--ui-dur-press);
+}
+
+.remove:focus-visible {
+  outline: var(--ui-ring-focus);
+  outline-offset: var(--ui-ring-offset);
+  color: var(--ui-foreground);
+}
+
+@media (pointer: coarse) {
+  .remove::after {
+    content: "";
+    position: absolute;
+    inset: calc((var(--chip-remove) - 40px) / 2);
+  }
+}
+
+@media (forced-colors: active) {
+  .chip,
+  .removable {
+    border: 1px solid ButtonText;
+  }
+  .chip[aria-pressed="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .removable,
+  .removable[data-leaving],
+  .short,
+  .long {
+    transition: none;
+  }
+}

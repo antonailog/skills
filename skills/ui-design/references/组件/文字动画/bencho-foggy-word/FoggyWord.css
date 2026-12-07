@@ -1,0 +1,74 @@
+.bencho-foggy-word-pane {
+  position: relative;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  overflow: hidden;
+  cursor: crosshair;
+  transition: box-shadow 180ms ease;
+}
+
+.bencho-foggy-word-pane:active {
+  cursor: grabbing;
+}
+
+.bencho-foggy-word-slider {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 34px;
+  border-radius: 10px;
+  padding: 0 11px;
+  overflow: hidden;
+  user-select: none;
+  background-color: #f0f0f1;
+  color: #52525b;
+  font-size: 12px;
+  line-height: 1;
+}
+
+.dark .bencho-foggy-word-slider {
+  background-color: #202023;
+  color: #a1a1aa;
+}
+
+.bencho-foggy-word-slider-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background-color: #e2e2e5;
+  border-radius: 10px 0 0 10px;
+  pointer-events: none;
+  transition: width 40ms linear;
+}
+
+.dark .bencho-foggy-word-slider-fill {
+  background-color: #2f2f35;
+}
+
+.bencho-foggy-word-slider-fill::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  width: 2px;
+  height: 12px;
+  border-radius: 999px;
+  transform: translateY(-50%);
+  background-color: rgb(0 0 0 / 0.24);
+}
+
+.dark .bencho-foggy-word-slider-fill::after {
+  background-color: rgb(255 255 255 / 0.28);
+}
+
+.bencho-foggy-word-slider-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  z-index: 2;
+}

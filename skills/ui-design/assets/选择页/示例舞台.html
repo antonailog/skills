@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>示例舞台｜选择页</title>
+<!--
+  选择页.html 示例配置用的「真页面」，也是 opt、scene 两个口的最小接法（说明见同目录 README.md「真页面要留的两个口」）。
+  真成品照最下面那段脚本接：OPT 记每个未定项的现状值；网址 ?o=键:值,键:值 给初值；收到 {opt} 合并后重画；收到 {scene} 先清掉上一题的演示状态，再摆好这一题要看的样子；有文件拖进来时发 {drag:1} 给选择页。
+-->
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:#1c1917;background:#fafaf9}
+  .top{display:flex;align-items:center;gap:16px;height:64px;padding:0 40px;background:#fff;border-bottom:1px solid #e7e5e4}
+  .top b{font-size:18px}.top nav{display:flex;gap:18px;color:#57534e;font-size:14px}.top .gap{flex:1}
+  .top button{height:34px;padding:0 16px;border:0;border-radius:8px;background:#1c1917;color:#fff;font:inherit;font-size:14px}
+  .head-b .top{background:#1c1917;color:#fafaf9;border-color:#1c1917}.head-b .top nav{color:#d6d3d1}.head-b .top button{background:#fafaf9;color:#1c1917}
+  main{max-width:1120px;margin:0 auto;padding:40px}
+  h1{font-size:30px;margin:0 0 6px}main>p{margin:0 0 28px;color:#57534e}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{background:#fff;border:1px solid #e7e5e4;border-radius:12px;padding:18px;transition:transform .2s,box-shadow .2s}
+  .card i{display:block;height:120px;border-radius:8px;background:#e7e5e4;margin-bottom:12px}
+  .card h3{margin:0 0 4px;font-size:16px}.card p{margin:0;color:#78716c;font-size:13px}
+  .card-b .card{border-color:transparent;box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.08)}
+  .card.lit{transform:translateY(-4px);box-shadow:0 0 0 2px #2563eb,0 12px 28px rgba(0,0,0,.12)}
+  .mbar{display:none}
+  @media (max-width:600px){
+    .top{padding:0 16px}.top nav{display:none}
+    main{padding:20px 16px 90px}h1{font-size:24px}.grid{grid-template-columns:1fr}
+    .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;height:64px;background:#fff;border-top:1px solid #e7e5e4;justify-content:space-around;align-items:center;font-size:12px;color:#57534e}
+    .mbar-b .mbar{left:16px;right:16px;bottom:16px;border:0;border-radius:32px;box-shadow:0 8px 24px rgba(0,0,0,.16)}
+  }
+</style>
+</head>
+<body>
+<div class="top"><b>示例产品</b><nav><span>功能</span><span>价格</span><span>文档</span></nav><span class="gap"></span><button type="button">开始使用</button></div>
+<main>
+  <h1>一个示例页面</h1>
+  <p>选择页的舞台：右边每点一个选项，这里马上换成那种做法。</p>
+  <div class="grid" id="grid"></div>
+</main>
+<div class="mbar"><span>首页</span><span>发现</span><span>我的</span></div>
+<script>
+document.getElementById('grid').innerHTML = [1, 2, 3, 4, 5, 6].map((n) => `<div class="card" data-id="${n}"><i></i><h3>卡片 ${n}</h3><p>一行说明文字</p></div>`).join('');
+
+/* ===== opt：未定项的切换 ===== */
+const OPT = { head: 'a', card: 'a', mbar: 'a' };   // 每个未定项的现状值
+(new URLSearchParams(location.search).get('o') || '').split(',').filter(Boolean).forEach((kv) => { const [k, v] = kv.split(':'); if (k in OPT) OPT[k] = v; });
+function applyOpt() {   // 约定：body 上挂「键-值」类名，CSS 按类名写各个做法
+  const B = document.body.classList;
+  [...B].forEach((c) => { if (c.split('-')[0] in OPT) B.remove(c); });
+  Object.entries(OPT).forEach(([k, v]) => B.add(`${k}-${v}`));
+}
+applyOpt();
+
+/* ===== scene：把页面摆到能看出差别的状态 ===== */
+function runScene(s) {
+  document.querySelectorAll('.card.lit').forEach((c) => c.classList.remove('lit'));   // 先清掉上一题的演示状态
+  if (s.top) scrollTo(0, 0);
+  if (s.hover) setTimeout(() => document.querySelector(`.card[data-id="${s.hover}"]`)?.classList.add('lit'), 300);
+}
+
+addEventListener('message', (e) => {
+  const d = e.data || {};
+  if (d.opt) { Object.assign(OPT, d.opt); applyOpt(); }
+  if (d.scene) runScene(d.scene);
+});
+
+/* ===== 拖文件到舞台上：告诉选择页盖上遮罩，图加进备注，不会被这页拿去打开 ===== */
+addEventListener('dragenter', (e) => { if (parent !== window && e.dataTransfer.types.includes('Files')) parent.postMessage({ drag: 1 }, '*'); });
+</script>
+</body>
+</html>
