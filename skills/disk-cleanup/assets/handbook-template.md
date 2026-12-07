@@ -24,7 +24,7 @@
 | uv 缓存 | `~/.cache/uv` | `uv cache clean` | 已建好的虚拟环境不受影响 |
 | pnpm 仓库 | `~/Library/pnpm/store` | `pnpm store prune` | 只删没有项目引用的包；先删完没用的 node_modules 再跑，效果最好 |
 | npm 下载缓存 | `~/.npm/_cacache` | 直接删 | `~/.npm/_npx` 可能有 MCP 服务在用，别删 |
-| 自动化测试浏览器 | `~/Library/Caches/ms-playwright`、`~/.cache/puppeteer` | 每类留最新版本，删旧的 | 锁定旧版本的项目下次运行会提示重下 |
+| 自动化测试浏览器 | `~/Library/Caches/ms-playwright`、`~/.cache/puppeteer` | 每类留最新版本；Playwright 在 `ms-playwright/.links` 里登记着的包要的版本也留 | 删了别的项目要用的版本，那个项目截图会报找不到浏览器，要在项目里重跑 `npx playwright install` |
 | 浏览器网页缓存 | `~/Library/Caches/<浏览器>`、`<浏览器>/User Data` 下的 Service Worker、GPUCache | 退出浏览器后删 | 登录、书签、标签页不受影响 |
 | VS Code | `Code/CachedExtensionVSIXs`、`Code/logs` 里旧的、`~/.vscode/extensions` 里的旧版本插件 | 直接删 | 当天的日志、还有会话在用的插件版本不删 |
 | 依赖目录 | 各项目的 node_modules、.venv、.next | 很久没动的项目删 | 删前 `lsof +D` 看有没有服务在跑；要用时 npm/pnpm install |

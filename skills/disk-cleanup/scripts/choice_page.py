@@ -167,6 +167,7 @@ def main():
         while q["short"] in shorts:   # 短名撞了就加序号，贴回来时才对得上
             q["short"] = f"{base}（{n}）"; n += 1
         q["last"] = next(o["v"] for o in q["options"] if o.get("rec"))
+        q["size"] = size   # 列表里显示「能腾多少」
         Q.append(q)
         cand.append(dict(n=len(Q), id=q["id"], short=q["short"], size=size, default=q["last"],
                          options={o["v"]: o["name"] for o in q["options"]}, actions=actions))
@@ -404,8 +405,7 @@ def main():
     tpl = TEMPLATE.read_text()
     a0 = tpl.index("const PAGE = {")
     b0 = tpl.index("\n};\n", a0) + 3
-    page = tpl[:a0] + "const PAGE = " + json.dumps(PAGE, ensure_ascii=False, indent=1) + ";" + tpl[b0:]
-    page = page.replace("上轮你选", "默认")  # 这里的 last 是替你选好的默认做法，不是上一轮的选择
+    page = tpl[:a0] + "const PAGE = " + json.dumps(PAGE, ensure_ascii=False, indent=1).replace("<", "\\u003c") + ";" + tpl[b0:]
     (run / "选择页.html").write_text(page)
     (run / "候选.json").write_text(json.dumps(dict(title=title, date=date, items=cand), ensure_ascii=False, indent=1))
     print(run / "选择页.html", f"{len(Q)} 题，跳过不动清单里的 {len(skipped)} 处")

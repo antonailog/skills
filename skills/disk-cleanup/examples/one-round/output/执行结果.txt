@@ -1,0 +1,28 @@
+磁盘清理 2026-12-07 执行结果（apply.py --go）
+可用 103.7G → 110.2G（腾出 6.5G）
+
+| 题 | 选了 | 删了几处 | 腾出 | 跳过几处 |
+| --- | --- | --- | --- | --- |
+| 1. 常规缓存 | 全清 | 1631 | 2.0G | 81 |
+| 2. Claude 会话临时文件 | 不动 | — | — | — |
+| 3. VS Code 图片缓存 | 这次不管 | — | — | — |
+| 4. Arc 缓存 | 退出 Arc 后删 | 454 | 2.4G | — |
+| 5. VS Code 旧版插件 | 删 | 4 | 1.2G | — |
+| 6. 安装包 WeChatMac-4.1.13.8.dmg | 删 | 1 | 0.5G | — |
+| 7. 安装包 tracememo-2.7.1-arm64.dmg | 删 | 1 | 0.2G | — |
+| 8. 废纸篓 | 清空 | 4 | 0.1G | — |
+| 9. Skill/skills/tools/阅读器 的 node_modules | 不动 | — | — | — |
+| 10. 项目/日记应用 的 .next | 不动 | — | — | — |
+| 11. 项目/第三方/发布台扩展/同步插件 的 node_modules | 删 | 1 | 0.3G | — |
+| 12. 工具/活动网站/页面/统计看板 的 node_modules | 不动 | — | — | — |
+| 13. 项目/资讯应用/frontend-react 的 node_modules | 删 | 1 | 0.2G | — |
+| 14. 零碎构建产物 | 删 | 32 | 0.1G | 127 |
+
+最后跑的命令：
+- uv cache clean  → Removed 30978 files (1.2GiB)
+- pnpm store prune  → Removed 0 packages
+
+跳过的原因：
+- 正在被打开（VS Code、Adobe、测试用的 Chrome）：60 处
+- 已经没了（前面清缓存时一起删掉了）：142 处
+- 在 .forge/active.md 登记着的 worktree 里：6 处
