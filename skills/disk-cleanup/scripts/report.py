@@ -2,7 +2,7 @@
 """扫描磁盘构成 + 跟上次比 + 汇总能优化的地方，出一张报告页。只读。
 用法：python3 -I report.py [<本轮目录>] [--baseline <上次的快照.json>]（不给目录就用配置里今天的那一轮）
 本轮目录里要已经有 快查.json 和 mole/ 下的三份预览。
-不给 --baseline 时，自动拿同级目录里最近一份 快照.json（没有就用 增长对照快照.json）当上次。
+不给 --baseline 时，自动拿同级目录里最近一份 快照.json 当上次；没有就不比。
 """
 import html, json, os, re, subprocess, sys
 from datetime import date
@@ -10,7 +10,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 import config  # noqa: E402
-from quick_check import keep_paths  # noqa: E402
+from quick_check import keep_paths, kept as _kept  # noqa: E402
 
 H = str(Path.home())
 GB = 1024 ** 3
@@ -179,8 +179,10 @@ def mole_clean(f):
     for line in Path(f).read_text().splitlines():
         if line.startswith("=== "):
             sec = line.strip("= ").strip(); continue
-        if line.startswith("/") and "#" in line:
-            p, _, s = line.partition("#")
+        if line.startswith("/") and "  # " in line:
+            p, _, s = line.rpartition("  # ")
+            if "counted under" in s:  # 大小已经算进上级目录了，不重复列
+                continue
             out.setdefault(sec, []).append((p.strip(), parse_size(s.strip())))
     return out
 
@@ -236,7 +238,7 @@ def main():
         base_date, base = load_baseline(bpath)
         up, down = growth(snap, base)
     keep = keep_paths()
-    kept = lambda p: any(p.startswith(k) for k in keep)
+    kept = lambda p: _kept(p, keep)
 
     clean = {sec: [x for x in items if not kept(x[0])] for sec, items in mole_clean(run / "mole/clean-list.txt").items()}
     purge = [x for x in mole_purge(run / "mole/purge-dry.txt") if not kept(x[0])]

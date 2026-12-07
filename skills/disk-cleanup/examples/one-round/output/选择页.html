@@ -179,16 +179,17 @@ const PAGE = {
  "done": [
   "你定了不动、这次跳过的：~/Movies/JianyingPro/User Data/Cache/recognize（146M）",
   "你定了不动、这次跳过的：项目/日记应用/.worktrees/实验分支/.next（171M）",
-  "你定了不动、这次跳过的：归档/旧仓库/旧工具/venv（66M）"
+  "你定了不动、这次跳过的：归档/旧仓库/旧工具/venv（66M）",
+  "最近两周还在改的项目里的零碎构建产物 26 处、42M：这次不列"
  ],
  "questions": [
   {
    "id": "routine",
    "group": 0,
    "short": "常规缓存",
-   "title": "常规缓存 20 样，合计约 3.8G，清不清？",
+   "title": "常规缓存 21 样，合计约 3.8G，清不清？",
    "tip": "大小是实际能腾的：旧版本只算不是现用的，pnpm 只清没有项目在用的包；正在用的文件执行时跳过。",
-   "md": "删了都会自动重新生成，不影响任何项目和资料；代价是下次用到时重新下载、第一次打开慢一点。\n\n| 什么 | 能腾 | 是什么 |\n| --- | --- | --- |\n| uv 缓存 | 1.2G | Python 装包时下载的安装包副本，删了下次装包会重新下载 |\n| 自动化测试浏览器 | 573M | 截图、测试用的浏览器，每类留最新一版 |\n| 系统自带应用的缓存 | 292M | 应用自己的缓存和日志 |\n| 地图缓存 | 263M | 应用自己的缓存和日志 |\n| 语雀 | 247M | 应用自己的缓存和日志 |\n| 其他应用的小缓存 | 202M | 应用自己的缓存和日志 |\n| VS Code 插件安装包 | 184M | 插件装好后留下的安装包 |\n| 腾讯视频 | 162M | 应用自己的缓存和日志 |\n| 百度网盘 | 148M | 应用自己的缓存和日志 |\n| VS Code 日志 | 139M | VS Code 的运行日志，当天的不删 |\n| Adobe 的缓存和日志 | 119M | 应用自己的缓存和日志 |\n| VS Code 旧版本留下的缓存 | 84M | 应用自己的缓存和日志 |\n| CleanMyMac 日志 | 49M | 应用自己的缓存和日志 |\n| prisma 引擎下载 | 36M | 应用自己的缓存和日志 |\n| Obsidian | 33M | 应用自己的缓存和日志 |\n| 滴答清单日志 | 31M | 应用自己的缓存和日志 |\n| Chrome 更新包缓存 | 30M | 应用自己的缓存和日志 |\n| 讯飞听见 | 24M | 应用自己的缓存和日志 |\n| 各应用的日志 | 13M | 应用自己的缓存和日志 |\n| pnpm 仓库里没人用的包 | 清完才知道 | 前端项目共用的依赖仓库，只清没有项目在用的包 |",
+   "md": "删了都会自动重新生成，不影响任何项目和资料；代价是下次用到时重新下载、第一次打开慢一点。\n\n| 什么 | 能腾 | 是什么 |\n| --- | --- | --- |\n| uv 缓存 | 1.2G | Python 装包时下载的安装包副本，删了下次装包会重新下载 |\n| 自动化测试浏览器 | 563M | 截图、测试用的浏览器，每类留最新一版 |\n| 系统自带应用的缓存 | 292M | 应用自己的缓存和日志 |\n| 语雀 | 247M | 应用自己的缓存和日志 |\n| 其他应用的小缓存 | 201M | 应用自己的缓存和日志 |\n| puppeteer 浏览器 | 188M | 另一套截图工具用的浏览器，每类留最新一版 |\n| VS Code 插件安装包 | 184M | 插件装好后留下的安装包 |\n| 腾讯视频 | 162M | 应用自己的缓存和日志 |\n| 百度网盘 | 148M | 应用自己的缓存和日志 |\n| VS Code 日志 | 144M | VS Code 的运行日志，当天的不删 |\n| 地图缓存 | 131M | 应用自己的缓存和日志 |\n| VS Code 旧版本留下的缓存 | 84M | 应用自己的缓存和日志 |\n| Adobe 的缓存和日志 | 81M | 应用自己的缓存和日志 |\n| CleanMyMac 日志 | 48M | 应用自己的缓存和日志 |\n| prisma 引擎下载 | 36M | 应用自己的缓存和日志 |\n| Obsidian | 33M | 应用自己的缓存和日志 |\n| 滴答清单日志 | 31M | 应用自己的缓存和日志 |\n| Chrome 更新包缓存 | 30M | 应用自己的缓存和日志 |\n| 讯飞听见 | 24M | 应用自己的缓存和日志 |\n| 各应用的日志 | 13M | 应用自己的缓存和日志 |\n| pnpm 仓库里没人用的包 | 清完才知道 | 前端项目共用的依赖仓库，只清没有项目在用的包 |",
    "options": [
     {
      "v": "del",
@@ -208,13 +209,13 @@ const PAGE = {
    "id": "ctmp",
    "group": 1,
    "short": "Claude 会话临时文件",
-   "title": "做完的 Claude 会话留下的临时文件 5.0G，删不删？",
-   "md": "**是什么**：Claude Code 每个会话的草稿区：截图、下载的参考文件、中间结果\n\n**多大**：5.0G（整个目录 10.8G，24 小时内还在动的会话不算）\n\n**删了会怎样**：做完的会话里的截图和中间文件没了；要留的东西本来就该放进项目里\n\n**怎么找回**：找不回\n\n**在哪**：\n\n- `/private/tmp/claude-501（175 处）`",
+   "title": "做完的 Claude 会话留下的临时文件 5.9G，删不删？",
+   "md": "**是什么**：Claude Code 每个会话的草稿区：截图、下载的参考文件、中间结果\n\n**多大**：5.9G（整个目录 10.8G，24 小时内还在动的、找不到会话记录的都不算）\n\n**删了会怎样**：做完的会话里的截图和中间文件没了；要留的东西本来就该放进项目里\n\n**怎么找回**：找不回\n\n**在哪**：\n\n- `/private/tmp/claude-501（119 处）`",
    "options": [
     {
      "v": "del",
      "name": "删做完的",
-     "gist": "腾约 5.0G",
+     "gist": "腾约 5.9G",
      "rec": 1
     },
     {
@@ -230,7 +231,7 @@ const PAGE = {
    "group": 1,
    "short": "VS Code 图片缓存",
    "title": "VS Code 图片缓存 3.3G，要你退出 VS Code 后自己跑一行命令",
-   "md": "**是什么**：VS Code 里插件显示图片时存的临时副本\n\n**多大**：3.3G\n\n**删了会怎样**：设置、插件、登录都不受影响；插件里的图第一次显示慢一点\n\n**怎么找回**：不用找回，用到时自己会重新存\n\n**要你做**：完全退出 VS Code（菜单 Code → 退出），打开「终端」粘贴：\n\n```\nrm -rf ~/Library/Application\\ Support/Code/WebStorage/*/CacheStorage\n```\n\n**在哪**：\n\n- `~/Library/Application Support/Code/WebStorage`",
+   "md": "**是什么**：VS Code 里插件显示图片时存的临时副本\n\n**多大**：3.3G\n\n**删了会怎样**：设置、插件、登录都不受影响；插件里的图第一次显示慢一点\n\n**怎么找回**：不用找回，用到时自己会重新存\n\n**要你做**：完全退出 VS Code（菜单 Code → 退出），打开「终端」粘贴：\n\n```\nrm -rf ~/Library/Application\\ Support/Code/WebStorage/*/CacheStorage\n```\n\n**在哪**：\n\n- `~/Library/Application Support/Code/WebStorage（20 处）`",
    "options": [
     {
      "v": "self",
@@ -273,7 +274,7 @@ const PAGE = {
    "group": 1,
    "short": "VS Code 旧版插件",
    "title": "VS Code 插件的旧版本 4 个，1.2G，删不删？",
-   "md": "**是什么**：插件自动升级后留下的旧版本（Claude Code 插件每版约 400M）\n\n**多大**：1.2G\n\n**删了会怎样**：没有影响，用的是最新版\n\n**怎么找回**：不用找回；真要退回旧版，在 VS Code 插件页「安装其他版本」\n\n**留着的**：每个插件的最新版，和还有会话在用的旧版（anthropic.claude-code-2.1.332-darwin-arm64），等那些会话关了下次再清\n\n**现在有没有程序在用**：没有\n\n**在哪**：\n\n- `~/.vscode/extensions/anthropic.claude-code-2.1.333-darwin-arm64`\n- `~/.vscode/extensions/anthropic.claude-code-2.1.334-darwin-arm64`\n- `~/.vscode/extensions/anthropic.claude-code-2.1.336-darwin-arm64`\n- `~/.vscode/extensions/ms-vscode-remote.remote-containers-0.481.0`",
+   "md": "**是什么**：插件自动升级后留下的旧版本（Claude Code 插件每版约 400M）\n\n**多大**：1.2G\n\n**删了会怎样**：没有影响，VS Code 用的是它清单里记着的那一版\n\n**怎么找回**：不用找回；真要退回旧版，在 VS Code 插件页「安装其他版本」\n\n**留着的**：VS Code 现在用的每个插件，和还有会话在用的旧版（anthropic.claude-code-2.1.332-darwin-arm64），等那些会话关了下次再清\n\n**现在有没有程序在用**：没有\n\n**在哪**：\n\n- `~/.vscode/extensions/anthropic.claude-code-2.1.333-darwin-arm64`\n- `~/.vscode/extensions/anthropic.claude-code-2.1.334-darwin-arm64`\n- `~/.vscode/extensions/anthropic.claude-code-2.1.336-darwin-arm64`\n- `~/.vscode/extensions/ms-vscode-remote.remote-containers-0.481.0`",
    "options": [
     {
      "v": "del",
@@ -290,10 +291,10 @@ const PAGE = {
    "last": "del"
   },
   {
-   "id": "dmg-wechat",
+   "id": "dmg-913354f4",
    "group": 1,
-   "short": "安装包 WeChat",
-   "title": "下载里的安装包 WeChatMac-4.1.13.8.dmg，521M，删不删？",
+   "short": "安装包 WeChatMac-4.1.13.8.dmg",
+   "title": "下载里的 WeChatMac-4.1.13.8.dmg，521M，删不删？",
    "md": "**是什么**：WeChat 的安装包，已经装好了（WeChat 4.1.13）\n\n**多大**：521M\n\n**删了会怎样**：已经装好的应用不受影响\n\n**怎么找回**：官网重新下载\n\n**在哪**：\n\n- `~/Downloads/WeChat-4.1.13.8/WeChatMac-4.1.13.8.dmg`",
    "options": [
     {
@@ -311,10 +312,10 @@ const PAGE = {
    "last": "del"
   },
   {
-   "id": "dmg-tracememo",
+   "id": "dmg-85dbc090",
    "group": 1,
-   "short": "安装包 TraceMemo",
-   "title": "下载里的安装包 tracememo-2.7.1-arm64.dmg，205M，删不删？",
+   "short": "安装包 tracememo-2.7.1-arm64.dmg",
+   "title": "下载里的 tracememo-2.7.1-arm64.dmg，205M，删不删？",
    "md": "**是什么**：TraceMemo 的安装包，已经装好了（TraceMemo 2.7.1）\n\n**多大**：205M\n\n**删了会怎样**：已经装好的应用不受影响\n\n**怎么找回**：官网重新下载\n\n**在哪**：\n\n- `~/Downloads/TraceMemo-2.7.1/tracememo-2.7.1-arm64.dmg`",
    "options": [
     {
@@ -336,7 +337,7 @@ const PAGE = {
    "group": 1,
    "short": "废纸篓",
    "title": "废纸篓里 4 个文件，153M，清不清？",
-   "md": "**是什么**：你扔进废纸篓的东西，最近一次是 12-05\n\n**多大**：153M\n\n**删了会怎样**：彻底没了\n\n**怎么找回**：清空后找不回；传了极空间的从极空间拷回\n\n**在哪**：\n\n- `~/.Trash/录音1.m4a`\n- `~/.Trash/录音3.m4a`\n- `~/.Trash/录音2.m4a`\n- `~/.Trash/录音4.m4a`",
+   "md": "**是什么**：你扔进废纸篓的东西，最近一次是 12-05\n\n**多大**：153M\n\n**删了会怎样**：彻底没了\n\n**怎么找回**：清空后找不回；传了NAS的从NAS拷回\n\n**在哪**：\n\n- `~/.Trash/录音1.m4a`\n- `~/.Trash/录音3.m4a`\n- `~/.Trash/录音2.m4a`\n- `~/.Trash/录音4.m4a`",
    "options": [
     {
      "v": "del",
@@ -345,8 +346,8 @@ const PAGE = {
     },
     {
      "v": "nas",
-     "name": "先传极空间再清",
-     "gist": "本机腾出来，极空间留一份"
+     "name": "先传NAS再清",
+     "gist": "本机腾出来，NAS留一份"
     },
     {
      "v": "keep",
@@ -358,11 +359,11 @@ const PAGE = {
    "last": "keep"
   },
   {
-   "id": "b-readernode_modules",
+   "id": "b-49059879",
    "group": 2,
-   "short": "阅读器 的 node_modules",
+   "short": "Skill/skills/tools/阅读器 的 node_modules",
    "title": "「Skill/skills/tools/阅读器」的依赖包 484M，删不删？",
-   "md": "**是什么**：项目「Skill/skills/tools/阅读器」的依赖包（node_modules）\n\n**多大**：484M\n\n**删了会怎样**：要再开发时先装一次依赖（npm install，一两分钟）\n\n**怎么找回**：重新安装或构建就回来了\n\n**项目最近一次改动**：11-24（12 天前）\n\n**现在有没有程序在用**：没有\n\n**在哪**：\n\n- `Skill/skills/tools/阅读器/node_modules`",
+   "md": "**是什么**：项目「Skill/skills/tools/阅读器」的依赖包（node_modules）\n\n**多大**：484M\n\n**删了会怎样**：要再开发时先装一次依赖（npm install，一两分钟）\n\n**怎么找回**：重新安装或构建\n\n**项目最近一次改动**：11-24（12 天前）\n\n**现在有没有程序在用**：没有\n\n**在哪**：\n\n- `Skill/skills/tools/阅读器/node_modules`",
    "options": [
     {
      "v": "del",
@@ -379,11 +380,11 @@ const PAGE = {
    "last": "keep"
   },
   {
-   "id": "b-diaryappnext",
+   "id": "b-83fec3fd",
    "group": 2,
-   "short": "日记应用 的 .next",
+   "short": "项目/日记应用 的 .next",
    "title": "「项目/日记应用」的构建缓存 473M，删不删？",
-   "md": "**是什么**：项目「项目/日记应用」的构建缓存（.next）\n\n**多大**：473M\n\n**删了会怎样**：下次启动开发服务慢一两分钟\n\n**怎么找回**：重新安装或构建就回来了\n\n**项目最近一次改动**：12-06（0 天前）\n\n**现在有没有程序在用**：没有\n\n**在哪**：\n\n- `项目/日记应用/.next/cache/webpack`",
+   "md": "**是什么**：项目「项目/日记应用」的构建缓存（.next）\n\n**多大**：473M\n\n**删了会怎样**：下次启动开发服务慢一两分钟\n\n**怎么找回**：重新安装或构建\n\n**项目最近一次改动**：12-06（0 天前）\n\n**现在有没有程序在用**：没有\n\n**在哪**：\n\n- `项目/日记应用/.next/cache/webpack`",
    "options": [
     {
      "v": "del",
@@ -400,11 +401,11 @@ const PAGE = {
    "last": "keep"
   },
   {
-   "id": "b-syncextnode_modules",
+   "id": "b-123b2773",
    "group": 2,
-   "short": "同步插件 的 node_modules",
+   "short": "项目/第三方/发布台扩展/同步插件 的 node_modules",
    "title": "「项目/第三方/发布台扩展/同步插件」的依赖包 296M，删不删？",
-   "md": "**是什么**：项目「项目/第三方/发布台扩展/同步插件」的依赖包（node_modules）\n\n**多大**：296M\n\n**删了会怎样**：要再开发时先装一次依赖（npm install，一两分钟）\n\n**怎么找回**：重新安装或构建就回来了\n\n**项目最近一次改动**：11-07（29 天前）\n\n**现在有没有程序在用**：没有\n\n**在哪**：\n\n- `项目/第三方/发布台扩展/同步插件/node_modules`",
+   "md": "**是什么**：项目「项目/第三方/发布台扩展/同步插件」的依赖包（node_modules）\n\n**多大**：296M\n\n**删了会怎样**：要再开发时先装一次依赖（npm install，一两分钟）\n\n**怎么找回**：重新安装或构建\n\n**项目最近一次改动**：11-07（29 天前）\n\n**现在有没有程序在用**：没有\n\n**在哪**：\n\n- `项目/第三方/发布台扩展/同步插件/node_modules`",
    "options": [
     {
      "v": "del",
@@ -421,11 +422,11 @@ const PAGE = {
    "last": "del"
   },
   {
-   "id": "b-统计看板node_modules",
+   "id": "b-8506c0db",
    "group": 2,
-   "short": "统计看板 的 node_modules",
+   "short": "工具/活动网站/页面/统计看板 的 node_modules",
    "title": "「工具/活动网站/页面/统计看板」的依赖包 258M，删不删？",
-   "md": "**是什么**：项目「工具/活动网站/页面/统计看板」的依赖包（node_modules）\n\n**多大**：258M\n\n**删了会怎样**：要再开发时先装一次依赖（npm install，一两分钟）\n\n**怎么找回**：重新安装或构建就回来了\n\n**项目最近一次改动**：11-23（14 天前）\n\n**现在有没有程序在用**：没有\n\n**在哪**：\n\n- `工具/活动网站/页面/统计看板/node_modules`",
+   "md": "**是什么**：项目「工具/活动网站/页面/统计看板」的依赖包（node_modules）\n\n**多大**：258M\n\n**删了会怎样**：要再开发时先装一次依赖（npm install，一两分钟）\n\n**怎么找回**：重新安装或构建\n\n**项目最近一次改动**：11-23（14 天前）\n\n**现在有没有程序在用**：没有\n\n**在哪**：\n\n- `工具/活动网站/页面/统计看板/node_modules`",
    "options": [
     {
      "v": "del",
@@ -442,11 +443,11 @@ const PAGE = {
    "last": "keep"
   },
   {
-   "id": "b-frontendreactnode_modules",
+   "id": "b-23cc0ff5",
    "group": 2,
-   "short": "frontend-react 的 node_modules",
+   "short": "项目/资讯应用/frontend-react 的 node_modules",
    "title": "「项目/资讯应用/frontend-react」的依赖包 200M，删不删？",
-   "md": "**是什么**：项目「项目/资讯应用/frontend-react」的依赖包（node_modules）\n\n**多大**：200M\n\n**删了会怎样**：要再开发时先装一次依赖（npm install，一两分钟）\n\n**怎么找回**：重新安装或构建就回来了\n\n**项目最近一次改动**：11-12（24 天前）\n\n**现在有没有程序在用**：没有\n\n**在哪**：\n\n- `项目/资讯应用/frontend-react/node_modules`",
+   "md": "**是什么**：项目「项目/资讯应用/frontend-react」的依赖包（node_modules）\n\n**多大**：200M\n\n**删了会怎样**：要再开发时先装一次依赖（npm install，一两分钟）\n\n**怎么找回**：重新安装或构建\n\n**项目最近一次改动**：11-12（24 天前）\n\n**现在有没有程序在用**：没有\n\n**在哪**：\n\n- `项目/资讯应用/frontend-react/node_modules`",
    "options": [
     {
      "v": "del",
@@ -466,13 +467,13 @@ const PAGE = {
    "id": "b-small",
    "group": 2,
    "short": "零碎构建产物",
-   "title": "其余 182 处零碎的构建产物，合计 192M，删不删？",
-   "md": "**是什么**：各项目里的 Python 缓存（__pycache__）、测试缓存、构建出来的页面（dist），每处都不到 100M\n\n**多大**：192M\n\n**删了会怎样**：没有影响，用到时自动生成或重新构建\n\n**怎么找回**：自动生成\n\n**在哪**：\n\n- `~/projects（104 处）`\n- `~/code（56 处）`\n- `~/旧项目（14 处）`\n- `~/PycharmProjects（7 处）`\n- `~/IdeaProjects`",
+   "title": "两周没动的项目里零碎的构建产物 156 处，合计 150M，删不删？",
+   "md": "**是什么**：Python 缓存（__pycache__）、测试缓存、构建出来的页面（dist）、小的依赖目录，每处都不到 100M，所在项目两周没改过\n\n**多大**：150M\n\n**删了会怎样**：没有影响，用到时重新生成、重新构建或重装依赖\n\n**怎么找回**：重新生成\n\n**在哪**：\n\n- `~/projects（78 处）`\n- `~/code（56 处）`\n- `~/旧项目（14 处）`\n- `~/PycharmProjects（7 处）`\n- `~/IdeaProjects`",
    "options": [
     {
      "v": "del",
      "name": "删",
-     "gist": "腾约 192M",
+     "gist": "腾约 150M",
      "rec": 1
     },
     {
@@ -487,7 +488,7 @@ const PAGE = {
    "id": "swap",
    "group": 3,
    "short": "交换空间",
-   "title": "交换空间占着 20G，重启电脑能还回来",
+   "title": "交换空间占着 19G，重启电脑能还回来",
    "stage": false,
    "body": [
     "内存不够时系统写到磁盘上的临时数据，只有重启才会清掉。",

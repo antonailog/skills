@@ -30,8 +30,33 @@ def busy(p):
     return sorted({l.split()[0] for l in r.stdout.splitlines()[1:]})
 
 
+def norm(p):
+    """展开 ~、解开符号链接（/tmp → /private/tmp），去掉末尾的 /。"""
+    return os.path.realpath(os.path.expanduser(str(p))).rstrip("/") or "/"
+
+
+def kept(p, keep):
+    """p 在不动清单里：就是它、在它下面，或者 p 是它的上级（删上级会把它一起删掉）。"""
+    p = norm(p)
+    return any(p == k or p.startswith(k + "/") or k.startswith(p + "/") for k in keep)
+
+
+def claude_logs():
+    base = Path(os.environ.get("CLAUDE_CONFIG_DIR", H / ".claude")) / "projects"
+    return {j.stem: j.stat().st_mtime for j in base.glob("*/*.jsonl")}
+
+
+def session_active(path, logs=None, hours=24):
+    """Claude 会话临时目录 /private/tmp/claude-<uid>/<项目>/<会话>/…：会话记录找不到、或 24 小时内还在更新，都算还在用。"""
+    parts = Path(norm(path)).parts
+    if len(parts) < 6 or not parts[3].startswith("claude-"):
+        return False
+    logs = claude_logs() if logs is None else logs
+    return logs.get(parts[5], time.time()) > time.time() - hours * 3600
+
+
 def keep_paths(handbook=None):
-    """清理手册「你定了不动的」表里反引号括起来的路径。"""
+    """清理手册「你定了不动的」表里反引号括起来的路径（已规范化）。"""
     handbook = Path(handbook or config.load()["handbook"])
     if not handbook.exists():
         return []
@@ -39,7 +64,7 @@ def keep_paths(handbook=None):
     if "## 你定了不动的" not in md:
         return []
     sec = md.split("## 你定了不动的", 1)[1].split("\n## ", 1)[0]
-    return [os.path.expanduser(m) for m in re.findall(r"`([~/][^`]+)`", sec)]
+    return [norm(m) for m in re.findall(r"`([~/][^`]+)`", sec)]
 
 
 def chrome_clones():
@@ -76,22 +101,30 @@ def old_versions(p):
     p = Path(p)
     groups = {}
     for d in p.iterdir() if p.exists() else []:
-        if d.is_dir() and "-" in d.name:
-            groups.setdefault(d.name.rpartition("-")[0], []).append(d)
-        elif d.is_dir():  # puppeteer：chrome/mac_arm-xxx 这种多一层
+        if not d.is_dir() or d.name.startswith("."):  # .links 记着哪些项目在用，不动
+            continue
+        if p.name == "puppeteer":  # puppeteer：chrome/mac_arm-xxx 这种多一层
             for v in d.iterdir():
-                groups.setdefault(d.name, []).append(v)
+                if v.is_dir() and re.search(r"\d", v.name):
+                    groups.setdefault(d.name, []).append(v)
+        else:
+            kind, _, ver = d.name.rpartition("-")
+            if kind and re.fullmatch(r"\d+(\.\d+)*", ver):  # 只认「名字-版本号」，别的目录不动
+                groups.setdefault(kind, []).append(d)
     key = lambda d: [int(x) if x.isdigit() else x for x in re.split(r"[.-]", d.name)]
     return [d for ds in groups.values() for d in sorted(ds, key=key)[:-1]]
 
 
-def finished_sessions(p, hours=24):
-    """Claude 会话临时目录：会话记录 24 小时内没更新的才算做完。"""
-    p = Path(p)
-    logs = {j.stem: j.stat().st_mtime for j in (H / ".claude/projects").glob("*/*.jsonl")}
-    cut = time.time() - hours * 3600
+def finished_sessions(p):
+    """Claude 会话临时目录：找得到会话记录、且 24 小时内没更新的才算做完。"""
+    p, logs = Path(p), claude_logs()
     return [s for proj in (p.iterdir() if p.exists() else []) if proj.is_dir()
-            for s in proj.iterdir() if s.is_dir() and logs.get(s.name, 0) < cut]
+            for s in proj.iterdir() if s.is_dir() and not session_active(s, logs)]
+
+
+def webstorage(p):
+    """VS Code 图片缓存：只算命令真会删的 */CacheStorage。"""
+    return list(Path(p).glob("*/CacheStorage"))
 
 
 def old_logs(p):
@@ -109,7 +142,7 @@ KNOWN = [
     ("puppeteer 浏览器", H / ".cache/puppeteer", "另一套截图工具用的浏览器，每类留最新一版", "删", True, old_versions),
     ("VS Code 插件安装包", H / "Library/Application Support/Code/CachedExtensionVSIXs", "插件装好后留下的安装包", "删", True, None),
     ("VS Code 日志", H / "Library/Application Support/Code/logs", "VS Code 的运行日志，当天的不删", "删", True, old_logs),
-    ("VS Code 图片缓存", H / "Library/Application Support/Code/WebStorage", "插件显示图片存的临时副本；要先退出 VS Code，只能你自己跑命令", "你自己做", False, None),
+    ("VS Code 图片缓存", H / "Library/Application Support/Code/WebStorage", "插件显示图片存的临时副本；要先退出 VS Code，只能你自己跑命令", "你自己做", False, webstorage),
     ("Arc 网页缓存", H / "Library/Application Support/Arc/User Data/Default/Service Worker/CacheStorage", "Arc 里网站存的离线缓存；要先退出 Arc", "删", False, None),
     ("Claude 会话临时目录", Path(f"/private/tmp/claude-{os.getuid()}"), "Claude Code 每个会话的临时文件，做完的会话可删", "删", False, finished_sessions),
 ]
@@ -143,7 +176,7 @@ def main():
         if it["real"] is None or it["real"] >= 20 * 1024 ** 2:  # 实际能腾的不到 20M 不列
             items.append(it)
     for it in items:
-        it["keep"] = any(it["path"].startswith(k) for k in keep)
+        it["keep"] = kept(it["path"], keep)
 
     data = dict(date=date.today().isoformat(), disk=disk, swap=swap, items=items)
     (run / "快查.json").write_text(json.dumps(data, ensure_ascii=False, indent=1))

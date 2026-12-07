@@ -4,6 +4,7 @@
   python3 -I config.py init [<记录目录>]   第一次用：写配置，建好记录目录和空的清理手册（已有的不覆盖）
   python3 -I config.py show                看当前配置和各文件在哪
   python3 -I config.py get <键>            打印一项（给 shell 脚本用），比如 backup_mount、rundir
+  python3 -I config.py set <键> <值>       改一项，比如 set backup_mount /Volumes/NAS、set backup_name 群晖
 配置里的相对路径都相对 home（记录目录）。
 """
 import json, sys
@@ -18,7 +19,7 @@ DEFAULT = {
     "backup_log": "备份记录.md",          # 传到备份盘的总账
     "runs": "历次",                       # 每一轮一个 <日期> 子目录
     "backup_mount": "",                  # 备份盘（NAS、外接盘）挂载后的路径，比如 /Volumes/NAS；空表示没有
-    "backup_name": "备份盘",              # 页面上怎么称呼它，比如「极空间」「群晖」「移动硬盘」
+    "backup_name": "备份盘",              # 页面上怎么称呼它，比如「NAS」「群晖」「移动硬盘」
     "workspace": "~",                    # 平时放项目的目录，深查和报告里的叫法用
 }
 
@@ -38,7 +39,7 @@ def load():
 def init(home=None):
     raw = json.loads(CONF.read_text()) if CONF.exists() else {}
     if home:
-        raw["home"] = home
+        raw["home"] = str(Path(home).expanduser().resolve())
     CONF.parent.mkdir(parents=True, exist_ok=True)
     CONF.write_text(json.dumps({**{k: v for k, v in DEFAULT.items() if k not in raw}, **raw}, ensure_ascii=False, indent=1))
     c = load()
@@ -65,5 +66,14 @@ if __name__ == "__main__":
         init(sys.argv[2] if len(sys.argv) > 2 else None)
     elif cmd == "get":
         print(load()[sys.argv[2]])
+    elif cmd == "set":
+        k, v = sys.argv[2], sys.argv[3]
+        if k not in DEFAULT:
+            raise SystemExit(f"没有这一项：{k}（可选：{'、'.join(DEFAULT)}）")
+        raw = json.loads(CONF.read_text()) if CONF.exists() else dict(DEFAULT)
+        raw[k] = v
+        CONF.parent.mkdir(parents=True, exist_ok=True)
+        CONF.write_text(json.dumps(raw, ensure_ascii=False, indent=1))
+        show()
     else:
         show()
