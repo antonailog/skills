@@ -1,0 +1,16 @@
+【磁盘清理 2026-12-06｜确认清哪些】
+1. 常规缓存：选 A（全清）
+2. VS Code 图片缓存：选 A（我自己跑）
+3. Arc 缓存：选 A（退出 Arc 后删）
+4. VS Code 旧版插件：选 A（删）
+5. Claude 会话临时文件：选 A（删做完的）
+6. 安装包 WeChat：选 A（删）
+7. 安装包 TraceMemo：选 A（删）
+8. 废纸篓：选 C（不动）
+9. 阅读器 的 node_modules：选 B（不动）
+10. 日记应用 的 .next：选 B（不动）
+11. 同步插件 的 node_modules：选 B（不动）
+12. 统计看板 的 node_modules：选 B（不动）
+13. frontend-react 的 node_modules：选 A（删）
+14. 零碎构建产物：选 A（删）
+别的想法：无

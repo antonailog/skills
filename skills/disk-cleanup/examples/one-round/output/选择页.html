@@ -1,0 +1,848 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>选择页</title>
+<!-- 选择页模板。复制到要用的地方，只改下面「题目配置」那一段 PAGE；写法见同目录 README.md。 -->
+<style>
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html,body{height:100%;margin:0;overflow:hidden}
+  body{background:#f5f5f4;color:#18181b;font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;display:flex;flex-direction:column}
+  button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+  .nav{flex:none;display:flex;align-items:center;gap:6px;height:38px;padding:0 14px;background:#18181b;color:#a1a1aa;font-size:12px}
+  .nav .sg{padding:1px 8px;border-radius:999px;border:1px solid #3f3f46;white-space:nowrap}
+  .nav .sg.ok{color:#86efac;border-color:#14532d}
+  .nav .sg.now{background:#fff;color:#18181b;border-color:#fff;font-weight:700}
+  .nav .ttl{color:#f4f4f5;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nav .gap{flex:1}
+  .nav .cnt{color:#e4e4e7;margin-right:6px;white-space:nowrap}
+  .copy{height:28px;padding:0 14px;border-radius:6px;background:#2563eb;color:#fff;font-weight:600;font-size:13px;white-space:nowrap}
+  .copy.ok{background:#15803d}
+  .qbar{flex:none;display:flex;align-items:center;gap:4px;height:46px;padding:0 14px;background:#fff;border-bottom:1px solid #e4e4e7;overflow-x:auto;scrollbar-width:none}
+  .qbar::-webkit-scrollbar{display:none}
+  .qbar .gl{flex:none;font-size:11px;color:#71717a;margin:0 2px 0 10px;white-space:nowrap}.qbar .gl:first-child{margin-left:0}
+  .qc{flex:none;min-width:28px;height:28px;padding:0 6px;border-radius:7px;border:1px solid #e4e4e7;background:#fff;font-size:12px;font-weight:600;color:#3f3f46}
+  .qc:hover{border-color:#a1a1aa}
+  .qc.info{border-style:dashed}
+  .qc.done{background:#ecfdf5;border-color:#a7f3d0;color:#065f46}
+  .qc.now{background:#18181b;border-color:#18181b;color:#fff}
+  .qc.now.done{box-shadow:0 0 0 2px #86efac}
+  .qbar .fixed{flex:none;margin-left:auto;display:flex;align-items:center;gap:6px;padding-left:16px}
+  .fixed span{white-space:nowrap;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;border-radius:999px;padding:2px 10px;font-size:12px}
+  .main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 392px}
+  .stage{position:relative;min-width:0;min-height:0;display:flex;align-items:center;justify-content:center;padding:14px}
+  .fbox{position:relative;overflow:hidden;border-radius:10px;background:#fff;box-shadow:0 0 0 1px #d4d4d8,0 10px 30px rgba(0,0,0,.08)}
+  .fbox iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#fff}
+  .fbox iframe.off{visibility:hidden}
+  .fbox.phone{border-radius:28px;box-shadow:0 0 0 8px #18181b,0 16px 40px rgba(0,0,0,.18)}
+  .stbar{position:absolute;right:20px;top:20px;z-index:3;display:flex;gap:6px;align-items:center}   /* 舞台是页面时，fit() 把它挪到页面框外面的右上方，不压页面 */
+  .solo{height:26px;padding:0 10px;border-radius:6px;background:rgba(24,24,27,.78);color:#fff;font-size:12px;text-decoration:none;display:inline-flex;align-items:center}
+  .solo:hover{background:#18181b}
+  .seg{display:inline-flex;border-radius:6px;overflow:hidden;background:rgba(24,24,27,.78)}
+  .seg button{height:26px;padding:0 10px;color:#d4d4d8;font-size:12px}
+  .seg button[aria-pressed=true]{background:#fff;color:#18181b}
+  /* 选项自带的图、样稿：一个，或几个并排 */
+  .set{position:absolute;inset:8px;padding:6px;display:flex;gap:14px;overflow-x:auto}   /* 留 6 像素：容器要横向滚动会裁切，卡片的边框和影子贴边就被切掉 */
+  .set.one{justify-content:center}
+  .set.bar{top:50px}
+  .cell{flex:1 1 0;min-width:280px;min-height:0;display:flex;flex-direction:column;border-radius:10px;background:#fff;border:1px solid #c9c9cf;box-shadow:0 1px 2px rgba(0,0,0,.05),0 4px 12px rgba(0,0,0,.06);overflow:hidden}
+  .set.one .cell.d{flex:0 1 760px}
+  .cell.on{border-color:#2563eb;box-shadow:0 0 0 1px #2563eb,0 4px 12px rgba(0,0,0,.06)}
+  .ch{flex:none;display:flex;align-items:center;gap:6px;padding:8px 12px;border-bottom:1px solid #f4f4f5;font-weight:700;font-size:13px;text-align:left}
+  button.ch:hover{background:#fafafa}
+  .ch.cap{font-weight:600;color:#3f3f46}
+  .cell.on .ch .k{background:#2563eb;color:#fff}
+  .pic{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:auto;background:#fafafa;padding:10px}
+  .pic.tall{align-items:flex-start}
+  .pic img{max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in}
+  .pic.tall img{max-height:none}
+  .set.phone .pic img{border-radius:24px;box-shadow:0 0 0 7px #18181b;margin:8px}
+  .doc{flex:1;min-height:0;overflow:auto;margin:0;padding:18px 22px;font-size:15px;line-height:1.75}
+  .doc.txt{white-space:pre-wrap;font:13px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace}
+  .md h1,.md h2,.md h3,.md h4{margin:.6em 0 .4em;line-height:1.35}.md h1{font-size:22px}.md h2{font-size:19px}.md h3{font-size:16px}.md h4{font-size:15px}
+  .md p,.md ul,.md ol,.md blockquote,.md pre,.md table{margin:0 0 .8em}
+  .md ul,.md ol{padding-left:1.4em}
+  .md blockquote{padding:2px 12px;border-left:3px solid #d4d4d8;color:#52525b}
+  .md code{font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace;background:#f4f4f5;border-radius:4px;padding:1px 4px}
+  .md pre{background:#18181b;color:#e4e4e7;border-radius:8px;padding:12px 14px;overflow-x:auto}
+  .md pre code{background:none;padding:0;color:inherit;font-size:12.5px;line-height:1.6}
+  .md table{border-collapse:collapse;font-size:13px}.md th,.md td{border:1px solid #e4e4e7;padding:4px 8px;text-align:left}.md th{background:#f4f4f5}
+  .md hr{border:0;border-top:1px solid #e4e4e7;margin:1em 0}
+  .md a{color:#2563eb}
+  /* 右栏：一次一题 */
+  .rail{min-height:0;display:flex;flex-direction:column;background:#fff;border-left:1px solid #e4e4e7}
+  .rh{flex:none;padding:16px 18px 10px}
+  .rh .meta{display:flex;align-items:center;gap:8px;font-size:12px;color:#71717a}
+  .rh .meta .tg{padding:0 6px;border-radius:4px;background:#eef2ff;color:#3730a3;font-size:11px}
+  .rh h2{margin:6px 0 8px;font-size:17px;line-height:1.45;display:flex;gap:8px;align-items:flex-start}
+  .hist{display:flex;flex-direction:column;gap:5px}
+  .hist span{font-size:12px;line-height:1.5;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:6px;padding:3px 8px}
+  .hist span.warn{color:#9f1239;background:#fff1f2;border-color:#fecdd3}
+  .ops{flex:1;min-height:0;overflow-y:auto;padding:4px 18px 8px;display:flex;flex-direction:column;gap:8px}
+  .op{position:relative;display:block;width:100%;text-align:left;border:1.5px solid #e4e4e7;border-radius:10px;padding:10px 12px;background:#fff;cursor:pointer}
+  .op:hover{border-color:#a1a1aa}
+  .op:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+  .op.rec{border-color:#86efac}
+  .op[aria-checked=true]{border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.18)}
+  .op .t{display:flex;align-items:center;gap:6px;font-weight:700;font-size:14px;padding-right:22px}
+  .k{flex:none;width:20px;height:20px;border-radius:5px;background:#f4f4f5;display:grid;place-items:center;font-size:12px;font-weight:700;color:#52525b}
+  .op[aria-checked=true] .k{background:#2563eb;color:#fff}
+  .op em{font-style:normal;font-size:11px;font-weight:600;color:#fff;background:#15803d;border-radius:4px;padding:0 5px;white-space:nowrap}
+  .op i.last{font-style:normal;font-size:11px;font-weight:600;color:#92400e;background:#fef3c7;border-radius:4px;padding:0 5px;white-space:nowrap}
+  .op .one{display:block;margin:4px 0 0 26px;font-size:12.5px;color:#52525b}
+  .op .why{display:none;margin:6px 0 0 26px;font-size:12.5px;line-height:1.65;color:#3f3f46;white-space:pre-line}
+  .op .more{display:none;margin:2px 0 0 26px;font-size:12px;color:#2563eb}
+  .nums{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 0 26px}
+  .nums span{font-size:11.5px;color:#52525b;background:#f4f4f5;border-radius:4px;padding:0 6px}
+  .refs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0 26px}
+  .refs button{display:flex;flex-direction:column;gap:2px;font-size:11px;color:#71717a;text-align:left}
+  .refs img{width:72px;height:52px;object-fit:cover;object-position:top;border-radius:4px;border:1px solid #e4e4e7}
+  .lk{display:flex;flex-wrap:wrap;gap:4px 10px;margin:5px 0 0 26px;font-size:12px}
+  .lk a{color:#2563eb;text-decoration:none}.lk a:hover{text-decoration:underline}
+  .tip{position:relative;flex:none;width:18px;height:18px;border-radius:50%;border:1px solid #a1a1aa;background:#fff;color:#52525b;font-size:11px;font-weight:700;line-height:16px;text-align:center;font-style:normal}
+  .op .tip{position:absolute;right:10px;top:10px}
+  .tip{cursor:help}
+  .rh h2 .tip{margin-top:4px}
+  /* 「!」的说明：浮在整页最上层，靠边时挪回屏幕里。不用 ::after，那样会被题号条、选项栏这些能滚动的容器裁掉 */
+  .tipbox{position:fixed;z-index:60;max-width:300px;background:#18181b;color:#f4f4f5;font-weight:400;font-size:12px;line-height:1.65;text-align:left;padding:8px 10px;border-radius:6px;white-space:pre-line;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+  .body{margin:0;padding-left:18px;font-size:13px;line-height:1.7;color:#3f3f46}
+  .acts{display:flex;gap:6px;flex-wrap:wrap}
+  .acts button{height:26px;padding:0 10px;border-radius:6px;background:#f4f4f5;font-size:12px;color:#3f3f46}.acts button:hover{background:#e4e4e7}
+  .rf{flex:none;padding:10px 18px 14px;border-top:1px solid #f4f4f5;display:flex;flex-direction:column;gap:8px}
+  .note{display:block;width:100%;min-height:52px;max-height:120px;font:13px/1.6 inherit;font-family:inherit;padding:7px 10px;border:1px solid #d4d4d8;border-radius:8px;resize:vertical}
+  .tray{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .th{position:relative;width:44px;height:44px}
+  .th .tv{width:44px;height:44px;border-radius:6px;overflow:hidden;border:1px solid #e4e4e7;background:#f4f4f5;display:block}
+  .th .tv img{width:100%;height:100%;object-fit:cover;display:block}
+  .th .x{position:absolute;right:-5px;top:-5px;width:18px;height:18px;border-radius:50%;background:#18181b;color:#fff;font-size:12px;line-height:18px;text-align:center;opacity:0}
+  .th:hover .x,.th .x:focus-visible{opacity:1}
+  .add{height:30px;padding:0 10px;border:1px dashed #a1a1aa;border-radius:6px;color:#52525b;font-size:12px}
+  .add:hover{border-color:#52525b;color:#18181b}
+  .pn{display:flex;gap:8px}
+  .pn button{flex:1;height:34px;border-radius:8px;border:1px solid #e4e4e7;font-size:13px;color:#3f3f46}
+  .pn button:hover{background:#f4f4f5}
+  .pn button:disabled{opacity:.4;cursor:default}
+  .pn .nx{background:#18181b;color:#fff;border-color:#18181b}.pn .nx:hover{background:#27272a}
+  .sum{font-size:12.5px;line-height:1.7;color:#3f3f46;margin:0;padding-left:18px}
+  .sum li.no{color:#a1a1aa}
+  /* 不要舞台的题：右栏占满，选项放宽，理由展开一部分 */
+  .main.nostage{grid-template-columns:1fr}
+  .main.nostage .stage{display:none}
+  .main.nostage .rail{border-left:0;background:#fafaf9}
+  .main.nostage .rail>*{width:100%;max-width:960px;margin:0 auto}
+  .main.nostage .ops{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));align-content:start;gap:10px}
+  .main.nostage .op{padding:14px 16px}
+  .main.nostage .op .tip{display:none}
+  .main.nostage .op .why{display:block}
+  .main.nostage .op .why.clamp{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+  .main.nostage .op .more.on{display:inline-block}
+  .main.nostage .acts{grid-column:1/-1}
+  /* 大图、拖图、复制失败 */
+  .lb{position:fixed;inset:0;z-index:70;background:rgba(9,9,11,.82);display:grid;place-items:center;cursor:zoom-out}
+  .lb img{max-width:94vw;max-height:94vh;border-radius:6px;background:#fff}
+  .drop{position:fixed;inset:8px;z-index:60;border:3px dashed #2563eb;border-radius:14px;background:rgba(37,99,235,.10);display:grid;place-items:center;font-size:16px;font-weight:600;color:#1e3a8a}
+  .fallback{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.4);display:grid;place-items:center}
+  .fallback div{background:#fff;border-radius:10px;padding:16px;width:min(640px,90vw)}
+  .fallback textarea{width:100%;height:320px;font:12px/1.6 ui-monospace,Menlo,monospace}
+</style>
+</head>
+<body>
+<div class="nav"><span id="steps" style="display:flex;gap:6px;align-items:center;min-width:0"></span><span class="gap"></span><span class="cnt" id="cnt"></span><button class="copy" id="copy" type="button">复制我的决定</button></div>
+<div class="qbar" id="qbar" aria-label="题目"></div>
+<div class="main" id="main">
+  <div class="stage" id="stage">
+    <div class="fbox" id="fbox" hidden></div>
+    <div class="set" id="set" hidden></div>
+    <div class="stbar" id="stbar"></div>
+  </div>
+  <aside class="rail" id="rail"></aside>
+</div>
+<div class="lb" id="lb" hidden><img alt="大图"></div>
+<div class="drop" id="drop" hidden></div>
+<input type="file" id="file" accept="image/*" multiple hidden>
+<span id="unpick" hidden>再按一次取消选择</span>
+
+<script>
+/* ===================== 题目配置：复制这个文件以后只改这一段 =====================
+   每个字段的意思见 README.md「题目配置」。这里是一份最小的示例，四题各用一种舞台。 */
+const PAGE = {
+ "id": "disk-cleanup-2026-12-06",
+ "title": "磁盘清理 2026-12-06｜确认清哪些",
+ "groups": [
+  "一 · 常规缓存",
+  "二 · 逐项定",
+  "三 · 项目构建产物",
+  "四 · 知道就行"
+ ],
+ "done": [
+  "你定了不动、这次跳过的：~/Movies/JianyingPro/User Data/Cache/recognize（146M）",
+  "你定了不动、这次跳过的：项目/日记应用/.worktrees/实验分支/.next（171M）",
+  "你定了不动、这次跳过的：归档/旧仓库/旧工具/venv（66M）"
+ ],
+ "questions": [
+  {
+   "id": "routine",
+   "group": 0,
+   "short": "常规缓存",
+   "title": "常规缓存 20 样，合计约 3.8G，清不清？",
+   "tip": "大小是实际能腾的：旧版本只算不是现用的，pnpm 只清没有项目在用的包；正在用的文件执行时跳过。",
+   "md": "删了都会自动重新生成，不影响任何项目和资料；代价是下次用到时重新下载、第一次打开慢一点。\n\n| 什么 | 能腾 | 是什么 |\n| --- | --- | --- |\n| uv 缓存 | 1.2G | Python 装包时下载的安装包副本，删了下次装包会重新下载 |\n| 自动化测试浏览器 | 573M | 截图、测试用的浏览器，每类留最新一版 |\n| 系统自带应用的缓存 | 292M | 应用自己的缓存和日志 |\n| 地图缓存 | 263M | 应用自己的缓存和日志 |\n| 语雀 | 247M | 应用自己的缓存和日志 |\n| 其他应用的小缓存 | 202M | 应用自己的缓存和日志 |\n| VS Code 插件安装包 | 184M | 插件装好后留下的安装包 |\n| 腾讯视频 | 162M | 应用自己的缓存和日志 |\n| 百度网盘 | 148M | 应用自己的缓存和日志 |\n| VS Code 日志 | 139M | VS Code 的运行日志，当天的不删 |\n| Adobe 的缓存和日志 | 119M | 应用自己的缓存和日志 |\n| VS Code 旧版本留下的缓存 | 84M | 应用自己的缓存和日志 |\n| CleanMyMac 日志 | 49M | 应用自己的缓存和日志 |\n| prisma 引擎下载 | 36M | 应用自己的缓存和日志 |\n| Obsidian | 33M | 应用自己的缓存和日志 |\n| 滴答清单日志 | 31M | 应用自己的缓存和日志 |\n| Chrome 更新包缓存 | 30M | 应用自己的缓存和日志 |\n| 讯飞听见 | 24M | 应用自己的缓存和日志 |\n| 各应用的日志 | 13M | 应用自己的缓存和日志 |\n| pnpm 仓库里没人用的包 | 清完才知道 | 前端项目共用的依赖仓库，只清没有项目在用的包 |",
+   "options": [
+    {
+     "v": "del",
+     "name": "全清",
+     "gist": "腾约 3.8G；下次用到时重新下载",
+     "rec": 1
+    },
+    {
+     "v": "keep",
+     "name": "这次都不清",
+     "gist": "一点不腾"
+    }
+   ],
+   "last": "del"
+  },
+  {
+   "id": "ctmp",
+   "group": 1,
+   "short": "Claude 会话临时文件",
+   "title": "做完的 Claude 会话留下的临时文件 5.0G，删不删？",
+   "md": "**是什么**：Claude Code 每个会话的草稿区：截图、下载的参考文件、中间结果\n\n**多大**：5.0G（整个目录 10.8G，24 小时内还在动的会话不算）\n\n**删了会怎样**：做完的会话里的截图和中间文件没了；要留的东西本来就该放进项目里\n\n**怎么找回**：找不回\n\n**在哪**：\n\n- `/private/tmp/claude-501（175 处）`",
+   "options": [
+    {
+     "v": "del",
+     "name": "删做完的",
+     "gist": "腾约 5.0G",
+     "rec": 1
+    },
+    {
+     "v": "keep",
+     "name": "不动",
+     "gist": "一点不腾"
+    }
+   ],
+   "last": "del"
+  },
+  {
+   "id": "vscode",
+   "group": 1,
+   "short": "VS Code 图片缓存",
+   "title": "VS Code 图片缓存 3.3G，要你退出 VS Code 后自己跑一行命令",
+   "md": "**是什么**：VS Code 里插件显示图片时存的临时副本\n\n**多大**：3.3G\n\n**删了会怎样**：设置、插件、登录都不受影响；插件里的图第一次显示慢一点\n\n**怎么找回**：不用找回，用到时自己会重新存\n\n**要你做**：完全退出 VS Code（菜单 Code → 退出），打开「终端」粘贴：\n\n```\nrm -rf ~/Library/Application\\ Support/Code/WebStorage/*/CacheStorage\n```\n\n**在哪**：\n\n- `~/Library/Application Support/Code/WebStorage`",
+   "options": [
+    {
+     "v": "self",
+     "name": "我自己跑",
+     "gist": "腾约 3.3G；要先退出 VS Code，这个会话也会断",
+     "rec": 1
+    },
+    {
+     "v": "keep",
+     "name": "这次不管",
+     "gist": "一点不腾"
+    }
+   ],
+   "last": "self"
+  },
+  {
+   "id": "arc",
+   "group": 1,
+   "short": "Arc 缓存",
+   "title": "Arc 浏览器的网页缓存 2.6G，退出 Arc 后删不删？",
+   "hist": [],
+   "md": "**是什么**：Arc 打开网页时存下的图片、脚本、离线数据\n\n**多大**：2.6G\n\n**删了会怎样**：登录、书签、标签页都在；网页第一次打开慢一点，个别网站的离线数据要重新下\n\n**怎么找回**：不用找回，打开网页会重新存\n\n**现在有没有程序在用**：没有\n\n**在哪**：\n\n- `~/Library/Application Support/Arc/User Data/GrShaderCache（222 处）`\n- `~/Library/Application Support/Arc/User Data/Default（135 处）`\n- `~/Library/Application Support/Arc/User Data/GraphiteDawnCache（63 处）`\n- `~/Library/Application Support/Arc/User Data/component_crx_cache（20 处）`\n- `~/Library/Application Support/Arc/User Data/Profile 1（5 处）`\n- `~/Library/Application Support/Arc/User Data/ShaderCache（5 处）`\n- `~/Library/Application Support/Arc/User Data/extensions_crx_cache（3 处）`\n- `~/Library/Caches/Arc`",
+   "options": [
+    {
+     "v": "del",
+     "name": "退出 Arc 后删",
+     "gist": "腾约 2.6G；要你先退出 Arc",
+     "rec": 1
+    },
+    {
+     "v": "keep",
+     "name": "不动",
+     "gist": "一点不腾"
+    }
+   ],
+   "last": "del"
+  },
+  {
+   "id": "ext",
+   "group": 1,
+   "short": "VS Code 旧版插件",
+   "title": "VS Code 插件的旧版本 4 个，1.2G，删不删？",
+   "md": "**是什么**：插件自动升级后留下的旧版本（Claude Code 插件每版约 400M）\n\n**多大**：1.2G\n\n**删了会怎样**：没有影响，用的是最新版\n\n**怎么找回**：不用找回；真要退回旧版，在 VS Code 插件页「安装其他版本」\n\n**留着的**：每个插件的最新版，和还有会话在用的旧版（anthropic.claude-code-2.1.332-darwin-arm64），等那些会话关了下次再清\n\n**现在有没有程序在用**：没有\n\n**在哪**：\n\n- `~/.vscode/extensions/anthropic.claude-code-2.1.333-darwin-arm64`\n- `~/.vscode/extensions/anthropic.claude-code-2.1.334-darwin-arm64`\n- `~/.vscode/extensions/anthropic.claude-code-2.1.336-darwin-arm64`\n- `~/.vscode/extensions/ms-vscode-remote.remote-containers-0.481.0`",
+   "options": [
+    {
+     "v": "del",
+     "name": "删",
+     "gist": "腾约 1.2G",
+     "rec": 1
+    },
+    {
+     "v": "keep",
+     "name": "不动",
+     "gist": "一点不腾"
+    }
+   ],
+   "last": "del"
+  },
+  {
+   "id": "dmg-wechat",
+   "group": 1,
+   "short": "安装包 WeChat",
+   "title": "下载里的安装包 WeChatMac-4.1.13.8.dmg，521M，删不删？",
+   "md": "**是什么**：WeChat 的安装包，已经装好了（WeChat 4.1.13）\n\n**多大**：521M\n\n**删了会怎样**：已经装好的应用不受影响\n\n**怎么找回**：官网重新下载\n\n**在哪**：\n\n- `~/Downloads/WeChat-4.1.13.8/WeChatMac-4.1.13.8.dmg`",
+   "options": [
+    {
+     "v": "del",
+     "name": "删",
+     "gist": "腾约 521M",
+     "rec": 1
+    },
+    {
+     "v": "keep",
+     "name": "不动",
+     "gist": "一点不腾"
+    }
+   ],
+   "last": "del"
+  },
+  {
+   "id": "dmg-tracememo",
+   "group": 1,
+   "short": "安装包 TraceMemo",
+   "title": "下载里的安装包 tracememo-2.7.1-arm64.dmg，205M，删不删？",
+   "md": "**是什么**：TraceMemo 的安装包，已经装好了（TraceMemo 2.7.1）\n\n**多大**：205M\n\n**删了会怎样**：已经装好的应用不受影响\n\n**怎么找回**：官网重新下载\n\n**在哪**：\n\n- `~/Downloads/TraceMemo-2.7.1/tracememo-2.7.1-arm64.dmg`",
+   "options": [
+    {
+     "v": "del",
+     "name": "删",
+     "gist": "腾约 205M",
+     "rec": 1
+    },
+    {
+     "v": "keep",
+     "name": "不动",
+     "gist": "一点不腾"
+    }
+   ],
+   "last": "del"
+  },
+  {
+   "id": "trash",
+   "group": 1,
+   "short": "废纸篓",
+   "title": "废纸篓里 4 个文件，153M，清不清？",
+   "md": "**是什么**：你扔进废纸篓的东西，最近一次是 12-05\n\n**多大**：153M\n\n**删了会怎样**：彻底没了\n\n**怎么找回**：清空后找不回；传了极空间的从极空间拷回\n\n**在哪**：\n\n- `~/.Trash/录音1.m4a`\n- `~/.Trash/录音3.m4a`\n- `~/.Trash/录音2.m4a`\n- `~/.Trash/录音4.m4a`",
+   "options": [
+    {
+     "v": "del",
+     "name": "清空",
+     "gist": "腾约 153M；彻底删"
+    },
+    {
+     "v": "nas",
+     "name": "先传极空间再清",
+     "gist": "本机腾出来，极空间留一份"
+    },
+    {
+     "v": "keep",
+     "name": "不动",
+     "gist": "一点不腾",
+     "rec": 1
+    }
+   ],
+   "last": "keep"
+  },
+  {
+   "id": "b-readernode_modules",
+   "group": 2,
+   "short": "阅读器 的 node_modules",
+   "title": "「Skill/skills/tools/阅读器」的依赖包 484M，删不删？",
+   "md": "**是什么**：项目「Skill/skills/tools/阅读器」的依赖包（node_modules）\n\n**多大**：484M\n\n**删了会怎样**：要再开发时先装一次依赖（npm install，一两分钟）\n\n**怎么找回**：重新安装或构建就回来了\n\n**项目最近一次改动**：11-24（12 天前）\n\n**现在有没有程序在用**：没有\n\n**在哪**：\n\n- `Skill/skills/tools/阅读器/node_modules`",
+   "options": [
+    {
+     "v": "del",
+     "name": "删",
+     "gist": "腾约 484M；要再开发时先装一次依赖（npm install，一两分钟）"
+    },
+    {
+     "v": "keep",
+     "name": "不动",
+     "gist": "最近还在改，留着",
+     "rec": 1
+    }
+   ],
+   "last": "keep"
+  },
+  {
+   "id": "b-diaryappnext",
+   "group": 2,
+   "short": "日记应用 的 .next",
+   "title": "「项目/日记应用」的构建缓存 473M，删不删？",
+   "md": "**是什么**：项目「项目/日记应用」的构建缓存（.next）\n\n**多大**：473M\n\n**删了会怎样**：下次启动开发服务慢一两分钟\n\n**怎么找回**：重新安装或构建就回来了\n\n**项目最近一次改动**：12-06（0 天前）\n\n**现在有没有程序在用**：没有\n\n**在哪**：\n\n- `项目/日记应用/.next/cache/webpack`",
+   "options": [
+    {
+     "v": "del",
+     "name": "删",
+     "gist": "腾约 473M；下次启动开发服务慢一两分钟"
+    },
+    {
+     "v": "keep",
+     "name": "不动",
+     "gist": "最近还在改，留着",
+     "rec": 1
+    }
+   ],
+   "last": "keep"
+  },
+  {
+   "id": "b-syncextnode_modules",
+   "group": 2,
+   "short": "同步插件 的 node_modules",
+   "title": "「项目/第三方/发布台扩展/同步插件」的依赖包 296M，删不删？",
+   "md": "**是什么**：项目「项目/第三方/发布台扩展/同步插件」的依赖包（node_modules）\n\n**多大**：296M\n\n**删了会怎样**：要再开发时先装一次依赖（npm install，一两分钟）\n\n**怎么找回**：重新安装或构建就回来了\n\n**项目最近一次改动**：11-07（29 天前）\n\n**现在有没有程序在用**：没有\n\n**在哪**：\n\n- `项目/第三方/发布台扩展/同步插件/node_modules`",
+   "options": [
+    {
+     "v": "del",
+     "name": "删",
+     "gist": "腾约 296M；要再开发时先装一次依赖（npm install，一两分钟）",
+     "rec": 1
+    },
+    {
+     "v": "keep",
+     "name": "不动",
+     "gist": "一点不腾"
+    }
+   ],
+   "last": "del"
+  },
+  {
+   "id": "b-统计看板node_modules",
+   "group": 2,
+   "short": "统计看板 的 node_modules",
+   "title": "「工具/活动网站/页面/统计看板」的依赖包 258M，删不删？",
+   "md": "**是什么**：项目「工具/活动网站/页面/统计看板」的依赖包（node_modules）\n\n**多大**：258M\n\n**删了会怎样**：要再开发时先装一次依赖（npm install，一两分钟）\n\n**怎么找回**：重新安装或构建就回来了\n\n**项目最近一次改动**：11-23（14 天前）\n\n**现在有没有程序在用**：没有\n\n**在哪**：\n\n- `工具/活动网站/页面/统计看板/node_modules`",
+   "options": [
+    {
+     "v": "del",
+     "name": "删",
+     "gist": "腾约 258M；要再开发时先装一次依赖（npm install，一两分钟）"
+    },
+    {
+     "v": "keep",
+     "name": "不动",
+     "gist": "最近还在改，留着",
+     "rec": 1
+    }
+   ],
+   "last": "keep"
+  },
+  {
+   "id": "b-frontendreactnode_modules",
+   "group": 2,
+   "short": "frontend-react 的 node_modules",
+   "title": "「项目/资讯应用/frontend-react」的依赖包 200M，删不删？",
+   "md": "**是什么**：项目「项目/资讯应用/frontend-react」的依赖包（node_modules）\n\n**多大**：200M\n\n**删了会怎样**：要再开发时先装一次依赖（npm install，一两分钟）\n\n**怎么找回**：重新安装或构建就回来了\n\n**项目最近一次改动**：11-12（24 天前）\n\n**现在有没有程序在用**：没有\n\n**在哪**：\n\n- `项目/资讯应用/frontend-react/node_modules`",
+   "options": [
+    {
+     "v": "del",
+     "name": "删",
+     "gist": "腾约 200M；要再开发时先装一次依赖（npm install，一两分钟）",
+     "rec": 1
+    },
+    {
+     "v": "keep",
+     "name": "不动",
+     "gist": "一点不腾"
+    }
+   ],
+   "last": "del"
+  },
+  {
+   "id": "b-small",
+   "group": 2,
+   "short": "零碎构建产物",
+   "title": "其余 182 处零碎的构建产物，合计 192M，删不删？",
+   "md": "**是什么**：各项目里的 Python 缓存（__pycache__）、测试缓存、构建出来的页面（dist），每处都不到 100M\n\n**多大**：192M\n\n**删了会怎样**：没有影响，用到时自动生成或重新构建\n\n**怎么找回**：自动生成\n\n**在哪**：\n\n- `~/projects（104 处）`\n- `~/code（56 处）`\n- `~/旧项目（14 处）`\n- `~/PycharmProjects（7 处）`\n- `~/IdeaProjects`",
+   "options": [
+    {
+     "v": "del",
+     "name": "删",
+     "gist": "腾约 192M",
+     "rec": 1
+    },
+    {
+     "v": "keep",
+     "name": "不动",
+     "gist": "一点不腾"
+    }
+   ],
+   "last": "del"
+  },
+  {
+   "id": "swap",
+   "group": 3,
+   "short": "交换空间",
+   "title": "交换空间占着 20G，重启电脑能还回来",
+   "stage": false,
+   "body": [
+    "内存不够时系统写到磁盘上的临时数据，只有重启才会清掉。",
+    "不急的话，哪天顺手重启一次就行；不用在这页选。"
+   ]
+  }
+ ]
+};
+</script>
+
+<script>
+/* ===================== 页面逻辑：不用改 ===================== */
+const P = Object.assign({ groups: [], done: [], questions: [] }, PAGE);
+const SZ = Object.assign({ size: [1440, 900], phone: [390, 844] }, P.stage || {});
+const Q = P.questions;
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+Q.forEach((q, n) => {   // 有选项的题自动补「都不对」；没写 v 的选项按顺序用 A、B、C
+  q.options = (q.options || []).filter((o) => {   // Z 留给「都不对」：自己写了 Z 的选项不显示，在控制台说一声
+    if (String(o.v) !== 'Z') return true;
+    console.warn(`选择页：第 ${n + 1} 题「${q.short || q.title}」的选项「${o.name}」写了 v: 'Z'，Z 留给自动加的「都不对」，这个选项没有显示，请换一个 v`);
+    return false;
+  });
+  q.options.forEach((o, i) => { o.v = o.v == null ? String.fromCharCode(65 + i) : String(o.v); });   // 一律当字符串比，写成数字也对得上
+  if (q.last != null) q.last = String(q.last);
+  if (q.options.length) q.options.push({ v: 'Z', name: '都不对', gist: '在备注里说差在哪' });
+});
+const L = (q, o) => (o.v === 'Z' ? 'Z' : String.fromCharCode(65 + q.options.indexOf(o)));
+const media = (o) => o && (o.src || o.img || o.md != null || o.text != null);
+document.title = P.title || document.title;
+
+/* ===== 状态：选择、备注记在 localStorage；图记在 IndexedDB ===== */
+const KEY = 'choose:' + location.pathname + '#' + (P.id || '');
+let st; try { st = JSON.parse(localStorage.getItem(KEY)) || null; } catch (e) { st = null; }
+st = st || { cur: 0, q: {} };
+Q.forEach((q) => { st.q[q.id] = st.q[q.id] || { v: q.last || null, n: '', im: [] }; });
+st.q._end = st.q._end || { n: '', im: [] };
+Object.values(st.q).forEach((s) => { s.n = s.n || ''; s.im = s.im || []; });
+st.cur = Math.min(st.cur || 0, Q.length);
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+const ckey = () => (st.cur === Q.length ? '_end' : Q[st.cur].id);
+
+const DB = new Promise((res) => { try { const r = indexedDB.open('choose-images', 1); r.onupgradeneeded = () => r.result.createObjectStore('img', { keyPath: 'id' }); r.onsuccess = () => res(r.result); r.onerror = () => res(null); } catch (e) { res(null); } });
+async function idb(mode, fn) { const db = await DB; if (!db) return null; return new Promise((res) => { try { const t = db.transaction('img', mode), r = fn(t.objectStore('img')); t.oncomplete = () => res(r ? r.result : true); t.onerror = t.onabort = () => res(null); } catch (e) { res(null); } }); }
+const BLOBS = new Map(), URLS = new Map();
+function keepBlob(id, b) { BLOBS.set(id, b); URLS.set(id, URL.createObjectURL(b)); }
+async function addImgs(files) {
+  const s = st.q[ckey()];
+  for (const f of files) {
+    if (!f || !/^image\//.test(f.type)) continue;
+    const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    keepBlob(id, f); s.im.push(id);
+    await idb('readwrite', (o) => o.put({ id, page: KEY, blob: f, t: Date.now() }));
+  }
+  save(); rail(); chips();
+}
+function delImg(id) { Object.values(st.q).forEach((s) => { s.im = s.im.filter((x) => x !== id); }); URL.revokeObjectURL(URLS.get(id)); URLS.delete(id); BLOBS.delete(id); idb('readwrite', (o) => o.delete(id)); save(); rail(); chips(); }
+idb('readonly', (o) => o.getAll()).then((all) => {
+  if (!all) return;
+  // 所有选择页共用一个库。打开时顺手清掉本页（同一文件、同一 id）用不到的图：删了的题、删了的备注图。别的页面的图不碰
+  const used = new Set([...Q.map((q) => st.q[q.id]), st.q._end].flatMap((s) => s.im));
+  // 一天内新加的不删：同一页开着两个标签页时，旧标签页的记录可能还没看到它
+  all.filter((r) => r.page === KEY).forEach((r) => { if (!used.has(r.id) && Date.now() - (r.t || 0) > 864e5) idb('readwrite', (o) => o.delete(r.id)); else if (!BLOBS.has(r.id)) keepBlob(r.id, r.blob); });
+  Object.values(st.q).forEach((s) => { s.im = s.im.filter((id) => BLOBS.has(id)); });
+  save(); rail(); chips();
+});
+
+// 同一页开着两个标签页：另一边改了选择、备注、图，这边跟着换成新的，免得旧状态写回去盖掉
+addEventListener('storage', (e) => { if (e.key !== KEY || !e.newValue) return; try { const n = JSON.parse(e.newValue), c = st.cur; st = n; st.cur = c; Q.forEach((q) => { st.q[q.id] = st.q[q.id] || { v: q.last || null, n: '', im: [] }; }); st.q._end = st.q._end || { n: '', im: [] };
+  idb('readonly', (o) => o.getAll()).then((all) => { (all || []).filter((r) => r.page === KEY && !BLOBS.has(r.id)).forEach((r) => keepBlob(r.id, r.blob)); rail(); chips(); }); } catch (err) {} });
+
+/* ===== 舞台 ===== */
+const fbox = $('#fbox'), main = $('#main');
+let fd = null, fp = null, fx = null, T = { kind: '' }, phone = false;
+const valOf = (q) => { const v = st.q[q.id].v; return !v || v === 'Z' ? (q.current ?? q.options[0]?.v) : v; };
+const keyed = () => Q.filter((q) => q.key && q.options.length);   // 只看不选的题写了 key 也不发
+const optStr = () => keyed().map((q) => `${q.key}:${valOf(q)}`).join(',');
+const mainSrc = () => { const s = SZ.src, o = optStr(); return o ? `${s}${s.includes('?') ? '&' : '?'}o=${o}` : s; };
+const live = () => (T.kind === 'main' ? (phone ? fp : fd) : T.kind === 'url' ? fx : null);
+function send(f, scene) { if (f && scene) f.contentWindow?.postMessage({ scene }, '*'); }
+const allOpt = () => Object.fromEntries(keyed().map((q) => [q.key, valOf(q)]));
+function frame(src, title, wait) {
+  const f = document.createElement('iframe'); f.title = title; f.src = src;
+  f.addEventListener('load', () => {   // 加载完先补一遍全部做法：没加载完时点的选项，消息发进了空白页
+    f.ok = true; if (f === fd || f === fp) f.contentWindow?.postMessage({ opt: allOpt() }, '*');
+    setTimeout(() => { if (live() === f) send(f, Q[st.cur]?.scene || {}); }, wait);
+  });
+  fbox.appendChild(f); return f;
+}
+function target(q) {
+  if (!q) return SZ.src ? { kind: 'main' } : { kind: 'none' };
+  if (q.stage === false) return { kind: 'none' };
+  const ms = q.options.filter(media), s = st.q[q.id];
+  if (ms.length) {
+    const sel = q.options.find((o) => o.v === s.v);
+    const one = media(sel) ? sel : ms.find((o) => o.v === q._shown) || ms.find((o) => o.rec) || ms[0];
+    q._shown = one.v;
+    const flat = ms.every((o) => !o.src), docs = ms.every((o) => o.md != null || o.text != null);
+    const view = flat && ms.length > 1 ? s.view || q.view || (docs && ms.length <= 3 ? 'side' : 'one') : 'one';
+    if (one.src) return { kind: 'url', src: one.src };
+    return { kind: 'set', items: view === 'side' ? ms : [one], view, toggle: flat && ms.length > 1 };
+  }
+  if (q.src) return { kind: 'url', src: q.src };
+  const items = [].concat(q.img || []).map((x) => (typeof x === 'string' ? { img: x } : { img: x.img || x.src, cap: x.cap }));
+  if (q.md != null) items.push({ md: q.md }); if (q.text != null) items.push({ text: q.text });
+  if (items.length) return { kind: 'set', items, view: items.length > 1 ? 'side' : 'one' };
+  return SZ.src ? { kind: 'main' } : { kind: 'none' };
+}
+function show() {
+  const q = Q[st.cur]; T = target(q); phone = !!(q && q.phone);
+  main.classList.toggle('nostage', T.kind === 'none');
+  if (T.kind === 'main' && !phone && !fd) fd = frame(mainSrc(), '舞台', 600);
+  if (T.kind === 'main' && phone && !fp) fp = frame(mainSrc(), '舞台（手机）', 800);
+  if (!(T.kind === 'main' && phone) && fp) { fp.remove(); fp = null; }   // 手机那份用完就拆，免得两份重页面同时开着
+  if (T.kind === 'url') { if (!fx) fx = frame(T.src, '舞台', 300); else if (fx.dataset.src !== T.src) { fx.ok = false; fx.src = T.src; } fx.dataset.src = T.src; }
+  else if (fx) { fx.remove(); fx = null; }
+  if (fd) fd.classList.toggle('off', !(T.kind === 'main' && !phone));
+  fbox.hidden = !(T.kind === 'main' || T.kind === 'url');
+  drawSet(q); stbar(q); fit();
+  const f = live(); if (f && f.ok) send(f, q?.scene || {});   // 没写 scene 也发一个空的，让舞台清掉上一题的演示状态
+}
+function fit() {
+  const s = $('#stage'), bar = $('#stbar');
+  if (fbox.hidden) { s.style.paddingTop = bar.style.top = bar.style.right = ''; return; }
+  const R = bar.childElementCount ? 34 : 0;   // 「单独打开」放在页面框外面的上方一行，不压被测页面的右上角
+  s.style.paddingTop = 14 + R + 'px';
+  const W = s.clientWidth - 28, H = s.clientHeight - 28 - R, q = Q[st.cur];
+  // 这题写了 size 就按它，真页面也一样：iframe 换成这个宽高，页面按新宽度重新排；藏起来的那份不动
+  const dims = (f) => (f === live() && q?.size ? q.size : f === fp || (f === fx && phone) ? SZ.phone : SZ.size);
+  const [w, h] = dims(live()), k = Math.min(W / w, H / h, phone ? 1 : 2);
+  fbox.style.width = w * k + 'px'; fbox.style.height = h * k + 'px'; fbox.classList.toggle('phone', phone);
+  const bz = phone ? 8 : 0;   // 手机机框是框外 8 像素的一圈
+  bar.style.right = (s.clientWidth - w * k) / 2 - bz + 'px'; bar.style.top = 14 + R + (H - h * k) / 2 - 32 - bz + 'px';
+  fbox.querySelectorAll('iframe').forEach((f) => { const [fw, fh] = dims(f); f.style.width = fw + 'px'; f.style.height = fh + 'px'; f.style.transform = `scale(${k})`; });
+}
+addEventListener('resize', fit);
+function drawSet(q) {
+  const S = $('#set');
+  if (T.kind !== 'set') { S.hidden = true; S.innerHTML = ''; return; }
+  const v = st.q[q.id].v;
+  S.hidden = false; S.className = `set ${T.view}${phone ? ' phone' : ''}${T.toggle ? ' bar' : ''}`;
+  S.innerHTML = T.items.map((it) => {
+    const opt = q.options.includes(it), on = opt && it.v === v;
+    const head = opt ? `<button class="ch" type="button" data-pick="${esc(it.v)}"><span class="k">${L(q, it)}</span>${esc(it.name)}</button>` : it.cap ? `<div class="ch cap">${esc(it.cap)}</div>` : '';
+    const body = it.img ? `<div class="pic"><img src="${esc(it.img)}" alt="${esc(it.name || it.cap || '')}"></div>` : it.md != null ? `<div class="doc md">${md(it.md)}</div>` : `<pre class="doc txt">${esc(it.text)}</pre>`;
+    return `<div class="cell${it.img ? '' : ' d'}${on ? ' on' : ''}">${head}${body}</div>`;
+  }).join('');
+  S.querySelectorAll('.pic img').forEach((im) => { const chk = () => { const b = im.parentNode; if (im.naturalHeight / im.naturalWidth > 2 * (b.clientHeight / b.clientWidth)) b.classList.add('tall'); }; im.complete ? chk() : im.addEventListener('load', chk); });
+}
+$('#set').addEventListener('click', (e) => {
+  const p = e.target.closest('[data-pick]'); if (p) return pick(Q[st.cur], p.dataset.pick);
+  const im = e.target.closest('.pic img'); if (im) zoom(im.src);
+});
+function stbar(q) {
+  let h = '';
+  if (T.toggle) { const v = T.view; h += `<span class="seg" role="group" aria-label="看法"><button type="button" data-view="one" aria-pressed="${v === 'one'}">一个</button><button type="button" data-view="side" aria-pressed="${v === 'side'}">并排</button></span>`; }
+  const href = T.kind === 'main' ? mainSrc() : T.kind === 'url' ? T.src : '';
+  if (href) h += `<a class="solo" target="_blank" rel="noopener" href="${esc(href)}">单独打开</a>`;
+  $('#stbar').innerHTML = h;
+}
+$('#stbar').addEventListener('click', (e) => { const b = e.target.closest('[data-view]'); if (!b) return; st.q[Q[st.cur].id].view = b.dataset.view; save(); show(); });
+
+/* ===== 极简 Markdown：标题、段落、列表、引用、代码块、表格、粗体、斜体、行内代码、链接 ===== */
+function md(src) {
+  const inl = (s) => { const code = []; s = esc(s).replace(/`([^`]+)`/g, (_, c) => `\u0000${code.push(c) - 1}\u0000`);
+    s = s.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/(^|[^*])\*([^*\s][^*]*)\*/g, '$1<i>$2</i>').replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+    return s.replace(/\u0000(\d+)\u0000/g, (_, i) => `<code>${code[i]}</code>`); };
+  const ls = String(src).replace(/\r/g, '').split('\n'); let h = '', i = 0;
+  const run = (re) => { const a = []; while (i < ls.length && re.test(ls[i])) a.push(ls[i++]); return a; };
+  while (i < ls.length) {
+    const l = ls[i];
+    if (/^```/.test(l)) { i++; const a = []; while (i < ls.length && !/^```/.test(ls[i])) a.push(ls[i++]); i++; h += `<pre><code>${esc(a.join('\n'))}</code></pre>`; }
+    else if (/^#{1,4}\s/.test(l)) { const n = l.match(/^#+/)[0].length; h += `<h${n}>${inl(l.slice(n).trim())}</h${n}>`; i++; }
+    else if (/^(-{3,}|\*{3,})\s*$/.test(l)) { h += '<hr>'; i++; }
+    else if (/^>/.test(l)) h += `<blockquote>${run(/^>/).map((x) => inl(x.replace(/^>\s?/, ''))).join('<br>')}</blockquote>`;
+    else if (/^\s*[-*]\s+/.test(l)) h += `<ul>${run(/^\s*[-*]\s+/).map((x) => `<li>${inl(x.replace(/^\s*[-*]\s+/, ''))}</li>`).join('')}</ul>`;
+    else if (/^\s*\d+[.)]\s+/.test(l)) h += `<ol>${run(/^\s*\d+[.)]\s+/).map((x) => `<li>${inl(x.replace(/^\s*\d+[.)]\s+/, ''))}</li>`).join('')}</ol>`;
+    else if (/^\|/.test(l)) { const rows = run(/^\|/).filter((x) => !/^\|[\s:|-]+\|?\s*$/.test(x)).map((x) => x.replace(/^\||\|\s*$/g, '').split('|').map((c) => inl(c.trim())));
+      h += `<table>${rows.map((r, k) => `<tr>${r.map((c) => (k ? `<td>${c}</td>` : `<th>${c}</th>`)).join('')}</tr>`).join('')}</table>`; }
+    else if (!l.trim()) i++;
+    else h += `<p>${run(/^(?!```|#{1,4}\s|>|\s*[-*]\s+|\s*\d+[.)]\s+|\||(-{3,}|\*{3,})\s*$)\S/).map(inl).join('<br>') || inl(ls[i++])}</p>`;
+  }
+  return h;
+}
+
+/* ===== 右栏：一次一题 ===== */
+function chips() {
+  let h = '', g = -1;
+  Q.forEach((q, n) => {
+    if (q.group != null && q.group !== g && P.groups[q.group]) { g = q.group; h += `<span class="gl">${esc(P.groups[g])}</span>`; }
+    const s = st.q[q.id], info = !q.options.length, done = info ? s.n || s.im.length : s.v;
+    h += `<button class="qc${info ? ' info' : ''}${n === st.cur ? ' now' : ''}${done ? ' done' : ''}" type="button" data-n="${n}" title="${esc(q.short || q.title)}">${n + 1}</button>`;
+  });
+  const e = st.q._end;
+  h += `<span class="gl">·</span><button class="qc${st.cur === Q.length ? ' now' : ''}${e.n || e.im.length ? ' done' : ''}" type="button" data-n="${Q.length}" title="别的想法">想法</button>`;
+  if (P.done.length) h += `<span class="fixed"><span>✓ 已定 ${P.done.length} 件</span><i class="tip" tabindex="0" data-tip="${esc(P.done.join('\n'))}">!</i></span>`;
+  $('#qbar').innerHTML = h;
+  const ch = Q.filter((q) => q.options.length);
+  $('#cnt').textContent = ch.length ? `已选 ${ch.filter((q) => st.q[q.id].v).length} / ${ch.length}` : '';
+}
+$('#qbar').addEventListener('click', (e) => { const b = e.target.closest('[data-n]'); if (b) go(+b.dataset.n); });
+function tray(key) {
+  return `<div class="tray">${st.q[key].im.filter((id) => URLS.has(id)).map((id) => `<span class="th"><button class="tv" type="button" data-img="${id}" aria-label="看大图"><img src="${URLS.get(id)}" alt=""></button><button class="x" type="button" data-del="${id}" aria-label="删除这张图">×</button></span>`).join('')}<button class="add" type="button" data-add title="粘贴、拖进来，或点这里选图">＋ 图</button></div>`;
+}
+function rail() {
+  const n = st.cur, R = $('#rail');
+  // 右栏是整块重画的：先记下焦点在哪（备注框连光标位置、哪个选项、哪个按钮），画完放回去，不然键盘操作和边打字边贴图都会丢焦点
+  const a = document.activeElement, was = a && R.contains(a) ? (a.id === 'note' ? ['#note', a.selectionStart, a.selectionEnd] : a.closest('.op') ? [`.op[data-v="${CSS.escape(a.closest('.op').dataset.v)}"]`] : a.dataset.go ? [`[data-go="${a.dataset.go}"]`] : a.matches('[data-add],[data-copy]') ? [a.matches('[data-add]') ? '[data-add]' : '[data-copy]'] : null) : null;
+  draw(n, R);
+  if (was) { const el = R.querySelector(was[0]) || (was[0].startsWith('.op') ? R.querySelector('.op') : null); if (el) { el.focus({ preventScroll: true }); if (was[0] === '#note') el.setSelectionRange(was[1], was[2]); } }
+}
+function draw(n, R) {
+  if (n === Q.length) {
+    R.innerHTML = `<div class="rh"><div class="meta">收尾</div><h2>别的想法</h2></div>
+      <div class="ops"><ol class="sum">${Q.filter((q) => q.options.length).map((q) => { const v = st.q[q.id].v, o = q.options.find((x) => x.v === v); return `<li class="${o ? '' : 'no'}">${esc(q.short || q.title)}：${o ? `${L(q, o)} ${esc(o.name)}` : '未选'}</li>`; }).join('')}</ol></div>
+      <div class="rf"><textarea class="note" id="note" placeholder="整体的补充（可空）">${esc(st.q._end.n)}</textarea>${tray('_end')}<div class="pn"><button type="button" data-go="-1">上一题</button><button class="nx" type="button" data-copy>复制我的决定</button></div></div>`;
+    return;
+  }
+  const q = Q[n], s = st.q[q.id], G = P.groups[q.group];
+  const opts = q.options.map((o) => `<div class="op${o.rec ? ' rec' : ''}" role="radio" tabindex="0" data-v="${esc(o.v)}" aria-checked="${s.v === o.v}"${s.v === o.v ? ' aria-describedby="unpick"' : ''}>
+      <span class="t"><span class="k">${L(q, o)}</span>${esc(o.name)}${o.rec ? '<em>推荐</em>' : ''}${q.last != null && q.last === o.v ? '<i class="last">默认</i>' : ''}</span>
+      ${o.gist ? `<span class="one">${esc(o.gist)}</span>` : ''}
+      ${o.nums ? `<span class="nums">${o.nums.map((x) => `<span>${esc(x)}</span>`).join('')}</span>` : ''}
+      ${o.links ? `<span class="lk">${o.links.map((l) => `<a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.name || l.href)} ↗</a>`).join('')}</span>` : ''}
+      ${o.refs ? `<span class="refs">${o.refs.map((r) => `<button type="button" data-ref="${esc(r.img)}"><img src="${esc(r.img)}" alt="">${esc(r.name || '')}</button>`).join('')}</span>` : ''}
+      ${o.why ? `<i class="tip" tabindex="0" data-tip="${esc(o.why)}">!</i><span class="why clamp">${esc(o.why)}</span><button class="more" type="button" data-more>展开</button>` : ''}</div>`).join('');
+  R.innerHTML = `<div class="rh"><div class="meta">${G ? `<span>${esc(G)}</span>` : ''}<span>第 ${n + 1} / ${Q.length} 题</span>${q.phone ? `<span class="tg">手机 ${(q.size || SZ.phone)[0]}</span>` : ''}</div>
+    <h2>${esc(q.title)}${q.tip ? `<i class="tip" tabindex="0" data-tip="${esc(q.tip)}">!</i>` : ''}</h2>
+    <div class="hist">${(q.hist || []).map((x) => (typeof x === 'string' ? `<span>${esc(x)}</span>` : `<span class="warn">${esc(x.warn)}</span>`)).join('')}</div></div>
+    <div class="ops"${q.options.length ? ` role="radiogroup" aria-label="${esc(q.title)}"` : ''}>${q.options.length ? opts : `<ul class="body">${(q.body || []).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`}
+    ${q.demos ? `<div class="acts">${q.demos.map(([l], k) => `<button type="button" data-a="${k}">${esc(l)}</button>`).join('')}</div>` : ''}</div>
+    <div class="rf"><textarea class="note" id="note" placeholder="备注（可空）">${esc(s.n)}</textarea>${tray(q.id)}<div class="pn"><button type="button" data-go="-1" ${n ? '' : 'disabled'}>上一题</button><button class="nx" type="button" data-go="1">${n === Q.length - 1 ? '别的想法' : '下一题'}</button></div></div>`;
+  R.querySelectorAll('.why.clamp').forEach((w) => { if (w.scrollHeight > w.clientHeight + 2) w.nextElementSibling.classList.add('on'); });
+}
+function pick(q, v) {
+  const s = st.q[q.id]; s.v = s.v === v ? null : v; save();
+  if (q.key) [fd, fp].forEach((f) => f?.contentWindow?.postMessage({ opt: { [q.key]: valOf(q) } }, '*'));
+  if (T.kind === 'main') { stbar(q); if (q.demos && q.replay !== false) setTimeout(() => send(live(), q.demos[0][1]), 350); }   // 带演示的题：换了做法再演示一次
+  else show();
+  rail(); chips();
+}
+const R = $('#rail');
+R.addEventListener('click', (e) => {
+  const t = e.target, q = Q[st.cur];
+  let b;
+  if ((b = t.closest('[data-more]'))) { const w = b.previousElementSibling; w.classList.toggle('clamp'); b.textContent = w.classList.contains('clamp') ? '展开' : '收起'; return; }
+  if ((b = t.closest('[data-ref]'))) return zoom(b.dataset.ref);
+  if (t.closest('.tip, .lk a')) return;   // 点「!」、点原组件链接都不算选
+  if ((b = t.closest('.op'))) return pick(q, b.dataset.v);
+  if ((b = t.closest('[data-a]'))) return send(live(), q.demos[+b.dataset.a][1]);
+  if ((b = t.closest('[data-img]'))) return zoom(URLS.get(b.dataset.img));
+  if ((b = t.closest('[data-del]'))) return delImg(b.dataset.del);
+  if (t.closest('[data-add]')) return $('#file').click();
+  if ((b = t.closest('[data-go]'))) return go(st.cur + +b.dataset.go);
+  if (t.closest('[data-copy]')) return copy();
+});
+R.addEventListener('keydown', (e) => {
+  const o = e.target.closest('.op'); if (!o || e.target !== o) return;
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(Q[st.cur], o.dataset.v); return; }
+  // 上下键在选项之间挪焦点，不改选择（选了舞台就会换，挪一下就换太乱）；左右键照旧换题
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    e.preventDefault();
+    const all = [...R.querySelectorAll('.op')], i = all.indexOf(o);
+    all[(i + (e.key === 'ArrowDown' ? 1 : -1) + all.length) % all.length].focus();
+  }
+});
+R.addEventListener('input', (e) => { if (e.target.id === 'note') { st.q[ckey()].n = e.target.value; save(); chips(); } });
+$('#file').addEventListener('change', (e) => { addImgs([...e.target.files]); e.target.value = ''; });
+function go(n) {
+  st.cur = Math.max(0, Math.min(Q.length, n)); save(); chips(); rail(); show();
+  document.querySelector('.qc.now')?.scrollIntoView({ inline: 'nearest', block: 'nearest' });
+}
+addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !$('#lb').hidden) { $('#lb').hidden = true; return; }
+  if (e.key === 'Escape' && !$('#drop').hidden) { $('#drop').hidden = true; return; }
+  if (e.target.closest('textarea,input,[contenteditable],.fallback')) return;
+  if (e.key === 'ArrowRight') go(st.cur + 1); else if (e.key === 'ArrowLeft') go(st.cur - 1);
+});
+
+/* ===== 图：粘贴、拖进来、看大图 ===== */
+function zoom(src) { const lb = $('#lb'); lb.querySelector('img').src = src; lb.hidden = false; }
+$('#lb').addEventListener('click', () => { $('#lb').hidden = true; });
+document.addEventListener('paste', (e) => {
+  const fs = [...(e.clipboardData?.items || [])].filter((i) => i.kind === 'file' && /^image\//.test(i.type)).map((i) => i.getAsFile());
+  if (fs.length) { e.preventDefault(); addImgs(fs); }
+});
+// 拖文件进来时盖一层遮罩，整页（包括舞台）都接得住，放下的文件落在选择页上，不会被舞台里的页面拿去打开。
+// 直接拖到舞台上时选择页收不到事件，靠舞台页转告一声 {drag:1}（README「真页面要留的两个口」）
+const D = $('#drop'), hasFiles = (e) => [...(e.dataTransfer?.types || [])].includes('Files');
+const imgIn = (e) => { const it = [...(e?.dataTransfer?.items || [])]; return !it.length || it.some((i) => i.kind === 'file' && /^image\//.test(i.type)); };   // 拿不到类型时当作有图
+let dT = 0; const dWait = () => { clearTimeout(dT); dT = setTimeout(() => { D.hidden = true; }, 900); };   // 拖拽过程中 dragover 会不停地来，停了说明拖拽已经结束
+function dropOn(e) { dWait(); const q = Q[st.cur]; D.textContent = imgIn(e) ? `加到「${st.cur === Q.length ? '别的想法' : q.short || q.title}」的备注` : '只能加图片'; D.hidden = false; }
+addEventListener('dragenter', (e) => { if (hasFiles(e)) dropOn(e); });
+addEventListener('message', (e) => { if (e.data?.drag && [fd, fp, fx].some((f) => f && f.contentWindow === e.source)) dropOn(null); });
+addEventListener('dragover', (e) => { if (hasFiles(e)) { e.preventDefault(); if (D.hidden) dropOn(e); else dWait(); } });
+D.addEventListener('click', () => { D.hidden = true; });
+D.addEventListener('dragleave', (e) => { if (!e.relatedTarget || !D.contains(e.relatedTarget)) D.hidden = true; });
+addEventListener('drop', (e) => { if (!hasFiles(e)) return; e.preventDefault(); D.hidden = true; addImgs([...e.dataTransfer.files]); });
+
+/* ===== 复制我的决定：文字进剪贴板，图存成 PNG 下载 ===== */
+async function toPng(b) {
+  if (b.type === 'image/png') return b;
+  try { const bm = await createImageBitmap(b), c = document.createElement('canvas'); c.width = bm.width; c.height = bm.height; c.getContext('2d').drawImage(bm, 0, 0); return await new Promise((r) => c.toBlob((x) => r(x || b), 'image/png')); } catch (e) { return b; }
+}
+async function copy() {
+  const d = new Date(), p = (x) => String(x).padStart(2, '0'), stamp = `${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`;
+  const base = String(P.id || document.title).replace(/[\\/:*?"<>|\s]+/g, '-'), files = [];
+  const names = (key, tag) => st.q[key].im.filter((id) => BLOBS.has(id)).map((id, k) => { const nm = `${base}-${stamp}-${tag}-${k + 1}.png`; files.push([id, nm]); return nm; });
+  const lines = [`【${P.title || document.title}】`];
+  Q.forEach((q, n) => {
+    const s = st.q[q.id], o = q.options.find((x) => x.v === s.v), ns = names(q.id, `第${n + 1}题`), parts = [];
+    if (q.options.length) parts.push(o ? `选 ${L(q, o)}（${o.name}）` : '未选');
+    if (s.n.trim()) parts.push(`备注：${s.n.trim()}`);
+    if (ns.length) parts.push(`图：${ns.join('、')}`);
+    if (parts.length) lines.push(`${n + 1}. ${q.short || q.title}：${parts.join('；')}`);
+  });
+  const e = st.q._end, en = names('_end', '别的想法');
+  lines.push(`别的想法：${[e.n.trim() && `${e.n.trim()}`, en.length && `图：${en.join('、')}`].filter(Boolean).join('；') || '无'}`);
+  if (files.length) lines.push(`（${files.length} 张图已存到浏览器的下载文件夹）`);
+  const txt = lines.join('\n'), bs = [$('#copy'), $('[data-copy]')].filter(Boolean);
+  try {
+    await navigator.clipboard.writeText(txt);
+    bs.forEach((b) => { b.textContent = '已复制'; b.classList.add('ok'); });
+    setTimeout(() => bs.forEach((b) => { b.textContent = '复制我的决定'; b.classList.remove('ok'); }), 1800);
+  } catch (err) {
+    const f = document.createElement('div'); f.className = 'fallback';
+    f.innerHTML = `<div role="dialog" aria-modal="true" aria-label="复制失败，请手动复制"><textarea readonly>${esc(txt)}</textarea><button type="button" style="margin-top:8px;height:30px;padding:0 14px;border-radius:6px;background:#18181b;color:#fff">关闭</button></div>`;
+    const back = document.activeElement, close = () => { f.remove(); back?.focus?.(); };
+    f.querySelector('button').onclick = close; f.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); close(); } });
+    document.body.appendChild(f); f.querySelector('textarea').focus(); f.querySelector('textarea').select();
+  }
+  for (const [id, nm] of files) {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(await toPng(BLOBS.get(id))); a.download = nm;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    await new Promise((r) => setTimeout(r, 300));
+  }
+}
+$('#copy').addEventListener('click', copy);
+
+/* 「!」的说明：一个浮层，悬停或键盘聚焦时贴着那颗「!」出现，出不了屏幕 */
+const TB = Object.assign(document.createElement('div'), { className: 'tipbox', hidden: true }); TB.setAttribute('role', 'tooltip'); document.body.appendChild(TB);
+function tipOn(t) {
+  TB.textContent = t.dataset.tip; TB.hidden = false; TB.style.left = '0px'; TB.style.top = '0px';   // 先放回左上角再量宽：留在右边时会被挤窄
+  const r = t.getBoundingClientRect(), w = TB.offsetWidth, h = TB.offsetHeight;
+  let x = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), innerWidth - 8 - w), y = r.bottom + 6;
+  if (y + h > innerHeight - 8) y = Math.max(8, r.top - 6 - h);
+  TB.style.left = x + 'px'; TB.style.top = y + 'px';
+}
+document.addEventListener('mouseover', (e) => { const t = e.target.closest('.tip[data-tip]'); if (t) tipOn(t); else TB.hidden = true; });
+document.addEventListener('focusin', (e) => { const t = e.target.closest('.tip[data-tip]'); if (t) tipOn(t); });
+document.addEventListener('focusout', () => { TB.hidden = true; });
+addEventListener('scroll', () => { TB.hidden = true; }, true);
+
+$('#steps').innerHTML = P.steps ? P.steps.map((s, i) => `<span class="sg${i + 1 < P.now ? ' ok' : i + 1 === P.now ? ' now' : ''}">${esc(s)}${i + 1 === P.now && P.round ? ' · ' + esc(P.round) : ''}</span>`).join('') : `<span class="ttl">${esc(P.title)}</span>`;
+go(st.cur);
+</script>
+</body>
+</html>
