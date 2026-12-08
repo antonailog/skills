@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>指标卡 · 原生单文件版</title>
+<!--
+  指标卡（原生单文件版）：照 BoardUI Stat Cards（MIT，boardui.com）的样子用原生 HTML、CSS、JS 重写，不依赖任何库，双击就能打开。
+  同目录 index.tsx 是 React 版；这份给单个 HTML 页面用，最早用在 disk-cleanup 的报告页（2026-12-07）。
+  用法：把 <style> 里「指标卡」那段和下面的脚本拷走，改 KPIS：
+    { icon: 图标名（ICON 里的键）, tone: 'blue'|'violet'|'amber'|'rose'（图标底色）, label: 小标题, value: 大数字（字符串）,
+      caption: 底部一行灰字, delta: ['up'|'down'|'flat', '+4.8G']（可省：右下角的胶囊；颜色表示好坏，箭头跟着数字的正负走）,
+      hint: 右上角「i」悬停出的说明（可省） }
+-->
+<style>
+:root{--fg:#18181b;--muted:#71717a;--line:#e4e4e7;--surface:#f4f4f6;--inner:#fff;--lime-bg:#e4f7d4;--lime:#3d7a1c;--rose-bg:#fde2e8;--rose:#c81e4a;--neutral-bg:#e8e8ed}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--fg);font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:32px 24px}
+.num{font-variant-numeric:tabular-nums}
+
+/* 指标卡 */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media (max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:var(--surface);border-radius:16px;padding:8px;display:flex;flex-direction:column;min-width:0}
+.kpi .top{display:flex;justify-content:space-between;align-items:flex-start;padding:8px}
+.tile{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.tile svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.t-blue{background:linear-gradient(#60a5fa,#2563eb)}.t-violet{background:linear-gradient(#a78bfa,#7c3aed)}.t-amber{background:linear-gradient(#fbbf24,#d97706)}.t-rose{background:linear-gradient(#fb7185,#e11d48)}
+.hint{position:relative;color:#a1a1aa;cursor:default}
+.hint svg{width:20px;height:20px}
+.hint:hover{color:var(--fg)}
+.hint .pop{display:none;position:absolute;right:0;top:24px;z-index:30;width:224px;padding:10px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--fg);font-size:12px;line-height:1.6;box-shadow:0 10px 24px rgba(0,0,0,.08)}
+.hint:hover .pop{display:block}
+.kpi .body{padding:6px 8px 12px}
+.kpi .lab{font-size:12px;font-weight:500;color:var(--muted)}
+.kpi .val{font-size:24px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+.kpi .foot{margin-top:auto;background:var(--inner);border-radius:12px;padding:6px 6px 6px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.kpi .foot p{margin:0;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:2px 8px 2px 4px;font-size:12px;font-weight:500;white-space:nowrap}
+.pill svg{width:16px;height:16px}
+.pill.up{background:var(--lime-bg);color:var(--lime)}.pill.down{background:var(--rose-bg);color:var(--rose)}.pill.flat{background:var(--neutral-bg);color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="kpis" id="kpis"></div></div>
+<script>
+const KPIS = [
+  { icon: 'users', tone: 'blue', label: '本周活跃用户', value: '12,480', caption: '比上周', delta: ['up', '+8.2%'] },
+  { icon: 'spark', tone: 'violet', label: '新注册', value: '1,206', caption: '比上周', delta: ['down', '−3.1%'], hint: '只算完成邮箱验证的' },
+  { icon: 'trend', tone: 'amber', label: '付费转化', value: '4.6%', caption: '和上周持平', delta: ['flat', '0.0%'] },
+  { icon: 'clock', tone: 'rose', label: '平均响应', value: '320ms', caption: '目标 300ms 以内' },
+];
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const ICON = {   // lucide 图标的路径
+  users: '<svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+  spark: '<svg viewBox="0 0 24 24"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3z"/></svg>',
+  trend: '<svg viewBox="0 0 24 24"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg>',
+  clock: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>',
+  drive: '<svg viewBox="0 0 24 24"><path d="M22 12H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><path d="M6 16h.01M10 16h.01"/></svg>',
+};
+const INFO = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 22a10 10 0 1 1 0-20 10 10 0 0 1 0 20zm-1-11v6h2v-6h-2zm0-4v2h2V7h-2z"/></svg>';
+const ARROW = { up: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm1 10h3l-4-4-4 4h3v4h2v-4z"/></svg>',
+  down: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm1 10V8h-2v4H8l4 4 4-4h-3z"/></svg>',
+  flat: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zM7 11v2h10v-2H7z"/></svg>' };
+// 胶囊：颜色表示好坏（up 绿、down 玫红、flat 灰），箭头跟着数字的正负走
+const pill = (tone, text) => { const s = String(text), dir = s.startsWith('+') ? 'up' : s.startsWith('−') || s.startsWith('-') ? 'down' : 'flat'; return `<span class="pill ${tone}">${ARROW[dir]}<span class="num">${esc(s)}</span></span>`; };
+document.getElementById('kpis').innerHTML = KPIS.map((k) => `<section class="kpi">
+  <div class="top"><span class="tile t-${k.tone}">${ICON[k.icon] || ''}</span>${k.hint ? `<span class="hint">${INFO}<span class="pop">${esc(k.hint)}</span></span>` : ''}</div>
+  <div class="body"><div class="lab">${esc(k.label)}</div><div class="val num">${esc(k.value)}</div></div>
+  <div class="foot"><p>${esc(k.caption)}</p>${k.delta ? pill(k.delta[0], k.delta[1]) : ''}</div></section>`).join('');
+</script>
+</body>
+</html>

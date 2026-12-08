@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>卡片框表格 · 原生单文件版</title>
+<!--
+  卡片框表格（原生单文件版）：照 Coss UI CardFrame Table（MIT，coss.com/ui）的样子用原生 HTML、CSS、JS 重写，不依赖任何库，双击就能打开。
+  同目录 index.tsx 是 React 版（TanStack Table）；这份给单个 HTML 页面用，最早用在 disk-cleanup 的报告页（2026-12-07）。
+  效果：浅灰卡片框包着圆角表体；点表头排序（再点倒过来）；超过一页时底部显示「第 x–y 项，共 n 项」和翻页。
+  用法：拷走 <style> 里「卡片框表格」那段和 table() 函数，调用 table(容器, 列, 行, 选项)：
+    列：{ h: 表头, w: 列宽（可省）, n: 1（右对齐、等宽数字）, cls: 单元格的类名, cell: (行) => 单元格 HTML（自己转义）, sort: (行) => 排序用的值（不写就不能排） }
+    选项：{ per: 每页几行（0 不分页）, empty: 没有数据时显示的字, hover: (行的 key 或 null) => 悬停回调（行要带 key 字段） }
+-->
+<style>
+:root{--fg:#18181b;--muted:#71717a;--line:#e4e4e7}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--fg);font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:32px 24px}
+.num{font-variant-numeric:tabular-nums}
+
+/* 卡片框表格 */
+.cf{border:1px solid var(--line);border-radius:16px;background:rgba(244,244,245,.6);padding:6px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.cf table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;table-layout:fixed}
+.cf th{height:40px;padding:0 10px;text-align:left;font-weight:500;color:var(--muted);white-space:nowrap}
+.cf th.n,.cf td.n{text-align:right}
+.cf th button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.cf th button:hover{color:var(--fg)}
+.cf th svg{width:14px;height:14px;opacity:.7}
+.cf td{background:#fff;padding:10px;border-bottom:1px solid var(--line);vertical-align:middle;line-height:1.35;transition:background .15s}
+.cf tbody tr td:first-child{border-left:1px solid var(--line)}
+.cf tbody tr td:last-child{border-right:1px solid var(--line)}
+.cf tbody tr:first-child td{border-top:1px solid var(--line)}
+.cf tbody tr:first-child td:first-child{border-top-left-radius:12px}
+.cf tbody tr:first-child td:last-child{border-top-right-radius:12px}
+.cf tbody tr:last-child td:first-child{border-bottom-left-radius:12px}
+.cf tbody tr:last-child td:last-child{border-bottom-right-radius:12px}
+.cf tbody tr:hover td{background:#f8f8f9}
+.cf td.p{color:var(--muted);font-size:12px;word-break:break-all}
+.cf td.empty{text-align:center;color:var(--muted);height:64px}
+.cf .foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 6px 2px;font-size:13px;color:var(--muted)}
+.cf .foot strong{color:var(--fg);font-weight:500}
+.cf .foot button{height:30px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:#fff;font:inherit;font-size:13px;color:var(--fg);cursor:pointer}
+.cf .foot button:disabled{opacity:.4;cursor:default}
+.badge{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:6px;padding:2px 7px;font-size:12px;white-space:nowrap;background:#fff}
+.badge i{width:6px;height:6px;border-radius:999px;display:inline-block}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="cf" id="t"></div></div>
+<script>
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const ICO = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="${d}"/></svg>`;
+const SORT = { none: ICO('m7 15 5 5 5-5M7 9l5-5 5 5'), desc: ICO('m7 13 5 5 5-5M12 6v12'), asc: ICO('m7 11 5-5 5 5M12 18V6') };   // 没排、从大到小、从小到大
+function table(el, cols, rows, { per = 0, empty = '无', hover } = {}) {
+  let sortBy = null, desc = true, page = 0;
+  const render = () => {
+    const rs = rows.slice();
+    if (sortBy !== null) rs.sort((x, y) => { const a = cols[sortBy].sort(x), b = cols[sortBy].sort(y); return (a < b ? -1 : a > b ? 1 : 0) * (desc ? -1 : 1); });
+    const n = rs.length, pages = per ? Math.max(1, Math.ceil(n / per)) : 1; page = Math.min(page, pages - 1);
+    const view = per ? rs.slice(page * per, page * per + per) : rs;
+    el.innerHTML = `<table><colgroup>${cols.map((c) => `<col style="width:${c.w || 'auto'}">`).join('')}</colgroup>
+      <thead><tr>${cols.map((c, i) => `<th class="${c.n ? 'n' : ''}"${sortBy === i ? ` aria-sort="${desc ? 'descending' : 'ascending'}"` : ''}>${c.sort ? `<button data-i="${i}">${esc(c.h)}${SORT[sortBy === i ? (desc ? 'desc' : 'asc') : 'none']}</button>` : esc(c.h)}</th>`).join('')}</tr></thead>
+      <tbody>${view.length ? view.map((r) => `<tr${r.key != null ? ` data-key="${esc(r.key)}"` : ''}>${cols.map((c) => `<td class="${c.cls || ''}${c.n ? ' n num' : ''}">${c.cell(r)}</td>`).join('')}</tr>`).join('') : `<tr><td class="empty" colspan="${cols.length}">${esc(empty)}</td></tr>`}</tbody></table>
+      ${per && n > per ? `<div class="foot"><span>第 <strong>${page * per + 1}–${Math.min(n, page * per + per)}</strong> 项，共 <strong>${n}</strong> 项</span><span><button data-pg="-1" ${page ? '' : 'disabled'}>上一页</button> <button data-pg="1" ${page < pages - 1 ? '' : 'disabled'}>下一页</button></span></div>` : ''}`;
+  };
+  el.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.i !== undefined) { const i = +b.dataset.i; desc = sortBy === i ? !desc : true; sortBy = i; page = 0; }
+    if (b.dataset.pg) page += +b.dataset.pg;
+    render();
+  });
+  if (hover) { el.addEventListener('mouseover', (e) => { const tr = e.target.closest('tr[data-key]'); if (tr) hover(tr.dataset.key); }); el.addEventListener('mouseleave', () => hover(null)); }
+  render();
+}
+
+// 示例：订单表，按状态上色，金额能排序，每页 5 行
+const STATUS = { '已付款': '#22c55e', '待付款': '#f59e0b', '已退款': '#f43f5e' };
+const ORDERS = [
+  ['#1042', '张晓', '已付款', 1280, '12-07 10:21'], ['#1041', '李明', '待付款', 360, '12-07 09:58'], ['#1040', '王芳', '已付款', 2450, '12-06 22:14'],
+  ['#1039', '赵磊', '已退款', 199, '12-06 18:40'], ['#1038', '陈静', '已付款', 880, '12-06 15:02'], ['#1037', '刘洋', '已付款', 4120, '12-06 11:37'],
+  ['#1036', '周婷', '待付款', 560, '12-05 20:05'], ['#1035', '吴昊', '已付款', 1500, '12-05 16:48'],
+].map(([id, who, st, amt, at]) => ({ key: id, id, who, st, amt, at }));
+table(document.getElementById('t'), [
+  { h: '订单', w: '90px', cell: (r) => esc(r.id), sort: (r) => r.id },
+  { h: '客户', cell: (r) => esc(r.who), sort: (r) => r.who },
+  { h: '状态', w: '110px', cell: (r) => `<span class="badge"><i style="background:${STATUS[r.st] || '#a1a1aa'}"></i>${esc(r.st)}</span>`, sort: (r) => r.st },
+  { h: '金额', w: '100px', n: 1, cell: (r) => '¥' + r.amt.toLocaleString(), sort: (r) => r.amt },
+  { h: '下单时间', w: '120px', cls: 'p', cell: (r) => esc(r.at), sort: (r) => r.at },
+], ORDERS, { per: 5 });
+</script>
+</body>
+</html>
