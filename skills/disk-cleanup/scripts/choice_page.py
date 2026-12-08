@@ -400,11 +400,15 @@ def main():
 
     done = [f"你定了不动、这次跳过的：{x}" for x in skipped] + notes
     title = f"磁盘清理 {date}｜确认清哪些"
-    PAGE = dict(id=f"disk-cleanup-{date}", title=title,
+    PAGE = dict(id=f"disk-cleanup-{date}", title=title, sub="默认做法都选好了，只改不同意的；点行首的箭头看说明",
+                cols=["哪一项", "能腾", "怎么做"], unit="bytes", total=dict(text="照现在的选择能腾约", on=["del", "nas"]),
+                tally={"del": "删", "nas": f"先传{BN}", "self": "你自己跑", "keep": "不动"},   # 不在里面的做法算进最后一个「不动」
                 groups=["一 · 常规缓存", "二 · 逐项定", "三 · 项目构建产物", "四 · 知道就行"], done=done, questions=Q)
     tpl = TEMPLATE.read_text()
-    a0 = tpl.index("const PAGE = {")
-    b0 = tpl.index("\n};\n", a0) + 3
+    a0 = tpl.find("const PAGE = {")
+    b0 = tpl.find("\n};\n", a0) + 3 if a0 >= 0 else 2
+    if a0 < 0 or b0 < 3:   # 模板里整段替换的边界：从 const PAGE = { 到第一个单独一行的 };
+        sys.exit(f"{TEMPLATE} 里找不到 const PAGE = {{ … 单独一行的 }}; 这一段，模板被改坏了")
     page = tpl[:a0] + "const PAGE = " + json.dumps(PAGE, ensure_ascii=False, indent=1).replace("<", "\\u003c") + ";" + tpl[b0:]
     (run / "选择页.html").write_text(page)
     (run / "候选.json").write_text(json.dumps(dict(title=title, date=date, items=cand), ensure_ascii=False, indent=1))

@@ -3,12 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>确认清哪些</title>
+<title>清单式选择页</title>
 <!--
-  选择页模板：choice_page.py 把数据填进下面 const PAGE 那一段，双击就能打开，不依赖任何库。
+  清单式选择页：很多项、每项已经选好默认做法，用户只改不同意的。只改下面 const PAGE 那一段（脚本生成时整段替换），双击就能打开，不依赖任何库。
+  PAGE 的字段：
+    id, title                    存储键和复制出来的第一行
+    sub, done, groups            可省：标题下一行灰字；右上角「已定」悬停清单；分组名（题目的 group 从 0 数）
+    cols: [名称列, 数字列, 做法列]  可省：表头；没有一题带 size 时数字列整列不显示
+    unit: 'bytes'                可省：size 按字节显示成 1.2G、300M；不写就原样显示
+    total: { text, on: [v…] }    可省：底栏大字，选了 on 里那些做法的项，size 加起来接在 text 后面
+    tally: { v: '叫法', … }      可省：底栏按做法计数；选项值不在里面的算进最后一个
+  每题：id, group, short（复制时用的短名）, sub（行里第二行灰字，不写就取 md 里「**是什么**：」那句或第一行）, md（点开看的说明）,
+       size, hist: [{ warn }]（红字）, last（上轮选的 v，优先当默认）, options: [{ v, name, gist, rec: 1 }]；不带 options 的题显示成表格下面的信息卡（title + body）。
   照这些组件（都是 MIT）的样子和交互重写：列表 shadcn/studio Data Table（展开子行）；做法切换 Cult UI Direction Aware Tabs；
   复制按钮 Kokonut UI Particle Button；复制提示 Coss UI Toast（锚定）。底部改动栏参照 Shadcn UI Blocks Unsaved Changes Form 的效果自己实现。
-  复制出来的文字格式：第一行【标题】，每题「题号. 短名：选 字母（选项名）；备注：……」，最后「别的想法：……」。apply.py 按这个格式对回 候选.json。
+  复制出来的文字格式：第一行【标题】，每题「题号. 短名：选 字母（选项名）；备注：……」，最后「别的想法：……」，和一次一题的选择页一样。
 -->
 <style>
 :root{--fg:#18181b;--muted:#71717a;--faint:#a1a1aa;--line:#e4e4e7;--soft:#f4f4f5;--bg:#fafafa;--rose:#e11d48;--rose-bg:#fff1f2}
@@ -111,12 +120,12 @@ canvas.burst{position:fixed;pointer-events:none;z-index:60}
 <body>
 <div class="wrap">
   <header>
-    <div><h1 id="title"></h1><div class="sub">默认做法都选好了，只改不同意的；点行首的箭头看说明</div></div>
+    <div><h1 id="title"></h1><div class="sub" id="sub"></div></div>
     <span class="done" id="done"></span>
   </header>
   <div class="tbl"><table>
-    <colgroup><col style="width:44px"><col><col style="width:84px"><col style="width:300px"><col style="width:96px"></colgroup>
-    <thead><tr><th></th><th>哪一项</th><th class="n">能腾</th><th>怎么做</th><th></th></tr></thead>
+    <colgroup id="cg"></colgroup>
+    <thead><tr id="head"></tr></thead>
     <tbody id="body"></tbody>
   </table></div>
   <div id="infos"></div>
@@ -133,16 +142,37 @@ canvas.burst{position:fixed;pointer-events:none;z-index:60}
 
 <script>
 const PAGE = {
+  id: '审查意见-示例',
+  title: '代码审查｜5 条意见怎么处理',
+  sub: '默认做法都选好了，只改不同意的',
+  cols: ['哪一条', '', '怎么办'],
+  tally: { fix: '改', later: '以后再说', skip: '不改' },
+  groups: ['一 · 会出错的', '二 · 写法'],
+  done: ['已经改了：登录接口漏了限流（上一轮定的）'],
+  questions: [
+    { id: 'tz', group: 0, short: '时区', md: '**是什么**：按服务器时区算「今天」，晚上 8 点以后的记录算到第二天\n\n- 出在 `stats.py` 第 42 行\n- 改法：统一用用户时区',
+      options: [{ v: 'fix', name: '改', gist: '改一行，补一条测试', rec: 1 }, { v: 'later', name: '以后再说', gist: '先记进待办' }, { v: 'skip', name: '不改', gist: '用户都在国内，影响小' }] },
+    { id: 'retry', group: 0, short: '重试', md: '**是什么**：上传失败不重试，网络抖一下就丢文件\n\n改法：失败后等 1、2、4 秒重试三次',
+      options: [{ v: 'fix', name: '改', gist: '加十几行', rec: 1 }, { v: 'later', name: '以后再说', gist: '先记进待办' }, { v: 'skip', name: '不改', gist: '让用户自己重传' }] },
+    { id: 'n1', group: 0, short: '列表慢', hist: [{ warn: '12-03 你说过这页先不优化' }], md: '**是什么**：列表页每行查一次数据库，200 行要 2 秒',
+      last: 'later', options: [{ v: 'fix', name: '改', gist: '改成一次查完', rec: 1 }, { v: 'later', name: '以后再说', gist: '照你以前定的' }, { v: 'skip', name: '不改', gist: '' }] },
+    { id: 'name', group: 1, short: '变量名', md: '**是什么**：好几个变量名看不出意思\n\n比如 `d`、`tmp2`',
+      options: [{ v: 'fix', name: '改', gist: '顺手改掉' }, { v: 'skip', name: '不改', gist: '只是写法，不影响结果', rec: 1 }] },
+    { id: 'dup', group: 1, short: '重复代码', md: '**是什么**：两个导出函数有 30 行一样\n\n```\nexport_csv()  export_xlsx()\n```',
+      options: [{ v: 'fix', name: '改', gist: '抽一个共用函数' }, { v: 'later', name: '以后再说', gist: '等第三处出现再抽', rec: 1 }] },
+    { id: 'note', short: '测试覆盖', title: '测试覆盖率 61%，比上次低 3 个点', body: ['低在新加的导出模块；不用在这页选。'] },
+  ],
 };
 </script>
 <script>
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const GB = 1024 ** 3, MB = 1024 ** 2;
-const fmt = (b) => b == null ? '—' : b >= GB ? (b / GB).toFixed(1) + 'G' : Math.max(1, Math.round(b / MB)) + 'M';
+const fmt = (b) => b == null ? '—' : PAGE.unit !== 'bytes' ? String(b) : b === 0 ? '0' : b >= GB ? (b / GB).toFixed(1) + 'G' : Math.max(1, Math.round(b / MB)) + 'M';
 const L = (i) => 'ABCDEFGHIJ'[i];
-const KEY = 'disk-cleanup|' + location.pathname + '|' + PAGE.id;
+const KEY = 'checklist|' + location.pathname + '|' + PAGE.id;
 const Q = PAGE.questions || [], OPTQ = Q.filter((q) => q.options && q.options.length);
+const COLS = PAGE.cols || ['哪一项', '', '怎么做'], HASNUM = OPTQ.some((q) => q.size != null), NC = HASNUM ? 5 : 4;
 const def = Object.fromEntries(OPTQ.map((q) => [q.id, q.last || (q.options.find((o) => o.rec) || q.options[0]).v]));
 // 只存和默认不同的选择，连同当时的默认一起存：重新生成页面、默认变了，旧的改动就作废，不会把旧默认当成你的选择
 function load() {
@@ -178,30 +208,35 @@ function md(src) {
   });
   return out.join('');
 }
-const whatOf = (q) => { const m = /\*\*是什么\*\*：([^\n]+)/.exec(q.md || ''); return m ? m[1] : (q.md || '').split('\n')[0].replace(/\*\*/g, ''); };
+const whatOf = (q) => { if (q.sub != null) return q.sub; const m = /\*\*是什么\*\*：([^\n]+)/.exec(q.md || ''); return m ? m[1] : (q.md || '').split('\n')[0].replace(/\*\*/g, ''); };
 const UNDO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>';
 const CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>';
 
 // ---------- 渲染 ----------
 $('title').textContent = PAGE.title; document.title = PAGE.title;
+$('sub').textContent = PAGE.sub || ''; $('sub').hidden = !PAGE.sub;
+$('cg').innerHTML = '<col style="width:44px"><col>' + (HASNUM ? '<col style="width:84px">' : '') + '<col style="width:300px"><col style="width:96px">';
+$('head').innerHTML = `<th></th><th>${esc(COLS[0])}</th>${HASNUM ? `<th class="n">${esc(COLS[1])}</th>` : ''}<th>${esc(COLS[2])}</th><th></th>`;
 const done = PAGE.done || [];
 $('done').innerHTML = done.length ? `✓ 已定 ${done.length} 件<span class="pop">${done.map((d) => `<div>${esc(d)}</div>`).join('')}</span>` : '';
 if (!done.length) $('done').style.display = 'none';
-const groups = PAGE.groups || [];
+// 不写 groups 就全放一组、不出组头；group 超出范围的归到最后一组，免得题目不显示却照样带进复制的文字
+const groups = PAGE.groups && PAGE.groups.length ? PAGE.groups : [''];
+const gOf = (q) => Math.min(Math.max(+q.group || 0, 0), groups.length - 1);
 let html = '';
 groups.forEach((g, gi) => {
-  const qs = OPTQ.filter((q) => (q.group || 0) === gi);
+  const qs = OPTQ.filter((q) => gOf(q) === gi);
   if (!qs.length) return;
-  html += `<tr class="grp"><td colspan="5">${esc(g)}<span>${qs.length} 项 · ${fmt(qs.reduce((a, q) => a + (q.size || 0), 0))}</span></td></tr>`;
+  if (g) html += `<tr class="grp"><td colspan="${NC}">${esc(g)}<span>${qs.length} 项${HASNUM ? ' · ' + fmt(qs.reduce((a, q) => a + (q.size || 0), 0)) : ''}</span></td></tr>`;
   qs.forEach((q) => {
     const warn = (q.hist || []).find((h) => h && h.warn);
     html += `<tr class="row" data-q="${esc(q.id)}">
       <td><button class="exp" type="button" aria-label="看说明">${CHEV}</button></td>
       <td><div class="nm">${esc(q.short)}</div><div class="nm-sub${warn ? ' warn' : ''}">${esc(warn ? warn.warn : whatOf(q))}</div></td>
-      <td class="n num">${fmt(q.size)}</td>
+      ${HASNUM ? `<td class="n num">${fmt(q.size)}</td>` : ''}
       <td><div class="seg" role="radiogroup" aria-label="${esc(q.short)}"><span class="ind"></span>${q.options.map((o) => `<button type="button" role="radio" data-v="${esc(o.v)}" title="${esc(o.gist || '')}">${esc(o.name)}${o.rec ? '<span class="rec" title="默认做法"></span>' : ''}</button>`).join('')}</div></td>
       <td class="st"></td></tr>
-      <tr class="detail" data-d="${esc(q.id)}" hidden><td colspan="5"><div class="panel">
+      <tr class="detail" data-d="${esc(q.id)}" hidden><td colspan="${NC}"><div class="panel">
         <div class="card">${md(q.md)}</div>
         <div class="side">${warn ? `<div class="warnbox">${esc(warn.warn)}</div>` : ''}<h4>各个做法</h4>
           <ul class="opts">${q.options.map((o) => `<li><b>${esc(o.name)}</b>：${esc(o.gist || '')}</li>`).join('')}</ul>
@@ -229,16 +264,17 @@ function paint(qid, animate) {
   row.querySelector('.st').innerHTML = st.v[qid] !== def[qid] ? `<span class="edited"><i></i>已改<button class="undo" type="button" title="恢复默认（${esc((OPTQ.find((q) => q.id === qid).options.find((o) => o.v === def[qid]) || {}).name)}）">${UNDO}</button></span>` : '';
 }
 function summary() {
-  let free = 0, cnt = { del: 0, keep: 0, self: 0, nas: 0 }, changed = [];
+  const T = PAGE.tally || {}, keys = Object.keys(T), cnt = Object.fromEntries(keys.map((k) => [k, 0])), changed = [];
+  let sum = 0;
   OPTQ.forEach((q) => {
     const v = st.v[q.id];
-    if (v === 'del' || v === 'nas') free += q.size || 0;
-    cnt[v in cnt ? v : 'keep']++;
+    if (PAGE.total && (PAGE.total.on || []).includes(v)) sum += q.size || 0;
+    if (keys.length) cnt[v in cnt ? v : keys[keys.length - 1]]++;
     if (v !== def[q.id]) changed.push(q.short);
   });
-  $('total').textContent = `照现在的选择能腾约 ${fmt(free)}`;
-  $('meta').innerHTML = [`删 ${cnt.del} 项`, cnt.nas ? `先传备份盘 ${cnt.nas} 项` : '', `不动 ${cnt.keep} 项`, cnt.self ? `你自己跑 ${cnt.self} 项` : '']
-    .filter(Boolean).map((s) => `<span>${s}</span>`).join('') + (changed.length ? `<span class="ch" title="${esc(changed.join('、'))}"><i></i>和默认比改了 ${changed.length} 项</span>` : '<span>都是默认做法</span>');
+  $('total').textContent = PAGE.total ? `${PAGE.total.text} ${fmt(sum)}` : `共 ${OPTQ.length} 项`;
+  $('meta').innerHTML = keys.filter((k) => cnt[k]).map((k) => `<span>${esc(T[k])} ${cnt[k]} 项</span>`).join('')
+    + (changed.length ? `<span class="ch" title="${esc(changed.join('、'))}"><i></i>和默认比改了 ${changed.length} 项</span>` : '<span>都是默认做法</span>');
   $('reset').disabled = !changed.length;
 }
 OPTQ.forEach((q) => paint(q.id, false));
