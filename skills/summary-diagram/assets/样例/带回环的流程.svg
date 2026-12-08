@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="329" viewBox="0 0 1080 329">
+<defs>
+<filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="2" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.06"/></filter>
+<marker id="ar" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0.5 L6 3 L0 5.5 Z" fill="#6B7280"/></marker>
+<marker id="ar0D9488" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0.5 L6 3 L0 5.5 Z" fill="#0D9488"/></marker>
+<marker id="arD97706" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0.5 L6 3 L0 5.5 Z" fill="#D97706"/></marker>
+</defs>
+<rect x="0" y="0" width="1080" height="329" fill="#F5F7FA"/>
+<text x="32.0" y="52.0" font-family="Noto Sans SC" font-size="24" font-weight="700" fill="#111827" text-anchor="start">带回环的流程</text>
+<rect x="32.0" y="66.0" width="40.0" height="4.0" rx="2" fill="#0D9488" />
+<rect x="32.0" y="96.0" width="1016.0" height="201.0" rx="12" fill="#FFFFFF" stroke="#E3E8EF" stroke-width="1" filter="url(#sh)"/>
+<rect x="56.0" y="120.0" width="215.0" height="71.0" rx="10" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1" />
+<text x="70.0" y="150.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#115E59" text-anchor="start">画 SVG</text>
+<text x="70.0" y="174.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">每张图一个脚本</text>
+<line x1="275.0" y1="155.5" x2="303.0" y2="155.5" stroke="#0D9488" stroke-width="1.5" marker-end="url(#ar0D9488)"/>
+<rect x="307.0" y="120.0" width="215.0" height="71.0" rx="10" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1" />
+<text x="321.0" y="150.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#115E59" text-anchor="start">检查</text>
+<text x="321.0" y="174.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">转换检查 0 错误</text>
+<line x1="526.0" y1="155.5" x2="554.0" y2="155.5" stroke="#0D9488" stroke-width="1.5" marker-end="url(#ar0D9488)"/>
+<rect x="558.0" y="120.0" width="215.0" height="71.0" rx="10" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1" />
+<text x="572.0" y="150.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#115E59" text-anchor="start">看图</text>
+<text x="572.0" y="174.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">本地 PNG</text>
+<line x1="777.0" y1="155.5" x2="805.0" y2="155.5" stroke="#0D9488" stroke-width="1.5" marker-end="url(#ar0D9488)"/>
+<rect x="809.0" y="120.0" width="215.0" height="71.0" rx="10" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1" />
+<text x="823.0" y="150.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#115E59" text-anchor="start">写飞书</text>
+<text x="823.0" y="174.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">看云端预览</text>
+<path d="M414.5 193.0 L414.5 225.0 L163.5 225.0 L163.5 197.0" stroke="#D97706" stroke-width="1.5" fill="none" stroke-dasharray="5 4" marker-end="url(#arD97706)"/>
+<text x="289.0" y="217.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#92400E" text-anchor="middle">有错误：回去改</text>
+<path d="M892.5 193.0 L892.5 265.0 L139.5 265.0 L139.5 197.0" stroke="#D97706" stroke-width="1.5" fill="none" stroke-dasharray="5 4" marker-end="url(#arD97706)"/>
+<text x="516.0" y="257.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#92400E" text-anchor="middle">预览出框：回去改</text>
+</svg>

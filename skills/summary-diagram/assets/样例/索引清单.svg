@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="360" viewBox="0 0 1080 360">
+<defs>
+<filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="2" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.06"/></filter>
+<marker id="ar" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0.5 L6 3 L0 5.5 Z" fill="#6B7280"/></marker>
+
+</defs>
+<rect x="0" y="0" width="1080" height="360" fill="#F5F7FA"/>
+<text x="32.0" y="52.0" font-family="Noto Sans SC" font-size="24" font-weight="700" fill="#111827" text-anchor="start">索引清单</text>
+<rect x="32.0" y="66.0" width="40.0" height="4.0" rx="2" fill="#16A34A" />
+<rect x="32.0" y="96.0" width="1016.0" height="232.0" rx="12" fill="#FFFFFF" stroke="#E3E8EF" stroke-width="1" filter="url(#sh)"/>
+<text x="56.0" y="150.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#166534" text-anchor="start">总结图指南</text>
+<text x="192.5" y="150.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">先读：四层怎么走、底线、构图、每篇两张</text>
+<line x1="56.0" y1="166.0" x2="1024.0" y2="166.0" stroke="#E5E7EB" stroke-width="1" />
+<text x="56.0" y="196.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#166534" text-anchor="start">组件库</text>
+<text x="192.5" y="196.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">挑组件：每种图式适合什么、长什么样、怎么调用</text>
+<line x1="56.0" y1="212.0" x2="1024.0" y2="212.0" stroke="#E5E7EB" stroke-width="1" />
+<text x="56.0" y="242.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#166534" text-anchor="start">画图工具</text>
+<text x="192.5" y="242.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">写脚本：画布、排版、组件、渲染、检查</text>
+<line x1="56.0" y1="258.0" x2="1024.0" y2="258.0" stroke="#E5E7EB" stroke-width="1" />
+<text x="56.0" y="288.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#166534" text-anchor="start">飞书适配</text>
+<text x="192.5" y="288.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">要放进飞书时读：转换规矩和写入脚本</text>
+</svg>

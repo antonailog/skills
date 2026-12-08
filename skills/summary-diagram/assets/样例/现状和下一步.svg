@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="312" viewBox="0 0 1080 312">
+<defs>
+<filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="2" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.06"/></filter>
+<marker id="ar" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0.5 L6 3 L0 5.5 Z" fill="#6B7280"/></marker>
+
+</defs>
+<rect x="0" y="0" width="1080" height="312" fill="#F5F7FA"/>
+<text x="32.0" y="52.0" font-family="Noto Sans SC" font-size="24" font-weight="700" fill="#111827" text-anchor="start">现状和下一步</text>
+<rect x="32.0" y="66.0" width="40.0" height="4.0" rx="2" fill="#16A34A" />
+<rect x="32.0" y="96.0" width="1016.0" height="184.0" rx="12" fill="#FFFFFF" stroke="#E3E8EF" stroke-width="1" filter="url(#sh)"/>
+<rect x="906.7" y="120.0" width="117.3" height="28.0" rx="14.0" fill="#F0FDF4" />
+<text x="965.4" y="139.2" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#166534" text-anchor="middle">2026-12-06</text>
+<text x="56.0" y="140.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">已经</text>
+<text x="556.0" y="140.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">下一步</text>
+<rect x="56.0" y="167.0" width="18.0" height="18.0" rx="4" fill="#16A34A" />
+<path d="M60 176 L64 180 L70 172" stroke="#FFFFFF" stroke-width="2" fill="none" />
+<text x="86.0" y="182.0" font-family="Noto Sans SC" font-size="18" font-weight="400" fill="#4B5563" text-anchor="start">四层框架和底线写进指南</text>
+<rect x="56.0" y="201.0" width="18.0" height="18.0" rx="4" fill="#16A34A" />
+<path d="M60 210 L64 214 L70 206" stroke="#FFFFFF" stroke-width="2" fill="none" />
+<text x="86.0" y="216.0" font-family="Noto Sans SC" font-size="18" font-weight="400" fill="#4B5563" text-anchor="start">图式抽成组件，附样例图</text>
+<rect x="56.0" y="235.0" width="18.0" height="18.0" rx="4" fill="#16A34A" />
+<path d="M60 244 L64 248 L70 240" stroke="#FFFFFF" stroke-width="2" fill="none" />
+<text x="86.0" y="250.0" font-family="Noto Sans SC" font-size="18" font-weight="400" fill="#4B5563" text-anchor="start">写飞书一条命令跑通</text>
+<rect x="556.0" y="167.0" width="18.0" height="18.0" rx="4" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.5" />
+<text x="586.0" y="182.0" font-family="Noto Sans SC" font-size="18" font-weight="400" fill="#111827" text-anchor="start">飞书知识库整理按组件铺开</text>
+<rect x="556.0" y="201.0" width="18.0" height="18.0" rx="4" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.5" />
+<text x="586.0" y="216.0" font-family="Noto Sans SC" font-size="18" font-weight="400" fill="#111827" text-anchor="start">攒用户偏好，补进指南</text>
+</svg>

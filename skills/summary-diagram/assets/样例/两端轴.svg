@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="378" viewBox="0 0 1080 378">
+<defs>
+<filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="2" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.06"/></filter>
+<marker id="ar" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0.5 L6 3 L0 5.5 Z" fill="#6B7280"/></marker>
+<marker id="ar16A34A" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0.5 L6 3 L0 5.5 Z" fill="#16A34A"/></marker>
+</defs>
+<rect x="0" y="0" width="1080" height="378" fill="#F5F7FA"/>
+<text x="32.0" y="52.0" font-family="Noto Sans SC" font-size="24" font-weight="700" fill="#111827" text-anchor="start">两端轴</text>
+<rect x="32.0" y="66.0" width="40.0" height="4.0" rx="2" fill="#16A34A" />
+<rect x="32.0" y="96.0" width="1016.0" height="250.0" rx="12" fill="#FFFFFF" stroke="#E3E8EF" stroke-width="1" filter="url(#sh)"/>
+<text x="56.0" y="140.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#6B7280" text-anchor="start">姿态低、没有 ego</text>
+<text x="1024.0" y="140.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#6B7280" text-anchor="end">可以有 ego</text>
+<line x1="56.0" y1="158.0" x2="1020.0" y2="158.0" stroke="#BBF7D0" stroke-width="3" />
+<line x1="1000.0" y1="158.0" x2="1024.0" y2="158.0" stroke="#16A34A" stroke-width="2" marker-end="url(#ar16A34A)"/>
+<circle cx="169.5" cy="158" r="8" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.5"/>
+<line x1="169.5" y1="166.0" x2="169.5" y2="184.0" stroke="#BBF7D0" stroke-width="1.5" />
+<rect x="56.0" y="184.0" width="227.0" height="138.0" rx="10" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1" />
+<text x="74.0" y="218.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">小红书</text>
+<text x="74.0" y="249.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">真人感</text>
+<text x="74.0" y="275.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">让人愿意评论、</text>
+<text x="74.0" y="301.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">愿意分享的口吻</text>
+<circle cx="416.5" cy="158" r="8" fill="#BBF7D0" stroke="#16A34A" stroke-width="1.5"/>
+<line x1="416.5" y1="166.0" x2="416.5" y2="184.0" stroke="#BBF7D0" stroke-width="1.5" />
+<rect x="303.0" y="184.0" width="227.0" height="138.0" rx="10" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1" />
+<text x="321.0" y="218.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">公众号</text>
+<text x="321.0" y="249.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">知识传播、平等</text>
+<text x="321.0" y="275.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">像真人讲故事一样讲</text>
+<circle cx="663.5" cy="158" r="8" fill="#16A34A" stroke="#16A34A" stroke-width="1.5"/>
+<line x1="663.5" y1="166.0" x2="663.5" y2="184.0" stroke="#BBF7D0" stroke-width="1.5" />
+<rect x="550.0" y="184.0" width="227.0" height="138.0" rx="10" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1" />
+<text x="568.0" y="218.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">即刻</text>
+<text x="568.0" y="249.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">小圈子、高知识密度</text>
+<text x="568.0" y="275.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">精英感</text>
+<circle cx="910.5" cy="158" r="8" fill="#14301F" stroke="#16A34A" stroke-width="1.5"/>
+<line x1="910.5" y1="166.0" x2="910.5" y2="184.0" stroke="#BBF7D0" stroke-width="1.5" />
+<rect x="797.0" y="184.0" width="227.0" height="138.0" rx="10" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1" />
+<text x="815.0" y="218.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">X</text>
+<text x="815.0" y="249.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">吸引力法则</text>
+<text x="815.0" y="275.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">工具罗列</text>
+</svg>

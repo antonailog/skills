@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="496" viewBox="0 0 1080 496">
+<defs>
+<filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="2" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.06"/></filter>
+<marker id="ar" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0.5 L6 3 L0 5.5 Z" fill="#6B7280"/></marker>
+
+</defs>
+<rect x="0" y="0" width="1080" height="496" fill="#F5F7FA"/>
+<text x="32.0" y="52.0" font-family="Noto Sans SC" font-size="24" font-weight="700" fill="#111827" text-anchor="start">能力矩阵</text>
+<rect x="32.0" y="66.0" width="40.0" height="4.0" rx="2" fill="#6366F1" />
+<rect x="32.0" y="96.0" width="1016.0" height="368.0" rx="12" fill="#FFFFFF" stroke="#E3E8EF" stroke-width="1" filter="url(#sh)"/>
+<text x="346.5" y="138.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#6B7280" text-anchor="middle">放飞书</text>
+<text x="617.5" y="138.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#6B7280" text-anchor="middle">正文换字体</text>
+<text x="888.5" y="138.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#6B7280" text-anchor="middle">英文是手写或衬线</text>
+<line x1="56.0" y1="152.0" x2="1024.0" y2="152.0" stroke="#D1D5DB" stroke-width="1" />
+<text x="56.0" y="182.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">思源黑体</text>
+<circle cx="346.5" cy="176.0" r="11" fill="#6366F1"/>
+<path d="M341.5 176.0 L345.5 180.0 L351.5 172.0" stroke="#FFFFFF" stroke-width="2" fill="none" />
+<text x="617.5" y="181.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#6B7280" text-anchor="middle">—</text>
+<circle cx="888.5" cy="176.0" r="11" fill="#E5E7EB"/>
+<line x1="884.5" y1="172.0" x2="892.5" y2="180.0" stroke="#6B7280" stroke-width="2" />
+<line x1="892.5" y1="172.0" x2="884.5" y2="180.0" stroke="#6B7280" stroke-width="2" />
+<line x1="56.0" y1="200.0" x2="1024.0" y2="200.0" stroke="#E5E7EB" stroke-width="1" />
+<text x="56.0" y="230.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">思源宋体</text>
+<circle cx="346.5" cy="224.0" r="11" fill="#E5E7EB"/>
+<line x1="342.5" y1="220.0" x2="350.5" y2="228.0" stroke="#6B7280" stroke-width="2" />
+<line x1="350.5" y1="220.0" x2="342.5" y2="228.0" stroke="#6B7280" stroke-width="2" />
+<circle cx="617.5" cy="224.0" r="11" fill="#6366F1"/>
+<path d="M612.5 224.0 L616.5 228.0 L622.5 220.0" stroke="#FFFFFF" stroke-width="2" fill="none" />
+<circle cx="888.5" cy="224.0" r="11" fill="#E5E7EB"/>
+<line x1="884.5" y1="220.0" x2="892.5" y2="228.0" stroke="#6B7280" stroke-width="2" />
+<line x1="892.5" y1="220.0" x2="884.5" y2="228.0" stroke="#6B7280" stroke-width="2" />
+<line x1="56.0" y1="248.0" x2="1024.0" y2="248.0" stroke="#E5E7EB" stroke-width="1" />
+<text x="56.0" y="278.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">霞鹜文楷</text>
+<circle cx="346.5" cy="272.0" r="11" fill="#E5E7EB"/>
+<line x1="342.5" y1="268.0" x2="350.5" y2="276.0" stroke="#6B7280" stroke-width="2" />
+<line x1="350.5" y1="268.0" x2="342.5" y2="276.0" stroke="#6B7280" stroke-width="2" />
+<circle cx="617.5" cy="272.0" r="11" fill="#6366F1"/>
+<path d="M612.5 272.0 L616.5 276.0 L622.5 268.0" stroke="#FFFFFF" stroke-width="2" fill="none" />
+<circle cx="888.5" cy="272.0" r="11" fill="#E5E7EB"/>
+<line x1="884.5" y1="268.0" x2="892.5" y2="276.0" stroke="#6B7280" stroke-width="2" />
+<line x1="892.5" y1="268.0" x2="884.5" y2="276.0" stroke="#6B7280" stroke-width="2" />
+<line x1="56.0" y1="296.0" x2="1024.0" y2="296.0" stroke="#E5E7EB" stroke-width="1" />
+<text x="56.0" y="326.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">得意黑标题</text>
+<circle cx="346.5" cy="320.0" r="11" fill="#E5E7EB"/>
+<line x1="342.5" y1="316.0" x2="350.5" y2="324.0" stroke="#6B7280" stroke-width="2" />
+<line x1="350.5" y1="316.0" x2="342.5" y2="324.0" stroke="#6B7280" stroke-width="2" />
+<circle cx="617.5" cy="320.0" r="11" fill="#E5E7EB"/>
+<line x1="613.5" y1="316.0" x2="621.5" y2="324.0" stroke="#6B7280" stroke-width="2" />
+<line x1="621.5" y1="316.0" x2="613.5" y2="324.0" stroke="#6B7280" stroke-width="2" />
+<circle cx="888.5" cy="320.0" r="11" fill="#E5E7EB"/>
+<line x1="884.5" y1="316.0" x2="892.5" y2="324.0" stroke="#6B7280" stroke-width="2" />
+<line x1="892.5" y1="316.0" x2="884.5" y2="324.0" stroke="#6B7280" stroke-width="2" />
+<line x1="56.0" y1="344.0" x2="1024.0" y2="344.0" stroke="#E5E7EB" stroke-width="1" />
+<text x="56.0" y="374.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">英文手写</text>
+<circle cx="346.5" cy="368.0" r="11" fill="#E5E7EB"/>
+<line x1="342.5" y1="364.0" x2="350.5" y2="372.0" stroke="#6B7280" stroke-width="2" />
+<line x1="350.5" y1="364.0" x2="342.5" y2="372.0" stroke="#6B7280" stroke-width="2" />
+<circle cx="617.5" cy="368.0" r="11" fill="#6366F1"/>
+<path d="M612.5 368.0 L616.5 372.0 L622.5 364.0" stroke="#FFFFFF" stroke-width="2" fill="none" />
+<circle cx="888.5" cy="368.0" r="11" fill="#6366F1"/>
+<path d="M883.5 368.0 L887.5 372.0 L893.5 364.0" stroke="#FFFFFF" stroke-width="2" fill="none" />
+<line x1="56.0" y1="392.0" x2="1024.0" y2="392.0" stroke="#E5E7EB" stroke-width="1" />
+<text x="56.0" y="422.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">英文衬线标题</text>
+<circle cx="346.5" cy="416.0" r="11" fill="#E5E7EB"/>
+<line x1="342.5" y1="412.0" x2="350.5" y2="420.0" stroke="#6B7280" stroke-width="2" />
+<line x1="350.5" y1="412.0" x2="342.5" y2="420.0" stroke="#6B7280" stroke-width="2" />
+<circle cx="617.5" cy="416.0" r="11" fill="#E5E7EB"/>
+<line x1="613.5" y1="412.0" x2="621.5" y2="420.0" stroke="#6B7280" stroke-width="2" />
+<line x1="621.5" y1="412.0" x2="613.5" y2="420.0" stroke="#6B7280" stroke-width="2" />
+<circle cx="888.5" cy="416.0" r="11" fill="#6366F1"/>
+<path d="M883.5 416.0 L887.5 420.0 L893.5 412.0" stroke="#FFFFFF" stroke-width="2" fill="none" />
+<line x1="56.0" y1="440.0" x2="1024.0" y2="440.0" stroke="#E5E7EB" stroke-width="1" />
+</svg>

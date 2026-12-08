@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="328" viewBox="0 0 1080 328">
+<defs>
+<filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="2" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.06"/></filter>
+<marker id="ar" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0.5 L6 3 L0 5.5 Z" fill="#6B7280"/></marker>
+
+</defs>
+<rect x="0" y="0" width="1080" height="328" fill="#F5F7FA"/>
+<text x="32.0" y="52.0" font-family="Noto Sans SC" font-size="24" font-weight="700" fill="#111827" text-anchor="start">结论块</text>
+<rect x="32.0" y="66.0" width="40.0" height="4.0" rx="2" fill="#D97706" />
+<rect x="32.0" y="96.0" width="1016.0" height="200.0" rx="12" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1" />
+<rect x="32.0" y="96.0" width="8.0" height="200.0" rx="4" fill="#D97706" />
+<text x="68.0" y="137.0" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#4B5563" text-anchor="start">课程的统一问题是</text>
+<text x="68.0" y="188.0" font-family="Noto Sans SC" font-size="36" font-weight="700" fill="#92400E" text-anchor="start">给定数据和硬件预算，怎样训练出最好的模型。</text>
+<text x="68.0" y="232.0" font-family="Noto Sans SC" font-size="24" font-weight="700" fill="#92400E" text-anchor="start">accuracy = efficiency × resources</text>
+<text x="68.0" y="267.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">资源越贵，低效算法造成的浪费越大。</text>
+</svg>

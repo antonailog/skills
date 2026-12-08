@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="448" viewBox="0 0 1080 448">
+<defs>
+<filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="2" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.06"/></filter>
+<marker id="ar" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0.5 L6 3 L0 5.5 Z" fill="#6B7280"/></marker>
+
+</defs>
+<rect x="0" y="0" width="1080" height="448" fill="#F5F7FA"/>
+<text x="32.0" y="52.0" font-family="Noto Sans SC" font-size="24" font-weight="700" fill="#111827" text-anchor="start">文件树</text>
+<rect x="32.0" y="66.0" width="40.0" height="4.0" rx="2" fill="#2563EB" />
+<rect x="32.0" y="96.0" width="1016.0" height="320.0" rx="12" fill="#FFFFFF" stroke="#E3E8EF" stroke-width="1" filter="url(#sh)"/>
+<text x="56.0" y="143.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">summary-diagram/</text>
+<line x1="64.0" y1="149.0" x2="64.0" y2="171.0" stroke="#9CA3AF" stroke-width="1.5" />
+<line x1="64.0" y1="171.0" x2="80.0" y2="171.0" stroke="#9CA3AF" stroke-width="1.5" />
+<text x="86.0" y="177.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">SKILL.md</text>
+<text x="184.2" y="177.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#6B7280" text-anchor="start">入口：S1–S6 和红线</text>
+<line x1="64.0" y1="171.0" x2="64.0" y2="205.0" stroke="#9CA3AF" stroke-width="1.5" />
+<line x1="64.0" y1="205.0" x2="80.0" y2="205.0" stroke="#9CA3AF" stroke-width="1.5" />
+<text x="86.0" y="211.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">references/</text>
+<line x1="94.0" y1="217.0" x2="94.0" y2="239.0" stroke="#9CA3AF" stroke-width="1.5" />
+<line x1="94.0" y1="239.0" x2="110.0" y2="239.0" stroke="#9CA3AF" stroke-width="1.5" />
+<text x="116.0" y="245.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">总结图指南.md</text>
+<text x="253.9" y="245.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#6B7280" text-anchor="start">怎么理信息、怎么画</text>
+<line x1="94.0" y1="239.0" x2="94.0" y2="273.0" stroke="#9CA3AF" stroke-width="1.5" />
+<line x1="94.0" y1="273.0" x2="110.0" y2="273.0" stroke="#9CA3AF" stroke-width="1.5" />
+<text x="116.0" y="279.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#2563EB" text-anchor="start">组件库.md</text>
+<text x="216.5" y="279.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#6B7280" text-anchor="start">每种结构长什么样、怎么调用</text>
+<line x1="94.0" y1="273.0" x2="94.0" y2="307.0" stroke="#9CA3AF" stroke-width="1.5" />
+<line x1="94.0" y1="307.0" x2="110.0" y2="307.0" stroke="#9CA3AF" stroke-width="1.5" />
+<text x="116.0" y="313.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">飞书适配.md</text>
+<text x="235.2" y="313.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#6B7280" text-anchor="start">转飞书的规矩</text>
+<line x1="64.0" y1="205.0" x2="64.0" y2="341.0" stroke="#9CA3AF" stroke-width="1.5" />
+<line x1="64.0" y1="341.0" x2="80.0" y2="341.0" stroke="#9CA3AF" stroke-width="1.5" />
+<text x="86.0" y="347.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">scripts/</text>
+<text x="164.2" y="347.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#6B7280" text-anchor="start">画布、组件、渲染、检查、读写飞书</text>
+<line x1="64.0" y1="341.0" x2="64.0" y2="375.0" stroke="#9CA3AF" stroke-width="1.5" />
+<line x1="64.0" y1="375.0" x2="80.0" y2="375.0" stroke="#9CA3AF" stroke-width="1.5" />
+<text x="86.0" y="381.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">assets/</text>
+<text x="162.9" y="381.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#6B7280" text-anchor="start">样例图、字体</text>
+</svg>

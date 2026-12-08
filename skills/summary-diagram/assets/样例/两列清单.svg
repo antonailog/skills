@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="384" viewBox="0 0 1080 384">
+<defs>
+<filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="2" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.06"/></filter>
+<marker id="ar" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0.5 L6 3 L0 5.5 Z" fill="#6B7280"/></marker>
+
+</defs>
+<rect x="0" y="0" width="1080" height="384" fill="#F5F7FA"/>
+<text x="32.0" y="52.0" font-family="Noto Sans SC" font-size="24" font-weight="700" fill="#111827" text-anchor="start">两列清单</text>
+<rect x="32.0" y="66.0" width="40.0" height="4.0" rx="2" fill="#6366F1" />
+<rect x="32.0" y="96.0" width="1016.0" height="256.0" rx="12" fill="#FFFFFF" stroke="#E3E8EF" stroke-width="1" filter="url(#sh)"/>
+<text x="56.0" y="136.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#6B7280" text-anchor="start">不加</text>
+<circle cx="65.0" cy="164.0" r="9" fill="#E5E7EB"/>
+<line x1="62.0" y1="161.0" x2="68.0" y2="167.0" stroke="#6B7280" stroke-width="1.8" />
+<line x1="68.0" y1="161.0" x2="62.0" y2="167.0" stroke="#6B7280" stroke-width="1.8" />
+<text x="84.0" y="170.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#4B5563" text-anchor="start">「关键」「核心」这类自封的标签</text>
+<text x="84.0" y="194.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#6B7280" text-anchor="start">原文没说它关键</text>
+<circle cx="65.0" cy="224.0" r="9" fill="#E5E7EB"/>
+<line x1="62.0" y1="221.0" x2="68.0" y2="227.0" stroke="#6B7280" stroke-width="1.8" />
+<line x1="68.0" y1="221.0" x2="62.0" y2="227.0" stroke="#6B7280" stroke-width="1.8" />
+<text x="84.0" y="230.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#4B5563" text-anchor="start">原文没有的数字</text>
+<text x="84.0" y="254.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#6B7280" text-anchor="start">图会被单独拿去看，没人回头对原文</text>
+<circle cx="65.0" cy="284.0" r="9" fill="#E5E7EB"/>
+<line x1="62.0" y1="281.0" x2="68.0" y2="287.0" stroke="#6B7280" stroke-width="1.8" />
+<line x1="68.0" y1="281.0" x2="62.0" y2="287.0" stroke="#6B7280" stroke-width="1.8" />
+<text x="84.0" y="290.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#4B5563" text-anchor="start">替原文配的自测题答案</text>
+<text x="84.0" y="314.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#6B7280" text-anchor="start">原文没给答案就只画题目</text>
+<text x="552.0" y="136.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#6366F1" text-anchor="start">可以加</text>
+<circle cx="561.0" cy="164.0" r="9" fill="#6366F1"/>
+<path d="M557.0 164.0 L560.0 167.0 L565.0 161.0" stroke="#FFFFFF" stroke-width="2" fill="none" />
+<text x="580.0" y="170.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#111827" text-anchor="start">模块名（概括这块讲什么）</text>
+<circle cx="561.0" cy="192.0" r="9" fill="#6366F1"/>
+<path d="M557.0 192.0 L560.0 195.0 L565.0 189.0" stroke="#FFFFFF" stroke-width="2" fill="none" />
+<text x="580.0" y="198.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#111827" text-anchor="start">序号</text>
+<circle cx="561.0" cy="220.0" r="9" fill="#6366F1"/>
+<path d="M557.0 220.0 L560.0 223.0 L565.0 217.0" stroke="#FFFFFF" stroke-width="2" fill="none" />
+<text x="580.0" y="226.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#111827" text-anchor="start">「—」「同上」</text>
+<circle cx="561.0" cy="248.0" r="9" fill="#6366F1"/>
+<path d="M557.0 248.0 L560.0 251.0 L565.0 245.0" stroke="#FFFFFF" stroke-width="2" fill="none" />
+<text x="580.0" y="254.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#111827" text-anchor="start">箭头上的「调用」「读写」</text>
+</svg>

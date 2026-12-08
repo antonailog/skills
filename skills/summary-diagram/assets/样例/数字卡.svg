@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="302" viewBox="0 0 1080 302">
+<defs>
+<filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="2" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.06"/></filter>
+<marker id="ar" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0.5 L6 3 L0 5.5 Z" fill="#6B7280"/></marker>
+
+</defs>
+<rect x="0" y="0" width="1080" height="302" fill="#F5F7FA"/>
+<text x="32.0" y="52.0" font-family="Noto Sans SC" font-size="24" font-weight="700" fill="#111827" text-anchor="start">数字卡</text>
+<rect x="32.0" y="66.0" width="40.0" height="4.0" rx="2" fill="#16A34A" />
+<rect x="32.0" y="96.0" width="1016.0" height="174.0" rx="12" fill="#FFFFFF" stroke="#E3E8EF" stroke-width="1" filter="url(#sh)"/>
+<rect x="56.0" y="120.0" width="233.0" height="126.0" rx="10" fill="#F0FDF4" />
+<text x="74.0" y="168.0" font-family="Noto Sans SC" font-size="36" font-weight="700" fill="#16A34A" text-anchor="start">-93%</text>
+<text x="74.0" y="198.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#111827" text-anchor="start">MEMORY.md 瘦身</text>
+<text x="74.0" y="224.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">23.8KB → 1.6KB</text>
+<rect x="301.0" y="120.0" width="233.0" height="126.0" rx="10" fill="#F0FDF4" />
+<text x="319.0" y="168.0" font-family="Noto Sans SC" font-size="36" font-weight="700" fill="#16A34A" text-anchor="start">75–88%</text>
+<text x="319.0" y="198.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#111827" text-anchor="start">QMD 替代全量注入</text>
+<text x="319.0" y="224.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">5,500 → 约 1,200</text>
+<rect x="546.0" y="120.0" width="233.0" height="126.0" rx="10" fill="#F0FDF4" />
+<text x="564.0" y="168.0" font-family="Noto Sans SC" font-size="36" font-weight="700" fill="#16A34A" text-anchor="start">60–80%</text>
+<text x="564.0" y="198.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#111827" text-anchor="start">对话历史压缩幅度</text>
+<text x="564.0" y="224.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">旧历史压成摘要</text>
+<rect x="791.0" y="120.0" width="233.0" height="126.0" rx="10" fill="#14301F" />
+<text x="809.0" y="168.0" font-family="Noto Sans SC" font-size="36" font-weight="700" fill="#FDE68A" text-anchor="start">70–80%</text>
+<text x="809.0" y="198.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="start">每轮输入总降幅</text>
+<text x="809.0" y="224.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#CBD5E1" text-anchor="start">10,000+ → 2,000–3,000</text>
+</svg>

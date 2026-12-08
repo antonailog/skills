@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="366" viewBox="0 0 1080 366">
+<defs>
+<filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="2" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.06"/></filter>
+<marker id="ar" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0.5 L6 3 L0 5.5 Z" fill="#6B7280"/></marker>
+
+</defs>
+<rect x="0" y="0" width="1080" height="366" fill="#F5F7FA"/>
+<text x="32.0" y="52.0" font-family="Noto Sans SC" font-size="24" font-weight="700" fill="#111827" text-anchor="start">左右对照</text>
+<rect x="32.0" y="66.0" width="40.0" height="4.0" rx="2" fill="#6366F1" />
+<rect x="32.0" y="96.0" width="1016.0" height="238.0" rx="12" fill="#FFFFFF" stroke="#E3E8EF" stroke-width="1" filter="url(#sh)"/>
+<rect x="125.0" y="120.0" width="86.4" height="28.0" rx="14.0" fill="#EEF2FF" />
+<text x="168.2" y="139.2" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#3730A3" text-anchor="middle">非个人向</text>
+<rect x="582.5" y="120.0" width="70.8" height="28.0" rx="14.0" fill="#EEF2FF" />
+<text x="617.9" y="139.2" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#3730A3" text-anchor="middle">个人向</text>
+<text x="56.0" y="188.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">例子</text>
+<text x="125.0" y="186.0" font-family="Noto Sans SC" font-size="18" font-weight="400" fill="#111827" text-anchor="start">介绍一个自己没参加的活动</text>
+<text x="582.5" y="186.0" font-family="Noto Sans SC" font-size="18" font-weight="400" fill="#111827" text-anchor="start">经验分享、产品介绍、工具分享</text>
+<rect x="48.0" y="210.0" width="984.0" height="52.0" rx="8" fill="#FFFBEB" />
+<text x="56.0" y="240.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#92400E" text-anchor="start">背后</text>
+<text x="125.0" y="238.0" font-family="Noto Sans SC" font-size="18" font-weight="400" fill="#111827" text-anchor="start">没有「我」</text>
+<text x="582.5" y="238.0" font-family="Noto Sans SC" font-size="18" font-weight="400" fill="#111827" text-anchor="start">有一个鲜活的「我」</text>
+<line x1="56.0" y1="262.0" x2="1024.0" y2="262.0" stroke="#E5E7EB" stroke-width="1" />
+<text x="56.0" y="292.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">风格</text>
+<text x="125.0" y="290.0" font-family="Noto Sans SC" font-size="18" font-weight="400" fill="#111827" text-anchor="start">只有口语风格</text>
+<text x="582.5" y="290.0" font-family="Noto Sans SC" font-size="18" font-weight="400" fill="#111827" text-anchor="start">带情绪、感受、说话风格</text>
+</svg>

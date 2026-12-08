@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="438" viewBox="0 0 1080 438">
+<defs>
+<filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="2" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.06"/></filter>
+<marker id="ar" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0.5 L6 3 L0 5.5 Z" fill="#6B7280"/></marker>
+
+</defs>
+<rect x="0" y="0" width="1080" height="438" fill="#F5F7FA"/>
+<text x="32.0" y="52.0" font-family="Noto Sans SC" font-size="24" font-weight="700" fill="#111827" text-anchor="start">前后对比条</text>
+<rect x="32.0" y="66.0" width="40.0" height="4.0" rx="2" fill="#6366F1" />
+<rect x="32.0" y="96.0" width="1016.0" height="310.0" rx="12" fill="#FFFFFF" stroke="#E3E8EF" stroke-width="1" filter="url(#sh)"/>
+<text x="271.4" y="136.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#92400E" text-anchor="start">压缩前（每轮）</text>
+<text x="577.7" y="136.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#3730A3" text-anchor="start">压缩后（每轮）</text>
+<text x="56.0" y="174.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">MEMORY.md 注入</text>
+<rect x="271.4" y="158.0" width="286.3" height="24.0" rx="5" fill="#FDE68A" />
+<text x="281.4" y="175.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#92400E" text-anchor="start">约 5,500</text>
+<rect x="577.7" y="158.0" width="20.8" height="24.0" rx="5" fill="#C7D2FE" />
+<text x="606.5" y="175.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#3730A3" text-anchor="start">约 400</text>
+<rect x="904.0" y="156.0" width="60.3" height="28.0" rx="14.0" fill="#EEF2FF" />
+<text x="934.1" y="175.2" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#3730A3" text-anchor="middle">-93%</text>
+<text x="56.0" y="220.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">记忆检索</text>
+<text x="271.4" y="221.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#92400E" text-anchor="start">0（全量注入）</text>
+<rect x="577.7" y="204.0" width="62.5" height="24.0" rx="5" fill="#C7D2FE" />
+<text x="648.2" y="221.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#3730A3" text-anchor="start">约 1,200（仅需要时）</text>
+<rect x="904.0" y="202.0" width="55.2" height="28.0" rx="14.0" fill="#EEF2FF" />
+<text x="931.6" y="221.2" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#3730A3" text-anchor="middle">按需</text>
+<text x="56.0" y="266.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">对话历史</text>
+<rect x="271.4" y="250.0" width="257.7" height="24.0" rx="5" fill="#FFFFFF" stroke="#D97706" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="281.4" y="267.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#92400E" text-anchor="start">无限增长</text>
+<rect x="577.7" y="250.0" width="257.7" height="24.0" rx="5" fill="#FFFFFF" stroke="#6366F1" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="587.7" y="267.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#3730A3" text-anchor="start">自动压缩</text>
+<rect x="904.0" y="248.0" width="112.7" height="28.0" rx="14.0" fill="#EEF2FF" />
+<text x="960.3" y="267.2" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#3730A3" text-anchor="middle">约 60–80%</text>
+<line x1="56.0" y1="290.0" x2="1024.0" y2="290.0" stroke="#E5E7EB" stroke-width="1" />
+<rect x="52.0" y="306.0" width="976.0" height="76.0" rx="10" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1" />
+<text x="72.0" y="352.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">每轮输入</text>
+<text x="271.4" y="356.0" font-family="Noto Sans SC" font-size="36" font-weight="700" fill="#92400E" text-anchor="start">10,000+</text>
+<text x="577.7" y="356.0" font-family="Noto Sans SC" font-size="36" font-weight="700" fill="#3730A3" text-anchor="start">2,000–3,000</text>
+<rect x="884.0" y="328.0" width="134.0" height="34.0" rx="17.0" fill="#FFFFFF" />
+<text x="951.0" y="351.3" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#3730A3" text-anchor="middle">约 70–80%</text>
+</svg>

@@ -1,0 +1,1 @@
+{"name":"zongjietu-fonts","private":true,"dependencies":{"@chinese-fonts/dyh":"^3.0.0","@chinese-fonts/zqfs":"^3.0.0","@fontsource-variable/caveat":"^5.3.1","@fontsource-variable/jetbrains-mono":"^5.3.1","@fontsource-variable/noto-serif-sc":"^5.3.2","@fontsource/instrument-serif":"^5.3.1","@fontsource/ma-shan-zheng":"^5.3.2","lxgw-wenkai-webfont":"^1.7.0"}}

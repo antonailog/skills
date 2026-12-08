@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="314" viewBox="0 0 1080 314">
+<defs>
+<filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="2" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.06"/></filter>
+<marker id="ar" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0.5 L6 3 L0 5.5 Z" fill="#6B7280"/></marker>
+
+</defs>
+<rect x="0" y="0" width="1080" height="314" fill="#F5F7FA"/>
+<text x="32.0" y="52.0" font-family="Noto Sans SC" font-size="24" font-weight="700" fill="#111827" text-anchor="start">代码块</text>
+<rect x="32.0" y="66.0" width="40.0" height="4.0" rx="2" fill="#D97706" />
+<rect x="32.0" y="96.0" width="1016.0" height="186.0" rx="10" fill="#F3F4F6" stroke="#E5E7EB" stroke-width="1" />
+<text x="56.0" y="130.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#6B7280" text-anchor="start">一张图从头到尾</text>
+<text x="56.0" y="162.0" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="15" font-weight="400" fill="#111827" text-anchor="start">T=&lt;skill 目录&gt;/scripts</text>
+<text x="56.0" y="186.0" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="15" font-weight="400" fill="#111827" text-anchor="start"></text>
+<text x="56.0" y="210.0" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="15" font-weight="400" fill="#111827" text-anchor="start">python3 图一.py</text>
+<text x="209.0" y="210.0" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#92400E" text-anchor="start">← 每张图一个脚本</text>
+<text x="56.0" y="234.0" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="15" font-weight="400" fill="#111827" text-anchor="start">python3 $T/渲染.py 图一.svg 图二.svg</text>
+<text x="386.0" y="234.0" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#92400E" text-anchor="start">← 出 PNG，宽 1080</text>
+<text x="56.0" y="258.0" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="15" font-weight="400" fill="#111827" text-anchor="start">python3 $T/检查.py 图一.svg 图二.svg</text>
+<text x="386.0" y="258.0" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#92400E" text-anchor="start">← 转换检查，错误要是 0</text>
+</svg>

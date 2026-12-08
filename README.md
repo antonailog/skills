@@ -6,7 +6,7 @@
 
 知识整理、写作发布、写 Skill 和 prompt，以及写代码和做设计时用的 Skill，由 [@antonailog](https://github.com/antonailog) 构建与维护。开发流程的整套 Skill 在 [forge-skills](https://github.com/antonailog/forge-skills)。
 
-![Skills](https://img.shields.io/badge/skills-23-blue)
+![Skills](https://img.shields.io/badge/skills-24-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Platform](https://img.shields.io/badge/Claude%20Code-compatible-8A2BE2)
 
@@ -51,6 +51,7 @@
 <tr><td width="50%" valign="top"><a href="skills/research-with-gpt/"><img src="skills/research-with-gpt/examples/visual-design-basics/shots/card.jpg" alt="research-with-gpt：拆好 Deep Research 的题，替你跑完收回"></a><br><a href="skills/research-with-gpt/"><b>research-with-gpt</b></a> · 拆好 Deep Research 的题，替你跑完收回<br><sub>拿 ChatGPT Deep Research 调研一个陌生领域，一句话丢进去常常跑回泛泛而谈的报告，分几次问又各讲各的、互相重复，一次要跑几十分钟，方向错了整轮白跑。这个 Skill 先查你已有的调研，用双向钢人问清你真正想搞懂什么，拆成不超过 6 条互不重叠的方向，每条写成目标、背景、诉求三段的 prompt，并给研究模型留出自己补维度的空间；接着在 ChatGPT 官网同一个项目里把几项研究全部启动，定时检查、完成一项下载一项，回来写摘要和对照。最后给出一组覆盖真问题的报告原件，和一份讲清共识与矛盾的对照。</sub><br><sub><a href="skills/research-with-gpt/examples/visual-design-basics/">看这个例子 →</a></sub></td><td width="50%" valign="top"><a href="skills/study-guide/"><img src="skills/study-guide/examples/visual-design-basics/shots/card.jpg" alt="study-guide：把没读过的材料写成一篇能学的指南"></a><br><a href="skills/study-guide/"><b>study-guide</b></a> · 把没读过的材料写成一篇能学的指南<br><sub>想入门一个陌生领域，手上攒了几份报告、论文和视频却一份没读，挨个读又重复又打架，让 AI 总结常常是几份缩写拼在一起，数字没出处，提到的网站和作品也看不到样子。这个 Skill 先读完全部材料，拆成论点池，重复的合并、冲突的回原文裁决，自己搭一条新手能跟着走的主线，写一章样章给你确认；再找回报告丢掉的引用链接、回原网页核对关键论断，把文中提到的例子截图收齐，按读者要做的事配上图表，构建成知识页并在四个宽度自检，你说「发布」才上线。最后给出一篇图文并茂、每个事实都能点开核对的学习指南。</sub><br><sub><a href="skills/study-guide/examples/visual-design-basics/">看这个例子 →</a></sub></td></tr>
 <tr><td width="50%" valign="top"><a href="skills/podcast-summary/"><img src="skills/podcast-summary/examples/dwarkesh-karpathy/shots/card.jpg" alt="podcast-summary：把一期播客整理成图文笔记"></a><br><a href="skills/podcast-summary/"><b>podcast-summary</b></a> · 把一期播客整理成图文笔记<br><sub>听完一期长播客，过两天就只记得一两句，想复习又得重听。这个 Skill 读完整份文字稿，按听众会问的问题把内容重新分章，每章写成一句判断，画一张骨架图看全貌、一张总结图带走整期，再出一组带答案的问答；出完题让一个只看笔记、没听过节目的 AI 来答，答不上的地方回头补进正文。最后给出一份能学习、能复习、以后翻出来也能回顾的图文笔记。</sub><br><sub><a href="skills/podcast-summary/examples/dwarkesh-karpathy/">看这个例子 →</a></sub></td><td width="50%" valign="top"><a href="skills/paper-card/"><img src="skills/paper-card/examples/attention-is-all-you-need/shots/card.jpg" alt="paper-card：把论文读成一张学习卡片"></a><br><a href="skills/paper-card/"><b>paper-card</b></a> · 把论文读成一张学习卡片<br><sub>论文难读，多半卡在术语太多、数字不知道算高还是算低，读完也没留下能复习的东西。这个 Skill 按一套固定的卡片模板来读：先画一张结构图看全貌，再讲清它要解决什么问题、怎么做的、发现了什么；每个数字都说明跟谁比、算不算好，每个术语都换成白话。最后给出一张外行也看得懂、以后翻出来就能复习的学习卡片。</sub><br><sub><a href="skills/paper-card/examples/attention-is-all-you-need/">看这个例子 →</a></sub></td></tr>
 <tr><td width="50%" valign="top"><a href="skills/knowledge-canvas/"><img src="skills/knowledge-canvas/examples/nanogpt/shots/card.jpg" alt="knowledge-canvas：把代码仓库画成知识画布"></a><br><a href="skills/knowledge-canvas/"><b>knowledge-canvas</b></a> · 把代码仓库画成知识画布<br><sub>想弄懂一个陌生的代码仓库或一门课，常见做法是从头一路读下去，读到一半就分不清哪个模块管什么、数据从哪流到哪。这个 Skill 先把材料拆成模块和它们之间的关系，出一份结构稿请你确认，再生成一张能缩放、能拖动的画布：每个节点点开有中文说明和逐字截取的原文出处，旁边配一份同步的文档和有依据的常见疑问。最后给出一张一屏看全貌、点开看细节的知识画布。</sub><br><sub><a href="skills/knowledge-canvas/examples/nanogpt/">看这个例子 →</a></sub></td><td width="50%" valign="top"><a href="skills/lark-export/"><img src="skills/lark-export/examples/manus-context-engineering/shots/card.jpg" alt="lark-export：把飞书文档镜像成本地 Markdown"></a><br><a href="skills/lark-export/"><b>lark-export</b></a> · 把飞书文档镜像成本地 Markdown<br><sub>飞书里的文档想存到本地、放进代码仓库或交给 AI 读，手动复制会丢格式，图片还留在飞书上，原文一改本地就过时。这个 Skill 把一整棵知识库或单篇文档镜像成本地 Markdown：标题层级、表格、提示块都转过来，图片和附件下载到旁边的文件夹、路径改成本地的；以后再跑同一条命令就能同步到最新。最后给出一份离线能看、能搜索、AI 能直接读的本地副本。</sub><br><sub><a href="skills/lark-export/examples/manus-context-engineering/">看这个例子 →</a></sub></td></tr>
+<tr><td width="50%" valign="top"><a href="skills/summary-diagram/"><img src="skills/summary-diagram/examples/ui-design-readme/shots/card.jpg" alt="summary-diagram：把一份材料画成两张一眼看懂的总结图"></a><br><a href="skills/summary-diagram/"><b>summary-diagram</b></a> · 把一份材料画成两张一眼看懂的总结图<br><sub>长文档、技术笔记或代码模块写完，隔阵子回来还得从头翻一遍；直接让 AI 画总结图，出来的要么是把段落塞进框里的文字墙，要么全是纵向时间线，放进飞书想改一个字还得整张重画。这个 Skill 先读完全文整理信息清单，抽出一句结论和所有能画的结构，再按内容形状选两种明显不同的构图，从 45 个组件里拼出两张 SVG 长图；渲染后逐段看图查出框并跑飞书转换检查，直到 0 错误，要放飞书就直接写成能编辑的原生画板。最后给出两张构图不同、离开原文也能单独看懂的总结图。</sub><br><sub><a href="skills/summary-diagram/examples/ui-design-readme/">看这个例子 →</a></sub></td><td width="50%"></td></tr>
 </table>
 
 ### 写作发布
@@ -96,7 +97,7 @@
 <tr><td width="50%" valign="top"><a href="skills/image-prompt/"><img src="docs/diagrams/image-prompt.jpg" alt="image-prompt 结构图"></a><br><a href="skills/image-prompt/"><b>image-prompt</b></a> · 把出图需求写成生图 prompt</td><td width="50%" valign="top"><a href="skills/research-with-gpt/"><img src="docs/diagrams/research-with-gpt.jpg" alt="research-with-gpt 结构图"></a><br><a href="skills/research-with-gpt/"><b>research-with-gpt</b></a> · 拆好 Deep Research 的题，在官网跑完收回</td></tr>
 <tr><td width="50%" valign="top"><a href="skills/study-guide/"><img src="docs/diagrams/study-guide.jpg" alt="study-guide 结构图"></a><br><a href="skills/study-guide/"><b>study-guide</b></a> · 没读过的材料写成一篇能学的指南</td><td width="50%" valign="top"><a href="skills/agent-context-trace/"><img src="docs/diagrams/agent-context-trace.jpg" alt="agent-context-trace 结构图"></a><br><a href="skills/agent-context-trace/"><b>agent-context-trace</b></a> · 看清一次运行读了什么、先后做了什么</td></tr>
 <tr><td width="50%" valign="top"><a href="skills/html-deck/"><img src="docs/diagrams/html-deck.jpg" alt="html-deck 结构图"></a><br><a href="skills/html-deck/"><b>html-deck</b></a> · 能上台、能在页面上改的 HTML 演示稿</td><td width="50%" valign="top"><a href="skills/disk-cleanup/"><img src="docs/diagrams/disk-cleanup.jpg" alt="disk-cleanup 结构图"></a><br><a href="skills/disk-cleanup/"><b>disk-cleanup</b></a> · Mac 磁盘清一轮：看清占用，点选确认再删</td></tr>
-<tr><td width="50%" valign="top"><a href="skills/ui-design/"><img src="docs/diagrams/ui-design.jpg" alt="ui-design 结构图"></a><br><a href="skills/ui-design/"><b>ui-design</b></a> · 和你一起设计界面，每步看着真东西挑</td><td width="50%"></td></tr>
+<tr><td width="50%" valign="top"><a href="skills/ui-design/"><img src="docs/diagrams/ui-design.jpg" alt="ui-design 结构图"></a><br><a href="skills/ui-design/"><b>ui-design</b></a> · 和你一起设计界面，每步看着真东西挑</td><td width="50%" valign="top"><a href="skills/summary-diagram/"><img src="docs/diagrams/summary-diagram.jpg" alt="summary-diagram 结构图"></a><br><a href="skills/summary-diagram/"><b>summary-diagram</b></a> · 一份材料画成两张构图不同的总结图，可写进飞书原生画板</td></tr>
 </table>
 
 ## 已归档
@@ -182,6 +183,7 @@ skills/
 │   ├── research-with-gpt/
 │   ├── skill-build/
 │   ├── study-guide/
+│   ├── summary-diagram/
 │   ├── ui-design/
 │   ├── wechat-publisher/
 │   └── xhs-note/

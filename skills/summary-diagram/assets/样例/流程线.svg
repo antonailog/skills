@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="308" viewBox="0 0 1080 308">
+<defs>
+<filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="2" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.06"/></filter>
+<marker id="ar" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0.5 L6 3 L0 5.5 Z" fill="#6B7280"/></marker>
+<marker id="ar0D9488" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0.5 L6 3 L0 5.5 Z" fill="#0D9488"/></marker>
+</defs>
+<rect x="0" y="0" width="1080" height="308" fill="#F5F7FA"/>
+<text x="32.0" y="52.0" font-family="Noto Sans SC" font-size="24" font-weight="700" fill="#111827" text-anchor="start">流程线</text>
+<rect x="32.0" y="66.0" width="40.0" height="4.0" rx="2" fill="#0D9488" />
+<rect x="32.0" y="96.0" width="1016.0" height="180.0" rx="12" fill="#FFFFFF" stroke="#E3E8EF" stroke-width="1" filter="url(#sh)"/>
+<rect x="56.0" y="120.0" width="176.0" height="48.0" rx="8" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1" />
+<text x="70.0" y="149.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#115E59" text-anchor="start">历史累积</text>
+<line x1="235.0" y1="144.0" x2="251.0" y2="144.0" stroke="#0D9488" stroke-width="1.5" marker-end="url(#ar0D9488)"/>
+<text x="60.0" y="195.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">对话进行中，</text>
+<text x="60.0" y="219.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">历史消息不断累积</text>
+<rect x="254.0" y="120.0" width="176.0" height="48.0" rx="8" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1" />
+<text x="268.0" y="149.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#115E59" text-anchor="start">接近上限</text>
+<line x1="433.0" y1="144.0" x2="449.0" y2="144.0" stroke="#0D9488" stroke-width="1.5" marker-end="url(#ar0D9488)"/>
+<text x="258.0" y="195.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">估算 token 接近</text>
+<text x="258.0" y="219.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">上下文窗口上限</text>
+<rect x="452.0" y="120.0" width="176.0" height="48.0" rx="8" fill="#0B3B3C" />
+<text x="466.0" y="149.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="start">Memory Flush</text>
+<line x1="631.0" y1="144.0" x2="647.0" y2="144.0" stroke="#0D9488" stroke-width="1.5" marker-end="url(#ar0D9488)"/>
+<text x="456.0" y="195.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#111827" text-anchor="start">静默提醒 Agent</text>
+<text x="456.0" y="219.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#111827" text-anchor="start">把重要信息写进</text>
+<text x="456.0" y="243.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#111827" text-anchor="start">memory 文件</text>
+<rect x="650.0" y="120.0" width="176.0" height="48.0" rx="8" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1" />
+<text x="664.0" y="149.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#115E59" text-anchor="start">Compaction</text>
+<line x1="829.0" y1="144.0" x2="845.0" y2="144.0" stroke="#0D9488" stroke-width="1.5" marker-end="url(#ar0D9488)"/>
+<text x="654.0" y="195.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">旧历史压成</text>
+<text x="654.0" y="219.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">结构化摘要</text>
+<rect x="848.0" y="120.0" width="176.0" height="48.0" rx="8" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1" />
+<text x="862.0" y="149.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#115E59" text-anchor="start">下一轮</text>
+<text x="852.0" y="195.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">用「压缩摘要</text>
+<text x="852.0" y="219.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">+ 近期消息」</text>
+</svg>

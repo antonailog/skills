@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="370" viewBox="0 0 1080 370">
+<defs>
+<filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="2" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.06"/></filter>
+<marker id="ar" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0.5 L6 3 L0 5.5 Z" fill="#6B7280"/></marker>
+
+</defs>
+<rect x="0" y="0" width="1080" height="370" fill="#F5F7FA"/>
+<text x="32.0" y="52.0" font-family="Noto Sans SC" font-size="24" font-weight="700" fill="#111827" text-anchor="start">分组条形</text>
+<rect x="32.0" y="66.0" width="40.0" height="4.0" rx="2" fill="#6366F1" />
+<rect x="32.0" y="96.0" width="1016.0" height="242.0" rx="12" fill="#FFFFFF" stroke="#E3E8EF" stroke-width="1" filter="url(#sh)"/>
+<rect x="56.0" y="122.0" width="14.0" height="14.0" rx="3" fill="#6366F1" />
+<text x="78.0" y="135.0" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#4B5563" text-anchor="start">压缩前（每轮）</text>
+<rect x="211.0" y="122.0" width="14.0" height="14.0" rx="3" fill="#D97706" />
+<text x="233.0" y="135.0" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#4B5563" text-anchor="start">压缩后（每轮）</text>
+<text x="56.0" y="180.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">MEMORY.md 注入</text>
+<rect x="275.4" y="154.0" width="362.2" height="18.0" rx="4" fill="#6366F1" />
+<text x="645.6" y="168.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#4B5563" text-anchor="start">约 5,500</text>
+<rect x="275.4" y="176.0" width="26.3" height="18.0" rx="4" fill="#D97706" />
+<text x="309.8" y="190.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">约 400</text>
+<text x="56.0" y="240.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">记忆检索</text>
+<rect x="275.4" y="214.0" width="2.0" height="18.0" rx="4" fill="#6366F1" />
+<text x="285.4" y="228.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#4B5563" text-anchor="start">0（全量注入）</text>
+<rect x="275.4" y="236.0" width="79.0" height="18.0" rx="4" fill="#D97706" />
+<text x="362.5" y="250.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">约 1,200</text>
+<text x="56.0" y="300.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">每轮输入合计</text>
+<rect x="275.4" y="274.0" width="658.6" height="18.0" rx="4" fill="#6366F1" />
+<text x="942.0" y="288.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#4B5563" text-anchor="start">10,000+</text>
+<rect x="275.4" y="296.0" width="164.6" height="18.0" rx="4" fill="#D97706" />
+<text x="448.1" y="310.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">2,000–3,000</text>
+</svg>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="985" viewBox="0 0 1080 985">
+<defs>
+<filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="2" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.06"/></filter>
+<marker id="ar" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0.5 L6 3 L0 5.5 Z" fill="#6B7280"/></marker>
+<linearGradient id="pd2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B3B3C"/><stop offset="1" stop-color="#115E59"/></linearGradient>
+<marker id="ar0D9488" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0.5 L6 3 L0 5.5 Z" fill="#0D9488"/></marker>
+<marker id="arCBD5E1" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0.5 L6 3 L0 5.5 Z" fill="#CBD5E1"/></marker>
+<marker id="arD97706" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0.5 L6 3 L0 5.5 Z" fill="#D97706"/></marker>
+</defs>
+<rect x="0" y="0" width="1080" height="985" fill="#F5F7FA"/>
+<text x="32.0" y="52.0" font-family="Noto Sans SC" font-size="24" font-weight="700" fill="#111827" text-anchor="start">判定阶梯</text>
+<rect x="32.0" y="66.0" width="40.0" height="4.0" rx="2" fill="#0D9488" />
+<rect x="32.0" y="96.0" width="1016.0" height="500.0" rx="14" fill="url(#pd2)" />
+<text x="60.0" y="135.0" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#CBD5E1" text-anchor="start">深=True · 原文里的图怎么读</text>
+<rect x="60.0" y="150.0" width="499.2" height="77.0" rx="10" fill="#FFFFFF" fill-opacity="0.12"/>
+<text x="76.0" y="184.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="start">看 alt 描述</text>
+<text x="76.0" y="208.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#CBD5E1" text-anchor="start">线上版图片自带的文字转述</text>
+<line x1="563.2" y1="188.5" x2="619.2" y2="188.5" stroke="#D97706" stroke-width="1.5" marker-end="url(#arD97706)"/>
+<rect x="623.2" y="165.5" width="266.2" height="46.0" rx="8" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1" />
+<text x="635.2" y="192.5" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#92400E" text-anchor="start">只当线索：转述里夹着的评价不画</text>
+<line x1="88.0" y1="231.0" x2="88.0" y2="261.0" stroke="#CBD5E1" stroke-width="1.5" marker-end="url(#arCBD5E1)"/>
+<text x="102.0" y="251.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#CBD5E1" text-anchor="start">要画进图</text>
+<rect x="60.0" y="265.0" width="499.2" height="77.0" rx="10" fill="#FFFFFF" fill-opacity="0.12"/>
+<text x="76.0" y="299.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="start">下载原图</text>
+<text x="76.0" y="323.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#CBD5E1" text-anchor="start">lark-cli docs +media-download</text>
+<line x1="563.2" y1="303.5" x2="619.2" y2="303.5" stroke="#D97706" stroke-width="1.5" marker-end="url(#arD97706)"/>
+<rect x="623.2" y="280.5" width="171.8" height="46.0" rx="8" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1" />
+<text x="635.2" y="307.5" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#92400E" text-anchor="start">图里的字以原图为准</text>
+<line x1="88.0" y1="346.0" x2="88.0" y2="376.0" stroke="#CBD5E1" stroke-width="1.5" marker-end="url(#arCBD5E1)"/>
+<text x="102.0" y="366.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#CBD5E1" text-anchor="start">是白板</text>
+<rect x="60.0" y="380.0" width="499.2" height="77.0" rx="10" fill="#FFFFFF" fill-opacity="0.12"/>
+<text x="76.0" y="414.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="start">导出白板</text>
+<text x="76.0" y="438.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#CBD5E1" text-anchor="start">lark-cli whiteboard +export</text>
+<line x1="88.0" y1="461.0" x2="88.0" y2="491.0" stroke="#CBD5E1" stroke-width="1.5" marker-end="url(#arCBD5E1)"/>
+<text x="102.0" y="481.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#CBD5E1" text-anchor="start">还读不清</text>
+<rect x="60.0" y="495.0" width="499.2" height="77.0" rx="10" fill="#FFFFFF" fill-opacity="0.12"/>
+<text x="76.0" y="529.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="start">不画、不猜</text>
+<text x="76.0" y="553.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#CBD5E1" text-anchor="start">在信息清单里写明缺了哪块</text>
+<rect x="32.0" y="616.0" width="1016.0" height="337.0" rx="12" fill="#FFFFFF" stroke="#E3E8EF" stroke-width="1" filter="url(#sh)"/>
+<text x="56.0" y="655.0" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#4B5563" text-anchor="start">没有出口时就是竖排因果链 · 浅色</text>
+<rect x="56.0" y="670.0" width="968.0" height="53.0" rx="10" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1" />
+<text x="72.0" y="704.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#115E59" text-anchor="start">一张图讲清楚</text>
+<line x1="84.0" y1="727.0" x2="84.0" y2="757.0" stroke="#0D9488" stroke-width="1.5" marker-end="url(#ar0D9488)"/>
+<text x="98.0" y="747.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#0D9488" text-anchor="start">所以</text>
+<rect x="56.0" y="761.0" width="968.0" height="53.0" rx="10" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1" />
+<text x="72.0" y="795.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#115E59" text-anchor="start">每块先给结论</text>
+<line x1="84.0" y1="818.0" x2="84.0" y2="848.0" stroke="#0D9488" stroke-width="1.5" marker-end="url(#ar0D9488)"/>
+<text x="98.0" y="838.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#0D9488" text-anchor="start">但是</text>
+<rect x="56.0" y="852.0" width="968.0" height="77.0" rx="10" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1" />
+<text x="72.0" y="886.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#115E59" text-anchor="start">细节不为了短而删</text>
+<text x="72.0" y="910.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">同类的合并，重复的只留一处</text>
+</svg>

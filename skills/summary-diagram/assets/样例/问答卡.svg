@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="442" viewBox="0 0 1080 442">
+<defs>
+<filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="2" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.06"/></filter>
+<marker id="ar" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0.5 L6 3 L0 5.5 Z" fill="#6B7280"/></marker>
+
+</defs>
+<rect x="0" y="0" width="1080" height="442" fill="#F5F7FA"/>
+<text x="32.0" y="52.0" font-family="Noto Sans SC" font-size="24" font-weight="700" fill="#111827" text-anchor="start">问答卡</text>
+<rect x="32.0" y="66.0" width="40.0" height="4.0" rx="2" fill="#16A34A" />
+<rect x="32.0" y="96.0" width="1016.0" height="314.0" rx="12" fill="#FFFFFF" stroke="#E3E8EF" stroke-width="1" filter="url(#sh)"/>
+<rect x="56.0" y="120.0" width="476.0" height="125.0" rx="10" fill="#F0FDF4" />
+<rect x="76.0" y="140.0" width="34.1" height="28.0" rx="14.0" fill="#166534" />
+<text x="93.1" y="159.2" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">Q</text>
+<text x="120.0" y="161.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">为什么每篇画两张？</text>
+<text x="120.0" y="192.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">看多了才知道哪类图更喜欢；</text>
+<text x="120.0" y="218.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">用户选的记进台账，攒多了沉淀风格</text>
+<rect x="548.0" y="120.0" width="476.0" height="125.0" rx="10" fill="#F0FDF4" />
+<rect x="568.0" y="140.0" width="34.1" height="28.0" rx="14.0" fill="#166534" />
+<text x="585.1" y="159.2" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">Q</text>
+<text x="612.0" y="161.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">标签从哪取？</text>
+<text x="612.0" y="192.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">构图名、组件名，不自造新词，</text>
+<text x="612.0" y="218.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">方便以后按标签统计</text>
+<rect x="56.0" y="261.0" width="476.0" height="125.0" rx="10" fill="#F0FDF4" />
+<rect x="76.0" y="281.0" width="34.1" height="28.0" rx="14.0" fill="#166534" />
+<text x="93.1" y="300.2" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">Q</text>
+<text x="120.0" y="302.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">一张图最重的地方有几个？</text>
+<text x="120.0" y="333.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">一个：用主色或深色底，</text>
+<text x="120.0" y="359.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">其余都比它轻</text>
+<rect x="548.0" y="261.0" width="476.0" height="125.0" rx="10" fill="#F0FDF4" />
+<rect x="568.0" y="281.0" width="34.1" height="28.0" rx="14.0" fill="#166534" />
+<text x="585.1" y="300.2" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">Q</text>
+<text x="612.0" y="302.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">原文没有数字能画占比条吗？</text>
+<text x="612.0" y="333.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">不能。长短不按数字画，</text>
+<text x="612.0" y="359.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">不如不画</text>
+</svg>

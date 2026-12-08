@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="376" viewBox="0 0 1080 376">
+<defs>
+<filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="2" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.06"/></filter>
+<marker id="ar" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0.5 L6 3 L0 5.5 Z" fill="#6B7280"/></marker>
+<marker id="ar6B7280" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0.5 L6 3 L0 5.5 Z" fill="#6B7280"/></marker>
+</defs>
+<rect x="0" y="0" width="1080" height="376" fill="#F5F7FA"/>
+<text x="32.0" y="52.0" font-family="Noto Sans SC" font-size="24" font-weight="700" fill="#111827" text-anchor="start">坑和改法</text>
+<rect x="32.0" y="66.0" width="40.0" height="4.0" rx="2" fill="#6366F1" />
+<rect x="32.0" y="96.0" width="1016.0" height="248.0" rx="12" fill="#FFFFFF" stroke="#E3E8EF" stroke-width="1" filter="url(#sh)"/>
+<text x="56.0" y="136.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#92400E" text-anchor="start">踩过的坑</text>
+<text x="568.0" y="136.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#3730A3" text-anchor="start">后来的改法</text>
+<rect x="56.0" y="150.0" width="456.0" height="50.0" rx="8" fill="#FFFBEB" />
+<text x="72.0" y="177.0" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#92400E" text-anchor="start">飞书按 1.5 倍行高排字，字往下掉</text>
+<line x1="522.0" y1="175.0" x2="558.0" y2="175.0" stroke="#6B7280" stroke-width="1.5" marker-end="url(#ar6B7280)"/>
+<rect x="568.0" y="150.0" width="456.0" height="50.0" rx="8" fill="#EEF2FF" />
+<text x="584.0" y="177.0" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#3730A3" text-anchor="start">写入时把文字框改成垂直居中</text>
+<rect x="56.0" y="210.0" width="456.0" height="50.0" rx="8" fill="#FFFBEB" />
+<text x="72.0" y="237.0" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#92400E" text-anchor="start">飞书字宽比浏览器宽，字出框</text>
+<line x1="522.0" y1="235.0" x2="558.0" y2="235.0" stroke="#6B7280" stroke-width="1.5" marker-end="url(#ar6B7280)"/>
+<rect x="568.0" y="210.0" width="456.0" height="50.0" rx="8" fill="#EEF2FF" />
+<text x="584.0" y="237.0" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#3730A3" text-anchor="start">写入时按飞书字宽放宽文本框</text>
+<rect x="56.0" y="270.0" width="456.0" height="50.0" rx="8" fill="#FFFBEB" />
+<text x="72.0" y="297.0" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#92400E" text-anchor="start">两行标题时，横幅底边贴着字</text>
+<line x1="522.0" y1="295.0" x2="558.0" y2="295.0" stroke="#6B7280" stroke-width="1.5" marker-end="url(#ar6B7280)"/>
+<rect x="568.0" y="270.0" width="456.0" height="50.0" rx="8" fill="#EEF2FF" />
+<text x="584.0" y="297.0" font-family="Noto Sans SC" font-size="15" font-weight="500" fill="#3730A3" text-anchor="start">横幅按内容自动加高，底下留 40</text>
+</svg>

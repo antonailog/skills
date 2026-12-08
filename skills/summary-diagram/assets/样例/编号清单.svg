@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="338" viewBox="0 0 1080 338">
+<defs>
+<filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="2" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.06"/></filter>
+<marker id="ar" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0.5 L6 3 L0 5.5 Z" fill="#6B7280"/></marker>
+
+</defs>
+<rect x="0" y="0" width="1080" height="338" fill="#F5F7FA"/>
+<text x="32.0" y="52.0" font-family="Noto Sans SC" font-size="24" font-weight="700" fill="#111827" text-anchor="start">编号清单</text>
+<rect x="32.0" y="66.0" width="40.0" height="4.0" rx="2" fill="#16A34A" />
+<rect x="32.0" y="96.0" width="1016.0" height="210.0" rx="12" fill="#FFFFFF" stroke="#E3E8EF" stroke-width="1" filter="url(#sh)"/>
+<circle cx="68.0" cy="131.0" r="12" fill="#166534"/>
+<text x="68.0" y="136.2" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="88.0" y="138.0" font-family="Noto Sans SC" font-size="18" font-weight="400" fill="#4B5563" text-anchor="start">谁在说，他凭什么知道</text>
+<circle cx="68.0" cy="165.0" r="12" fill="#166534"/>
+<text x="68.0" y="170.2" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="88.0" y="172.0" font-family="Noto Sans SC" font-size="18" font-weight="400" fill="#4B5563" text-anchor="start">什么事让他现在想说</text>
+<circle cx="68.0" cy="199.0" r="12" fill="#166534"/>
+<text x="68.0" y="204.2" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="88.0" y="206.0" font-family="Noto Sans SC" font-size="18" font-weight="400" fill="#4B5563" text-anchor="start">手里能托住文章的东西：动作、数字、时间、原话、失败、代价</text>
+<circle cx="68.0" cy="233.0" r="12" fill="#166534"/>
+<text x="68.0" y="238.2" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+<text x="88.0" y="240.0" font-family="Noto Sans SC" font-size="18" font-weight="400" fill="#4B5563" text-anchor="start">他对哪一点有明确判断，判断到哪为止</text>
+<circle cx="68.0" cy="267.0" r="12" fill="#166534"/>
+<text x="68.0" y="272.2" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+<text x="88.0" y="274.0" font-family="Noto Sans SC" font-size="18" font-weight="400" fill="#4B5563" text-anchor="start">读者读完上一段会追问什么</text>
+</svg>

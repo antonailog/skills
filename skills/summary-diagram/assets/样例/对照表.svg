@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="512" viewBox="0 0 1080 512">
+<defs>
+<filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="2" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.06"/></filter>
+<marker id="ar" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0.5 L6 3 L0 5.5 Z" fill="#6B7280"/></marker>
+
+</defs>
+<rect x="0" y="0" width="1080" height="512" fill="#F5F7FA"/>
+<text x="32.0" y="52.0" font-family="Noto Sans SC" font-size="24" font-weight="700" fill="#111827" text-anchor="start">对照表</text>
+<rect x="32.0" y="66.0" width="40.0" height="4.0" rx="2" fill="#6366F1" />
+<rect x="32.0" y="96.0" width="1016.0" height="384.0" rx="12" fill="#FFFFFF" stroke="#E3E8EF" stroke-width="1" filter="url(#sh)"/>
+<text x="56.0" y="138.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#6B7280" text-anchor="start"></text>
+<text x="206.4" y="138.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#6B7280" text-anchor="start">气质</text>
+<text x="576.5" y="138.0" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#6B7280" text-anchor="start">怎么写</text>
+<line x1="56.0" y1="152.0" x2="1024.0" y2="152.0" stroke="#D1D5DB" stroke-width="1" />
+<text x="56.0" y="183.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">小红书</text>
+<text x="206.4" y="181.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">真人感，姿态低、没有 ego</text>
+<text x="576.5" y="181.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">用让人愿意评论、愿意分享的口吻</text>
+<line x1="56.0" y1="202.0" x2="1024.0" y2="202.0" stroke="#E5E7EB" stroke-width="1" />
+<text x="56.0" y="233.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">即刻</text>
+<text x="206.4" y="231.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">小圈子、高知识密度、精英感</text>
+<text x="206.4" y="257.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">可以有 ego</text>
+<text x="576.5" y="231.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">「我就是来分享我的看法」</text>
+<text x="576.5" y="257.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">文案短</text>
+<line x1="56.0" y1="278.0" x2="1024.0" y2="278.0" stroke="#E5E7EB" stroke-width="1" />
+<text x="56.0" y="309.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">公众号</text>
+<text x="206.4" y="307.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">知识传播、平等</text>
+<text x="576.5" y="307.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">像真人讲故事一样讲</text>
+<text x="576.5" y="333.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">可以长，但不能让人读着累</text>
+<text x="576.5" y="359.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">别加太多标题，不要报告式的结构</text>
+<line x1="56.0" y1="380.0" x2="1024.0" y2="380.0" stroke="#E5E7EB" stroke-width="1" />
+<text x="56.0" y="411.0" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#111827" text-anchor="start">X</text>
+<text x="206.4" y="409.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">吸引力法则</text>
+<text x="576.5" y="409.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">「如果你还没了解过 xxx」</text>
+<text x="576.5" y="435.0" font-family="Noto Sans SC" font-size="15" font-weight="400" fill="#4B5563" text-anchor="start">「分享下 xxx，1、2、3、4、5」工具罗列</text>
+<line x1="56.0" y1="456.0" x2="1024.0" y2="456.0" stroke="#E5E7EB" stroke-width="1" />
+</svg>
