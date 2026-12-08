@@ -25,6 +25,8 @@
 ```text
 research-with-gpt/
 ├── SKILL.md                    出题、官网执行、收卷三段，主题文件夹约定
+├── scripts/
+│   └── gemini_export.py        Gemini 网页版 Deep Research 分享链接导出成 Markdown（来源可点、图表另存）
 └── examples/
     └── visual-design-basics/   例子：零基础想系统学视觉设计
 ```
