@@ -96,12 +96,28 @@ def chrome_clones():
                 note=f"{inuse} 份正在用，现用版本 {cur}")
 
 
+def playwright_in_use(p):
+    """Playwright 在 .links 里登记着装过它的包，这些包的 browsers.json 写着要哪一版，都得留。"""
+    keep = set()
+    for f in (p / ".links").glob("*"):
+        try:
+            d = json.loads((Path(f.read_text().strip()) / "browsers.json").read_text())
+            for b in d.get("browsers", []):
+                name = b["name"].replace("-", "_")
+                keep.add(f"{name}-{b['revision']}")
+                for plat, rev in (b.get("revisionOverrides") or {}).items():   # 老系统上用的特殊版本，目录名带平台
+                    keep.add(f"{name}_{plat.replace('-', '_')}_special-{rev}")
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
+            continue
+    return keep
+
+
 def old_versions(p):
-    """测试浏览器：同一类只留编号最大的那版，其余是要删的。"""
+    """测试浏览器：同一类只留编号最大的那版，其余是要删的；Playwright 还有包在用的版本也留。"""
     p = Path(p)
     groups = {}
     for d in p.iterdir() if p.exists() else []:
-        if not d.is_dir() or d.name.startswith("."):  # .links 记着哪些项目在用，不动
+        if not d.is_dir() or d.name.startswith((".", "mcp-")):  # .links 记着哪些项目在用；mcp-chrome-xxx 是浏览器的登录资料，都不动
             continue
         if p.name == "puppeteer":  # puppeteer：chrome/mac_arm-xxx 这种多一层
             for v in d.iterdir():
@@ -112,7 +128,8 @@ def old_versions(p):
             if kind and re.fullmatch(r"\d+(\.\d+)*", ver):  # 只认「名字-版本号」，别的目录不动
                 groups.setdefault(kind, []).append(d)
     key = lambda d: [int(x) if x.isdigit() else x for x in re.split(r"[.-]", d.name)]
-    return [d for ds in groups.values() for d in sorted(ds, key=key)[:-1]]
+    in_use = playwright_in_use(p) if p.name == "ms-playwright" else set()
+    return [d for ds in groups.values() for d in sorted(ds, key=key)[:-1] if d.name not in in_use]
 
 
 def finished_sessions(p):
@@ -138,7 +155,7 @@ KNOWN = [
     ("uv 缓存", H / ".cache/uv", "Python 装包时下载的安装包副本，删了下次装包会重新下载", "删", True, "uv cache clean"),
     ("pnpm 仓库里没人用的包", H / "Library/pnpm/store", "前端项目共用的依赖仓库，只清没有项目在用的包", "删", True, "pnpm store prune"),
     ("npm 下载缓存", H / ".npm/_cacache", "npm 装包时的下载副本，删了下次重新下载", "删", True, None),
-    ("自动化测试浏览器", H / "Library/Caches/ms-playwright", "截图、测试用的浏览器，每类留最新一版", "删", True, old_versions),
+    ("自动化测试浏览器", H / "Library/Caches/ms-playwright", "截图、测试用的浏览器，每类留最新一版和还有项目在用的版本", "删", True, old_versions),
     ("puppeteer 浏览器", H / ".cache/puppeteer", "另一套截图工具用的浏览器，每类留最新一版", "删", True, old_versions),
     ("VS Code 插件安装包", H / "Library/Application Support/Code/CachedExtensionVSIXs", "插件装好后留下的安装包", "删", True, None),
     ("VS Code 日志", H / "Library/Application Support/Code/logs", "VS Code 的运行日志，当天的不删", "删", True, old_logs),

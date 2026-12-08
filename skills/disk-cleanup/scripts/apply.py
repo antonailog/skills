@@ -86,6 +86,8 @@ def parse(text, run_title, cand):
     for line in text.splitlines():
         m = re.match(r"\s*(\d+)\.\s*(.+?)：选 (\w)（(.+?)）(?:；备注：(.*?))?(?:；图：.*)?$", line)
         if not m:
+            if re.match(r"\s*\d+\s*[.、)）]", line):   # 像一条决定、却对不上格式的，报出来，不悄悄丢掉
+                unknown.append(line.strip())
             continue
         n, sh, letter, name, note = int(m.group(1)), m.group(2), m.group(3), m.group(4), m.group(5) or ""
         c = by_n.get(n)
@@ -96,14 +98,20 @@ def parse(text, run_title, cand):
             unknown.append(line.strip())
             continue
         if letter == "Z":
-            picks.append((c, "Z", note))
+            picks.append((c, "Z", note, line.strip()))
             continue
         v = next((k for k, nm in c["options"].items() if nm == name), None)
         if v:
-            picks.append((c, v, note))
+            picks.append((c, v, note, line.strip()))
         else:
             unknown.append(line.strip())
-    return picks, unknown
+    count = {}
+    for c, *_ in picks:
+        count[c["id"]] = count.get(c["id"], 0) + 1
+    unknown += [p[3] + "（这一题贴了不止一次）" for p in picks if count[p[0]["id"]] > 1]
+    picks = [p[:3] for p in picks if count[p[0]["id"]] == 1]
+    missing = [c["short"] for c in cand if c.get("options") and c["id"] not in count]
+    return picks, unknown, missing
 
 
 def check(p, keep, files, logs):
@@ -131,12 +139,12 @@ def main():
     data = json.loads((run / "候选.json").read_text())
     if not isinstance(data, dict):
         raise SystemExit("这一轮的 候选.json 是旧格式，先用 choice_page.py 重新生成选择页")
-    picks, unknown = parse(Path(sys.argv[2]).read_text(), data["title"], data["items"])
+    picks, unknown, missing = parse(Path(sys.argv[2]).read_text(), data["title"], data["items"])
     keep, files, logs = keep_paths(), open_files(), claude_logs()
     conf = config.load()
     st = os.statvfs("/")
     free0 = st.f_bavail * st.f_frsize
-    log = dict(date=time.strftime("%F %T"), go=go, free_before=free0, items=[], self=[], unclear=unknown)
+    log = dict(date=time.strftime("%F %T"), go=go, free_before=free0, items=[], self=[], unclear=unknown, missing=missing)
 
     def save():
         if go:
@@ -144,6 +152,7 @@ def main():
             log["free_after"] = st.f_bavail * st.f_frsize
             (run / "执行记录.json").write_text(json.dumps(log, ensure_ascii=False, indent=1))
 
+    later = []
     for c, v, note in picks:
         act = c["actions"].get(v)
         rec = dict(id=c["id"], short=c["short"], choice=c["options"].get(v, "都不对"), note=note,
@@ -159,14 +168,12 @@ def main():
                 rec["skipped"].append(["整项", f"{app} 还开着，要先退出"])
                 save()
                 continue
-            for cmd in act.get("cmds", []):
+            for cmd in act.get("cmds", []):   # 命令留到所有删除做完再跑：pnpm store prune 要等没用的 node_modules 删掉才清得动
                 if not shutil.which(cmd.split()[0]):
                     rec["skipped"].append([cmd, "本机没有这个命令"])
                     continue
-                rec["cmds"].append(cmd)
-                if go:
-                    r = subprocess.run(cmd.split(), capture_output=True, text=True)
-                    rec["cmds"][-1] += f"  → {((r.stdout + r.stderr).strip().splitlines() or ['完成'])[-1]}"
+                rec["cmds"].append(cmd + ("  （等删除做完再跑）" if go else ""))
+                later.append((rec, len(rec["cmds"]) - 1, cmd))
             for p in act.get("paths", []):
                 why = check(p, keep, files, logs)
                 if why:
@@ -199,11 +206,23 @@ def main():
                 rec["freed"] += s
         save()
 
+    if go:
+        for rec, i, cmd in later:
+            try:
+                r = subprocess.run(cmd.split(), capture_output=True, text=True, timeout=900)
+                tail = ((r.stdout + r.stderr).strip().splitlines() or ["完成"])[-1]
+                if r.returncode != 0:
+                    rec["skipped"].append([cmd, "命令没跑成：" + tail])
+            except subprocess.TimeoutExpired:   # uv 之类碰上别的进程占着锁会一直等
+                tail = "15 分钟没跑完，停了"
+                rec["skipped"].append([cmd, "命令没跑成：" + tail])
+            rec["cmds"][i] = f"{cmd}  → {tail}"
+            save()
     save()
     g = lambda b: f"{b / GB:.1f}G"
     print(("已执行" if go else "计划（加 --go 才真删）") + f"：可用 {g(free0)}" + (f" → {g(log['free_after'])}" if go else ""))
     for r in log["items"]:
-        line = f"- {r['short']}：{r['choice']}"
+        line = f"- {r['short']}：{r['choice']}" + (f"（备注：{r['note']}）" if r["note"] else "")
         if r["deleted"] or r["cmds"]:
             line += f"，{'删了' if go else '要删'} {len(r['deleted'])} 处 {g(r['freed'])}" + (f"，命令 {'；'.join(r['cmds'])}" if r["cmds"] else "")
         if r["backup"]:
@@ -221,6 +240,8 @@ def main():
         print(f"- 要你自己做：{x['short']}：{x['cmd']}")
     for x in unknown:
         print(f"- 认不出，没执行：{x}")
+    if missing:
+        print(f"- 贴回的文字里没有这几题，没执行：{'、'.join(missing)}")
 
 
 if __name__ == "__main__":

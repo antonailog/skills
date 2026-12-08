@@ -4,7 +4,7 @@
 本轮目录里要已经有 快查.json 和 mole/ 下的三份预览。
 不给 --baseline 时，自动拿同级目录里最近一份 快照.json 当上次；没有就不比。
 """
-import html, json, os, re, subprocess, sys
+import json, os, re, subprocess, sys
 from datetime import date
 from pathlib import Path
 
@@ -15,6 +15,7 @@ from quick_check import keep_paths, kept as _kept  # noqa: E402
 H = str(Path.home())
 GB = 1024 ** 3
 NAMES = {  # 常见目录的大白话
+    "/": "整个磁盘",
     "/Users": "用户文件", "/Applications": "应用", "/Library": "系统资源库", "/opt": "Homebrew 等工具", "/usr": "系统命令",
     H: "你的个人目录", f"{H}/Library": "应用数据（资源库）",
     f"{H}/Library/Application Support": "应用的数据", f"{H}/Library/Containers": "沙盒应用的数据",
@@ -67,73 +68,6 @@ def name(p):
 
 def g(b):
     return f"{b / GB:.1f}G"
-
-
-# ---------- 环形图（手写 SVG，不依赖外部库） ----------
-def collapse(p, sizes, kids):
-    """只有一个大子目录、且几乎占满的（/Users → 你的个人目录），直接用子目录。"""
-    while len(kids.get(p, [])) == 1 and sizes[kids[p][0]] >= 0.9 * sizes[p]:
-        p = kids[p][0]
-    return p
-
-
-def sunburst(snap):
-    import math
-    sizes, kids, used = snap["sizes"], snap["kids"], snap["used"]
-    cx = cy = 250; ring = 58; hole = 66
-    palette = ["#4C78A8", "#F58518", "#54A24B", "#B279A2", "#E45756", "#72B7B2", "#EECA3B", "#9D755D"]
-    out = []
-    def arc(depth, a0, a1, color, label, size, path):
-        r0, r1 = hole + depth * ring, hole + (depth + 1) * ring - 2
-        if a1 - a0 < 0.012:
-            return False
-        large = 1 if a1 - a0 > math.pi else 0
-        p = lambda r, a: (cx + r * math.sin(a), cy - r * math.cos(a))
-        x0, y0 = p(r1, a0); x1, y1 = p(r1, a1); x2, y2 = p(r0, a1); x3, y3 = p(r0, a0)
-        d = f"M{x0:.1f},{y0:.1f} A{r1},{r1} 0 {large} 1 {x1:.1f},{y1:.1f} L{x2:.1f},{y2:.1f} A{r0},{r0} 0 {large} 0 {x3:.1f},{y3:.1f}Z"
-        out.append(f'<path d="{d}" fill="{color}" fill-opacity="{1 - depth * 0.22:.2f}" stroke="#fff" stroke-width="1">'
-                   f'<title>{html.escape(label)}　{g(size)}（占已用 {size / used * 100:.0f}%）&#10;{html.escape(path)}</title></path>')
-        # 横排文字能占多宽：顺着弧走受弧长限制，横穿圈受圈的厚度限制，按方向取两者的小值
-        rm = (r0 + r1) / 2; am = (a0 + a1) / 2
-        w = min(rm * (a1 - a0) / max(abs(math.cos(am)), 0.01), (r1 - r0 - 4) / max(abs(math.sin(am)), 0.01))
-        n = int(w / 12)
-        if n >= 2:
-            tx, ty = p(rm, (a0 + a1) / 2)
-            out.append(f'<text x="{tx:.1f}" y="{ty:.1f}" text-anchor="middle" dominant-baseline="middle" font-size="11" fill="#fff" pointer-events="none">{html.escape(label if len(label) <= n else label[:n - 1] + "…")}</text>')
-        return True
-    def children(path, a0, a1, depth, color):
-        total = sizes[path]; a = a0
-        for k in kids.get(path, []):
-            k2 = collapse(k, sizes, kids)
-            span = (a1 - a0) * sizes[k] / total if total else 0
-            if arc(depth, a, a + span, color, name(k2), sizes[k2], k2) and depth < 2:
-                children(k2, a, a + span, depth + 1, color)
-            a += span
-        if kids.get(path) and a1 - a > 0.012:
-            rest = total - sum(sizes[k] for k in kids.get(path, []))
-            arc(depth, a, a1, "#d9d9d9", "其他小目录", rest, f"{path} 下每个都不到 1G 的")
-    a = 0.0
-    for i, k in enumerate(kids["/"] + ["__other"]):
-        if k == "__other":
-            sz = max(used - sizes["/"], 0)
-            span = 2 * math.pi * sz / used
-            arc(0, a, a + span, "#9a9a9a", "系统和扫不到的", sz, "交换空间、系统卷、/private 等：整盘已用 − 扫到的")
-            continue
-        k2 = collapse(k, sizes, kids)
-        span = 2 * math.pi * sizes[k] / used
-        if arc(0, a, a + span, palette[i % len(palette)], name(k2), sizes[k2], k2):
-            children(k2, a, a + span, 1, palette[i % len(palette)])
-        a += span
-    out.append(f'<text x="{cx}" y="{cy - 8}" text-anchor="middle" font-size="22" font-weight="600">{g(used)}</text>'
-               f'<text x="{cx}" y="{cy + 16}" text-anchor="middle" font-size="12" fill="#666">已用 · 悬停看明细</text>')
-    return f'<svg viewBox="0 0 500 500" width="500" height="500" role="img" aria-label="磁盘构成环形图">{"".join(out)}</svg>'
-
-
-def biggest_table(snap):
-    sizes, kids = snap["sizes"], snap["kids"]
-    leaves = [p for p in sizes if p != "/" and not kids.get(p)]
-    rows = sorted(leaves, key=lambda p: -sizes[p])[:15]
-    return "".join(f"<tr><td>{html.escape(name(p))}</td><td class=p>{html.escape(p.replace(H, '~'))}</td><td class=n>{g(sizes[p])}</td></tr>" for p in rows)
 
 
 # ---------- 跟上次比 ----------
@@ -255,42 +189,54 @@ def main():
             opt.append(("缓存", SEC_PLAIN.get(sec, sec), s, "、".join(f"{readable(p)} {g(sz)}" for p, sz in top)))
     for it in quick["items"]:
         if not it["keep"] and it["action"] != "只报告" and it["real"] != 0:
-            opt.append(("要你自己做" if it["action"] == "你自己做" else "缓存", it["name"], it["real"] or 0, it["plain"]))
+            opt.append(("要你自己做" if it["action"] == "你自己做" else "缓存", it["name"], it["real"], it["plain"]))   # real 为 None：清完才知道
     ps = sum(x[1] for x in purge)
     if ps:
         top = sorted(purge, key=lambda x: -x[1])[:3]
         opt.append(("项目构建产物", f"{len(purge)} 个 node_modules、.next、dist 等", ps, "、".join(f"{p.replace(H, '~')} {g(s)}" for p, s in top)))
     for n_, s, where in inst:
         opt.append(("安装包", n_, s, f"在 {where}，装好了就用不上"))
-    opt = [o for o in opt if o[2] >= 0.05 * GB or o[0] != "安装包"]
-    opt.sort(key=lambda o: -o[2])
+    opt = [o for o in opt if o[0] != "安装包" or o[2] >= 0.05 * GB]
+    opt.sort(key=lambda o: -(o[2] or 0))
 
-    def gr(rows, sign):
-        return "".join(f"<tr><td>{html.escape(name(p))}</td><td class=p>{html.escape(p.replace(H, '~'))}</td><td class=n>{g(o)}</td><td class=n>{g(n_)}</td><td class='n {sign}'>{'+' if d > 0 else '−'}{g(abs(d))}</td></tr>" for p, o, n_, d in rows) or "<tr><td colspan=5>无</td></tr>"
-
-    page = f"""<!doctype html><html lang=zh><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
-<title>磁盘报告 {snap['date']}</title><style>
-body{{font:14px/1.6 -apple-system,"PingFang SC",sans-serif;color:#222;max-width:1100px;margin:32px auto;padding:0 24px}}
-h1{{font-size:22px;margin:0 0 4px}} h2{{font-size:17px;margin:36px 0 10px}} .sub{{color:#666}}
-.top{{display:flex;gap:32px;align-items:flex-start;flex-wrap:wrap}} table{{border-collapse:collapse;width:100%}}
-td,th{{padding:5px 8px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}} th{{color:#666;font-weight:500}}
-.n{{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}} .p{{color:#888;font-size:12px;word-break:break-all}}
-.up{{color:#c0392b}} .down{{color:#2e7d32}} .go{{display:inline-block;margin-top:12px;padding:8px 16px;background:#222;color:#fff;border-radius:6px;text-decoration:none}}
-.k{{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}} .k div{{background:#f6f6f4;border-radius:8px;padding:12px}} .k b{{font-size:20px;display:block}}
-</style></head><body>
-<h1>磁盘报告 · {snap['date']}</h1>
-<div class=k><div><b>{g(snap['free'])}</b>可用（共 {g(snap['total'])}）</div>
-<div><b>{g(sum(o[2] for o in opt))}</b>能优化的合计（按路径算，确认时再按实际能腾估）</div>
-<div><b>{len(up)}</b>个目录比上次（{base_date or '无'}）涨了 1G 以上</div></div>
-<a class=go href="选择页.html">去确认清哪些 →</a>
-<h2>文件构成</h2><div class=top>{sunburst(snap)}
-<div style="flex:1;min-width:340px"><table><tr><th>最大的 15 块</th><th></th><th class=n>大小</th></tr>{biggest_table(snap)}</table></div></div>
-<h2>比上次（{base_date or '无'}）变大的</h2><table><tr><th>目录</th><th></th><th class=n>上次</th><th class=n>这次</th><th class=n>变化</th></tr>{gr(up, 'up')}</table>
-<p class=sub>只列最细的那一层：父目录的变化由下面的子目录构成时，父目录不重复列。</p>
-<h2>比上次变小的</h2><table><tr><th>目录</th><th></th><th class=n>上次</th><th class=n>这次</th><th class=n>变化</th></tr>{gr(down, 'down')}</table>
-<h2>可以优化的地方</h2><table><tr><th>类型</th><th>什么</th><th class=n>大小</th><th>明细</th></tr>
-{''.join(f"<tr><td>{html.escape(a)}</td><td>{html.escape(b)}</td><td class=n>{g(c)}</td><td class=p>{html.escape(d)}</td></tr>" for a, b, c, d in opt)}</table>
-</body></html>"""
+    # ---------- 填进页面模板 ----------
+    used, free, total = snap["used"], snap["free"], snap["total"]
+    prev = json.loads(Path(bpath).read_text()) if bpath else {}
+    def swap_used(q):
+        m = re.search(r"used = ([\d.]+)M", (q or {}).get("swap", ""))
+        return float(m.group(1)) * 1024 ** 2 if m else None
+    prev_quick = Path(bpath).parent / "快查.json" if bpath else None
+    sw, sw0 = swap_used(quick), swap_used(json.loads(prev_quick.read_text()) if prev_quick and prev_quick.exists() else None)
+    def delta(d, good_up):
+        if d is None:
+            return None
+        if abs(d) < 0.05 * GB:
+            return ["flat", "持平"]
+        return ["up" if (d > 0) == good_up else "down", ("+" if d > 0 else "−") + g(abs(d))]
+    since = f"比上次（{base_date}）" if base_date else "第一轮"
+    kpis = [
+        dict(label="可用空间", value=g(free), icon="drive", tone="blue", caption=since,
+             delta=delta(free - prev["free"], True) if "free" in prev else None, hint=f"共 {g(total)}，已用 {g(used)}"),
+        dict(label="能优化的", value=g(sum(o[2] or 0 for o in opt)), icon="spark", tone="violet", caption="按路径加起来",
+             hint="按路径相加的合计；实际能腾多少在选择页里按版本、会话去重后再算"),
+        dict(label="涨了 1G 以上", value=f"{len(up)} 处", icon="trend", tone="amber",
+             caption=f"合计 +{g(sum(r[3] for r in up))}" if up else ("没有" if base_date else "没有可比的上一轮"),
+             hint="只列最细的那一层：父目录的增长已经由子目录说明时，父目录不重复列"),
+        dict(label="交换空间", value=g(sw) if sw else "—", icon="swap", tone="rose", caption="重启能还回来",
+             delta=delta(sw - sw0, False) if sw and sw0 else None, hint="内存不够时写到磁盘上的临时数据，只有重启才会清掉"),
+    ]
+    sizes, kids = snap["sizes"], snap["kids"]
+    leaves = [p for p in sizes if p != "/" and not kids.get(p)]
+    data = dict(date=snap["date"], base_date=base_date, home=H, used=used, free=free, total=total, kpis=kpis,
+                tree={p: dict(n=name(p), s=s, k=[k for k in kids.get(p, []) if k in sizes]) for p, s in sizes.items()},
+                biggest=[dict(p=p, name=name(p), size=sizes[p]) for p in sorted(leaves, key=lambda p: -sizes[p])[:15]],
+                up=[dict(p=p, name=name(p), old=o, now=n_, d=d) for p, o, n_, d in up],
+                down=[dict(p=p, name=name(p), old=o, now=n_, d=d) for p, o, n_, d in down],
+                opt=[dict(type=a, name=b, size=c, detail=d) for a, b, c, d in opt])
+    tpl = (Path(__file__).resolve().parent.parent / "assets/report.html").read_text()
+    if "const D = __DATA__;" not in tpl:
+        raise SystemExit("报告页模板里找不到 const D = __DATA__; 这一行，模板改过了？")
+    page = tpl.replace("const D = __DATA__;", "const D = " + json.dumps(data, ensure_ascii=False).replace("<", "\\u003c") + ";", 1)
     (run / "报告.html").write_text(page)
     print(run / "报告.html")
 
